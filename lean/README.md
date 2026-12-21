@@ -80,7 +80,7 @@ and `DOLCE.Epistemic.TheoryDe`), `Bridge.TheoryWithKeysBr` (with DUL's keys).
 | + epistemic: 72 classes, 120 elements | `DOLCE.Epistemic.consistent`, `satisfiable_*` |
 | DUL + d0 + the three DOLCE modules + the bridge (1208 axioms) is consistent, all 161 classes satisfiable together (317 elements) | `Bridge.consistent`, `Bridge.satisfiable_*` |
 | Bridge entailments: DOLCE reified participation gives DUL participation; every concept that `de:constantClassification`-classifies something is a DUL `Role`; reified relationships satisfy a DUL `Description` and are never `Object`s; `dn:ReifiedTemporalisedRelationship ⊑ TimeIndexedRelation` | `Bridge/Theorems.lean` |
-| Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars | `Bridge/Frictions.lean` |
+| Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars; none of the five is entailed by the bridge | `Bridge/Frictions.lean`, `Bridge/Independence.lean` |
 | DOLCE-epistemic: `BCNProperty ⊑ ¬∃bcnProperty.⊤` | `DOLCE/Theorems.lean` |
 
 **Reasoner cross-check.** HermiT 1.3.8 (the version bundled with owlready2 0.51) reports
@@ -135,7 +135,8 @@ axiom_index*.json                          every axiom: Lean name, OWL syntax, L
 DOLCE/{Basic,NaryRel,Epistemic}/          generated: DOLCE vocabulary, axioms, models (Model/ is split in chunks)
 DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-checking lemmas, DOLCE findings
 Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
-Bridge/Theorems.lean, Bridge/Frictions.lean hand-written: bridge entailments and friction points
+Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
+  Bridge/Independence.lean                   and their non-entailment
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
 tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
   gen_model2.py, check.py
