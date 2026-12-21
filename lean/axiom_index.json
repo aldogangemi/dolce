@@ -1,0 +1,7999 @@
+{
+ "Taxonomy": [
+  {
+   "name": "Abstract_sub_Entity",
+   "owl": "SubClassOf(Abstract Entity)",
+   "stmt": "\u2200 x, Abstract x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Abstract",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "Action_sub_Event",
+   "owl": "SubClassOf(Action Event)",
+   "stmt": "\u2200 x, Action x \u2192 Event x",
+   "ax": [
+    "sub",
+    "Action",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "Action_sub_some_executesTask_Task",
+   "owl": "SubClassOf(Action \u2203executesTask.Task)",
+   "stmt": "\u2200 x, Action x \u2192 (\u2203 y1, executesTask x y1 \u2227 Task y1)",
+   "ax": [
+    "sub",
+    "Action",
+    [
+     "some",
+     "executesTask",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Action_sub_some_hasParticipant_Agent",
+   "owl": "SubClassOf(Action \u2203hasParticipant.Agent)",
+   "stmt": "\u2200 x, Action x \u2192 (\u2203 y1, hasParticipant x y1 \u2227 Agent y1)",
+   "ax": [
+    "sub",
+    "Action",
+    [
+     "some",
+     "hasParticipant",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Agent_sub_Object",
+   "owl": "SubClassOf(Agent Object)",
+   "stmt": "\u2200 x, Agent x \u2192 Object x",
+   "ax": [
+    "sub",
+    "Agent",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "Amount_sub_Region",
+   "owl": "SubClassOf(Amount Region)",
+   "stmt": "\u2200 x, Amount x \u2192 Region x",
+   "ax": [
+    "sub",
+    "Amount",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "BeingAt_sub_TimeIndexedRelation",
+   "owl": "SubClassOf(BeingAt TimeIndexedRelation)",
+   "stmt": "\u2200 x, BeingAt x \u2192 TimeIndexedRelation x",
+   "ax": [
+    "sub",
+    "BeingAt",
+    [
+     "name",
+     "TimeIndexedRelation"
+    ]
+   ]
+  },
+  {
+   "name": "BeingAt_sub_some_includesEntity_Entity",
+   "owl": "SubClassOf(BeingAt \u2203includesEntity.Entity)",
+   "stmt": "\u2200 x, BeingAt x \u2192 (\u2203 y1, includesEntity x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "BeingAt",
+    [
+     "some",
+     "includesEntity",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "BeingAt_sub_some_includesPlace_Entity",
+   "owl": "SubClassOf(BeingAt \u2203includesPlace.Entity)",
+   "stmt": "\u2200 x, BeingAt x \u2192 (\u2203 y1, includesPlace x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "BeingAt",
+    [
+     "some",
+     "includesPlace",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "BiologicalObject_sub_PhysicalBody",
+   "owl": "SubClassOf(BiologicalObject PhysicalBody)",
+   "stmt": "\u2200 x, BiologicalObject x \u2192 PhysicalBody x",
+   "ax": [
+    "sub",
+    "BiologicalObject",
+    [
+     "name",
+     "PhysicalBody"
+    ]
+   ]
+  },
+  {
+   "name": "ChemicalObject_sub_PhysicalBody",
+   "owl": "SubClassOf(ChemicalObject PhysicalBody)",
+   "stmt": "\u2200 x, ChemicalObject x \u2192 PhysicalBody x",
+   "ax": [
+    "sub",
+    "ChemicalObject",
+    [
+     "name",
+     "PhysicalBody"
+    ]
+   ]
+  },
+  {
+   "name": "Classification_sub_TimeIndexedRelation",
+   "owl": "SubClassOf(Classification TimeIndexedRelation)",
+   "stmt": "\u2200 x, Classification x \u2192 TimeIndexedRelation x",
+   "ax": [
+    "sub",
+    "Classification",
+    [
+     "name",
+     "TimeIndexedRelation"
+    ]
+   ]
+  },
+  {
+   "name": "Classification_sub_some_isSettingFor_Concept",
+   "owl": "SubClassOf(Classification \u2203isSettingFor.Concept)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 Concept y1)",
+   "ax": [
+    "sub",
+    "Classification",
+    [
+     "some",
+     "isSettingFor",
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Classification_sub_some_isSettingFor_Entity",
+   "owl": "SubClassOf(Classification \u2203isSettingFor.Entity)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Classification",
+    [
+     "some",
+     "isSettingFor",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Classification_sub_some_isSettingFor_TimeInterval",
+   "owl": "SubClassOf(Classification \u2203isSettingFor.TimeInterval)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 TimeInterval y1)",
+   "ax": [
+    "sub",
+    "Classification",
+    [
+     "some",
+     "isSettingFor",
+     [
+      "name",
+      "TimeInterval"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Collection_sub_only_hasPart_Collection",
+   "owl": "SubClassOf(Collection \u2200hasPart.Collection)",
+   "stmt": "\u2200 x, Collection x \u2192 (\u2200 y1, hasPart x y1 \u2192 Collection y1)",
+   "ax": [
+    "sub",
+    "Collection",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Collection"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Collection_sub_SocialObject",
+   "owl": "SubClassOf(Collection SocialObject)",
+   "stmt": "\u2200 x, Collection x \u2192 SocialObject x",
+   "ax": [
+    "sub",
+    "Collection",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "Collective_sub_only_hasMember_Agent",
+   "owl": "SubClassOf(Collective \u2200hasMember.Agent)",
+   "stmt": "\u2200 x, Collective x \u2192 (\u2200 y1, hasMember x y1 \u2192 Agent y1)",
+   "ax": [
+    "sub",
+    "Collective",
+    [
+     "all",
+     "hasMember",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Collective_sub_Collection",
+   "owl": "SubClassOf(Collective Collection)",
+   "stmt": "\u2200 x, Collective x \u2192 Collection x",
+   "ax": [
+    "sub",
+    "Collective",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "CollectiveAgent_sub_SocialAgent",
+   "owl": "SubClassOf(CollectiveAgent SocialAgent)",
+   "stmt": "\u2200 x, CollectiveAgent x \u2192 SocialAgent x",
+   "ax": [
+    "sub",
+    "CollectiveAgent",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "CollectiveAgent_sub_some_actsThrough_Agent",
+   "owl": "SubClassOf(CollectiveAgent \u2203actsThrough.Agent)",
+   "stmt": "\u2200 x, CollectiveAgent x \u2192 (\u2203 y1, actsThrough x y1 \u2227 Agent y1)",
+   "ax": [
+    "sub",
+    "CollectiveAgent",
+    [
+     "some",
+     "actsThrough",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "CollectiveAgent_sub_some_isIntroducedBy_Description",
+   "owl": "SubClassOf(CollectiveAgent \u2203isIntroducedBy.Description)",
+   "stmt": "\u2200 x, CollectiveAgent x \u2192 (\u2203 y1, isIntroducedBy x y1 \u2227 Description y1)",
+   "ax": [
+    "sub",
+    "CollectiveAgent",
+    [
+     "some",
+     "isIntroducedBy",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Community_sub_CollectiveAgent",
+   "owl": "SubClassOf(Community CollectiveAgent)",
+   "stmt": "\u2200 x, Community x \u2192 CollectiveAgent x",
+   "ax": [
+    "sub",
+    "Community",
+    [
+     "name",
+     "CollectiveAgent"
+    ]
+   ]
+  },
+  {
+   "name": "Concept_sub_only_hasPart_Concept",
+   "owl": "SubClassOf(Concept \u2200hasPart.Concept)",
+   "stmt": "\u2200 x, Concept x \u2192 (\u2200 y1, hasPart x y1 \u2192 Concept y1)",
+   "ax": [
+    "sub",
+    "Concept",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Concept_sub_SocialObject",
+   "owl": "SubClassOf(Concept SocialObject)",
+   "stmt": "\u2200 x, Concept x \u2192 SocialObject x",
+   "ax": [
+    "sub",
+    "Concept",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "Concept_sub_some_isDefinedIn_Description",
+   "owl": "SubClassOf(Concept \u2203isDefinedIn.Description)",
+   "stmt": "\u2200 x, Concept x \u2192 (\u2203 y1, isDefinedIn x y1 \u2227 Description y1)",
+   "ax": [
+    "sub",
+    "Concept",
+    [
+     "some",
+     "isDefinedIn",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Configuration_sub_Collection",
+   "owl": "SubClassOf(Configuration Collection)",
+   "stmt": "\u2200 x, Configuration x \u2192 Collection x",
+   "ax": [
+    "sub",
+    "Configuration",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "Contract_sub_Description",
+   "owl": "SubClassOf(Contract Description)",
+   "stmt": "\u2200 x, Contract x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Contract",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Description_sub_SocialObject",
+   "owl": "SubClassOf(Description SocialObject)",
+   "stmt": "\u2200 x, Description x \u2192 SocialObject x",
+   "ax": [
+    "sub",
+    "Description",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "Design_sub_Description",
+   "owl": "SubClassOf(Design Description)",
+   "stmt": "\u2200 x, Design x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Design",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "DesignedArtifact_sub_PhysicalArtifact",
+   "owl": "SubClassOf(DesignedArtifact PhysicalArtifact)",
+   "stmt": "\u2200 x, DesignedArtifact x \u2192 PhysicalArtifact x",
+   "ax": [
+    "sub",
+    "DesignedArtifact",
+    [
+     "name",
+     "PhysicalArtifact"
+    ]
+   ]
+  },
+  {
+   "name": "DesignedArtifact_sub_some_isDescribedBy_Design",
+   "owl": "SubClassOf(DesignedArtifact \u2203isDescribedBy.Design)",
+   "stmt": "\u2200 x, DesignedArtifact x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 Design y1)",
+   "ax": [
+    "sub",
+    "DesignedArtifact",
+    [
+     "some",
+     "isDescribedBy",
+     [
+      "name",
+      "Design"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DesignedSubstance_sub_DesignedArtifact",
+   "owl": "SubClassOf(DesignedSubstance DesignedArtifact)",
+   "stmt": "\u2200 x, DesignedSubstance x \u2192 DesignedArtifact x",
+   "ax": [
+    "sub",
+    "DesignedSubstance",
+    [
+     "name",
+     "DesignedArtifact"
+    ]
+   ]
+  },
+  {
+   "name": "DesignedSubstance_sub_FunctionalSubstance",
+   "owl": "SubClassOf(DesignedSubstance FunctionalSubstance)",
+   "stmt": "\u2200 x, DesignedSubstance x \u2192 FunctionalSubstance x",
+   "ax": [
+    "sub",
+    "DesignedSubstance",
+    [
+     "name",
+     "FunctionalSubstance"
+    ]
+   ]
+  },
+  {
+   "name": "Diagnosis_sub_Description",
+   "owl": "SubClassOf(Diagnosis Description)",
+   "stmt": "\u2200 x, Diagnosis x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Diagnosis",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Event_sub_only_hasConstituent_Event",
+   "owl": "SubClassOf(Event \u2200hasConstituent.Event)",
+   "stmt": "\u2200 x, Event x \u2192 (\u2200 y1, hasConstituent x y1 \u2192 Event y1)",
+   "ax": [
+    "sub",
+    "Event",
+    [
+     "all",
+     "hasConstituent",
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Event_sub_only_hasPart_Event",
+   "owl": "SubClassOf(Event \u2200hasPart.Event)",
+   "stmt": "\u2200 x, Event x \u2192 (\u2200 y1, hasPart x y1 \u2192 Event y1)",
+   "ax": [
+    "sub",
+    "Event",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Event_sub_Entity",
+   "owl": "SubClassOf(Event Entity)",
+   "stmt": "\u2200 x, Event x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Event",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "Event_sub_some_hasParticipant_Object",
+   "owl": "SubClassOf(Event \u2203hasParticipant.Object)",
+   "stmt": "\u2200 x, Event x \u2192 (\u2203 y1, hasParticipant x y1 \u2227 Object y1)",
+   "ax": [
+    "sub",
+    "Event",
+    [
+     "some",
+     "hasParticipant",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Event_sub_some_hasTimeInterval_TimeInterval",
+   "owl": "SubClassOf(Event \u2203hasTimeInterval.TimeInterval)",
+   "stmt": "\u2200 x, Event x \u2192 (\u2203 y1, hasTimeInterval x y1 \u2227 TimeInterval y1)",
+   "ax": [
+    "sub",
+    "Event",
+    [
+     "some",
+     "hasTimeInterval",
+     [
+      "name",
+      "TimeInterval"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "EventType_sub_only_classifies_Event",
+   "owl": "SubClassOf(EventType \u2200classifies.Event)",
+   "stmt": "\u2200 x, EventType x \u2192 (\u2200 y1, classifies x y1 \u2192 Event y1)",
+   "ax": [
+    "sub",
+    "EventType",
+    [
+     "all",
+     "classifies",
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "EventType_sub_Concept",
+   "owl": "SubClassOf(EventType Concept)",
+   "stmt": "\u2200 x, EventType x \u2192 Concept x",
+   "ax": [
+    "sub",
+    "EventType",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "FormalEntity_sub_Abstract",
+   "owl": "SubClassOf(FormalEntity Abstract)",
+   "stmt": "\u2200 x, FormalEntity x \u2192 Abstract x",
+   "ax": [
+    "sub",
+    "FormalEntity",
+    [
+     "name",
+     "Abstract"
+    ]
+   ]
+  },
+  {
+   "name": "FunctionalSubstance_sub_Substance",
+   "owl": "SubClassOf(FunctionalSubstance Substance)",
+   "stmt": "\u2200 x, FunctionalSubstance x \u2192 Substance x",
+   "ax": [
+    "sub",
+    "FunctionalSubstance",
+    [
+     "name",
+     "Substance"
+    ]
+   ]
+  },
+  {
+   "name": "Goal_sub_Description",
+   "owl": "SubClassOf(Goal Description)",
+   "stmt": "\u2200 x, Goal x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Goal",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Group_sub_CollectiveAgent",
+   "owl": "SubClassOf(Group CollectiveAgent)",
+   "stmt": "\u2200 x, Group x \u2192 CollectiveAgent x",
+   "ax": [
+    "sub",
+    "Group",
+    [
+     "name",
+     "CollectiveAgent"
+    ]
+   ]
+  },
+  {
+   "name": "Group_sub_some_isDescribedBy_Plan",
+   "owl": "SubClassOf(Group \u2203isDescribedBy.Plan)",
+   "stmt": "\u2200 x, Group x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 Plan y1)",
+   "ax": [
+    "sub",
+    "Group",
+    [
+     "some",
+     "isDescribedBy",
+     [
+      "name",
+      "Plan"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "InformationEntity_sub_Entity",
+   "owl": "SubClassOf(InformationEntity Entity)",
+   "stmt": "\u2200 x, InformationEntity x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "InformationEntity",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "InformationObject_sub_InformationEntity",
+   "owl": "SubClassOf(InformationObject InformationEntity)",
+   "stmt": "\u2200 x, InformationObject x \u2192 InformationEntity x",
+   "ax": [
+    "sub",
+    "InformationObject",
+    [
+     "name",
+     "InformationEntity"
+    ]
+   ]
+  },
+  {
+   "name": "InformationObject_sub_SocialObject",
+   "owl": "SubClassOf(InformationObject SocialObject)",
+   "stmt": "\u2200 x, InformationObject x \u2192 SocialObject x",
+   "ax": [
+    "sub",
+    "InformationObject",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "InformationRealization_sub_InformationEntity",
+   "owl": "SubClassOf(InformationRealization InformationEntity)",
+   "stmt": "\u2200 x, InformationRealization x \u2192 InformationEntity x",
+   "ax": [
+    "sub",
+    "InformationRealization",
+    [
+     "name",
+     "InformationEntity"
+    ]
+   ]
+  },
+  {
+   "name": "InformationRealization_sub_Event_or_PhysicalObject_or_Quality",
+   "owl": "SubClassOf(InformationRealization (Event \u2294 PhysicalObject \u2294 Quality))",
+   "stmt": "\u2200 x, InformationRealization x \u2192 (Event x \u2228 PhysicalObject x \u2228 Quality x)",
+   "ax": [
+    "sub",
+    "InformationRealization",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "PhysicalObject"
+      ],
+      [
+       "name",
+       "Quality"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "InformationRealization_sub_self_realizesSelfInformation",
+   "owl": "SubClassOf(InformationRealization \u2203realizesSelfInformation.Self)",
+   "stmt": "\u2200 x, InformationRealization x \u2192 realizesSelfInformation x x",
+   "ax": [
+    "sub",
+    "InformationRealization",
+    [
+     "self",
+     "realizesSelfInformation"
+    ]
+   ]
+  },
+  {
+   "name": "InformationRealization_sub_some_realizes_InformationObject",
+   "owl": "SubClassOf(InformationRealization \u2203realizes.InformationObject)",
+   "stmt": "\u2200 x, InformationRealization x \u2192 (\u2203 y1, realizes x y1 \u2227 InformationObject y1)",
+   "ax": [
+    "sub",
+    "InformationRealization",
+    [
+     "some",
+     "realizes",
+     [
+      "name",
+      "InformationObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "LocalConcept_sub_Concept",
+   "owl": "SubClassOf(LocalConcept Concept)",
+   "stmt": "\u2200 x, LocalConcept x \u2192 Concept x",
+   "ax": [
+    "sub",
+    "LocalConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "Method_sub_Description",
+   "owl": "SubClassOf(Method Description)",
+   "stmt": "\u2200 x, Method x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Method",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Narrative_sub_Description",
+   "owl": "SubClassOf(Narrative Description)",
+   "stmt": "\u2200 x, Narrative x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Narrative",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "NaturalPerson_sub_Person",
+   "owl": "SubClassOf(NaturalPerson Person)",
+   "stmt": "\u2200 x, NaturalPerson x \u2192 Person x",
+   "ax": [
+    "sub",
+    "NaturalPerson",
+    [
+     "name",
+     "Person"
+    ]
+   ]
+  },
+  {
+   "name": "NaturalPerson_sub_PhysicalAgent",
+   "owl": "SubClassOf(NaturalPerson PhysicalAgent)",
+   "stmt": "\u2200 x, NaturalPerson x \u2192 PhysicalAgent x",
+   "ax": [
+    "sub",
+    "NaturalPerson",
+    [
+     "name",
+     "PhysicalAgent"
+    ]
+   ]
+  },
+  {
+   "name": "Norm_sub_Description",
+   "owl": "SubClassOf(Norm Description)",
+   "stmt": "\u2200 x, Norm x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Norm",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_only_hasConstituent_Object",
+   "owl": "SubClassOf(Object \u2200hasConstituent.Object)",
+   "stmt": "\u2200 x, Object x \u2192 (\u2200 y1, hasConstituent x y1 \u2192 Object y1)",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "all",
+     "hasConstituent",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_only_hasPart_Object",
+   "owl": "SubClassOf(Object \u2200hasPart.Object)",
+   "stmt": "\u2200 x, Object x \u2192 (\u2200 y1, hasPart x y1 \u2192 Object y1)",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_only_isClassifiedBy_Role",
+   "owl": "SubClassOf(Object \u2200isClassifiedBy.Role)",
+   "stmt": "\u2200 x, Object x \u2192 (\u2200 y1, isClassifiedBy x y1 \u2192 Role y1)",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "all",
+     "isClassifiedBy",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_Entity",
+   "owl": "SubClassOf(Object Entity)",
+   "stmt": "\u2200 x, Object x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_some_hasLocation_Entity",
+   "owl": "SubClassOf(Object \u2203hasLocation.Entity)",
+   "stmt": "\u2200 x, Object x \u2192 (\u2203 y1, hasLocation x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "some",
+     "hasLocation",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Object_sub_some_isParticipantIn_Event",
+   "owl": "SubClassOf(Object \u2203isParticipantIn.Event)",
+   "stmt": "\u2200 x, Object x \u2192 (\u2203 y1, isParticipantIn x y1 \u2227 Event y1)",
+   "ax": [
+    "sub",
+    "Object",
+    [
+     "some",
+     "isParticipantIn",
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ObjectAggregate_sub_Object_and_some_hasPart_Object_and_some_isMemberOf_Collection",
+   "owl": "SubClassOf(ObjectAggregate (Object \u2293 \u2203hasPart.(Object \u2293 \u2203isMemberOf.Collection)))",
+   "stmt": "\u2200 x, ObjectAggregate x \u2192 (Object x \u2227 (\u2203 y1, hasPart x y1 \u2227 (Object y1 \u2227 (\u2203 y2, isMemberOf y1 y2 \u2227 Collection y2))))",
+   "ax": [
+    "sub",
+    "ObjectAggregate",
+    [
+     "and",
+     [
+      [
+       "name",
+       "Object"
+      ],
+      [
+       "some",
+       "hasPart",
+       [
+        "and",
+        [
+         [
+          "name",
+          "Object"
+         ],
+         [
+          "some",
+          "isMemberOf",
+          [
+           "name",
+           "Collection"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Organism_sub_BiologicalObject",
+   "owl": "SubClassOf(Organism BiologicalObject)",
+   "stmt": "\u2200 x, Organism x \u2192 BiologicalObject x",
+   "ax": [
+    "sub",
+    "Organism",
+    [
+     "name",
+     "BiologicalObject"
+    ]
+   ]
+  },
+  {
+   "name": "Organism_sub_PhysicalAgent",
+   "owl": "SubClassOf(Organism PhysicalAgent)",
+   "stmt": "\u2200 x, Organism x \u2192 PhysicalAgent x",
+   "ax": [
+    "sub",
+    "Organism",
+    [
+     "name",
+     "PhysicalAgent"
+    ]
+   ]
+  },
+  {
+   "name": "Organization_sub_SocialAgent",
+   "owl": "SubClassOf(Organization SocialAgent)",
+   "stmt": "\u2200 x, Organization x \u2192 SocialAgent x",
+   "ax": [
+    "sub",
+    "Organization",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "Parameter_sub_only_classifies_Region",
+   "owl": "SubClassOf(Parameter \u2200classifies.Region)",
+   "stmt": "\u2200 x, Parameter x \u2192 (\u2200 y1, classifies x y1 \u2192 Region y1)",
+   "ax": [
+    "sub",
+    "Parameter",
+    [
+     "all",
+     "classifies",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Parameter_sub_only_hasPart_Parameter",
+   "owl": "SubClassOf(Parameter \u2200hasPart.Parameter)",
+   "stmt": "\u2200 x, Parameter x \u2192 (\u2200 y1, hasPart x y1 \u2192 Parameter y1)",
+   "ax": [
+    "sub",
+    "Parameter",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Parameter"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Parameter_sub_Concept",
+   "owl": "SubClassOf(Parameter Concept)",
+   "stmt": "\u2200 x, Parameter x \u2192 Concept x",
+   "ax": [
+    "sub",
+    "Parameter",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "Parthood_sub_TimeIndexedRelation",
+   "owl": "SubClassOf(Parthood TimeIndexedRelation)",
+   "stmt": "\u2200 x, Parthood x \u2192 TimeIndexedRelation x",
+   "ax": [
+    "sub",
+    "Parthood",
+    [
+     "name",
+     "TimeIndexedRelation"
+    ]
+   ]
+  },
+  {
+   "name": "Parthood_sub_some_includesPart_Entity",
+   "owl": "SubClassOf(Parthood \u2203includesPart.Entity)",
+   "stmt": "\u2200 x, Parthood x \u2192 (\u2203 y1, includesPart x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Parthood",
+    [
+     "some",
+     "includesPart",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Parthood_sub_some_includesWhole_Entity",
+   "owl": "SubClassOf(Parthood \u2203includesWhole.Entity)",
+   "stmt": "\u2200 x, Parthood x \u2192 (\u2203 y1, includesWhole x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Parthood",
+    [
+     "some",
+     "includesWhole",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Pattern_sub_Relation",
+   "owl": "SubClassOf(Pattern Relation)",
+   "stmt": "\u2200 x, Pattern x \u2192 Relation x",
+   "ax": [
+    "sub",
+    "Pattern",
+    [
+     "name",
+     "Relation"
+    ]
+   ]
+  },
+  {
+   "name": "Person_sub_Agent",
+   "owl": "SubClassOf(Person Agent)",
+   "stmt": "\u2200 x, Person x \u2192 Agent x",
+   "ax": [
+    "sub",
+    "Person",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "Personification_sub_SocialAgent",
+   "owl": "SubClassOf(Personification SocialAgent)",
+   "stmt": "\u2200 x, Personification x \u2192 SocialAgent x",
+   "ax": [
+    "sub",
+    "Personification",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalAgent_sub_Agent",
+   "owl": "SubClassOf(PhysicalAgent Agent)",
+   "stmt": "\u2200 x, PhysicalAgent x \u2192 Agent x",
+   "ax": [
+    "sub",
+    "PhysicalAgent",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalAgent_sub_PhysicalObject",
+   "owl": "SubClassOf(PhysicalAgent PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalAgent x \u2192 PhysicalObject x",
+   "ax": [
+    "sub",
+    "PhysicalAgent",
+    [
+     "name",
+     "PhysicalObject"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalArtifact_sub_PhysicalObject",
+   "owl": "SubClassOf(PhysicalArtifact PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalArtifact x \u2192 PhysicalObject x",
+   "ax": [
+    "sub",
+    "PhysicalArtifact",
+    [
+     "name",
+     "PhysicalObject"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalArtifact_sub_some_isDescribedBy_Plan",
+   "owl": "SubClassOf(PhysicalArtifact \u2203isDescribedBy.Plan)",
+   "stmt": "\u2200 x, PhysicalArtifact x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 Plan y1)",
+   "ax": [
+    "sub",
+    "PhysicalArtifact",
+    [
+     "some",
+     "isDescribedBy",
+     [
+      "name",
+      "Plan"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalAttribute_sub_only_isRegionFor_PhysicalObject",
+   "owl": "SubClassOf(PhysicalAttribute \u2200isRegionFor.PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 PhysicalObject y1)",
+   "ax": [
+    "sub",
+    "PhysicalAttribute",
+    [
+     "all",
+     "isRegionFor",
+     [
+      "name",
+      "PhysicalObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalAttribute_sub_Region",
+   "owl": "SubClassOf(PhysicalAttribute Region)",
+   "stmt": "\u2200 x, PhysicalAttribute x \u2192 Region x",
+   "ax": [
+    "sub",
+    "PhysicalAttribute",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalBody_sub_PhysicalObject",
+   "owl": "SubClassOf(PhysicalBody PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalBody x \u2192 PhysicalObject x",
+   "ax": [
+    "sub",
+    "PhysicalBody",
+    [
+     "name",
+     "PhysicalObject"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalObject_sub_only_hasPart_PhysicalObject",
+   "owl": "SubClassOf(PhysicalObject \u2200hasPart.PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalObject x \u2192 (\u2200 y1, hasPart x y1 \u2192 PhysicalObject y1)",
+   "ax": [
+    "sub",
+    "PhysicalObject",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "PhysicalObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalObject_sub_Object",
+   "owl": "SubClassOf(PhysicalObject Object)",
+   "stmt": "\u2200 x, PhysicalObject x \u2192 Object x",
+   "ax": [
+    "sub",
+    "PhysicalObject",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalPlace_sub_PhysicalObject",
+   "owl": "SubClassOf(PhysicalPlace PhysicalObject)",
+   "stmt": "\u2200 x, PhysicalPlace x \u2192 PhysicalObject x",
+   "ax": [
+    "sub",
+    "PhysicalPlace",
+    [
+     "name",
+     "PhysicalObject"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalPlace_sub_Place",
+   "owl": "SubClassOf(PhysicalPlace Place)",
+   "stmt": "\u2200 x, PhysicalPlace x \u2192 Place x",
+   "ax": [
+    "sub",
+    "PhysicalPlace",
+    [
+     "name",
+     "Place"
+    ]
+   ]
+  },
+  {
+   "name": "Place_sub_Entity",
+   "owl": "SubClassOf(Place Entity)",
+   "stmt": "\u2200 x, Place x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Place",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "Plan_sub_Description",
+   "owl": "SubClassOf(Plan Description)",
+   "stmt": "\u2200 x, Plan x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Plan",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Plan_sub_some_hasComponent_Goal",
+   "owl": "SubClassOf(Plan \u2203hasComponent.Goal)",
+   "stmt": "\u2200 x, Plan x \u2192 (\u2203 y1, hasComponent x y1 \u2227 Goal y1)",
+   "ax": [
+    "sub",
+    "Plan",
+    [
+     "some",
+     "hasComponent",
+     [
+      "name",
+      "Goal"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PlanExecution_sub_Situation",
+   "owl": "SubClassOf(PlanExecution Situation)",
+   "stmt": "\u2200 x, PlanExecution x \u2192 Situation x",
+   "ax": [
+    "sub",
+    "PlanExecution",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "Process_sub_Event",
+   "owl": "SubClassOf(Process Event)",
+   "stmt": "\u2200 x, Process x \u2192 Event x",
+   "ax": [
+    "sub",
+    "Process",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "Project_sub_Plan",
+   "owl": "SubClassOf(Project Plan)",
+   "stmt": "\u2200 x, Project x \u2192 Plan x",
+   "ax": [
+    "sub",
+    "Project",
+    [
+     "name",
+     "Plan"
+    ]
+   ]
+  },
+  {
+   "name": "Project_sub_some_definesRole_Role",
+   "owl": "SubClassOf(Project \u2203definesRole.Role)",
+   "stmt": "\u2200 x, Project x \u2192 (\u2203 y1, definesRole x y1 \u2227 Role y1)",
+   "ax": [
+    "sub",
+    "Project",
+    [
+     "some",
+     "definesRole",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Project_sub_some_definesTask_Task",
+   "owl": "SubClassOf(Project \u2203definesTask.Task)",
+   "stmt": "\u2200 x, Project x \u2192 (\u2203 y1, definesTask x y1 \u2227 Task y1)",
+   "ax": [
+    "sub",
+    "Project",
+    [
+     "some",
+     "definesTask",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_only_hasConstituent_Quality",
+   "owl": "SubClassOf(Quality \u2200hasConstituent.Quality)",
+   "stmt": "\u2200 x, Quality x \u2192 (\u2200 y1, hasConstituent x y1 \u2192 Quality y1)",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "all",
+     "hasConstituent",
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_only_hasPart_Quality",
+   "owl": "SubClassOf(Quality \u2200hasPart.Quality)",
+   "stmt": "\u2200 x, Quality x \u2192 (\u2200 y1, hasPart x y1 \u2192 Quality y1)",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_Entity",
+   "owl": "SubClassOf(Quality Entity)",
+   "stmt": "\u2200 x, Quality x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_some_hasRegion_Region",
+   "owl": "SubClassOf(Quality \u2203hasRegion.Region)",
+   "stmt": "\u2200 x, Quality x \u2192 (\u2203 y1, hasRegion x y1 \u2227 Region y1)",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "some",
+     "hasRegion",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_some_isQualityOf_Entity",
+   "owl": "SubClassOf(Quality \u2203isQualityOf.Entity)",
+   "stmt": "\u2200 x, Quality x \u2192 (\u2203 y1, isQualityOf x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "some",
+     "isQualityOf",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_only_hasConstituent_Region",
+   "owl": "SubClassOf(Region \u2200hasConstituent.Region)",
+   "stmt": "\u2200 x, Region x \u2192 (\u2200 y1, hasConstituent x y1 \u2192 Region y1)",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "all",
+     "hasConstituent",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_only_hasPart_Region",
+   "owl": "SubClassOf(Region \u2200hasPart.Region)",
+   "stmt": "\u2200 x, Region x \u2192 (\u2200 y1, hasPart x y1 \u2192 Region y1)",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_only_overlaps_Region",
+   "owl": "SubClassOf(Region \u2200overlaps.Region)",
+   "stmt": "\u2200 x, Region x \u2192 (\u2200 y1, overlaps x y1 \u2192 Region y1)",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "all",
+     "overlaps",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_only_precedes_Region",
+   "owl": "SubClassOf(Region \u2200precedes.Region)",
+   "stmt": "\u2200 x, Region x \u2192 (\u2200 y1, precedes x y1 \u2192 Region y1)",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "all",
+     "precedes",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_Abstract",
+   "owl": "SubClassOf(Region Abstract)",
+   "stmt": "\u2200 x, Region x \u2192 Abstract x",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "name",
+     "Abstract"
+    ]
+   ]
+  },
+  {
+   "name": "Relation_sub_Description",
+   "owl": "SubClassOf(Relation Description)",
+   "stmt": "\u2200 x, Relation x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Relation",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Right_sub_Description",
+   "owl": "SubClassOf(Right Description)",
+   "stmt": "\u2200 x, Right x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Right",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Right_sub_some_definesRole_Role",
+   "owl": "SubClassOf(Right \u2203definesRole.Role)",
+   "stmt": "\u2200 x, Right x \u2192 (\u2203 y1, definesRole x y1 \u2227 Role y1)",
+   "ax": [
+    "sub",
+    "Right",
+    [
+     "some",
+     "definesRole",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Right_sub_some_definesTask_Task",
+   "owl": "SubClassOf(Right \u2203definesTask.Task)",
+   "stmt": "\u2200 x, Right x \u2192 (\u2203 y1, definesTask x y1 \u2227 Task y1)",
+   "ax": [
+    "sub",
+    "Right",
+    [
+     "some",
+     "definesTask",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Role_sub_only_classifies_Object",
+   "owl": "SubClassOf(Role \u2200classifies.Object)",
+   "stmt": "\u2200 x, Role x \u2192 (\u2200 y1, classifies x y1 \u2192 Object y1)",
+   "ax": [
+    "sub",
+    "Role",
+    [
+     "all",
+     "classifies",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Role_sub_only_hasPart_Role",
+   "owl": "SubClassOf(Role \u2200hasPart.Role)",
+   "stmt": "\u2200 x, Role x \u2192 (\u2200 y1, hasPart x y1 \u2192 Role y1)",
+   "ax": [
+    "sub",
+    "Role",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Role_sub_Concept",
+   "owl": "SubClassOf(Role Concept)",
+   "stmt": "\u2200 x, Role x \u2192 Concept x",
+   "ax": [
+    "sub",
+    "Role",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "Set_sub_FormalEntity",
+   "owl": "SubClassOf(Set FormalEntity)",
+   "stmt": "\u2200 x, Set x \u2192 FormalEntity x",
+   "ax": [
+    "sub",
+    "Set",
+    [
+     "name",
+     "FormalEntity"
+    ]
+   ]
+  },
+  {
+   "name": "Situation_sub_Entity",
+   "owl": "SubClassOf(Situation Entity)",
+   "stmt": "\u2200 x, Situation x \u2192 Entity x",
+   "ax": [
+    "sub",
+    "Situation",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "SocialAgent_sub_Agent",
+   "owl": "SubClassOf(SocialAgent Agent)",
+   "stmt": "\u2200 x, SocialAgent x \u2192 Agent x",
+   "ax": [
+    "sub",
+    "SocialAgent",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "SocialAgent_sub_SocialObject",
+   "owl": "SubClassOf(SocialAgent SocialObject)",
+   "stmt": "\u2200 x, SocialAgent x \u2192 SocialObject x",
+   "ax": [
+    "sub",
+    "SocialAgent",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "SocialAgent_sub_some_actsThrough_PhysicalAgent",
+   "owl": "SubClassOf(SocialAgent \u2203actsThrough.PhysicalAgent)",
+   "stmt": "\u2200 x, SocialAgent x \u2192 (\u2203 y1, actsThrough x y1 \u2227 PhysicalAgent y1)",
+   "ax": [
+    "sub",
+    "SocialAgent",
+    [
+     "some",
+     "actsThrough",
+     [
+      "name",
+      "PhysicalAgent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SocialObject_sub_only_hasPart_SocialObject",
+   "owl": "SubClassOf(SocialObject \u2200hasPart.SocialObject)",
+   "stmt": "\u2200 x, SocialObject x \u2192 (\u2200 y1, hasPart x y1 \u2192 SocialObject y1)",
+   "ax": [
+    "sub",
+    "SocialObject",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "SocialObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SocialObject_sub_Object",
+   "owl": "SubClassOf(SocialObject Object)",
+   "stmt": "\u2200 x, SocialObject x \u2192 Object x",
+   "ax": [
+    "sub",
+    "SocialObject",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "SocialObject_sub_some_isExpressedBy_InformationObject",
+   "owl": "SubClassOf(SocialObject \u2203isExpressedBy.InformationObject)",
+   "stmt": "\u2200 x, SocialObject x \u2192 (\u2203 y1, isExpressedBy x y1 \u2227 InformationObject y1)",
+   "ax": [
+    "sub",
+    "SocialObject",
+    [
+     "some",
+     "isExpressedBy",
+     [
+      "name",
+      "InformationObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SocialObjectAttribute_sub_only_isRegionFor_SocialObject",
+   "owl": "SubClassOf(SocialObjectAttribute \u2200isRegionFor.SocialObject)",
+   "stmt": "\u2200 x, SocialObjectAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 SocialObject y1)",
+   "ax": [
+    "sub",
+    "SocialObjectAttribute",
+    [
+     "all",
+     "isRegionFor",
+     [
+      "name",
+      "SocialObject"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SocialObjectAttribute_sub_Region",
+   "owl": "SubClassOf(SocialObjectAttribute Region)",
+   "stmt": "\u2200 x, SocialObjectAttribute x \u2192 Region x",
+   "ax": [
+    "sub",
+    "SocialObjectAttribute",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "SocialPerson_sub_Person",
+   "owl": "SubClassOf(SocialPerson Person)",
+   "stmt": "\u2200 x, SocialPerson x \u2192 Person x",
+   "ax": [
+    "sub",
+    "SocialPerson",
+    [
+     "name",
+     "Person"
+    ]
+   ]
+  },
+  {
+   "name": "SocialPerson_sub_SocialAgent",
+   "owl": "SubClassOf(SocialPerson SocialAgent)",
+   "stmt": "\u2200 x, SocialPerson x \u2192 SocialAgent x",
+   "ax": [
+    "sub",
+    "SocialPerson",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "SocialPerson_sub_some_actsThrough_Agent",
+   "owl": "SubClassOf(SocialPerson \u2203actsThrough.Agent)",
+   "stmt": "\u2200 x, SocialPerson x \u2192 (\u2203 y1, actsThrough x y1 \u2227 Agent y1)",
+   "ax": [
+    "sub",
+    "SocialPerson",
+    [
+     "some",
+     "actsThrough",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SocialRelation_sub_Relation",
+   "owl": "SubClassOf(SocialRelation Relation)",
+   "stmt": "\u2200 x, SocialRelation x \u2192 Relation x",
+   "ax": [
+    "sub",
+    "SocialRelation",
+    [
+     "name",
+     "Relation"
+    ]
+   ]
+  },
+  {
+   "name": "SpaceRegion_sub_Region",
+   "owl": "SubClassOf(SpaceRegion Region)",
+   "stmt": "\u2200 x, SpaceRegion x \u2192 Region x",
+   "ax": [
+    "sub",
+    "SpaceRegion",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "SpatioTemporalRegion_sub_Region",
+   "owl": "SubClassOf(SpatioTemporalRegion Region)",
+   "stmt": "\u2200 x, SpatioTemporalRegion x \u2192 Region x",
+   "ax": [
+    "sub",
+    "SpatioTemporalRegion",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "SpatioTemporalRegion_sub_some_hasConstituent_SpaceRegion",
+   "owl": "SubClassOf(SpatioTemporalRegion \u2203hasConstituent.SpaceRegion)",
+   "stmt": "\u2200 x, SpatioTemporalRegion x \u2192 (\u2203 y1, hasConstituent x y1 \u2227 SpaceRegion y1)",
+   "ax": [
+    "sub",
+    "SpatioTemporalRegion",
+    [
+     "some",
+     "hasConstituent",
+     [
+      "name",
+      "SpaceRegion"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "SpatioTemporalRegion_sub_some_hasConstituent_TimeInterval",
+   "owl": "SubClassOf(SpatioTemporalRegion \u2203hasConstituent.TimeInterval)",
+   "stmt": "\u2200 x, SpatioTemporalRegion x \u2192 (\u2203 y1, hasConstituent x y1 \u2227 TimeInterval y1)",
+   "ax": [
+    "sub",
+    "SpatioTemporalRegion",
+    [
+     "some",
+     "hasConstituent",
+     [
+      "name",
+      "TimeInterval"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Substance_sub_PhysicalBody",
+   "owl": "SubClassOf(Substance PhysicalBody)",
+   "stmt": "\u2200 x, Substance x \u2192 PhysicalBody x",
+   "ax": [
+    "sub",
+    "Substance",
+    [
+     "name",
+     "PhysicalBody"
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_only_hasPart_Task",
+   "owl": "SubClassOf(Task \u2200hasPart.Task)",
+   "stmt": "\u2200 x, Task x \u2192 (\u2200 y1, hasPart x y1 \u2192 Task y1)",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "all",
+     "hasPart",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_only_isExecutedIn_Action",
+   "owl": "SubClassOf(Task \u2200isExecutedIn.Action)",
+   "stmt": "\u2200 x, Task x \u2192 (\u2200 y1, isExecutedIn x y1 \u2192 Action y1)",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "all",
+     "isExecutedIn",
+     [
+      "name",
+      "Action"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_only_isTaskDefinedIn_Description",
+   "owl": "SubClassOf(Task \u2200isTaskDefinedIn.Description)",
+   "stmt": "\u2200 x, Task x \u2192 (\u2200 y1, isTaskDefinedIn x y1 \u2192 Description y1)",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "all",
+     "isTaskDefinedIn",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_only_isTaskOf_Role",
+   "owl": "SubClassOf(Task \u2200isTaskOf.Role)",
+   "stmt": "\u2200 x, Task x \u2192 (\u2200 y1, isTaskOf x y1 \u2192 Role y1)",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "all",
+     "isTaskOf",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_EventType",
+   "owl": "SubClassOf(Task EventType)",
+   "stmt": "\u2200 x, Task x \u2192 EventType x",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "name",
+     "EventType"
+    ]
+   ]
+  },
+  {
+   "name": "Theory_sub_Description",
+   "owl": "SubClassOf(Theory Description)",
+   "stmt": "\u2200 x, Theory x \u2192 Description x",
+   "ax": [
+    "sub",
+    "Theory",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "Theory_sub_some_hasComponent_Relation",
+   "owl": "SubClassOf(Theory \u2203hasComponent.Relation)",
+   "stmt": "\u2200 x, Theory x \u2192 (\u2203 y1, hasComponent x y1 \u2227 Relation y1)",
+   "ax": [
+    "sub",
+    "Theory",
+    [
+     "some",
+     "hasComponent",
+     [
+      "name",
+      "Relation"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "TimeIndexedRelation_sub_Situation",
+   "owl": "SubClassOf(TimeIndexedRelation Situation)",
+   "stmt": "\u2200 x, TimeIndexedRelation x \u2192 Situation x",
+   "ax": [
+    "sub",
+    "TimeIndexedRelation",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "TimeInterval_sub_Region",
+   "owl": "SubClassOf(TimeInterval Region)",
+   "stmt": "\u2200 x, TimeInterval x \u2192 Region x",
+   "ax": [
+    "sub",
+    "TimeInterval",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_Situation",
+   "owl": "SubClassOf(Transition Situation)",
+   "stmt": "\u2200 x, Transition x \u2192 Situation x",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_some_includesEvent_Event",
+   "owl": "SubClassOf(Transition \u2203includesEvent.Event)",
+   "stmt": "\u2200 x, Transition x \u2192 (\u2203 y1, includesEvent x y1 \u2227 Event y1)",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "some",
+     "includesEvent",
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_some_includesObject_Object",
+   "owl": "SubClassOf(Transition \u2203includesObject.Object)",
+   "stmt": "\u2200 x, Transition x \u2192 (\u2203 y1, includesObject x y1 \u2227 Object y1)",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "some",
+     "includesObject",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_some_includesTime_TimeInterval",
+   "owl": "SubClassOf(Transition \u2203includesTime.TimeInterval)",
+   "stmt": "\u2200 x, Transition x \u2192 (\u2203 y1, includesTime x y1 \u2227 TimeInterval y1)",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "some",
+     "includesTime",
+     [
+      "name",
+      "TimeInterval"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_some_isSettingFor_Situation_and_some_precedes_Event_and_some_precedes_Situation",
+   "owl": "SubClassOf(Transition \u2203isSettingFor.(Situation \u2293 \u2203precedes.(Event \u2293 \u2203precedes.Situation)))",
+   "stmt": "\u2200 x, Transition x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 (Situation y1 \u2227 (\u2203 y2, precedes y1 y2 \u2227 (Event y2 \u2227 (\u2203 y3, precedes y2 y3 \u2227 Situation y3)))))",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "some",
+     "isSettingFor",
+     [
+      "and",
+      [
+       [
+        "name",
+        "Situation"
+       ],
+       [
+        "some",
+        "precedes",
+        [
+         "and",
+         [
+          [
+           "name",
+           "Event"
+          ],
+          [
+           "some",
+           "precedes",
+           [
+            "name",
+            "Situation"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Transition_sub_some_isSettingFor_Process",
+   "owl": "SubClassOf(Transition \u2203isSettingFor.Process)",
+   "stmt": "\u2200 x, Transition x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 Process y1)",
+   "ax": [
+    "sub",
+    "Transition",
+    [
+     "some",
+     "isSettingFor",
+     [
+      "name",
+      "Process"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "TypeCollection_sub_Collection",
+   "owl": "SubClassOf(TypeCollection Collection)",
+   "stmt": "\u2200 x, TypeCollection x \u2192 Collection x",
+   "ax": [
+    "sub",
+    "TypeCollection",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "UnitOfMeasure_sub_Parameter",
+   "owl": "SubClassOf(UnitOfMeasure Parameter)",
+   "stmt": "\u2200 x, UnitOfMeasure x \u2192 Parameter x",
+   "ax": [
+    "sub",
+    "UnitOfMeasure",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "UnitOfMeasure_sub_some_parametrizes_Region",
+   "owl": "SubClassOf(UnitOfMeasure \u2203parametrizes.Region)",
+   "stmt": "\u2200 x, UnitOfMeasure x \u2192 (\u2203 y1, parametrizes x y1 \u2227 Region y1)",
+   "ax": [
+    "sub",
+    "UnitOfMeasure",
+    [
+     "some",
+     "parametrizes",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Workflow_sub_Plan",
+   "owl": "SubClassOf(Workflow Plan)",
+   "stmt": "\u2200 x, Workflow x \u2192 Plan x",
+   "ax": [
+    "sub",
+    "Workflow",
+    [
+     "name",
+     "Plan"
+    ]
+   ]
+  },
+  {
+   "name": "Workflow_sub_some_definesRole_Role",
+   "owl": "SubClassOf(Workflow \u2203definesRole.Role)",
+   "stmt": "\u2200 x, Workflow x \u2192 (\u2203 y1, definesRole x y1 \u2227 Role y1)",
+   "ax": [
+    "sub",
+    "Workflow",
+    [
+     "some",
+     "definesRole",
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Workflow_sub_some_definesTask_Task",
+   "owl": "SubClassOf(Workflow \u2203definesTask.Task)",
+   "stmt": "\u2200 x, Workflow x \u2192 (\u2203 y1, definesTask x y1 \u2227 Task y1)",
+   "ax": [
+    "sub",
+    "Workflow",
+    [
+     "some",
+     "definesTask",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "WorkflowExecution_sub_Situation",
+   "owl": "SubClassOf(WorkflowExecution Situation)",
+   "stmt": "\u2200 x, WorkflowExecution x \u2192 Situation x",
+   "ax": [
+    "sub",
+    "WorkflowExecution",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  }
+ ],
+ "Definitions": [
+  {
+   "name": "Place_def",
+   "owl": "EquivalentClasses(Place \u2203isLocationOf.Entity)",
+   "stmt": "\u2200 x, Place x \u2194 (\u2203 y1, isLocationOf x y1 \u2227 Entity y1)",
+   "ax": [
+    "equiv",
+    "Place",
+    [
+     "some",
+     "isLocationOf",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "PlanExecution_def",
+   "owl": "EquivalentClasses(PlanExecution \u2203satisfies.Plan)",
+   "stmt": "\u2200 x, PlanExecution x \u2194 (\u2203 y1, satisfies x y1 \u2227 Plan y1)",
+   "ax": [
+    "equiv",
+    "PlanExecution",
+    [
+     "some",
+     "satisfies",
+     [
+      "name",
+      "Plan"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Situation_def",
+   "owl": "EquivalentClasses(Situation \u2203satisfies.Description)",
+   "stmt": "\u2200 x, Situation x \u2194 (\u2203 y1, satisfies x y1 \u2227 Description y1)",
+   "ax": [
+    "equiv",
+    "Situation",
+    [
+     "some",
+     "satisfies",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "TimeIndexedRelation_def",
+   "owl": "EquivalentClasses(TimeIndexedRelation (Situation \u2293 \u2203isSettingFor.TimeInterval))",
+   "stmt": "\u2200 x, TimeIndexedRelation x \u2194 (Situation x \u2227 (\u2203 y1, isSettingFor x y1 \u2227 TimeInterval y1))",
+   "ax": [
+    "equiv",
+    "TimeIndexedRelation",
+    [
+     "and",
+     [
+      [
+       "name",
+       "Situation"
+      ],
+      [
+       "some",
+       "isSettingFor",
+       [
+        "name",
+        "TimeInterval"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "WorkflowExecution_def",
+   "owl": "EquivalentClasses(WorkflowExecution \u2203satisfies.Workflow)",
+   "stmt": "\u2200 x, WorkflowExecution x \u2194 (\u2203 y1, satisfies x y1 \u2227 Workflow y1)",
+   "ax": [
+    "equiv",
+    "WorkflowExecution",
+    [
+     "some",
+     "satisfies",
+     [
+      "name",
+      "Workflow"
+     ]
+    ]
+   ]
+  }
+ ],
+ "Disjointness": [
+  {
+   "name": "Abstract_disj_Event",
+   "owl": "DisjointClasses(Abstract Event)",
+   "stmt": "\u2200 x, Abstract x \u2192 Event x \u2192 False",
+   "ax": [
+    "disj",
+    "Abstract",
+    "Event"
+   ]
+  },
+  {
+   "name": "Abstract_disj_Object",
+   "owl": "DisjointClasses(Abstract Object)",
+   "stmt": "\u2200 x, Abstract x \u2192 Object x \u2192 False",
+   "ax": [
+    "disj",
+    "Abstract",
+    "Object"
+   ]
+  },
+  {
+   "name": "Abstract_disj_Quality",
+   "owl": "DisjointClasses(Abstract Quality)",
+   "stmt": "\u2200 x, Abstract x \u2192 Quality x \u2192 False",
+   "ax": [
+    "disj",
+    "Abstract",
+    "Quality"
+   ]
+  },
+  {
+   "name": "Amount_disj_PhysicalAttribute",
+   "owl": "DisjointClasses(Amount PhysicalAttribute)",
+   "stmt": "\u2200 x, Amount x \u2192 PhysicalAttribute x \u2192 False",
+   "ax": [
+    "disj",
+    "Amount",
+    "PhysicalAttribute"
+   ]
+  },
+  {
+   "name": "Amount_disj_SpaceRegion",
+   "owl": "DisjointClasses(Amount SpaceRegion)",
+   "stmt": "\u2200 x, Amount x \u2192 SpaceRegion x \u2192 False",
+   "ax": [
+    "disj",
+    "Amount",
+    "SpaceRegion"
+   ]
+  },
+  {
+   "name": "Amount_disj_TimeInterval",
+   "owl": "DisjointClasses(Amount TimeInterval)",
+   "stmt": "\u2200 x, Amount x \u2192 TimeInterval x \u2192 False",
+   "ax": [
+    "disj",
+    "Amount",
+    "TimeInterval"
+   ]
+  },
+  {
+   "name": "Concept_disj_SocialAgent",
+   "owl": "DisjointClasses(Concept SocialAgent)",
+   "stmt": "\u2200 x, Concept x \u2192 SocialAgent x \u2192 False",
+   "ax": [
+    "disj",
+    "Concept",
+    "SocialAgent"
+   ]
+  },
+  {
+   "name": "Description_disj_SocialAgent",
+   "owl": "DisjointClasses(Description SocialAgent)",
+   "stmt": "\u2200 x, Description x \u2192 SocialAgent x \u2192 False",
+   "ax": [
+    "disj",
+    "Description",
+    "SocialAgent"
+   ]
+  },
+  {
+   "name": "Event_disj_Object",
+   "owl": "DisjointClasses(Event Object)",
+   "stmt": "\u2200 x, Event x \u2192 Object x \u2192 False",
+   "ax": [
+    "disj",
+    "Event",
+    "Object"
+   ]
+  },
+  {
+   "name": "Event_disj_Quality",
+   "owl": "DisjointClasses(Event Quality)",
+   "stmt": "\u2200 x, Event x \u2192 Quality x \u2192 False",
+   "ax": [
+    "disj",
+    "Event",
+    "Quality"
+   ]
+  },
+  {
+   "name": "EventType_disj_Parameter",
+   "owl": "DisjointClasses(EventType Parameter)",
+   "stmt": "\u2200 x, EventType x \u2192 Parameter x \u2192 False",
+   "ax": [
+    "disj",
+    "EventType",
+    "Parameter"
+   ]
+  },
+  {
+   "name": "EventType_disj_Role",
+   "owl": "DisjointClasses(EventType Role)",
+   "stmt": "\u2200 x, EventType x \u2192 Role x \u2192 False",
+   "ax": [
+    "disj",
+    "EventType",
+    "Role"
+   ]
+  },
+  {
+   "name": "InformationObject_disj_SocialAgent",
+   "owl": "DisjointClasses(InformationObject SocialAgent)",
+   "stmt": "\u2200 x, InformationObject x \u2192 SocialAgent x \u2192 False",
+   "ax": [
+    "disj",
+    "InformationObject",
+    "SocialAgent"
+   ]
+  },
+  {
+   "name": "Object_disj_Quality",
+   "owl": "DisjointClasses(Object Quality)",
+   "stmt": "\u2200 x, Object x \u2192 Quality x \u2192 False",
+   "ax": [
+    "disj",
+    "Object",
+    "Quality"
+   ]
+  },
+  {
+   "name": "Parameter_disj_Role",
+   "owl": "DisjointClasses(Parameter Role)",
+   "stmt": "\u2200 x, Parameter x \u2192 Role x \u2192 False",
+   "ax": [
+    "disj",
+    "Parameter",
+    "Role"
+   ]
+  },
+  {
+   "name": "PhysicalAttribute_disj_SpaceRegion",
+   "owl": "DisjointClasses(PhysicalAttribute SpaceRegion)",
+   "stmt": "\u2200 x, PhysicalAttribute x \u2192 SpaceRegion x \u2192 False",
+   "ax": [
+    "disj",
+    "PhysicalAttribute",
+    "SpaceRegion"
+   ]
+  },
+  {
+   "name": "PhysicalAttribute_disj_TimeInterval",
+   "owl": "DisjointClasses(PhysicalAttribute TimeInterval)",
+   "stmt": "\u2200 x, PhysicalAttribute x \u2192 TimeInterval x \u2192 False",
+   "ax": [
+    "disj",
+    "PhysicalAttribute",
+    "TimeInterval"
+   ]
+  },
+  {
+   "name": "PhysicalObject_disj_SocialObject",
+   "owl": "DisjointClasses(PhysicalObject SocialObject)",
+   "stmt": "\u2200 x, PhysicalObject x \u2192 SocialObject x \u2192 False",
+   "ax": [
+    "disj",
+    "PhysicalObject",
+    "SocialObject"
+   ]
+  },
+  {
+   "name": "SpaceRegion_disj_TimeInterval",
+   "owl": "DisjointClasses(SpaceRegion TimeInterval)",
+   "stmt": "\u2200 x, SpaceRegion x \u2192 TimeInterval x \u2192 False",
+   "ax": [
+    "disj",
+    "SpaceRegion",
+    "TimeInterval"
+   ]
+  }
+ ],
+ "DomainRange": [
+  {
+   "name": "actsFor_domain",
+   "owl": "ObjectPropertyDomain(actsFor Agent)",
+   "stmt": "\u2200 x y, actsFor x y \u2192 Agent x",
+   "ax": [
+    "dom",
+    "actsFor",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "actsThrough_domain",
+   "owl": "ObjectPropertyDomain(actsThrough Agent)",
+   "stmt": "\u2200 x y, actsThrough x y \u2192 Agent x",
+   "ax": [
+    "dom",
+    "actsThrough",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "associatedWith_domain",
+   "owl": "ObjectPropertyDomain(associatedWith Entity)",
+   "stmt": "\u2200 x y, associatedWith x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "associatedWith",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "characterizes_domain",
+   "owl": "ObjectPropertyDomain(characterizes Concept)",
+   "stmt": "\u2200 x y, characterizes x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "characterizes",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "classifies_domain",
+   "owl": "ObjectPropertyDomain(classifies Concept)",
+   "stmt": "\u2200 x y, classifies x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "classifies",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "closeTo_domain",
+   "owl": "ObjectPropertyDomain(closeTo Entity)",
+   "stmt": "\u2200 x y, closeTo x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "closeTo",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "conceptualizes_domain",
+   "owl": "ObjectPropertyDomain(conceptualizes Agent)",
+   "stmt": "\u2200 x y, conceptualizes x y \u2192 Agent x",
+   "ax": [
+    "dom",
+    "conceptualizes",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "concretelyExpresses_domain",
+   "owl": "ObjectPropertyDomain(concretelyExpresses InformationRealization)",
+   "stmt": "\u2200 x y, concretelyExpresses x y \u2192 InformationRealization x",
+   "ax": [
+    "dom",
+    "concretelyExpresses",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "coparticipatesWith_domain",
+   "owl": "ObjectPropertyDomain(coparticipatesWith Object)",
+   "stmt": "\u2200 x y, coparticipatesWith x y \u2192 Object x",
+   "ax": [
+    "dom",
+    "coparticipatesWith",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "covers_domain",
+   "owl": "ObjectPropertyDomain(covers Concept)",
+   "stmt": "\u2200 x y, covers x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "covers",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "defines_domain",
+   "owl": "ObjectPropertyDomain(defines Description)",
+   "stmt": "\u2200 x y, defines x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "defines",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "definesRole_domain",
+   "owl": "ObjectPropertyDomain(definesRole Description)",
+   "stmt": "\u2200 x y, definesRole x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "definesRole",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "definesTask_domain",
+   "owl": "ObjectPropertyDomain(definesTask Description)",
+   "stmt": "\u2200 x y, definesTask x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "definesTask",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "describes_domain",
+   "owl": "ObjectPropertyDomain(describes Description)",
+   "stmt": "\u2200 x y, describes x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "describes",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "directlyFollows_domain",
+   "owl": "ObjectPropertyDomain(directlyFollows Entity)",
+   "stmt": "\u2200 x y, directlyFollows x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "directlyFollows",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "directlyPrecedes_domain",
+   "owl": "ObjectPropertyDomain(directlyPrecedes Entity)",
+   "stmt": "\u2200 x y, directlyPrecedes x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "directlyPrecedes",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "executesTask_domain",
+   "owl": "ObjectPropertyDomain(executesTask Action)",
+   "stmt": "\u2200 x y, executesTask x y \u2192 Action x",
+   "ax": [
+    "dom",
+    "executesTask",
+    [
+     "name",
+     "Action"
+    ]
+   ]
+  },
+  {
+   "name": "expands_domain",
+   "owl": "ObjectPropertyDomain(expands Description)",
+   "stmt": "\u2200 x y, expands x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "expands",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "expresses_domain",
+   "owl": "ObjectPropertyDomain(expresses InformationObject)",
+   "stmt": "\u2200 x y, expresses x y \u2192 InformationObject x",
+   "ax": [
+    "dom",
+    "expresses",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "expressesConcept_domain",
+   "owl": "ObjectPropertyDomain(expressesConcept InformationObject)",
+   "stmt": "\u2200 x y, expressesConcept x y \u2192 InformationObject x",
+   "ax": [
+    "dom",
+    "expressesConcept",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "farFrom_domain",
+   "owl": "ObjectPropertyDomain(farFrom Entity)",
+   "stmt": "\u2200 x y, farFrom x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "farFrom",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "follows_domain",
+   "owl": "ObjectPropertyDomain(follows Entity)",
+   "stmt": "\u2200 x y, follows x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "follows",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasCommonBoundary_domain",
+   "owl": "ObjectPropertyDomain(hasCommonBoundary Entity)",
+   "stmt": "\u2200 x y, hasCommonBoundary x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasCommonBoundary",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasComponent_domain",
+   "owl": "ObjectPropertyDomain(hasComponent Entity)",
+   "stmt": "\u2200 x y, hasComponent x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasComponent",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasConstituent_domain",
+   "owl": "ObjectPropertyDomain(hasConstituent Entity)",
+   "stmt": "\u2200 x y, hasConstituent x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasConstituent",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasConstraint_domain",
+   "owl": "ObjectPropertyDomain(hasConstraint Entity)",
+   "stmt": "\u2200 x y, hasConstraint x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasConstraint",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasInScope_domain",
+   "owl": "ObjectPropertyDomain(hasInScope Situation)",
+   "stmt": "\u2200 x y, hasInScope x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "hasInScope",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "hasLocation_domain",
+   "owl": "ObjectPropertyDomain(hasLocation Entity)",
+   "stmt": "\u2200 x y, hasLocation x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasLocation",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasMember_domain",
+   "owl": "ObjectPropertyDomain(hasMember Collection)",
+   "stmt": "\u2200 x y, hasMember x y \u2192 Collection x",
+   "ax": [
+    "dom",
+    "hasMember",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "hasParameter_domain",
+   "owl": "ObjectPropertyDomain(hasParameter Concept)",
+   "stmt": "\u2200 x y, hasParameter x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "hasParameter",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "hasPart_domain",
+   "owl": "ObjectPropertyDomain(hasPart Entity)",
+   "stmt": "\u2200 x y, hasPart x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasPart",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasParticipant_domain",
+   "owl": "ObjectPropertyDomain(hasParticipant Event)",
+   "stmt": "\u2200 x y, hasParticipant x y \u2192 Event x",
+   "ax": [
+    "dom",
+    "hasParticipant",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "hasPostcondition_domain",
+   "owl": "ObjectPropertyDomain(hasPostcondition (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, hasPostcondition x y \u2192 (Event x \u2228 Situation x)",
+   "ax": [
+    "dom",
+    "hasPostcondition",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "hasPrecondition_domain",
+   "owl": "ObjectPropertyDomain(hasPrecondition (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, hasPrecondition x y \u2192 (Event x \u2228 Situation x)",
+   "ax": [
+    "dom",
+    "hasPrecondition",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "hasQuality_domain",
+   "owl": "ObjectPropertyDomain(hasQuality Entity)",
+   "stmt": "\u2200 x y, hasQuality x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasQuality",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasRegion_domain",
+   "owl": "ObjectPropertyDomain(hasRegion Entity)",
+   "stmt": "\u2200 x y, hasRegion x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasRegion",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasRole_domain",
+   "owl": "ObjectPropertyDomain(hasRole Object)",
+   "stmt": "\u2200 x y, hasRole x y \u2192 Object x",
+   "ax": [
+    "dom",
+    "hasRole",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "hasSetting_domain",
+   "owl": "ObjectPropertyDomain(hasSetting Entity)",
+   "stmt": "\u2200 x y, hasSetting x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "hasSetting",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasTask_domain",
+   "owl": "ObjectPropertyDomain(hasTask Role)",
+   "stmt": "\u2200 x y, hasTask x y \u2192 Role x",
+   "ax": [
+    "dom",
+    "hasTask",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "hasTimeInterval_domain",
+   "owl": "ObjectPropertyDomain(hasTimeInterval Event)",
+   "stmt": "\u2200 x y, hasTimeInterval x y \u2192 Event x",
+   "ax": [
+    "dom",
+    "hasTimeInterval",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "includesAction_domain",
+   "owl": "ObjectPropertyDomain(includesAction Situation)",
+   "stmt": "\u2200 x y, includesAction x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesAction",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesAgent_domain",
+   "owl": "ObjectPropertyDomain(includesAgent Situation)",
+   "stmt": "\u2200 x y, includesAgent x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesAgent",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesEntity_domain",
+   "owl": "ObjectPropertyDomain(includesEntity Situation)",
+   "stmt": "\u2200 x y, includesEntity x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesEntity",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesEvent_domain",
+   "owl": "ObjectPropertyDomain(includesEvent Situation)",
+   "stmt": "\u2200 x y, includesEvent x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesEvent",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesObject_domain",
+   "owl": "ObjectPropertyDomain(includesObject Situation)",
+   "stmt": "\u2200 x y, includesObject x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesObject",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesPlace_domain",
+   "owl": "ObjectPropertyDomain(includesPlace Situation)",
+   "stmt": "\u2200 x y, includesPlace x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesPlace",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesTime_domain",
+   "owl": "ObjectPropertyDomain(includesTime Situation)",
+   "stmt": "\u2200 x y, includesTime x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesTime",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "introduces_domain",
+   "owl": "ObjectPropertyDomain(introduces Description)",
+   "stmt": "\u2200 x y, introduces x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "introduces",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "involvesAgent_domain",
+   "owl": "ObjectPropertyDomain(involvesAgent Event)",
+   "stmt": "\u2200 x y, involvesAgent x y \u2192 Event x",
+   "ax": [
+    "dom",
+    "involvesAgent",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isAbout_domain",
+   "owl": "ObjectPropertyDomain(isAbout InformationObject)",
+   "stmt": "\u2200 x y, isAbout x y \u2192 InformationObject x",
+   "ax": [
+    "dom",
+    "isAbout",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isActionIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isActionIncludedIn Action)",
+   "stmt": "\u2200 x y, isActionIncludedIn x y \u2192 Action x",
+   "ax": [
+    "dom",
+    "isActionIncludedIn",
+    [
+     "name",
+     "Action"
+    ]
+   ]
+  },
+  {
+   "name": "isAgentIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isAgentIncludedIn Agent)",
+   "stmt": "\u2200 x y, isAgentIncludedIn x y \u2192 Agent x",
+   "ax": [
+    "dom",
+    "isAgentIncludedIn",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "isAgentInvolvedIn_domain",
+   "owl": "ObjectPropertyDomain(isAgentInvolvedIn Agent)",
+   "stmt": "\u2200 x y, isAgentInvolvedIn x y \u2192 Agent x",
+   "ax": [
+    "dom",
+    "isAgentInvolvedIn",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "isCharacterizedBy_domain",
+   "owl": "ObjectPropertyDomain(isCharacterizedBy Collection)",
+   "stmt": "\u2200 x y, isCharacterizedBy x y \u2192 Collection x",
+   "ax": [
+    "dom",
+    "isCharacterizedBy",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "isClassifiedBy_domain",
+   "owl": "ObjectPropertyDomain(isClassifiedBy Entity)",
+   "stmt": "\u2200 x y, isClassifiedBy x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isClassifiedBy",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isComponentOf_domain",
+   "owl": "ObjectPropertyDomain(isComponentOf Entity)",
+   "stmt": "\u2200 x y, isComponentOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isComponentOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptExpressedBy_domain",
+   "owl": "ObjectPropertyDomain(isConceptExpressedBy Concept)",
+   "stmt": "\u2200 x y, isConceptExpressedBy x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isConceptExpressedBy",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptUsedIn_domain",
+   "owl": "ObjectPropertyDomain(isConceptUsedIn Concept)",
+   "stmt": "\u2200 x y, isConceptUsedIn x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isConceptUsedIn",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptualizedBy_domain",
+   "owl": "ObjectPropertyDomain(isConceptualizedBy SocialObject)",
+   "stmt": "\u2200 x y, isConceptualizedBy x y \u2192 SocialObject x",
+   "ax": [
+    "dom",
+    "isConceptualizedBy",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "isConcretelyExpressedBy_domain",
+   "owl": "ObjectPropertyDomain(isConcretelyExpressedBy SocialObject)",
+   "stmt": "\u2200 x y, isConcretelyExpressedBy x y \u2192 SocialObject x",
+   "ax": [
+    "dom",
+    "isConcretelyExpressedBy",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "isConstituentOf_domain",
+   "owl": "ObjectPropertyDomain(isConstituentOf Entity)",
+   "stmt": "\u2200 x y, isConstituentOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isConstituentOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isConstraintFor_domain",
+   "owl": "ObjectPropertyDomain(isConstraintFor Parameter)",
+   "stmt": "\u2200 x y, isConstraintFor x y \u2192 Parameter x",
+   "ax": [
+    "dom",
+    "isConstraintFor",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "isCoveredBy_domain",
+   "owl": "ObjectPropertyDomain(isCoveredBy Collection)",
+   "stmt": "\u2200 x y, isCoveredBy x y \u2192 Collection x",
+   "ax": [
+    "dom",
+    "isCoveredBy",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "isDefinedIn_domain",
+   "owl": "ObjectPropertyDomain(isDefinedIn Concept)",
+   "stmt": "\u2200 x y, isDefinedIn x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isDefinedIn",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isDescribedBy_domain",
+   "owl": "ObjectPropertyDomain(isDescribedBy Entity)",
+   "stmt": "\u2200 x y, isDescribedBy x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isDescribedBy",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isEntityIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isEntityIncludedIn Entity)",
+   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isEntityIncludedIn",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isEventIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isEventIncludedIn Event)",
+   "stmt": "\u2200 x y, isEventIncludedIn x y \u2192 Event x",
+   "ax": [
+    "dom",
+    "isEventIncludedIn",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isExecutedIn_domain",
+   "owl": "ObjectPropertyDomain(isExecutedIn Task)",
+   "stmt": "\u2200 x y, isExecutedIn x y \u2192 Task x",
+   "ax": [
+    "dom",
+    "isExecutedIn",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "isExpandedIn_domain",
+   "owl": "ObjectPropertyDomain(isExpandedIn Description)",
+   "stmt": "\u2200 x y, isExpandedIn x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "isExpandedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isExpressedBy_domain",
+   "owl": "ObjectPropertyDomain(isExpressedBy SocialObject)",
+   "stmt": "\u2200 x y, isExpressedBy x y \u2192 SocialObject x",
+   "ax": [
+    "dom",
+    "isExpressedBy",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "isInScopeOf_domain",
+   "owl": "ObjectPropertyDomain(isInScopeOf Situation)",
+   "stmt": "\u2200 x y, isInScopeOf x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "isInScopeOf",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isIntroducedBy_domain",
+   "owl": "ObjectPropertyDomain(isIntroducedBy SocialAgent)",
+   "stmt": "\u2200 x y, isIntroducedBy x y \u2192 SocialAgent x",
+   "ax": [
+    "dom",
+    "isIntroducedBy",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "isLocationOf_domain",
+   "owl": "ObjectPropertyDomain(isLocationOf Entity)",
+   "stmt": "\u2200 x y, isLocationOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isLocationOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isMemberOf_domain",
+   "owl": "ObjectPropertyDomain(isMemberOf Entity)",
+   "stmt": "\u2200 x y, isMemberOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isMemberOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isObjectIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isObjectIncludedIn Object)",
+   "stmt": "\u2200 x y, isObjectIncludedIn x y \u2192 Object x",
+   "ax": [
+    "dom",
+    "isObjectIncludedIn",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "isObservableAt_domain",
+   "owl": "ObjectPropertyDomain(isObservableAt Entity)",
+   "stmt": "\u2200 x y, isObservableAt x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isObservableAt",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isParameterFor_domain",
+   "owl": "ObjectPropertyDomain(isParameterFor Parameter)",
+   "stmt": "\u2200 x y, isParameterFor x y \u2192 Parameter x",
+   "ax": [
+    "dom",
+    "isParameterFor",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "isParametrizedBy_domain",
+   "owl": "ObjectPropertyDomain(isParametrizedBy Region)",
+   "stmt": "\u2200 x y, isParametrizedBy x y \u2192 Region x",
+   "ax": [
+    "dom",
+    "isParametrizedBy",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "isPartOf_domain",
+   "owl": "ObjectPropertyDomain(isPartOf Entity)",
+   "stmt": "\u2200 x y, isPartOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isPartOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isParticipantIn_domain",
+   "owl": "ObjectPropertyDomain(isParticipantIn Object)",
+   "stmt": "\u2200 x y, isParticipantIn x y \u2192 Object x",
+   "ax": [
+    "dom",
+    "isParticipantIn",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "isPlaceIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isPlaceIncludedIn Place)",
+   "stmt": "\u2200 x y, isPlaceIncludedIn x y \u2192 Place x",
+   "ax": [
+    "dom",
+    "isPlaceIncludedIn",
+    [
+     "name",
+     "Place"
+    ]
+   ]
+  },
+  {
+   "name": "isPostconditionOf_domain",
+   "owl": "ObjectPropertyDomain(isPostconditionOf (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, isPostconditionOf x y \u2192 (Event x \u2228 Situation x)",
+   "ax": [
+    "dom",
+    "isPostconditionOf",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "isPreconditionOf_domain",
+   "owl": "ObjectPropertyDomain(isPreconditionOf (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, isPreconditionOf x y \u2192 (Event x \u2228 Situation x)",
+   "ax": [
+    "dom",
+    "isPreconditionOf",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "isQualityOf_domain",
+   "owl": "ObjectPropertyDomain(isQualityOf Quality)",
+   "stmt": "\u2200 x y, isQualityOf x y \u2192 Quality x",
+   "ax": [
+    "dom",
+    "isQualityOf",
+    [
+     "name",
+     "Quality"
+    ]
+   ]
+  },
+  {
+   "name": "isRealizedBy_domain",
+   "owl": "ObjectPropertyDomain(isRealizedBy InformationObject)",
+   "stmt": "\u2200 x y, isRealizedBy x y \u2192 InformationObject x",
+   "ax": [
+    "dom",
+    "isRealizedBy",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isReferenceOf_domain",
+   "owl": "ObjectPropertyDomain(isReferenceOf Entity)",
+   "stmt": "\u2200 x y, isReferenceOf x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isReferenceOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isReferenceOfInformationRealizedBy_domain",
+   "owl": "ObjectPropertyDomain(isReferenceOfInformationRealizedBy Entity)",
+   "stmt": "\u2200 x y, isReferenceOfInformationRealizedBy x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isReferenceOfInformationRealizedBy",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isRegionFor_domain",
+   "owl": "ObjectPropertyDomain(isRegionFor Region)",
+   "stmt": "\u2200 x y, isRegionFor x y \u2192 Region x",
+   "ax": [
+    "dom",
+    "isRegionFor",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "isRelatedToConcept_domain",
+   "owl": "ObjectPropertyDomain(isRelatedToConcept Concept)",
+   "stmt": "\u2200 x y, isRelatedToConcept x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isRelatedToConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isRelatedToDescription_domain",
+   "owl": "ObjectPropertyDomain(isRelatedToDescription Description)",
+   "stmt": "\u2200 x y, isRelatedToDescription x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "isRelatedToDescription",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isRoleDefinedIn_domain",
+   "owl": "ObjectPropertyDomain(isRoleDefinedIn Role)",
+   "stmt": "\u2200 x y, isRoleDefinedIn x y \u2192 Role x",
+   "ax": [
+    "dom",
+    "isRoleDefinedIn",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "isRoleOf_domain",
+   "owl": "ObjectPropertyDomain(isRoleOf Role)",
+   "stmt": "\u2200 x y, isRoleOf x y \u2192 Role x",
+   "ax": [
+    "dom",
+    "isRoleOf",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "isSatisfiedBy_domain",
+   "owl": "ObjectPropertyDomain(isSatisfiedBy Description)",
+   "stmt": "\u2200 x y, isSatisfiedBy x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "isSatisfiedBy",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isSettingFor_domain",
+   "owl": "ObjectPropertyDomain(isSettingFor Situation)",
+   "stmt": "\u2200 x y, isSettingFor x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "isSettingFor",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isSpecializedBy_domain",
+   "owl": "ObjectPropertyDomain(isSpecializedBy SocialObject)",
+   "stmt": "\u2200 x y, isSpecializedBy x y \u2192 SocialObject x",
+   "ax": [
+    "dom",
+    "isSpecializedBy",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "isSubordinatedTo_domain",
+   "owl": "ObjectPropertyDomain(isSubordinatedTo Concept)",
+   "stmt": "\u2200 x y, isSubordinatedTo x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isSubordinatedTo",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isSuperordinatedTo_domain",
+   "owl": "ObjectPropertyDomain(isSuperordinatedTo Concept)",
+   "stmt": "\u2200 x y, isSuperordinatedTo x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isSuperordinatedTo",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isTaskDefinedIn_domain",
+   "owl": "ObjectPropertyDomain(isTaskDefinedIn Task)",
+   "stmt": "\u2200 x y, isTaskDefinedIn x y \u2192 Task x",
+   "ax": [
+    "dom",
+    "isTaskDefinedIn",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "isTaskOf_domain",
+   "owl": "ObjectPropertyDomain(isTaskOf Task)",
+   "stmt": "\u2200 x y, isTaskOf x y \u2192 Task x",
+   "ax": [
+    "dom",
+    "isTaskOf",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isTimeIncludedIn TimeInterval)",
+   "stmt": "\u2200 x y, isTimeIncludedIn x y \u2192 TimeInterval x",
+   "ax": [
+    "dom",
+    "isTimeIncludedIn",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeIntervalOf_domain",
+   "owl": "ObjectPropertyDomain(isTimeIntervalOf TimeInterval)",
+   "stmt": "\u2200 x y, isTimeIntervalOf x y \u2192 TimeInterval x",
+   "ax": [
+    "dom",
+    "isTimeIntervalOf",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeOfObservationOf_domain",
+   "owl": "ObjectPropertyDomain(isTimeOfObservationOf TimeInterval)",
+   "stmt": "\u2200 x y, isTimeOfObservationOf x y \u2192 TimeInterval x",
+   "ax": [
+    "dom",
+    "isTimeOfObservationOf",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "isUnifiedBy_domain",
+   "owl": "ObjectPropertyDomain(isUnifiedBy Collection)",
+   "stmt": "\u2200 x y, isUnifiedBy x y \u2192 Collection x",
+   "ax": [
+    "dom",
+    "isUnifiedBy",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "nearTo_domain",
+   "owl": "ObjectPropertyDomain(nearTo Entity)",
+   "stmt": "\u2200 x y, nearTo x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "nearTo",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "overlaps_domain",
+   "owl": "ObjectPropertyDomain(overlaps Entity)",
+   "stmt": "\u2200 x y, overlaps x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "overlaps",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "parametrizes_domain",
+   "owl": "ObjectPropertyDomain(parametrizes Parameter)",
+   "stmt": "\u2200 x y, parametrizes x y \u2192 Parameter x",
+   "ax": [
+    "dom",
+    "parametrizes",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "precedes_domain",
+   "owl": "ObjectPropertyDomain(precedes Entity)",
+   "stmt": "\u2200 x y, precedes x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "precedes",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "realizes_domain",
+   "owl": "ObjectPropertyDomain(realizes InformationRealization)",
+   "stmt": "\u2200 x y, realizes x y \u2192 InformationRealization x",
+   "ax": [
+    "dom",
+    "realizes",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "realizesInformationAbout_domain",
+   "owl": "ObjectPropertyDomain(realizesInformationAbout InformationRealization)",
+   "stmt": "\u2200 x y, realizesInformationAbout x y \u2192 InformationRealization x",
+   "ax": [
+    "dom",
+    "realizesInformationAbout",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "sameSettingAs_domain",
+   "owl": "ObjectPropertyDomain(sameSettingAs Entity)",
+   "stmt": "\u2200 x y, sameSettingAs x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "sameSettingAs",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "satisfies_domain",
+   "owl": "ObjectPropertyDomain(satisfies Situation)",
+   "stmt": "\u2200 x y, satisfies x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "satisfies",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "specializes_domain",
+   "owl": "ObjectPropertyDomain(specializes SocialObject)",
+   "stmt": "\u2200 x y, specializes x y \u2192 SocialObject x",
+   "ax": [
+    "dom",
+    "specializes",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "unifies_domain",
+   "owl": "ObjectPropertyDomain(unifies Description)",
+   "stmt": "\u2200 x y, unifies x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "unifies",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "usesConcept_domain",
+   "owl": "ObjectPropertyDomain(usesConcept Description)",
+   "stmt": "\u2200 x y, usesConcept x y \u2192 Description x",
+   "ax": [
+    "dom",
+    "usesConcept",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "actsFor_range",
+   "owl": "ObjectPropertyRange(actsFor Agent)",
+   "stmt": "\u2200 x y, actsFor x y \u2192 Agent y",
+   "ax": [
+    "rng",
+    "actsFor",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "actsThrough_range",
+   "owl": "ObjectPropertyRange(actsThrough Agent)",
+   "stmt": "\u2200 x y, actsThrough x y \u2192 Agent y",
+   "ax": [
+    "rng",
+    "actsThrough",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "associatedWith_range",
+   "owl": "ObjectPropertyRange(associatedWith Entity)",
+   "stmt": "\u2200 x y, associatedWith x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "associatedWith",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "characterizes_range",
+   "owl": "ObjectPropertyRange(characterizes Collection)",
+   "stmt": "\u2200 x y, characterizes x y \u2192 Collection y",
+   "ax": [
+    "rng",
+    "characterizes",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "classifies_range",
+   "owl": "ObjectPropertyRange(classifies Entity)",
+   "stmt": "\u2200 x y, classifies x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "classifies",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "closeTo_range",
+   "owl": "ObjectPropertyRange(closeTo Entity)",
+   "stmt": "\u2200 x y, closeTo x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "closeTo",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "conceptualizes_range",
+   "owl": "ObjectPropertyRange(conceptualizes SocialObject)",
+   "stmt": "\u2200 x y, conceptualizes x y \u2192 SocialObject y",
+   "ax": [
+    "rng",
+    "conceptualizes",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "concretelyExpresses_range",
+   "owl": "ObjectPropertyRange(concretelyExpresses SocialObject)",
+   "stmt": "\u2200 x y, concretelyExpresses x y \u2192 SocialObject y",
+   "ax": [
+    "rng",
+    "concretelyExpresses",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "coparticipatesWith_range",
+   "owl": "ObjectPropertyRange(coparticipatesWith Object)",
+   "stmt": "\u2200 x y, coparticipatesWith x y \u2192 Object y",
+   "ax": [
+    "rng",
+    "coparticipatesWith",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "covers_range",
+   "owl": "ObjectPropertyRange(covers Collection)",
+   "stmt": "\u2200 x y, covers x y \u2192 Collection y",
+   "ax": [
+    "rng",
+    "covers",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "defines_range",
+   "owl": "ObjectPropertyRange(defines Concept)",
+   "stmt": "\u2200 x y, defines x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "defines",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "definesRole_range",
+   "owl": "ObjectPropertyRange(definesRole Role)",
+   "stmt": "\u2200 x y, definesRole x y \u2192 Role y",
+   "ax": [
+    "rng",
+    "definesRole",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "definesTask_range",
+   "owl": "ObjectPropertyRange(definesTask Task)",
+   "stmt": "\u2200 x y, definesTask x y \u2192 Task y",
+   "ax": [
+    "rng",
+    "definesTask",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "describes_range",
+   "owl": "ObjectPropertyRange(describes Entity)",
+   "stmt": "\u2200 x y, describes x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "describes",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "directlyFollows_range",
+   "owl": "ObjectPropertyRange(directlyFollows Entity)",
+   "stmt": "\u2200 x y, directlyFollows x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "directlyFollows",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "directlyPrecedes_range",
+   "owl": "ObjectPropertyRange(directlyPrecedes Entity)",
+   "stmt": "\u2200 x y, directlyPrecedes x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "directlyPrecedes",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "executesTask_range",
+   "owl": "ObjectPropertyRange(executesTask Task)",
+   "stmt": "\u2200 x y, executesTask x y \u2192 Task y",
+   "ax": [
+    "rng",
+    "executesTask",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "expands_range",
+   "owl": "ObjectPropertyRange(expands Description)",
+   "stmt": "\u2200 x y, expands x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "expands",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "expresses_range",
+   "owl": "ObjectPropertyRange(expresses SocialObject)",
+   "stmt": "\u2200 x y, expresses x y \u2192 SocialObject y",
+   "ax": [
+    "rng",
+    "expresses",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "expressesConcept_range",
+   "owl": "ObjectPropertyRange(expressesConcept Concept)",
+   "stmt": "\u2200 x y, expressesConcept x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "expressesConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "farFrom_range",
+   "owl": "ObjectPropertyRange(farFrom Entity)",
+   "stmt": "\u2200 x y, farFrom x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "farFrom",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "follows_range",
+   "owl": "ObjectPropertyRange(follows Entity)",
+   "stmt": "\u2200 x y, follows x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "follows",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasCommonBoundary_range",
+   "owl": "ObjectPropertyRange(hasCommonBoundary Entity)",
+   "stmt": "\u2200 x y, hasCommonBoundary x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasCommonBoundary",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasComponent_range",
+   "owl": "ObjectPropertyRange(hasComponent Entity)",
+   "stmt": "\u2200 x y, hasComponent x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasComponent",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasConstituent_range",
+   "owl": "ObjectPropertyRange(hasConstituent Entity)",
+   "stmt": "\u2200 x y, hasConstituent x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasConstituent",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasConstraint_range",
+   "owl": "ObjectPropertyRange(hasConstraint Parameter)",
+   "stmt": "\u2200 x y, hasConstraint x y \u2192 Parameter y",
+   "ax": [
+    "rng",
+    "hasConstraint",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "hasInScope_range",
+   "owl": "ObjectPropertyRange(hasInScope Situation)",
+   "stmt": "\u2200 x y, hasInScope x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "hasInScope",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "hasLocation_range",
+   "owl": "ObjectPropertyRange(hasLocation Entity)",
+   "stmt": "\u2200 x y, hasLocation x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasLocation",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasMember_range",
+   "owl": "ObjectPropertyRange(hasMember Entity)",
+   "stmt": "\u2200 x y, hasMember x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasMember",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasParameter_range",
+   "owl": "ObjectPropertyRange(hasParameter Parameter)",
+   "stmt": "\u2200 x y, hasParameter x y \u2192 Parameter y",
+   "ax": [
+    "rng",
+    "hasParameter",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "hasPart_range",
+   "owl": "ObjectPropertyRange(hasPart Entity)",
+   "stmt": "\u2200 x y, hasPart x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "hasPart",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasParticipant_range",
+   "owl": "ObjectPropertyRange(hasParticipant Object)",
+   "stmt": "\u2200 x y, hasParticipant x y \u2192 Object y",
+   "ax": [
+    "rng",
+    "hasParticipant",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "hasPostcondition_range",
+   "owl": "ObjectPropertyRange(hasPostcondition (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, hasPostcondition x y \u2192 (Event y \u2228 Situation y)",
+   "ax": [
+    "rng",
+    "hasPostcondition",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "hasPrecondition_range",
+   "owl": "ObjectPropertyRange(hasPrecondition (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, hasPrecondition x y \u2192 (Event y \u2228 Situation y)",
+   "ax": [
+    "rng",
+    "hasPrecondition",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "hasQuality_range",
+   "owl": "ObjectPropertyRange(hasQuality Quality)",
+   "stmt": "\u2200 x y, hasQuality x y \u2192 Quality y",
+   "ax": [
+    "rng",
+    "hasQuality",
+    [
+     "name",
+     "Quality"
+    ]
+   ]
+  },
+  {
+   "name": "hasRegion_range",
+   "owl": "ObjectPropertyRange(hasRegion Region)",
+   "stmt": "\u2200 x y, hasRegion x y \u2192 Region y",
+   "ax": [
+    "rng",
+    "hasRegion",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "hasRole_range",
+   "owl": "ObjectPropertyRange(hasRole Role)",
+   "stmt": "\u2200 x y, hasRole x y \u2192 Role y",
+   "ax": [
+    "rng",
+    "hasRole",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "hasSetting_range",
+   "owl": "ObjectPropertyRange(hasSetting Situation)",
+   "stmt": "\u2200 x y, hasSetting x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "hasSetting",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "hasTask_range",
+   "owl": "ObjectPropertyRange(hasTask Task)",
+   "stmt": "\u2200 x y, hasTask x y \u2192 Task y",
+   "ax": [
+    "rng",
+    "hasTask",
+    [
+     "name",
+     "Task"
+    ]
+   ]
+  },
+  {
+   "name": "hasTimeInterval_range",
+   "owl": "ObjectPropertyRange(hasTimeInterval TimeInterval)",
+   "stmt": "\u2200 x y, hasTimeInterval x y \u2192 TimeInterval y",
+   "ax": [
+    "rng",
+    "hasTimeInterval",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "includesAction_range",
+   "owl": "ObjectPropertyRange(includesAction Action)",
+   "stmt": "\u2200 x y, includesAction x y \u2192 Action y",
+   "ax": [
+    "rng",
+    "includesAction",
+    [
+     "name",
+     "Action"
+    ]
+   ]
+  },
+  {
+   "name": "includesAgent_range",
+   "owl": "ObjectPropertyRange(includesAgent Agent)",
+   "stmt": "\u2200 x y, includesAgent x y \u2192 Agent y",
+   "ax": [
+    "rng",
+    "includesAgent",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "includesEntity_range",
+   "owl": "ObjectPropertyRange(includesEntity Entity)",
+   "stmt": "\u2200 x y, includesEntity x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "includesEntity",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "includesEvent_range",
+   "owl": "ObjectPropertyRange(includesEvent Event)",
+   "stmt": "\u2200 x y, includesEvent x y \u2192 Event y",
+   "ax": [
+    "rng",
+    "includesEvent",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "includesObject_range",
+   "owl": "ObjectPropertyRange(includesObject Object)",
+   "stmt": "\u2200 x y, includesObject x y \u2192 Object y",
+   "ax": [
+    "rng",
+    "includesObject",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "includesPlace_range",
+   "owl": "ObjectPropertyRange(includesPlace Place)",
+   "stmt": "\u2200 x y, includesPlace x y \u2192 Place y",
+   "ax": [
+    "rng",
+    "includesPlace",
+    [
+     "name",
+     "Place"
+    ]
+   ]
+  },
+  {
+   "name": "includesTime_range",
+   "owl": "ObjectPropertyRange(includesTime TimeInterval)",
+   "stmt": "\u2200 x y, includesTime x y \u2192 TimeInterval y",
+   "ax": [
+    "rng",
+    "includesTime",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "introduces_range",
+   "owl": "ObjectPropertyRange(introduces SocialAgent)",
+   "stmt": "\u2200 x y, introduces x y \u2192 SocialAgent y",
+   "ax": [
+    "rng",
+    "introduces",
+    [
+     "name",
+     "SocialAgent"
+    ]
+   ]
+  },
+  {
+   "name": "involvesAgent_range",
+   "owl": "ObjectPropertyRange(involvesAgent Agent)",
+   "stmt": "\u2200 x y, involvesAgent x y \u2192 Agent y",
+   "ax": [
+    "rng",
+    "involvesAgent",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "isAbout_range",
+   "owl": "ObjectPropertyRange(isAbout Entity)",
+   "stmt": "\u2200 x y, isAbout x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isAbout",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isActionIncludedIn_range",
+   "owl": "ObjectPropertyRange(isActionIncludedIn Situation)",
+   "stmt": "\u2200 x y, isActionIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isActionIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isAgentIncludedIn_range",
+   "owl": "ObjectPropertyRange(isAgentIncludedIn Situation)",
+   "stmt": "\u2200 x y, isAgentIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isAgentIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isAgentInvolvedIn_range",
+   "owl": "ObjectPropertyRange(isAgentInvolvedIn Event)",
+   "stmt": "\u2200 x y, isAgentInvolvedIn x y \u2192 Event y",
+   "ax": [
+    "rng",
+    "isAgentInvolvedIn",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isCharacterizedBy_range",
+   "owl": "ObjectPropertyRange(isCharacterizedBy Concept)",
+   "stmt": "\u2200 x y, isCharacterizedBy x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isCharacterizedBy",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isClassifiedBy_range",
+   "owl": "ObjectPropertyRange(isClassifiedBy Concept)",
+   "stmt": "\u2200 x y, isClassifiedBy x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isClassifiedBy",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isComponentOf_range",
+   "owl": "ObjectPropertyRange(isComponentOf Entity)",
+   "stmt": "\u2200 x y, isComponentOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isComponentOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptExpressedBy_range",
+   "owl": "ObjectPropertyRange(isConceptExpressedBy InformationObject)",
+   "stmt": "\u2200 x y, isConceptExpressedBy x y \u2192 InformationObject y",
+   "ax": [
+    "rng",
+    "isConceptExpressedBy",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptUsedIn_range",
+   "owl": "ObjectPropertyRange(isConceptUsedIn Description)",
+   "stmt": "\u2200 x y, isConceptUsedIn x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isConceptUsedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptualizedBy_range",
+   "owl": "ObjectPropertyRange(isConceptualizedBy Agent)",
+   "stmt": "\u2200 x y, isConceptualizedBy x y \u2192 Agent y",
+   "ax": [
+    "rng",
+    "isConceptualizedBy",
+    [
+     "name",
+     "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "isConcretelyExpressedBy_range",
+   "owl": "ObjectPropertyRange(isConcretelyExpressedBy InformationRealization)",
+   "stmt": "\u2200 x y, isConcretelyExpressedBy x y \u2192 InformationRealization y",
+   "ax": [
+    "rng",
+    "isConcretelyExpressedBy",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "isConstituentOf_range",
+   "owl": "ObjectPropertyRange(isConstituentOf Entity)",
+   "stmt": "\u2200 x y, isConstituentOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isConstituentOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isConstraintFor_range",
+   "owl": "ObjectPropertyRange(isConstraintFor Entity)",
+   "stmt": "\u2200 x y, isConstraintFor x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isConstraintFor",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isCoveredBy_range",
+   "owl": "ObjectPropertyRange(isCoveredBy Concept)",
+   "stmt": "\u2200 x y, isCoveredBy x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isCoveredBy",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isDefinedIn_range",
+   "owl": "ObjectPropertyRange(isDefinedIn Description)",
+   "stmt": "\u2200 x y, isDefinedIn x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isDefinedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isDescribedBy_range",
+   "owl": "ObjectPropertyRange(isDescribedBy Description)",
+   "stmt": "\u2200 x y, isDescribedBy x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isDescribedBy",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isEntityIncludedIn_range",
+   "owl": "ObjectPropertyRange(isEntityIncludedIn Situation)",
+   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isEntityIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isEventIncludedIn_range",
+   "owl": "ObjectPropertyRange(isEventIncludedIn Situation)",
+   "stmt": "\u2200 x y, isEventIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isEventIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isExecutedIn_range",
+   "owl": "ObjectPropertyRange(isExecutedIn Action)",
+   "stmt": "\u2200 x y, isExecutedIn x y \u2192 Action y",
+   "ax": [
+    "rng",
+    "isExecutedIn",
+    [
+     "name",
+     "Action"
+    ]
+   ]
+  },
+  {
+   "name": "isExpandedIn_range",
+   "owl": "ObjectPropertyRange(isExpandedIn Description)",
+   "stmt": "\u2200 x y, isExpandedIn x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isExpandedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isExpressedBy_range",
+   "owl": "ObjectPropertyRange(isExpressedBy InformationObject)",
+   "stmt": "\u2200 x y, isExpressedBy x y \u2192 InformationObject y",
+   "ax": [
+    "rng",
+    "isExpressedBy",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isInScopeOf_range",
+   "owl": "ObjectPropertyRange(isInScopeOf Situation)",
+   "stmt": "\u2200 x y, isInScopeOf x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isInScopeOf",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isIntroducedBy_range",
+   "owl": "ObjectPropertyRange(isIntroducedBy Description)",
+   "stmt": "\u2200 x y, isIntroducedBy x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isIntroducedBy",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isLocationOf_range",
+   "owl": "ObjectPropertyRange(isLocationOf Entity)",
+   "stmt": "\u2200 x y, isLocationOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isLocationOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isMemberOf_range",
+   "owl": "ObjectPropertyRange(isMemberOf Collection)",
+   "stmt": "\u2200 x y, isMemberOf x y \u2192 Collection y",
+   "ax": [
+    "rng",
+    "isMemberOf",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "isObjectIncludedIn_range",
+   "owl": "ObjectPropertyRange(isObjectIncludedIn Situation)",
+   "stmt": "\u2200 x y, isObjectIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isObjectIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isObservableAt_range",
+   "owl": "ObjectPropertyRange(isObservableAt TimeInterval)",
+   "stmt": "\u2200 x y, isObservableAt x y \u2192 TimeInterval y",
+   "ax": [
+    "rng",
+    "isObservableAt",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "isParameterFor_range",
+   "owl": "ObjectPropertyRange(isParameterFor Concept)",
+   "stmt": "\u2200 x y, isParameterFor x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isParameterFor",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isParametrizedBy_range",
+   "owl": "ObjectPropertyRange(isParametrizedBy Parameter)",
+   "stmt": "\u2200 x y, isParametrizedBy x y \u2192 Parameter y",
+   "ax": [
+    "rng",
+    "isParametrizedBy",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "isPartOf_range",
+   "owl": "ObjectPropertyRange(isPartOf Entity)",
+   "stmt": "\u2200 x y, isPartOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isPartOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isParticipantIn_range",
+   "owl": "ObjectPropertyRange(isParticipantIn Event)",
+   "stmt": "\u2200 x y, isParticipantIn x y \u2192 Event y",
+   "ax": [
+    "rng",
+    "isParticipantIn",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isPlaceIncludedIn_range",
+   "owl": "ObjectPropertyRange(isPlaceIncludedIn Situation)",
+   "stmt": "\u2200 x y, isPlaceIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isPlaceIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isPostconditionOf_range",
+   "owl": "ObjectPropertyRange(isPostconditionOf (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, isPostconditionOf x y \u2192 (Event y \u2228 Situation y)",
+   "ax": [
+    "rng",
+    "isPostconditionOf",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "isPreconditionOf_range",
+   "owl": "ObjectPropertyRange(isPreconditionOf (Event \u2294 Situation))",
+   "stmt": "\u2200 x y, isPreconditionOf x y \u2192 (Event y \u2228 Situation y)",
+   "ax": [
+    "rng",
+    "isPreconditionOf",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "isQualityOf_range",
+   "owl": "ObjectPropertyRange(isQualityOf Entity)",
+   "stmt": "\u2200 x y, isQualityOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isQualityOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isRealizedBy_range",
+   "owl": "ObjectPropertyRange(isRealizedBy InformationRealization)",
+   "stmt": "\u2200 x y, isRealizedBy x y \u2192 InformationRealization y",
+   "ax": [
+    "rng",
+    "isRealizedBy",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "isReferenceOf_range",
+   "owl": "ObjectPropertyRange(isReferenceOf InformationObject)",
+   "stmt": "\u2200 x y, isReferenceOf x y \u2192 InformationObject y",
+   "ax": [
+    "rng",
+    "isReferenceOf",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isReferenceOfInformationRealizedBy_range",
+   "owl": "ObjectPropertyRange(isReferenceOfInformationRealizedBy InformationRealization)",
+   "stmt": "\u2200 x y, isReferenceOfInformationRealizedBy x y \u2192 InformationRealization y",
+   "ax": [
+    "rng",
+    "isReferenceOfInformationRealizedBy",
+    [
+     "name",
+     "InformationRealization"
+    ]
+   ]
+  },
+  {
+   "name": "isRegionFor_range",
+   "owl": "ObjectPropertyRange(isRegionFor Entity)",
+   "stmt": "\u2200 x y, isRegionFor x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isRegionFor",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isRelatedToConcept_range",
+   "owl": "ObjectPropertyRange(isRelatedToConcept Concept)",
+   "stmt": "\u2200 x y, isRelatedToConcept x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isRelatedToConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isRelatedToDescription_range",
+   "owl": "ObjectPropertyRange(isRelatedToDescription Description)",
+   "stmt": "\u2200 x y, isRelatedToDescription x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isRelatedToDescription",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isRoleDefinedIn_range",
+   "owl": "ObjectPropertyRange(isRoleDefinedIn Description)",
+   "stmt": "\u2200 x y, isRoleDefinedIn x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isRoleDefinedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isRoleOf_range",
+   "owl": "ObjectPropertyRange(isRoleOf Object)",
+   "stmt": "\u2200 x y, isRoleOf x y \u2192 Object y",
+   "ax": [
+    "rng",
+    "isRoleOf",
+    [
+     "name",
+     "Object"
+    ]
+   ]
+  },
+  {
+   "name": "isSatisfiedBy_range",
+   "owl": "ObjectPropertyRange(isSatisfiedBy Situation)",
+   "stmt": "\u2200 x y, isSatisfiedBy x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isSatisfiedBy",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isSettingFor_range",
+   "owl": "ObjectPropertyRange(isSettingFor Entity)",
+   "stmt": "\u2200 x y, isSettingFor x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isSettingFor",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isSpecializedBy_range",
+   "owl": "ObjectPropertyRange(isSpecializedBy SocialObject)",
+   "stmt": "\u2200 x y, isSpecializedBy x y \u2192 SocialObject y",
+   "ax": [
+    "rng",
+    "isSpecializedBy",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "isSubordinatedTo_range",
+   "owl": "ObjectPropertyRange(isSubordinatedTo Concept)",
+   "stmt": "\u2200 x y, isSubordinatedTo x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isSubordinatedTo",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isSuperordinatedTo_range",
+   "owl": "ObjectPropertyRange(isSuperordinatedTo Concept)",
+   "stmt": "\u2200 x y, isSuperordinatedTo x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "isSuperordinatedTo",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isTaskDefinedIn_range",
+   "owl": "ObjectPropertyRange(isTaskDefinedIn Description)",
+   "stmt": "\u2200 x y, isTaskDefinedIn x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isTaskDefinedIn",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isTaskOf_range",
+   "owl": "ObjectPropertyRange(isTaskOf Role)",
+   "stmt": "\u2200 x y, isTaskOf x y \u2192 Role y",
+   "ax": [
+    "rng",
+    "isTaskOf",
+    [
+     "name",
+     "Role"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeIncludedIn_range",
+   "owl": "ObjectPropertyRange(isTimeIncludedIn Situation)",
+   "stmt": "\u2200 x y, isTimeIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isTimeIncludedIn",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeIntervalOf_range",
+   "owl": "ObjectPropertyRange(isTimeIntervalOf Event)",
+   "stmt": "\u2200 x y, isTimeIntervalOf x y \u2192 Event y",
+   "ax": [
+    "rng",
+    "isTimeIntervalOf",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isTimeOfObservationOf_range",
+   "owl": "ObjectPropertyRange(isTimeOfObservationOf Entity)",
+   "stmt": "\u2200 x y, isTimeOfObservationOf x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "isTimeOfObservationOf",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "isUnifiedBy_range",
+   "owl": "ObjectPropertyRange(isUnifiedBy Description)",
+   "stmt": "\u2200 x y, isUnifiedBy x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "isUnifiedBy",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "nearTo_range",
+   "owl": "ObjectPropertyRange(nearTo Entity)",
+   "stmt": "\u2200 x y, nearTo x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "nearTo",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "overlaps_range",
+   "owl": "ObjectPropertyRange(overlaps Entity)",
+   "stmt": "\u2200 x y, overlaps x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "overlaps",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "parametrizes_range",
+   "owl": "ObjectPropertyRange(parametrizes Region)",
+   "stmt": "\u2200 x y, parametrizes x y \u2192 Region y",
+   "ax": [
+    "rng",
+    "parametrizes",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "precedes_range",
+   "owl": "ObjectPropertyRange(precedes Entity)",
+   "stmt": "\u2200 x y, precedes x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "precedes",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "realizes_range",
+   "owl": "ObjectPropertyRange(realizes InformationObject)",
+   "stmt": "\u2200 x y, realizes x y \u2192 InformationObject y",
+   "ax": [
+    "rng",
+    "realizes",
+    [
+     "name",
+     "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "realizesInformationAbout_range",
+   "owl": "ObjectPropertyRange(realizesInformationAbout Entity)",
+   "stmt": "\u2200 x y, realizesInformationAbout x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "realizesInformationAbout",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "sameSettingAs_range",
+   "owl": "ObjectPropertyRange(sameSettingAs Entity)",
+   "stmt": "\u2200 x y, sameSettingAs x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "sameSettingAs",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "satisfies_range",
+   "owl": "ObjectPropertyRange(satisfies Description)",
+   "stmt": "\u2200 x y, satisfies x y \u2192 Description y",
+   "ax": [
+    "rng",
+    "satisfies",
+    [
+     "name",
+     "Description"
+    ]
+   ]
+  },
+  {
+   "name": "specializes_range",
+   "owl": "ObjectPropertyRange(specializes SocialObject)",
+   "stmt": "\u2200 x y, specializes x y \u2192 SocialObject y",
+   "ax": [
+    "rng",
+    "specializes",
+    [
+     "name",
+     "SocialObject"
+    ]
+   ]
+  },
+  {
+   "name": "unifies_range",
+   "owl": "ObjectPropertyRange(unifies Collection)",
+   "stmt": "\u2200 x y, unifies x y \u2192 Collection y",
+   "ax": [
+    "rng",
+    "unifies",
+    [
+     "name",
+     "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "usesConcept_range",
+   "owl": "ObjectPropertyRange(usesConcept Concept)",
+   "stmt": "\u2200 x y, usesConcept x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "usesConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  }
+ ],
+ "PropertyHierarchy": [
+  {
+   "name": "actsFor_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(actsFor associatedWith)",
+   "stmt": "\u2200 x y, actsFor x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "actsFor",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "actsThrough_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(actsThrough associatedWith)",
+   "stmt": "\u2200 x y, actsThrough x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "actsThrough",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "characterizes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(characterizes associatedWith)",
+   "stmt": "\u2200 x y, characterizes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "characterizes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "classifies_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(classifies associatedWith)",
+   "stmt": "\u2200 x y, classifies x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "classifies",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "closeTo_sub_hasLocation",
+   "owl": "SubObjectPropertyOf(closeTo hasLocation)",
+   "stmt": "\u2200 x y, closeTo x y \u2192 hasLocation x y",
+   "ax": [
+    "subprop",
+    "closeTo",
+    "hasLocation"
+   ]
+  },
+  {
+   "name": "conceptualizes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(conceptualizes associatedWith)",
+   "stmt": "\u2200 x y, conceptualizes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "conceptualizes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "concretelyExpresses_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(concretelyExpresses associatedWith)",
+   "stmt": "\u2200 x y, concretelyExpresses x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "concretelyExpresses",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "coparticipatesWith_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(coparticipatesWith associatedWith)",
+   "stmt": "\u2200 x y, coparticipatesWith x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "coparticipatesWith",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "covers_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(covers associatedWith)",
+   "stmt": "\u2200 x y, covers x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "covers",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "defines_sub_usesConcept",
+   "owl": "SubObjectPropertyOf(defines usesConcept)",
+   "stmt": "\u2200 x y, defines x y \u2192 usesConcept x y",
+   "ax": [
+    "subprop",
+    "defines",
+    "usesConcept"
+   ]
+  },
+  {
+   "name": "definesRole_sub_defines",
+   "owl": "SubObjectPropertyOf(definesRole defines)",
+   "stmt": "\u2200 x y, definesRole x y \u2192 defines x y",
+   "ax": [
+    "subprop",
+    "definesRole",
+    "defines"
+   ]
+  },
+  {
+   "name": "definesTask_sub_defines",
+   "owl": "SubObjectPropertyOf(definesTask defines)",
+   "stmt": "\u2200 x y, definesTask x y \u2192 defines x y",
+   "ax": [
+    "subprop",
+    "definesTask",
+    "defines"
+   ]
+  },
+  {
+   "name": "describes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(describes associatedWith)",
+   "stmt": "\u2200 x y, describes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "describes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "directlyFollows_sub_follows",
+   "owl": "SubObjectPropertyOf(directlyFollows follows)",
+   "stmt": "\u2200 x y, directlyFollows x y \u2192 follows x y",
+   "ax": [
+    "subprop",
+    "directlyFollows",
+    "follows"
+   ]
+  },
+  {
+   "name": "directlyPrecedes_sub_precedes",
+   "owl": "SubObjectPropertyOf(directlyPrecedes precedes)",
+   "stmt": "\u2200 x y, directlyPrecedes x y \u2192 precedes x y",
+   "ax": [
+    "subprop",
+    "directlyPrecedes",
+    "precedes"
+   ]
+  },
+  {
+   "name": "executesTask_sub_isClassifiedBy",
+   "owl": "SubObjectPropertyOf(executesTask isClassifiedBy)",
+   "stmt": "\u2200 x y, executesTask x y \u2192 isClassifiedBy x y",
+   "ax": [
+    "subprop",
+    "executesTask",
+    "isClassifiedBy"
+   ]
+  },
+  {
+   "name": "expands_sub_isRelatedToDescription",
+   "owl": "SubObjectPropertyOf(expands isRelatedToDescription)",
+   "stmt": "\u2200 x y, expands x y \u2192 isRelatedToDescription x y",
+   "ax": [
+    "subprop",
+    "expands",
+    "isRelatedToDescription"
+   ]
+  },
+  {
+   "name": "expresses_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(expresses associatedWith)",
+   "stmt": "\u2200 x y, expresses x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "expresses",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "expressesConcept_sub_expresses",
+   "owl": "SubObjectPropertyOf(expressesConcept expresses)",
+   "stmt": "\u2200 x y, expressesConcept x y \u2192 expresses x y",
+   "ax": [
+    "subprop",
+    "expressesConcept",
+    "expresses"
+   ]
+  },
+  {
+   "name": "farFrom_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(farFrom associatedWith)",
+   "stmt": "\u2200 x y, farFrom x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "farFrom",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "follows_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(follows associatedWith)",
+   "stmt": "\u2200 x y, follows x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "follows",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasCommonBoundary_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasCommonBoundary associatedWith)",
+   "stmt": "\u2200 x y, hasCommonBoundary x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasCommonBoundary",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasComponent_sub_hasProperPart",
+   "owl": "SubObjectPropertyOf(hasComponent hasProperPart)",
+   "stmt": "\u2200 x y, hasComponent x y \u2192 hasProperPart x y",
+   "ax": [
+    "subprop",
+    "hasComponent",
+    "hasProperPart"
+   ]
+  },
+  {
+   "name": "hasConstituent_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasConstituent associatedWith)",
+   "stmt": "\u2200 x y, hasConstituent x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasConstituent",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasConstraint_sub_isClassifiedBy",
+   "owl": "SubObjectPropertyOf(hasConstraint isClassifiedBy)",
+   "stmt": "\u2200 x y, hasConstraint x y \u2192 isClassifiedBy x y",
+   "ax": [
+    "subprop",
+    "hasConstraint",
+    "isClassifiedBy"
+   ]
+  },
+  {
+   "name": "hasInScope_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasInScope associatedWith)",
+   "stmt": "\u2200 x y, hasInScope x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasInScope",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasLocation_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasLocation associatedWith)",
+   "stmt": "\u2200 x y, hasLocation x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasLocation",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasMember_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasMember associatedWith)",
+   "stmt": "\u2200 x y, hasMember x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasMember",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasParameter_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(hasParameter isRelatedToConcept)",
+   "stmt": "\u2200 x y, hasParameter x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "hasParameter",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "hasPart_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasPart associatedWith)",
+   "stmt": "\u2200 x y, hasPart x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasPart",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasParticipant_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasParticipant associatedWith)",
+   "stmt": "\u2200 x y, hasParticipant x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasParticipant",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasPostcondition_sub_directlyPrecedes",
+   "owl": "SubObjectPropertyOf(hasPostcondition directlyPrecedes)",
+   "stmt": "\u2200 x y, hasPostcondition x y \u2192 directlyPrecedes x y",
+   "ax": [
+    "subprop",
+    "hasPostcondition",
+    "directlyPrecedes"
+   ]
+  },
+  {
+   "name": "hasPrecondition_sub_directlyFollows",
+   "owl": "SubObjectPropertyOf(hasPrecondition directlyFollows)",
+   "stmt": "\u2200 x y, hasPrecondition x y \u2192 directlyFollows x y",
+   "ax": [
+    "subprop",
+    "hasPrecondition",
+    "directlyFollows"
+   ]
+  },
+  {
+   "name": "hasProperPart_sub_hasPart",
+   "owl": "SubObjectPropertyOf(hasProperPart hasPart)",
+   "stmt": "\u2200 x y, hasProperPart x y \u2192 hasPart x y",
+   "ax": [
+    "subprop",
+    "hasProperPart",
+    "hasPart"
+   ]
+  },
+  {
+   "name": "hasQuality_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasQuality associatedWith)",
+   "stmt": "\u2200 x y, hasQuality x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasQuality",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasRegion_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasRegion associatedWith)",
+   "stmt": "\u2200 x y, hasRegion x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasRegion",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasRole_sub_isClassifiedBy",
+   "owl": "SubObjectPropertyOf(hasRole isClassifiedBy)",
+   "stmt": "\u2200 x y, hasRole x y \u2192 isClassifiedBy x y",
+   "ax": [
+    "subprop",
+    "hasRole",
+    "isClassifiedBy"
+   ]
+  },
+  {
+   "name": "hasSetting_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(hasSetting associatedWith)",
+   "stmt": "\u2200 x y, hasSetting x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "hasSetting",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "hasTask_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(hasTask isRelatedToConcept)",
+   "stmt": "\u2200 x y, hasTask x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "hasTask",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "hasTimeInterval_sub_hasRegion",
+   "owl": "SubObjectPropertyOf(hasTimeInterval hasRegion)",
+   "stmt": "\u2200 x y, hasTimeInterval x y \u2192 hasRegion x y",
+   "ax": [
+    "subprop",
+    "hasTimeInterval",
+    "hasRegion"
+   ]
+  },
+  {
+   "name": "includesAction_sub_includesEvent",
+   "owl": "SubObjectPropertyOf(includesAction includesEvent)",
+   "stmt": "\u2200 x y, includesAction x y \u2192 includesEvent x y",
+   "ax": [
+    "subprop",
+    "includesAction",
+    "includesEvent"
+   ]
+  },
+  {
+   "name": "includesAgent_sub_includesObject",
+   "owl": "SubObjectPropertyOf(includesAgent includesObject)",
+   "stmt": "\u2200 x y, includesAgent x y \u2192 includesObject x y",
+   "ax": [
+    "subprop",
+    "includesAgent",
+    "includesObject"
+   ]
+  },
+  {
+   "name": "includesEntity_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesEntity isSettingFor)",
+   "stmt": "\u2200 x y, includesEntity x y \u2192 isSettingFor x y",
+   "ax": [
+    "subprop",
+    "includesEntity",
+    "isSettingFor"
+   ]
+  },
+  {
+   "name": "includesEvent_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesEvent includesEntity)",
+   "stmt": "\u2200 x y, includesEvent x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesEvent",
+    "includesEntity"
+   ]
+  },
+  {
+   "name": "includesObject_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesObject includesEntity)",
+   "stmt": "\u2200 x y, includesObject x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesObject",
+    "includesEntity"
+   ]
+  },
+  {
+   "name": "includesPart_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesPart includesEntity)",
+   "stmt": "\u2200 x y, includesPart x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesPart",
+    "includesEntity"
+   ]
+  },
+  {
+   "name": "includesPlace_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesPlace includesEntity)",
+   "stmt": "\u2200 x y, includesPlace x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesPlace",
+    "includesEntity"
+   ]
+  },
+  {
+   "name": "includesTime_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesTime includesEntity)",
+   "stmt": "\u2200 x y, includesTime x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesTime",
+    "includesEntity"
+   ]
+  },
+  {
+   "name": "includesWhole_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesWhole isSettingFor)",
+   "stmt": "\u2200 x y, includesWhole x y \u2192 isSettingFor x y",
+   "ax": [
+    "subprop",
+    "includesWhole",
+    "isSettingFor"
+   ]
+  },
+  {
+   "name": "introduces_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(introduces associatedWith)",
+   "stmt": "\u2200 x y, introduces x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "introduces",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "involvesAgent_sub_hasParticipant",
+   "owl": "SubObjectPropertyOf(involvesAgent hasParticipant)",
+   "stmt": "\u2200 x y, involvesAgent x y \u2192 hasParticipant x y",
+   "ax": [
+    "subprop",
+    "involvesAgent",
+    "hasParticipant"
+   ]
+  },
+  {
+   "name": "isAbout_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isAbout associatedWith)",
+   "stmt": "\u2200 x y, isAbout x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isAbout",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isActionIncludedIn_sub_isEventIncludedIn",
+   "owl": "SubObjectPropertyOf(isActionIncludedIn isEventIncludedIn)",
+   "stmt": "\u2200 x y, isActionIncludedIn x y \u2192 isEventIncludedIn x y",
+   "ax": [
+    "subprop",
+    "isActionIncludedIn",
+    "isEventIncludedIn"
+   ]
+  },
+  {
+   "name": "isAgentIncludedIn_sub_isObjectIncludedIn",
+   "owl": "SubObjectPropertyOf(isAgentIncludedIn isObjectIncludedIn)",
+   "stmt": "\u2200 x y, isAgentIncludedIn x y \u2192 isObjectIncludedIn x y",
+   "ax": [
+    "subprop",
+    "isAgentIncludedIn",
+    "isObjectIncludedIn"
+   ]
+  },
+  {
+   "name": "isAgentInvolvedIn_sub_isParticipantIn",
+   "owl": "SubObjectPropertyOf(isAgentInvolvedIn isParticipantIn)",
+   "stmt": "\u2200 x y, isAgentInvolvedIn x y \u2192 isParticipantIn x y",
+   "ax": [
+    "subprop",
+    "isAgentInvolvedIn",
+    "isParticipantIn"
+   ]
+  },
+  {
+   "name": "isCharacterizedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isCharacterizedBy associatedWith)",
+   "stmt": "\u2200 x y, isCharacterizedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isCharacterizedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isClassifiedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isClassifiedBy associatedWith)",
+   "stmt": "\u2200 x y, isClassifiedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isClassifiedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isComponentOf_sub_isPropertPartOf",
+   "owl": "SubObjectPropertyOf(isComponentOf isPropertPartOf)",
+   "stmt": "\u2200 x y, isComponentOf x y \u2192 isPropertPartOf x y",
+   "ax": [
+    "subprop",
+    "isComponentOf",
+    "isPropertPartOf"
+   ]
+  },
+  {
+   "name": "isConceptExpressedBy_sub_isExpressedBy",
+   "owl": "SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)",
+   "stmt": "\u2200 x y, isConceptExpressedBy x y \u2192 isExpressedBy x y",
+   "ax": [
+    "subprop",
+    "isConceptExpressedBy",
+    "isExpressedBy"
+   ]
+  },
+  {
+   "name": "isConceptUsedIn_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isConceptUsedIn associatedWith)",
+   "stmt": "\u2200 x y, isConceptUsedIn x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isConceptUsedIn",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isConceptualizedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isConceptualizedBy associatedWith)",
+   "stmt": "\u2200 x y, isConceptualizedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isConceptualizedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isConcretelyExpressedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isConcretelyExpressedBy associatedWith)",
+   "stmt": "\u2200 x y, isConcretelyExpressedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isConcretelyExpressedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isConstituentOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isConstituentOf associatedWith)",
+   "stmt": "\u2200 x y, isConstituentOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isConstituentOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isConstraintFor_sub_classifies",
+   "owl": "SubObjectPropertyOf(isConstraintFor classifies)",
+   "stmt": "\u2200 x y, isConstraintFor x y \u2192 classifies x y",
+   "ax": [
+    "subprop",
+    "isConstraintFor",
+    "classifies"
+   ]
+  },
+  {
+   "name": "isCoveredBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isCoveredBy associatedWith)",
+   "stmt": "\u2200 x y, isCoveredBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isCoveredBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isDefinedIn_sub_isConceptUsedIn",
+   "owl": "SubObjectPropertyOf(isDefinedIn isConceptUsedIn)",
+   "stmt": "\u2200 x y, isDefinedIn x y \u2192 isConceptUsedIn x y",
+   "ax": [
+    "subprop",
+    "isDefinedIn",
+    "isConceptUsedIn"
+   ]
+  },
+  {
+   "name": "isDescribedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isDescribedBy associatedWith)",
+   "stmt": "\u2200 x y, isDescribedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isDescribedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isEntityIncludedIn_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(isEntityIncludedIn isSettingFor)",
+   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2192 isSettingFor x y",
+   "ax": [
+    "subprop",
+    "isEntityIncludedIn",
+    "isSettingFor"
+   ]
+  },
+  {
+   "name": "isEventIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isEventIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isEventIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isEventIncludedIn",
+    "hasSetting"
+   ]
+  },
+  {
+   "name": "isExecutedIn_sub_classifies",
+   "owl": "SubObjectPropertyOf(isExecutedIn classifies)",
+   "stmt": "\u2200 x y, isExecutedIn x y \u2192 classifies x y",
+   "ax": [
+    "subprop",
+    "isExecutedIn",
+    "classifies"
+   ]
+  },
+  {
+   "name": "isExpandedIn_sub_isRelatedToDescription",
+   "owl": "SubObjectPropertyOf(isExpandedIn isRelatedToDescription)",
+   "stmt": "\u2200 x y, isExpandedIn x y \u2192 isRelatedToDescription x y",
+   "ax": [
+    "subprop",
+    "isExpandedIn",
+    "isRelatedToDescription"
+   ]
+  },
+  {
+   "name": "isExpressedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isExpressedBy associatedWith)",
+   "stmt": "\u2200 x y, isExpressedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isExpressedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isInScopeOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isInScopeOf associatedWith)",
+   "stmt": "\u2200 x y, isInScopeOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isInScopeOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isIntroducedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isIntroducedBy associatedWith)",
+   "stmt": "\u2200 x y, isIntroducedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isIntroducedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isLocationOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isLocationOf associatedWith)",
+   "stmt": "\u2200 x y, isLocationOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isLocationOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isMemberOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isMemberOf associatedWith)",
+   "stmt": "\u2200 x y, isMemberOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isMemberOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isObjectIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isObjectIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isObjectIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isObjectIncludedIn",
+    "hasSetting"
+   ]
+  },
+  {
+   "name": "isObservableAt_sub_hasRegion",
+   "owl": "SubObjectPropertyOf(isObservableAt hasRegion)",
+   "stmt": "\u2200 x y, isObservableAt x y \u2192 hasRegion x y",
+   "ax": [
+    "subprop",
+    "isObservableAt",
+    "hasRegion"
+   ]
+  },
+  {
+   "name": "isParameterFor_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(isParameterFor isRelatedToConcept)",
+   "stmt": "\u2200 x y, isParameterFor x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "isParameterFor",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isParametrizedBy_sub_isClassifiedBy",
+   "owl": "SubObjectPropertyOf(isParametrizedBy isClassifiedBy)",
+   "stmt": "\u2200 x y, isParametrizedBy x y \u2192 isClassifiedBy x y",
+   "ax": [
+    "subprop",
+    "isParametrizedBy",
+    "isClassifiedBy"
+   ]
+  },
+  {
+   "name": "isPartOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isPartOf associatedWith)",
+   "stmt": "\u2200 x y, isPartOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isPartOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isParticipantIn_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isParticipantIn associatedWith)",
+   "stmt": "\u2200 x y, isParticipantIn x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isParticipantIn",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isPlaceIncludedIn_sub_isEntityIncludedIn",
+   "owl": "SubObjectPropertyOf(isPlaceIncludedIn isEntityIncludedIn)",
+   "stmt": "\u2200 x y, isPlaceIncludedIn x y \u2192 isEntityIncludedIn x y",
+   "ax": [
+    "subprop",
+    "isPlaceIncludedIn",
+    "isEntityIncludedIn"
+   ]
+  },
+  {
+   "name": "isPostconditionOf_sub_directlyFollows",
+   "owl": "SubObjectPropertyOf(isPostconditionOf directlyFollows)",
+   "stmt": "\u2200 x y, isPostconditionOf x y \u2192 directlyFollows x y",
+   "ax": [
+    "subprop",
+    "isPostconditionOf",
+    "directlyFollows"
+   ]
+  },
+  {
+   "name": "isPreconditionOf_sub_directlyPrecedes",
+   "owl": "SubObjectPropertyOf(isPreconditionOf directlyPrecedes)",
+   "stmt": "\u2200 x y, isPreconditionOf x y \u2192 directlyPrecedes x y",
+   "ax": [
+    "subprop",
+    "isPreconditionOf",
+    "directlyPrecedes"
+   ]
+  },
+  {
+   "name": "isPropertPartOf_sub_isPartOf",
+   "owl": "SubObjectPropertyOf(isPropertPartOf isPartOf)",
+   "stmt": "\u2200 x y, isPropertPartOf x y \u2192 isPartOf x y",
+   "ax": [
+    "subprop",
+    "isPropertPartOf",
+    "isPartOf"
+   ]
+  },
+  {
+   "name": "isQualityOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isQualityOf associatedWith)",
+   "stmt": "\u2200 x y, isQualityOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isQualityOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isRealizedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isRealizedBy associatedWith)",
+   "stmt": "\u2200 x y, isRealizedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isRealizedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isReferenceOf_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isReferenceOf associatedWith)",
+   "stmt": "\u2200 x y, isReferenceOf x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isReferenceOf",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isReferenceOfInformationRealizedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isReferenceOfInformationRealizedBy associatedWith)",
+   "stmt": "\u2200 x y, isReferenceOfInformationRealizedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isReferenceOfInformationRealizedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isRegionFor_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isRegionFor associatedWith)",
+   "stmt": "\u2200 x y, isRegionFor x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isRegionFor",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isRelatedToConcept_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isRelatedToConcept associatedWith)",
+   "stmt": "\u2200 x y, isRelatedToConcept x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isRelatedToConcept",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isRelatedToDescription_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isRelatedToDescription associatedWith)",
+   "stmt": "\u2200 x y, isRelatedToDescription x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isRelatedToDescription",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isRoleDefinedIn_sub_isDefinedIn",
+   "owl": "SubObjectPropertyOf(isRoleDefinedIn isDefinedIn)",
+   "stmt": "\u2200 x y, isRoleDefinedIn x y \u2192 isDefinedIn x y",
+   "ax": [
+    "subprop",
+    "isRoleDefinedIn",
+    "isDefinedIn"
+   ]
+  },
+  {
+   "name": "isRoleOf_sub_classifies",
+   "owl": "SubObjectPropertyOf(isRoleOf classifies)",
+   "stmt": "\u2200 x y, isRoleOf x y \u2192 classifies x y",
+   "ax": [
+    "subprop",
+    "isRoleOf",
+    "classifies"
+   ]
+  },
+  {
+   "name": "isSatisfiedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isSatisfiedBy associatedWith)",
+   "stmt": "\u2200 x y, isSatisfiedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isSatisfiedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isSettingFor_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isSettingFor associatedWith)",
+   "stmt": "\u2200 x y, isSettingFor x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isSettingFor",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isSpecializedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isSpecializedBy associatedWith)",
+   "stmt": "\u2200 x y, isSpecializedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isSpecializedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "isSubordinatedTo_sub_directlyFollows",
+   "owl": "SubObjectPropertyOf(isSubordinatedTo directlyFollows)",
+   "stmt": "\u2200 x y, isSubordinatedTo x y \u2192 directlyFollows x y",
+   "ax": [
+    "subprop",
+    "isSubordinatedTo",
+    "directlyFollows"
+   ]
+  },
+  {
+   "name": "isSubordinatedTo_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(isSubordinatedTo isRelatedToConcept)",
+   "stmt": "\u2200 x y, isSubordinatedTo x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "isSubordinatedTo",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isSuperordinatedTo_sub_directlyPrecedes",
+   "owl": "SubObjectPropertyOf(isSuperordinatedTo directlyPrecedes)",
+   "stmt": "\u2200 x y, isSuperordinatedTo x y \u2192 directlyPrecedes x y",
+   "ax": [
+    "subprop",
+    "isSuperordinatedTo",
+    "directlyPrecedes"
+   ]
+  },
+  {
+   "name": "isSuperordinatedTo_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(isSuperordinatedTo isRelatedToConcept)",
+   "stmt": "\u2200 x y, isSuperordinatedTo x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "isSuperordinatedTo",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isTaskDefinedIn_sub_isDefinedIn",
+   "owl": "SubObjectPropertyOf(isTaskDefinedIn isDefinedIn)",
+   "stmt": "\u2200 x y, isTaskDefinedIn x y \u2192 isDefinedIn x y",
+   "ax": [
+    "subprop",
+    "isTaskDefinedIn",
+    "isDefinedIn"
+   ]
+  },
+  {
+   "name": "isTaskOf_sub_isRelatedToConcept",
+   "owl": "SubObjectPropertyOf(isTaskOf isRelatedToConcept)",
+   "stmt": "\u2200 x y, isTaskOf x y \u2192 isRelatedToConcept x y",
+   "ax": [
+    "subprop",
+    "isTaskOf",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isTimeIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isTimeIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isTimeIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isTimeIncludedIn",
+    "hasSetting"
+   ]
+  },
+  {
+   "name": "isTimeIntervalOf_sub_isRegionFor",
+   "owl": "SubObjectPropertyOf(isTimeIntervalOf isRegionFor)",
+   "stmt": "\u2200 x y, isTimeIntervalOf x y \u2192 isRegionFor x y",
+   "ax": [
+    "subprop",
+    "isTimeIntervalOf",
+    "isRegionFor"
+   ]
+  },
+  {
+   "name": "isTimeOfObservationOf_sub_isRegionFor",
+   "owl": "SubObjectPropertyOf(isTimeOfObservationOf isRegionFor)",
+   "stmt": "\u2200 x y, isTimeOfObservationOf x y \u2192 isRegionFor x y",
+   "ax": [
+    "subprop",
+    "isTimeOfObservationOf",
+    "isRegionFor"
+   ]
+  },
+  {
+   "name": "isUnifiedBy_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(isUnifiedBy associatedWith)",
+   "stmt": "\u2200 x y, isUnifiedBy x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "isUnifiedBy",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "nearTo_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(nearTo associatedWith)",
+   "stmt": "\u2200 x y, nearTo x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "nearTo",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "overlaps_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(overlaps associatedWith)",
+   "stmt": "\u2200 x y, overlaps x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "overlaps",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "parametrizes_sub_classifies",
+   "owl": "SubObjectPropertyOf(parametrizes classifies)",
+   "stmt": "\u2200 x y, parametrizes x y \u2192 classifies x y",
+   "ax": [
+    "subprop",
+    "parametrizes",
+    "classifies"
+   ]
+  },
+  {
+   "name": "precedes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(precedes associatedWith)",
+   "stmt": "\u2200 x y, precedes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "precedes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "realizes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(realizes associatedWith)",
+   "stmt": "\u2200 x y, realizes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "realizes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "realizesInformationAbout_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(realizesInformationAbout associatedWith)",
+   "stmt": "\u2200 x y, realizesInformationAbout x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "realizesInformationAbout",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "realizesSelfInformation_sub_realizesInformationAbout",
+   "owl": "SubObjectPropertyOf(realizesSelfInformation realizesInformationAbout)",
+   "stmt": "\u2200 x y, realizesSelfInformation x y \u2192 realizesInformationAbout x y",
+   "ax": [
+    "subprop",
+    "realizesSelfInformation",
+    "realizesInformationAbout"
+   ]
+  },
+  {
+   "name": "sameSettingAs_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(sameSettingAs associatedWith)",
+   "stmt": "\u2200 x y, sameSettingAs x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "sameSettingAs",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "satisfies_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(satisfies associatedWith)",
+   "stmt": "\u2200 x y, satisfies x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "satisfies",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "specializes_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(specializes associatedWith)",
+   "stmt": "\u2200 x y, specializes x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "specializes",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "unifies_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(unifies associatedWith)",
+   "stmt": "\u2200 x y, unifies x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "unifies",
+    "associatedWith"
+   ]
+  },
+  {
+   "name": "usesConcept_sub_associatedWith",
+   "owl": "SubObjectPropertyOf(usesConcept associatedWith)",
+   "stmt": "\u2200 x y, usesConcept x y \u2192 associatedWith x y",
+   "ax": [
+    "subprop",
+    "usesConcept",
+    "associatedWith"
+   ]
+  }
+ ],
+ "Inverses": [
+  {
+   "name": "actsFor_inv_actsThrough",
+   "owl": "InverseObjectProperties(actsFor actsThrough)",
+   "stmt": "\u2200 x y, actsFor x y \u2194 actsThrough y x",
+   "ax": [
+    "inv",
+    "actsFor",
+    "actsThrough"
+   ]
+  },
+  {
+   "name": "characterizes_inv_isCharacterizedBy",
+   "owl": "InverseObjectProperties(characterizes isCharacterizedBy)",
+   "stmt": "\u2200 x y, characterizes x y \u2194 isCharacterizedBy y x",
+   "ax": [
+    "inv",
+    "characterizes",
+    "isCharacterizedBy"
+   ]
+  },
+  {
+   "name": "classifies_inv_isClassifiedBy",
+   "owl": "InverseObjectProperties(classifies isClassifiedBy)",
+   "stmt": "\u2200 x y, classifies x y \u2194 isClassifiedBy y x",
+   "ax": [
+    "inv",
+    "classifies",
+    "isClassifiedBy"
+   ]
+  },
+  {
+   "name": "closeTo_inv_closeTo",
+   "owl": "InverseObjectProperties(closeTo closeTo)",
+   "stmt": "\u2200 x y, closeTo x y \u2194 closeTo y x",
+   "ax": [
+    "inv",
+    "closeTo",
+    "closeTo"
+   ]
+  },
+  {
+   "name": "conceptualizes_inv_isConceptualizedBy",
+   "owl": "InverseObjectProperties(conceptualizes isConceptualizedBy)",
+   "stmt": "\u2200 x y, conceptualizes x y \u2194 isConceptualizedBy y x",
+   "ax": [
+    "inv",
+    "conceptualizes",
+    "isConceptualizedBy"
+   ]
+  },
+  {
+   "name": "concretelyExpresses_inv_isConcretelyExpressedBy",
+   "owl": "InverseObjectProperties(concretelyExpresses isConcretelyExpressedBy)",
+   "stmt": "\u2200 x y, concretelyExpresses x y \u2194 isConcretelyExpressedBy y x",
+   "ax": [
+    "inv",
+    "concretelyExpresses",
+    "isConcretelyExpressedBy"
+   ]
+  },
+  {
+   "name": "coparticipatesWith_inv_coparticipatesWith",
+   "owl": "InverseObjectProperties(coparticipatesWith coparticipatesWith)",
+   "stmt": "\u2200 x y, coparticipatesWith x y \u2194 coparticipatesWith y x",
+   "ax": [
+    "inv",
+    "coparticipatesWith",
+    "coparticipatesWith"
+   ]
+  },
+  {
+   "name": "covers_inv_isCoveredBy",
+   "owl": "InverseObjectProperties(covers isCoveredBy)",
+   "stmt": "\u2200 x y, covers x y \u2194 isCoveredBy y x",
+   "ax": [
+    "inv",
+    "covers",
+    "isCoveredBy"
+   ]
+  },
+  {
+   "name": "defines_inv_isDefinedIn",
+   "owl": "InverseObjectProperties(defines isDefinedIn)",
+   "stmt": "\u2200 x y, defines x y \u2194 isDefinedIn y x",
+   "ax": [
+    "inv",
+    "defines",
+    "isDefinedIn"
+   ]
+  },
+  {
+   "name": "definesRole_inv_isRoleDefinedIn",
+   "owl": "InverseObjectProperties(definesRole isRoleDefinedIn)",
+   "stmt": "\u2200 x y, definesRole x y \u2194 isRoleDefinedIn y x",
+   "ax": [
+    "inv",
+    "definesRole",
+    "isRoleDefinedIn"
+   ]
+  },
+  {
+   "name": "definesTask_inv_isTaskDefinedIn",
+   "owl": "InverseObjectProperties(definesTask isTaskDefinedIn)",
+   "stmt": "\u2200 x y, definesTask x y \u2194 isTaskDefinedIn y x",
+   "ax": [
+    "inv",
+    "definesTask",
+    "isTaskDefinedIn"
+   ]
+  },
+  {
+   "name": "describes_inv_isDescribedBy",
+   "owl": "InverseObjectProperties(describes isDescribedBy)",
+   "stmt": "\u2200 x y, describes x y \u2194 isDescribedBy y x",
+   "ax": [
+    "inv",
+    "describes",
+    "isDescribedBy"
+   ]
+  },
+  {
+   "name": "directlyFollows_inv_directlyPrecedes",
+   "owl": "InverseObjectProperties(directlyFollows directlyPrecedes)",
+   "stmt": "\u2200 x y, directlyFollows x y \u2194 directlyPrecedes y x",
+   "ax": [
+    "inv",
+    "directlyFollows",
+    "directlyPrecedes"
+   ]
+  },
+  {
+   "name": "executesTask_inv_isExecutedIn",
+   "owl": "InverseObjectProperties(executesTask isExecutedIn)",
+   "stmt": "\u2200 x y, executesTask x y \u2194 isExecutedIn y x",
+   "ax": [
+    "inv",
+    "executesTask",
+    "isExecutedIn"
+   ]
+  },
+  {
+   "name": "expands_inv_isExpandedIn",
+   "owl": "InverseObjectProperties(expands isExpandedIn)",
+   "stmt": "\u2200 x y, expands x y \u2194 isExpandedIn y x",
+   "ax": [
+    "inv",
+    "expands",
+    "isExpandedIn"
+   ]
+  },
+  {
+   "name": "expresses_inv_isExpressedBy",
+   "owl": "InverseObjectProperties(expresses isExpressedBy)",
+   "stmt": "\u2200 x y, expresses x y \u2194 isExpressedBy y x",
+   "ax": [
+    "inv",
+    "expresses",
+    "isExpressedBy"
+   ]
+  },
+  {
+   "name": "expressesConcept_inv_isConceptExpressedBy",
+   "owl": "InverseObjectProperties(expressesConcept isConceptExpressedBy)",
+   "stmt": "\u2200 x y, expressesConcept x y \u2194 isConceptExpressedBy y x",
+   "ax": [
+    "inv",
+    "expressesConcept",
+    "isConceptExpressedBy"
+   ]
+  },
+  {
+   "name": "farFrom_inv_farFrom",
+   "owl": "InverseObjectProperties(farFrom farFrom)",
+   "stmt": "\u2200 x y, farFrom x y \u2194 farFrom y x",
+   "ax": [
+    "inv",
+    "farFrom",
+    "farFrom"
+   ]
+  },
+  {
+   "name": "follows_inv_precedes",
+   "owl": "InverseObjectProperties(follows precedes)",
+   "stmt": "\u2200 x y, follows x y \u2194 precedes y x",
+   "ax": [
+    "inv",
+    "follows",
+    "precedes"
+   ]
+  },
+  {
+   "name": "hasCommonBoundary_inv_hasCommonBoundary",
+   "owl": "InverseObjectProperties(hasCommonBoundary hasCommonBoundary)",
+   "stmt": "\u2200 x y, hasCommonBoundary x y \u2194 hasCommonBoundary y x",
+   "ax": [
+    "inv",
+    "hasCommonBoundary",
+    "hasCommonBoundary"
+   ]
+  },
+  {
+   "name": "hasComponent_inv_isComponentOf",
+   "owl": "InverseObjectProperties(hasComponent isComponentOf)",
+   "stmt": "\u2200 x y, hasComponent x y \u2194 isComponentOf y x",
+   "ax": [
+    "inv",
+    "hasComponent",
+    "isComponentOf"
+   ]
+  },
+  {
+   "name": "hasConstituent_inv_isConstituentOf",
+   "owl": "InverseObjectProperties(hasConstituent isConstituentOf)",
+   "stmt": "\u2200 x y, hasConstituent x y \u2194 isConstituentOf y x",
+   "ax": [
+    "inv",
+    "hasConstituent",
+    "isConstituentOf"
+   ]
+  },
+  {
+   "name": "hasConstraint_inv_isConstraintFor",
+   "owl": "InverseObjectProperties(hasConstraint isConstraintFor)",
+   "stmt": "\u2200 x y, hasConstraint x y \u2194 isConstraintFor y x",
+   "ax": [
+    "inv",
+    "hasConstraint",
+    "isConstraintFor"
+   ]
+  },
+  {
+   "name": "hasInScope_inv_isInScopeOf",
+   "owl": "InverseObjectProperties(hasInScope isInScopeOf)",
+   "stmt": "\u2200 x y, hasInScope x y \u2194 isInScopeOf y x",
+   "ax": [
+    "inv",
+    "hasInScope",
+    "isInScopeOf"
+   ]
+  },
+  {
+   "name": "hasLocation_inv_isLocationOf",
+   "owl": "InverseObjectProperties(hasLocation isLocationOf)",
+   "stmt": "\u2200 x y, hasLocation x y \u2194 isLocationOf y x",
+   "ax": [
+    "inv",
+    "hasLocation",
+    "isLocationOf"
+   ]
+  },
+  {
+   "name": "hasMember_inv_isMemberOf",
+   "owl": "InverseObjectProperties(hasMember isMemberOf)",
+   "stmt": "\u2200 x y, hasMember x y \u2194 isMemberOf y x",
+   "ax": [
+    "inv",
+    "hasMember",
+    "isMemberOf"
+   ]
+  },
+  {
+   "name": "hasParameter_inv_isParameterFor",
+   "owl": "InverseObjectProperties(hasParameter isParameterFor)",
+   "stmt": "\u2200 x y, hasParameter x y \u2194 isParameterFor y x",
+   "ax": [
+    "inv",
+    "hasParameter",
+    "isParameterFor"
+   ]
+  },
+  {
+   "name": "hasPart_inv_isPartOf",
+   "owl": "InverseObjectProperties(hasPart isPartOf)",
+   "stmt": "\u2200 x y, hasPart x y \u2194 isPartOf y x",
+   "ax": [
+    "inv",
+    "hasPart",
+    "isPartOf"
+   ]
+  },
+  {
+   "name": "hasParticipant_inv_isParticipantIn",
+   "owl": "InverseObjectProperties(hasParticipant isParticipantIn)",
+   "stmt": "\u2200 x y, hasParticipant x y \u2194 isParticipantIn y x",
+   "ax": [
+    "inv",
+    "hasParticipant",
+    "isParticipantIn"
+   ]
+  },
+  {
+   "name": "hasPostcondition_inv_isPostconditionOf",
+   "owl": "InverseObjectProperties(hasPostcondition isPostconditionOf)",
+   "stmt": "\u2200 x y, hasPostcondition x y \u2194 isPostconditionOf y x",
+   "ax": [
+    "inv",
+    "hasPostcondition",
+    "isPostconditionOf"
+   ]
+  },
+  {
+   "name": "hasPrecondition_inv_isPreconditionOf",
+   "owl": "InverseObjectProperties(hasPrecondition isPreconditionOf)",
+   "stmt": "\u2200 x y, hasPrecondition x y \u2194 isPreconditionOf y x",
+   "ax": [
+    "inv",
+    "hasPrecondition",
+    "isPreconditionOf"
+   ]
+  },
+  {
+   "name": "hasProperPart_inv_isPropertPartOf",
+   "owl": "InverseObjectProperties(hasProperPart isPropertPartOf)",
+   "stmt": "\u2200 x y, hasProperPart x y \u2194 isPropertPartOf y x",
+   "ax": [
+    "inv",
+    "hasProperPart",
+    "isPropertPartOf"
+   ]
+  },
+  {
+   "name": "hasQuality_inv_isQualityOf",
+   "owl": "InverseObjectProperties(hasQuality isQualityOf)",
+   "stmt": "\u2200 x y, hasQuality x y \u2194 isQualityOf y x",
+   "ax": [
+    "inv",
+    "hasQuality",
+    "isQualityOf"
+   ]
+  },
+  {
+   "name": "hasRegion_inv_isRegionFor",
+   "owl": "InverseObjectProperties(hasRegion isRegionFor)",
+   "stmt": "\u2200 x y, hasRegion x y \u2194 isRegionFor y x",
+   "ax": [
+    "inv",
+    "hasRegion",
+    "isRegionFor"
+   ]
+  },
+  {
+   "name": "hasRole_inv_isRoleOf",
+   "owl": "InverseObjectProperties(hasRole isRoleOf)",
+   "stmt": "\u2200 x y, hasRole x y \u2194 isRoleOf y x",
+   "ax": [
+    "inv",
+    "hasRole",
+    "isRoleOf"
+   ]
+  },
+  {
+   "name": "hasSetting_inv_isSettingFor",
+   "owl": "InverseObjectProperties(hasSetting isSettingFor)",
+   "stmt": "\u2200 x y, hasSetting x y \u2194 isSettingFor y x",
+   "ax": [
+    "inv",
+    "hasSetting",
+    "isSettingFor"
+   ]
+  },
+  {
+   "name": "hasTask_inv_isTaskOf",
+   "owl": "InverseObjectProperties(hasTask isTaskOf)",
+   "stmt": "\u2200 x y, hasTask x y \u2194 isTaskOf y x",
+   "ax": [
+    "inv",
+    "hasTask",
+    "isTaskOf"
+   ]
+  },
+  {
+   "name": "hasTimeInterval_inv_isTimeIntervalOf",
+   "owl": "InverseObjectProperties(hasTimeInterval isTimeIntervalOf)",
+   "stmt": "\u2200 x y, hasTimeInterval x y \u2194 isTimeIntervalOf y x",
+   "ax": [
+    "inv",
+    "hasTimeInterval",
+    "isTimeIntervalOf"
+   ]
+  },
+  {
+   "name": "includesAction_inv_isActionIncludedIn",
+   "owl": "InverseObjectProperties(includesAction isActionIncludedIn)",
+   "stmt": "\u2200 x y, includesAction x y \u2194 isActionIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesAction",
+    "isActionIncludedIn"
+   ]
+  },
+  {
+   "name": "includesAgent_inv_isAgentIncludedIn",
+   "owl": "InverseObjectProperties(includesAgent isAgentIncludedIn)",
+   "stmt": "\u2200 x y, includesAgent x y \u2194 isAgentIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesAgent",
+    "isAgentIncludedIn"
+   ]
+  },
+  {
+   "name": "includesEntity_inv_isEntityIncludedIn",
+   "owl": "InverseObjectProperties(includesEntity isEntityIncludedIn)",
+   "stmt": "\u2200 x y, includesEntity x y \u2194 isEntityIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesEntity",
+    "isEntityIncludedIn"
+   ]
+  },
+  {
+   "name": "includesEvent_inv_isEventIncludedIn",
+   "owl": "InverseObjectProperties(includesEvent isEventIncludedIn)",
+   "stmt": "\u2200 x y, includesEvent x y \u2194 isEventIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesEvent",
+    "isEventIncludedIn"
+   ]
+  },
+  {
+   "name": "includesObject_inv_isObjectIncludedIn",
+   "owl": "InverseObjectProperties(includesObject isObjectIncludedIn)",
+   "stmt": "\u2200 x y, includesObject x y \u2194 isObjectIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesObject",
+    "isObjectIncludedIn"
+   ]
+  },
+  {
+   "name": "includesPlace_inv_isPlaceIncludedIn",
+   "owl": "InverseObjectProperties(includesPlace isPlaceIncludedIn)",
+   "stmt": "\u2200 x y, includesPlace x y \u2194 isPlaceIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesPlace",
+    "isPlaceIncludedIn"
+   ]
+  },
+  {
+   "name": "includesTime_inv_isTimeIncludedIn",
+   "owl": "InverseObjectProperties(includesTime isTimeIncludedIn)",
+   "stmt": "\u2200 x y, includesTime x y \u2194 isTimeIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesTime",
+    "isTimeIncludedIn"
+   ]
+  },
+  {
+   "name": "introduces_inv_isIntroducedBy",
+   "owl": "InverseObjectProperties(introduces isIntroducedBy)",
+   "stmt": "\u2200 x y, introduces x y \u2194 isIntroducedBy y x",
+   "ax": [
+    "inv",
+    "introduces",
+    "isIntroducedBy"
+   ]
+  },
+  {
+   "name": "involvesAgent_inv_isAgentInvolvedIn",
+   "owl": "InverseObjectProperties(involvesAgent isAgentInvolvedIn)",
+   "stmt": "\u2200 x y, involvesAgent x y \u2194 isAgentInvolvedIn y x",
+   "ax": [
+    "inv",
+    "involvesAgent",
+    "isAgentInvolvedIn"
+   ]
+  },
+  {
+   "name": "isAbout_inv_isReferenceOf",
+   "owl": "InverseObjectProperties(isAbout isReferenceOf)",
+   "stmt": "\u2200 x y, isAbout x y \u2194 isReferenceOf y x",
+   "ax": [
+    "inv",
+    "isAbout",
+    "isReferenceOf"
+   ]
+  },
+  {
+   "name": "isConceptUsedIn_inv_usesConcept",
+   "owl": "InverseObjectProperties(isConceptUsedIn usesConcept)",
+   "stmt": "\u2200 x y, isConceptUsedIn x y \u2194 usesConcept y x",
+   "ax": [
+    "inv",
+    "isConceptUsedIn",
+    "usesConcept"
+   ]
+  },
+  {
+   "name": "isEntityIncludedIn_inv_isEntityIncludedIn",
+   "owl": "InverseObjectProperties(isEntityIncludedIn isEntityIncludedIn)",
+   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2194 isEntityIncludedIn y x",
+   "ax": [
+    "inv",
+    "isEntityIncludedIn",
+    "isEntityIncludedIn"
+   ]
+  },
+  {
+   "name": "isObservableAt_inv_isTimeOfObservationOf",
+   "owl": "InverseObjectProperties(isObservableAt isTimeOfObservationOf)",
+   "stmt": "\u2200 x y, isObservableAt x y \u2194 isTimeOfObservationOf y x",
+   "ax": [
+    "inv",
+    "isObservableAt",
+    "isTimeOfObservationOf"
+   ]
+  },
+  {
+   "name": "isParametrizedBy_inv_parametrizes",
+   "owl": "InverseObjectProperties(isParametrizedBy parametrizes)",
+   "stmt": "\u2200 x y, isParametrizedBy x y \u2194 parametrizes y x",
+   "ax": [
+    "inv",
+    "isParametrizedBy",
+    "parametrizes"
+   ]
+  },
+  {
+   "name": "isRealizedBy_inv_realizes",
+   "owl": "InverseObjectProperties(isRealizedBy realizes)",
+   "stmt": "\u2200 x y, isRealizedBy x y \u2194 realizes y x",
+   "ax": [
+    "inv",
+    "isRealizedBy",
+    "realizes"
+   ]
+  },
+  {
+   "name": "isReferenceOfInformationRealizedBy_inv_realizesInformationAbout",
+   "owl": "InverseObjectProperties(isReferenceOfInformationRealizedBy realizesInformationAbout)",
+   "stmt": "\u2200 x y, isReferenceOfInformationRealizedBy x y \u2194 realizesInformationAbout y x",
+   "ax": [
+    "inv",
+    "isReferenceOfInformationRealizedBy",
+    "realizesInformationAbout"
+   ]
+  },
+  {
+   "name": "isRelatedToConcept_inv_isRelatedToConcept",
+   "owl": "InverseObjectProperties(isRelatedToConcept isRelatedToConcept)",
+   "stmt": "\u2200 x y, isRelatedToConcept x y \u2194 isRelatedToConcept y x",
+   "ax": [
+    "inv",
+    "isRelatedToConcept",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isRelatedToDescription_inv_isRelatedToDescription",
+   "owl": "InverseObjectProperties(isRelatedToDescription isRelatedToDescription)",
+   "stmt": "\u2200 x y, isRelatedToDescription x y \u2194 isRelatedToDescription y x",
+   "ax": [
+    "inv",
+    "isRelatedToDescription",
+    "isRelatedToDescription"
+   ]
+  },
+  {
+   "name": "isSatisfiedBy_inv_satisfies",
+   "owl": "InverseObjectProperties(isSatisfiedBy satisfies)",
+   "stmt": "\u2200 x y, isSatisfiedBy x y \u2194 satisfies y x",
+   "ax": [
+    "inv",
+    "isSatisfiedBy",
+    "satisfies"
+   ]
+  },
+  {
+   "name": "isSpecializedBy_inv_specializes",
+   "owl": "InverseObjectProperties(isSpecializedBy specializes)",
+   "stmt": "\u2200 x y, isSpecializedBy x y \u2194 specializes y x",
+   "ax": [
+    "inv",
+    "isSpecializedBy",
+    "specializes"
+   ]
+  },
+  {
+   "name": "isSubordinatedTo_inv_isSuperordinatedTo",
+   "owl": "InverseObjectProperties(isSubordinatedTo isSuperordinatedTo)",
+   "stmt": "\u2200 x y, isSubordinatedTo x y \u2194 isSuperordinatedTo y x",
+   "ax": [
+    "inv",
+    "isSubordinatedTo",
+    "isSuperordinatedTo"
+   ]
+  },
+  {
+   "name": "isUnifiedBy_inv_unifies",
+   "owl": "InverseObjectProperties(isUnifiedBy unifies)",
+   "stmt": "\u2200 x y, isUnifiedBy x y \u2194 unifies y x",
+   "ax": [
+    "inv",
+    "isUnifiedBy",
+    "unifies"
+   ]
+  },
+  {
+   "name": "nearTo_inv_nearTo",
+   "owl": "InverseObjectProperties(nearTo nearTo)",
+   "stmt": "\u2200 x y, nearTo x y \u2194 nearTo y x",
+   "ax": [
+    "inv",
+    "nearTo",
+    "nearTo"
+   ]
+  },
+  {
+   "name": "overlaps_inv_overlaps",
+   "owl": "InverseObjectProperties(overlaps overlaps)",
+   "stmt": "\u2200 x y, overlaps x y \u2194 overlaps y x",
+   "ax": [
+    "inv",
+    "overlaps",
+    "overlaps"
+   ]
+  },
+  {
+   "name": "sameSettingAs_inv_sameSettingAs",
+   "owl": "InverseObjectProperties(sameSettingAs sameSettingAs)",
+   "stmt": "\u2200 x y, sameSettingAs x y \u2194 sameSettingAs y x",
+   "ax": [
+    "inv",
+    "sameSettingAs",
+    "sameSettingAs"
+   ]
+  }
+ ],
+ "PropertyCharacteristics": [
+  {
+   "name": "hasComponent_asymm",
+   "owl": "AsymmetricObjectProperty(hasComponent)",
+   "stmt": "\u2200 x y, hasComponent x y \u2192 \u00ac hasComponent y x",
+   "ax": [
+    "asym",
+    "hasComponent"
+   ]
+  },
+  {
+   "name": "isComponentOf_asymm",
+   "owl": "AsymmetricObjectProperty(isComponentOf)",
+   "stmt": "\u2200 x y, isComponentOf x y \u2192 \u00ac isComponentOf y x",
+   "ax": [
+    "asym",
+    "isComponentOf"
+   ]
+  },
+  {
+   "name": "hasPart_refl",
+   "owl": "ReflexiveObjectProperty(hasPart)",
+   "stmt": "\u2200 x, hasPart x x",
+   "ax": [
+    "refl",
+    "hasPart"
+   ]
+  },
+  {
+   "name": "isPartOf_refl",
+   "owl": "ReflexiveObjectProperty(isPartOf)",
+   "stmt": "\u2200 x, isPartOf x x",
+   "ax": [
+    "refl",
+    "isPartOf"
+   ]
+  },
+  {
+   "name": "closeTo_symm",
+   "owl": "SymmetricObjectProperty(closeTo)",
+   "stmt": "\u2200 x y, closeTo x y \u2192 closeTo y x",
+   "ax": [
+    "sym",
+    "closeTo"
+   ]
+  },
+  {
+   "name": "coparticipatesWith_symm",
+   "owl": "SymmetricObjectProperty(coparticipatesWith)",
+   "stmt": "\u2200 x y, coparticipatesWith x y \u2192 coparticipatesWith y x",
+   "ax": [
+    "sym",
+    "coparticipatesWith"
+   ]
+  },
+  {
+   "name": "farFrom_symm",
+   "owl": "SymmetricObjectProperty(farFrom)",
+   "stmt": "\u2200 x y, farFrom x y \u2192 farFrom y x",
+   "ax": [
+    "sym",
+    "farFrom"
+   ]
+  },
+  {
+   "name": "hasCommonBoundary_symm",
+   "owl": "SymmetricObjectProperty(hasCommonBoundary)",
+   "stmt": "\u2200 x y, hasCommonBoundary x y \u2192 hasCommonBoundary y x",
+   "ax": [
+    "sym",
+    "hasCommonBoundary"
+   ]
+  },
+  {
+   "name": "isRelatedToConcept_symm",
+   "owl": "SymmetricObjectProperty(isRelatedToConcept)",
+   "stmt": "\u2200 x y, isRelatedToConcept x y \u2192 isRelatedToConcept y x",
+   "ax": [
+    "sym",
+    "isRelatedToConcept"
+   ]
+  },
+  {
+   "name": "isRelatedToDescription_symm",
+   "owl": "SymmetricObjectProperty(isRelatedToDescription)",
+   "stmt": "\u2200 x y, isRelatedToDescription x y \u2192 isRelatedToDescription y x",
+   "ax": [
+    "sym",
+    "isRelatedToDescription"
+   ]
+  },
+  {
+   "name": "nearTo_symm",
+   "owl": "SymmetricObjectProperty(nearTo)",
+   "stmt": "\u2200 x y, nearTo x y \u2192 nearTo y x",
+   "ax": [
+    "sym",
+    "nearTo"
+   ]
+  },
+  {
+   "name": "overlaps_symm",
+   "owl": "SymmetricObjectProperty(overlaps)",
+   "stmt": "\u2200 x y, overlaps x y \u2192 overlaps y x",
+   "ax": [
+    "sym",
+    "overlaps"
+   ]
+  },
+  {
+   "name": "sameSettingAs_symm",
+   "owl": "SymmetricObjectProperty(sameSettingAs)",
+   "stmt": "\u2200 x y, sameSettingAs x y \u2192 sameSettingAs y x",
+   "ax": [
+    "sym",
+    "sameSettingAs"
+   ]
+  },
+  {
+   "name": "follows_trans",
+   "owl": "TransitiveObjectProperty(follows)",
+   "stmt": "\u2200 x y z, follows x y \u2192 follows y z \u2192 follows x z",
+   "ax": [
+    "trans",
+    "follows"
+   ]
+  },
+  {
+   "name": "hasPart_trans",
+   "owl": "TransitiveObjectProperty(hasPart)",
+   "stmt": "\u2200 x y z, hasPart x y \u2192 hasPart y z \u2192 hasPart x z",
+   "ax": [
+    "trans",
+    "hasPart"
+   ]
+  },
+  {
+   "name": "hasProperPart_trans",
+   "owl": "TransitiveObjectProperty(hasProperPart)",
+   "stmt": "\u2200 x y z, hasProperPart x y \u2192 hasProperPart y z \u2192 hasProperPart x z",
+   "ax": [
+    "trans",
+    "hasProperPart"
+   ]
+  },
+  {
+   "name": "isPartOf_trans",
+   "owl": "TransitiveObjectProperty(isPartOf)",
+   "stmt": "\u2200 x y z, isPartOf x y \u2192 isPartOf y z \u2192 isPartOf x z",
+   "ax": [
+    "trans",
+    "isPartOf"
+   ]
+  },
+  {
+   "name": "isPropertPartOf_trans",
+   "owl": "TransitiveObjectProperty(isPropertPartOf)",
+   "stmt": "\u2200 x y z, isPropertPartOf x y \u2192 isPropertPartOf y z \u2192 isPropertPartOf x z",
+   "ax": [
+    "trans",
+    "isPropertPartOf"
+   ]
+  },
+  {
+   "name": "isSpecializedBy_trans",
+   "owl": "TransitiveObjectProperty(isSpecializedBy)",
+   "stmt": "\u2200 x y z, isSpecializedBy x y \u2192 isSpecializedBy y z \u2192 isSpecializedBy x z",
+   "ax": [
+    "trans",
+    "isSpecializedBy"
+   ]
+  },
+  {
+   "name": "precedes_trans",
+   "owl": "TransitiveObjectProperty(precedes)",
+   "stmt": "\u2200 x y z, precedes x y \u2192 precedes y z \u2192 precedes x z",
+   "ax": [
+    "trans",
+    "precedes"
+   ]
+  },
+  {
+   "name": "specializes_trans",
+   "owl": "TransitiveObjectProperty(specializes)",
+   "stmt": "\u2200 x y z, specializes x y \u2192 specializes y z \u2192 specializes x z",
+   "ax": [
+    "trans",
+    "specializes"
+   ]
+  }
+ ],
+ "Chains": [
+  {
+   "name": "describes_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(defines classifies) describes)",
+   "stmt": "\u2200 x y z, defines x y \u2192 classifies y z \u2192 describes x z",
+   "ax": [
+    "chain",
+    [
+     "defines",
+     "classifies"
+    ],
+    "describes"
+   ]
+  },
+  {
+   "name": "expresses_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(hasPart expresses) expresses)",
+   "stmt": "\u2200 x y z, hasPart x y \u2192 expresses y z \u2192 expresses x z",
+   "ax": [
+    "chain",
+    [
+     "hasPart",
+     "expresses"
+    ],
+    "expresses"
+   ]
+  },
+  {
+   "name": "sameSettingAs_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(hasSetting isSettingFor) sameSettingAs)",
+   "stmt": "\u2200 x y z, hasSetting x y \u2192 isSettingFor y z \u2192 sameSettingAs x z",
+   "ax": [
+    "chain",
+    [
+     "hasSetting",
+     "isSettingFor"
+    ],
+    "sameSettingAs"
+   ]
+  },
+  {
+   "name": "coparticipatesWith_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)",
+   "stmt": "\u2200 x y z, isParticipantIn x y \u2192 hasParticipant y z \u2192 coparticipatesWith x z",
+   "ax": [
+    "chain",
+    [
+     "isParticipantIn",
+     "hasParticipant"
+    ],
+    "coparticipatesWith"
+   ]
+  },
+  {
+   "name": "hasInScope_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(isSettingFor isSatisfiedBy) hasInScope)",
+   "stmt": "\u2200 x y z, isSettingFor x y \u2192 isSatisfiedBy y z \u2192 hasInScope x z",
+   "ax": [
+    "chain",
+    [
+     "isSettingFor",
+     "isSatisfiedBy"
+    ],
+    "hasInScope"
+   ]
+  },
+  {
+   "name": "realizesInformationAbout_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(realizes isAbout) realizesInformationAbout)",
+   "stmt": "\u2200 x y z, realizes x y \u2192 isAbout y z \u2192 realizesInformationAbout x z",
+   "ax": [
+    "chain",
+    [
+     "realizes",
+     "isAbout"
+    ],
+    "realizesInformationAbout"
+   ]
+  },
+  {
+   "name": "isInScopeOf_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(satisfies hasSetting) isInScopeOf)",
+   "stmt": "\u2200 x y z, satisfies x y \u2192 hasSetting y z \u2192 isInScopeOf x z",
+   "ax": [
+    "chain",
+    [
+     "satisfies",
+     "hasSetting"
+    ],
+    "isInScopeOf"
+   ]
+  },
+  {
+   "name": "describes_chain2",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(usesConcept classifies) describes)",
+   "stmt": "\u2200 x y z, usesConcept x y \u2192 classifies y z \u2192 describes x z",
+   "ax": [
+    "chain",
+    [
+     "usesConcept",
+     "classifies"
+    ],
+    "describes"
+   ]
+  },
+  {
+   "name": "hasPart_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(inv(includesWhole) includesPart) hasPart)",
+   "stmt": "\u2200 x y z, includesWhole y x \u2192 includesPart y z \u2192 hasPart x z",
+   "ax": [
+    "chain",
+    [
+     [
+      "inv",
+      "includesWhole"
+     ],
+     "includesPart"
+    ],
+    "hasPart"
+   ]
+  }
+ ],
+ "DataProperties": [
+  {
+   "name": "hasDataValue_domain",
+   "owl": "DataPropertyDomain(hasDataValue Entity)",
+   "stmt": "\u2200 x v, hasDataValue x v \u2192 Entity x",
+   "ax": [
+    "ddom",
+    "hasDataValue",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
+   "name": "hasEventDate_domain",
+   "owl": "DataPropertyDomain(hasEventDate Event)",
+   "stmt": "\u2200 x v, hasEventDate x v \u2192 Event x",
+   "ax": [
+    "ddom",
+    "hasEventDate",
+    [
+     "name",
+     "Event"
+    ]
+   ]
+  },
+  {
+   "name": "hasIntervalDate_domain",
+   "owl": "DataPropertyDomain(hasIntervalDate TimeInterval)",
+   "stmt": "\u2200 x v, hasIntervalDate x v \u2192 TimeInterval x",
+   "ax": [
+    "ddom",
+    "hasIntervalDate",
+    [
+     "name",
+     "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "hasParameterDataValue_domain",
+   "owl": "DataPropertyDomain(hasParameterDataValue Parameter)",
+   "stmt": "\u2200 x v, hasParameterDataValue x v \u2192 Parameter x",
+   "ax": [
+    "ddom",
+    "hasParameterDataValue",
+    [
+     "name",
+     "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "hasRegionDataValue_domain",
+   "owl": "DataPropertyDomain(hasRegionDataValue Region)",
+   "stmt": "\u2200 x v, hasRegionDataValue x v \u2192 Region x",
+   "ax": [
+    "ddom",
+    "hasRegionDataValue",
+    [
+     "name",
+     "Region"
+    ]
+   ]
+  },
+  {
+   "name": "hasEventDate_range",
+   "owl": "DataPropertyRange(hasEventDate xsd:dateTime)",
+   "stmt": "\u2200 x v, hasEventDate x v \u2192 dateTime v",
+   "ax": [
+    "drng",
+    "hasEventDate",
+    "dateTime"
+   ]
+  },
+  {
+   "name": "hasIntervalDate_range",
+   "owl": "DataPropertyRange(hasIntervalDate xsd:dateTime)",
+   "stmt": "\u2200 x v, hasIntervalDate x v \u2192 dateTime v",
+   "ax": [
+    "drng",
+    "hasIntervalDate",
+    "dateTime"
+   ]
+  },
+  {
+   "name": "hasEventDate_sub_hasDataValue",
+   "owl": "SubDataPropertyOf(hasEventDate hasDataValue)",
+   "stmt": "\u2200 x v, hasEventDate x v \u2192 hasDataValue x v",
+   "ax": [
+    "dsubprop",
+    "hasEventDate",
+    "hasDataValue"
+   ]
+  },
+  {
+   "name": "hasIntervalDate_sub_hasRegionDataValue",
+   "owl": "SubDataPropertyOf(hasIntervalDate hasRegionDataValue)",
+   "stmt": "\u2200 x v, hasIntervalDate x v \u2192 hasRegionDataValue x v",
+   "ax": [
+    "dsubprop",
+    "hasIntervalDate",
+    "hasRegionDataValue"
+   ]
+  },
+  {
+   "name": "hasParameterDataValue_sub_hasDataValue",
+   "owl": "SubDataPropertyOf(hasParameterDataValue hasDataValue)",
+   "stmt": "\u2200 x v, hasParameterDataValue x v \u2192 hasDataValue x v",
+   "ax": [
+    "dsubprop",
+    "hasParameterDataValue",
+    "hasDataValue"
+   ]
+  },
+  {
+   "name": "hasRegionDataValue_sub_hasDataValue",
+   "owl": "SubDataPropertyOf(hasRegionDataValue hasDataValue)",
+   "stmt": "\u2200 x v, hasRegionDataValue x v \u2192 hasDataValue x v",
+   "ax": [
+    "dsubprop",
+    "hasRegionDataValue",
+    "hasDataValue"
+   ]
+  }
+ ],
+ "Keys": [
+  {
+   "name": "BeingAt_key",
+   "owl": "HasKey(BeingAt () (includesEntity includesPlace includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, BeingAt a \u2192 BeingAt b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesPlace a v1 \u2192 includesPlace b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "BeingAt",
+    [
+     "includesEntity",
+     "includesPlace",
+     "includesTime"
+    ]
+   ]
+  },
+  {
+   "name": "Parthood_key",
+   "owl": "HasKey(Parthood () (includesPart includesWhole includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, Parthood a \u2192 Parthood b \u2192 includesPart a v0 \u2192 includesPart b v0 \u2192 includesWhole a v1 \u2192 includesWhole b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "Parthood",
+    [
+     "includesPart",
+     "includesWhole",
+     "includesTime"
+    ]
+   ]
+  }
+ ]
+}
