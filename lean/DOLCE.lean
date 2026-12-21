@@ -1,0 +1,11 @@
+import DOLCE.Basic.Signature
+import DOLCE.Basic.Axioms
+import DOLCE.Basic.Model
+import DOLCE.NaryRel.Signature
+import DOLCE.NaryRel.Axioms
+import DOLCE.NaryRel.Model
+import DOLCE.Epistemic.Signature
+import DOLCE.Epistemic.Axioms
+import DOLCE.Epistemic.Model
+import DOLCE.Kit
+import DOLCE.Theorems

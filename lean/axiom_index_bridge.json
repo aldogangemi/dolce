@@ -1,0 +1,543 @@
+{
+ "module": "bridge",
+ "ns": "Bridge",
+ "sfx": "Br",
+ "classes": [],
+ "oprops": [],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "db_Society_sub_CollectiveAgent",
+    "owl": "db:Society \u2291 CollectiveAgent",
+    "stmt": "\u2200 x, db_Society x \u2192 CollectiveAgent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Society"
+     ],
+     [
+      "name",
+      "CollectiveAgent"
+     ]
+    ]
+   },
+   {
+    "name": "de_Concept_sub_Concept",
+    "owl": "de:Concept \u2291 Concept",
+    "stmt": "\u2200 x, de_Concept x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_Concept"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "de_Observation_sub_Description",
+    "owl": "de:Observation \u2291 Description",
+    "stmt": "\u2200 x, de_Observation x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_Observation"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "de_RRelTempClassification_sub_Classification",
+    "owl": "de:RRelTempClassification \u2291 Classification",
+    "stmt": "\u2200 x, de_RRelTempClassification x \u2192 Classification x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ],
+     [
+      "name",
+      "Classification"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_sub_Parthood",
+    "owl": "dn:RRelTempPart \u2291 Parthood",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 Parthood x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempPart"
+     ],
+     [
+      "name",
+      "Parthood"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_sub_Parthood",
+    "owl": "dn:RRelTempProperPart \u2291 Parthood",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 Parthood x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempProperPart"
+     ],
+     [
+      "name",
+      "Parthood"
+     ]
+    ]
+   },
+   {
+    "name": "dn_ReifiedRelationship_sub_Situation",
+    "owl": "dn:ReifiedRelationship \u2291 Situation",
+    "stmt": "\u2200 x, dn_ReifiedRelationship x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_ReifiedRelationship"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "db_Abstract_def",
+    "owl": "db:Abstract \u2261 Abstract",
+    "stmt": "\u2200 x, db_Abstract x \u2194 Abstract x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "name",
+      "Abstract"
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentivePhysicalObject_def",
+    "owl": "db:AgentivePhysicalObject \u2261 PhysicalAgent",
+    "stmt": "\u2200 x, db_AgentivePhysicalObject x \u2194 PhysicalAgent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_AgentivePhysicalObject"
+     ],
+     [
+      "name",
+      "PhysicalAgent"
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentiveSocialObject_def",
+    "owl": "db:AgentiveSocialObject \u2261 SocialAgent",
+    "stmt": "\u2200 x, db_AgentiveSocialObject x \u2194 SocialAgent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_AgentiveSocialObject"
+     ],
+     [
+      "name",
+      "SocialAgent"
+     ]
+    ]
+   },
+   {
+    "name": "db_Endurant_def_2",
+    "owl": "db:Endurant \u2261 Object",
+    "stmt": "\u2200 x, db_Endurant x \u2194 Object x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Endurant"
+     ],
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_def",
+    "owl": "db:Perdurant \u2261 Event",
+    "stmt": "\u2200 x, db_Perdurant x \u2194 Event x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_def",
+    "owl": "db:PhysicalEndurant \u2261 PhysicalObject",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2194 PhysicalObject x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "name",
+      "PhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_Quality_def_2",
+    "owl": "db:Quality \u2261 Quality",
+    "stmt": "\u2200 x, db_Quality x \u2194 Quality x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Quality"
+     ],
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_Region_def_2",
+    "owl": "db:Region \u2261 Region",
+    "stmt": "\u2200 x, db_Region x \u2194 Region x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Region"
+     ],
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   },
+   {
+    "name": "db_SocialObject_def_2",
+    "owl": "db:SocialObject \u2261 SocialObject",
+    "stmt": "\u2200 x, db_SocialObject x \u2194 SocialObject x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_SocialObject"
+     ],
+     [
+      "name",
+      "SocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_SpaceRegion_def",
+    "owl": "db:SpaceRegion \u2261 SpaceRegion",
+    "stmt": "\u2200 x, db_SpaceRegion x \u2194 SpaceRegion x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_SpaceRegion"
+     ],
+     [
+      "name",
+      "SpaceRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_TimeInterval_def",
+    "owl": "db:TimeInterval \u2261 TimeInterval",
+    "stmt": "\u2200 x, db_TimeInterval x \u2194 TimeInterval x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_TimeInterval"
+     ],
+     [
+      "name",
+      "TimeInterval"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "db_constantConstituentOf_sub_isConstituentOf",
+    "owl": "db:constantConstituentOf \u2291 isConstituentOf",
+    "stmt": "\u2200 x y, db_constantConstituentOf x y \u2192 isConstituentOf x y",
+    "ax": [
+     "subprop",
+     "db_constantConstituentOf",
+     "isConstituentOf"
+    ]
+   },
+   {
+    "name": "db_constantPartOf_sub_isPartOf",
+    "owl": "db:constantPartOf \u2291 isPartOf",
+    "stmt": "\u2200 x y, db_constantPartOf x y \u2192 isPartOf x y",
+    "ax": [
+     "subprop",
+     "db_constantPartOf",
+     "isPartOf"
+    ]
+   },
+   {
+    "name": "db_constantParticipantOf_sub_isParticipantIn",
+    "owl": "db:constantParticipantOf \u2291 isParticipantIn",
+    "stmt": "\u2200 x y, db_constantParticipantOf x y \u2192 isParticipantIn x y",
+    "ax": [
+     "subprop",
+     "db_constantParticipantOf",
+     "isParticipantIn"
+    ]
+   },
+   {
+    "name": "db_constantQualeOf_sub_isRegionFor",
+    "owl": "db:constantQualeOf \u2291 isRegionFor",
+    "stmt": "\u2200 x y, db_constantQualeOf x y \u2192 isRegionFor x y",
+    "ax": [
+     "subprop",
+     "db_constantQualeOf",
+     "isRegionFor"
+    ]
+   },
+   {
+    "name": "db_constantlyOverlaps_sub_overlaps",
+    "owl": "db:constantlyOverlaps \u2291 overlaps",
+    "stmt": "\u2200 x y, db_constantlyOverlaps x y \u2192 overlaps x y",
+    "ax": [
+     "subprop",
+     "db_constantlyOverlaps",
+     "overlaps"
+    ]
+   },
+   {
+    "name": "db_directQualityOf_sub_isQualityOf",
+    "owl": "db:directQualityOf \u2291 isQualityOf",
+    "stmt": "\u2200 x y, db_directQualityOf x y \u2192 isQualityOf x y",
+    "ax": [
+     "subprop",
+     "db_directQualityOf",
+     "isQualityOf"
+    ]
+   },
+   {
+    "name": "db_overlaps_sub_overlaps",
+    "owl": "db:overlaps \u2291 overlaps",
+    "stmt": "\u2200 x y, db_overlaps x y \u2192 overlaps x y",
+    "ax": [
+     "subprop",
+     "db_overlaps",
+     "overlaps"
+    ]
+   },
+   {
+    "name": "db_partOf_sub_isPartOf",
+    "owl": "db:partOf \u2291 isPartOf",
+    "stmt": "\u2200 x y, db_partOf x y \u2192 isPartOf x y",
+    "ax": [
+     "subprop",
+     "db_partOf",
+     "isPartOf"
+    ]
+   },
+   {
+    "name": "db_presentAt_sub_isObservableAt",
+    "owl": "db:presentAt \u2291 isObservableAt",
+    "stmt": "\u2200 x y, db_presentAt x y \u2192 isObservableAt x y",
+    "ax": [
+     "subprop",
+     "db_presentAt",
+     "isObservableAt"
+    ]
+   },
+   {
+    "name": "db_properPartOf_sub_isPropertPartOf",
+    "owl": "db:properPartOf \u2291 isPropertPartOf",
+    "stmt": "\u2200 x y, db_properPartOf x y \u2192 isPropertPartOf x y",
+    "ax": [
+     "subprop",
+     "db_properPartOf",
+     "isPropertPartOf"
+    ]
+   },
+   {
+    "name": "db_qualeOf_sub_isRegionFor",
+    "owl": "db:qualeOf \u2291 isRegionFor",
+    "stmt": "\u2200 x y, db_qualeOf x y \u2192 isRegionFor x y",
+    "ax": [
+     "subprop",
+     "db_qualeOf",
+     "isRegionFor"
+    ]
+   },
+   {
+    "name": "db_specificallyDependsOn_sub_associatedWith",
+    "owl": "db:specificallyDependsOn \u2291 associatedWith",
+    "stmt": "\u2200 x y, db_specificallyDependsOn x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "db_specificallyDependsOn",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "de_cnRelata_sub_associatedWith",
+    "owl": "de:cnRelata \u2291 associatedWith",
+    "stmt": "\u2200 x y, de_cnRelata x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "de_cnRelata",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "de_constantClassification_sub_classifies",
+    "owl": "de:constantClassification \u2291 classifies",
+    "stmt": "\u2200 x y, de_constantClassification x y \u2192 classifies x y",
+    "ax": [
+     "subprop",
+     "de_constantClassification",
+     "classifies"
+    ]
+   },
+   {
+    "name": "de_obsRelata_sub_associatedWith",
+    "owl": "de:obsRelata \u2291 associatedWith",
+    "stmt": "\u2200 x y, de_obsRelata x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "de_obsRelata",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "dn_hasArgument_sub_isSettingFor",
+    "owl": "dn:hasArgument \u2291 isSettingFor",
+    "stmt": "\u2200 x y, dn_hasArgument x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "dn_hasArgument",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "dn_rRelTime_sub_includesTime",
+    "owl": "dn:rRelTime \u2291 includesTime",
+    "stmt": "\u2200 x y, dn_rRelTime x y \u2192 includesTime x y",
+    "ax": [
+     "subprop",
+     "dn_rRelTime",
+     "includesTime"
+    ]
+   },
+   {
+    "name": "dn_tempPart_sub_includesPart",
+    "owl": "dn:tempPart \u2291 includesPart",
+    "stmt": "\u2200 x y, dn_tempPart x y \u2192 includesPart x y",
+    "ax": [
+     "subprop",
+     "dn_tempPart",
+     "includesPart"
+    ]
+   },
+   {
+    "name": "dn_tempWhole_sub_includesWhole",
+    "owl": "dn:tempWhole \u2291 includesWhole",
+    "stmt": "\u2200 x y, dn_tempWhole x y \u2192 includesWhole x y",
+    "ax": [
+     "subprop",
+     "dn_tempWhole",
+     "includesWhole"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "classifies_chain1",
+    "owl": "de:tempClassificationConcept\u207b \u2218 de:tempClassifiedParticular \u2291 classifies",
+    "stmt": "\u2200 x y z, de_tempClassificationConcept y x \u2192 de_tempClassifiedParticular y z \u2192 classifies x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "de_tempClassificationConcept"
+      ],
+      "de_tempClassifiedParticular"
+     ],
+     "classifies"
+    ]
+   },
+   {
+    "name": "isParticipantIn_chain1",
+    "owl": "dn:tempParticipationParticipant\u207b \u2218 dn:tempParticipationPerdurant \u2291 isParticipantIn",
+    "stmt": "\u2200 x y z, dn_tempParticipationParticipant y x \u2192 dn_tempParticipationPerdurant y z \u2192 isParticipantIn x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempParticipationParticipant"
+      ],
+      "dn_tempParticipationPerdurant"
+     ],
+     "isParticipantIn"
+    ]
+   },
+   {
+    "name": "hasRegion_chain1",
+    "owl": "dn:tempQualeQuality\u207b \u2218 dn:tempQualeRegion \u2291 hasRegion",
+    "stmt": "\u2200 x y z, dn_tempQualeQuality y x \u2192 dn_tempQualeRegion y z \u2192 hasRegion x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempQualeQuality"
+      ],
+      "dn_tempQualeRegion"
+     ],
+     "hasRegion"
+    ]
+   }
+  ]
+ }
+}

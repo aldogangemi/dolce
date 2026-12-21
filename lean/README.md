@@ -4,9 +4,13 @@ A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.4) and `../d0.owl` (
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
 non-entailments, and two Lean-only mereology axioms.
 
-The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. `lake build` takes
-about 10 minutes, almost all of it spent checking the two models. On a machine with less than
-16 GB of memory, build `DUL.Model` and `DUL.D0.Model` one at a time.
+The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. A clean `lake build`
+takes about 20 minutes, almost all of it spent checking the models. On a machine with 16 GB of
+memory or less, build the large models one at a time: `DUL.Model`, `DUL.D0.Model`, then
+`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`.
+
+The same pipeline also translates three DOLCE branch modules (DOLCE-basic, n-ary relations,
+epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge](#dolce-branches-and-the-dul-dolce-bridge).
 
 ## What is translated
 
@@ -51,6 +55,50 @@ positive result also holds for the weaker OWL reading.
 `#print axioms` for these results lists only `propext` and `Quot.sound`. No proof uses `sorry`,
 `Classical.choice` or `native_decide`, so Lean's compiler is not part of what you have to trust.
 
+## DOLCE branches and the DUL-DOLCE bridge
+
+`../dolce-branches/` holds copies of `DOLCEbasic.owl` (3.5), `DOLCEnaryRel.owl` (4.5) and
+`DOLCEepistemic.owl` from appliedontolab/DOLCE. `../DUL-DOLCE-bridge.ttl` is a draft alignment
+ontology: 40 axioms (11 equivalences, 7 subclass axioms, 19 subproperty axioms, 3 property chains)
+that import DUL, d0 and DOLCE-epistemic and add no vocabulary.
+
+| | DOLCE-basic | n-ary relations | epistemic | bridge |
+|---|---|---|---|---|
+| Lean prefix / class suffix | `db_` / `Db` | `dn_` / `Dn` | `de_` / `De` | / `Br` |
+| Classes | 39 | 19 | 14 | 0 |
+| Object properties | 17 | 24 | 14 | 0 |
+| Logical axioms | 187 | 232 | 92 | 40 |
+
+Theories: `DOLCE.Basic.TheoryDb E`, `DOLCE.NaryRel.TheoryDn E` (extends basic),
+`DOLCE.Epistemic.TheoryDe E` (extends n-ary), `Bridge.TheoryBr E L` (extends `DUL.D0.TheoryD0`
+and `DOLCE.Epistemic.TheoryDe`), `Bridge.TheoryWithKeysBr` (with DUL's keys).
+
+| Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
+|---|---|
+| DOLCE-basic is consistent, all 39 classes satisfiable together (59 elements) | `DOLCE.Basic.consistent`, `DOLCE.Basic.satisfiable_*` |
+| + n-ary relations: 58 classes, 95 elements | `DOLCE.NaryRel.consistent`, `satisfiable_*` |
+| + epistemic: 72 classes, 120 elements | `DOLCE.Epistemic.consistent`, `satisfiable_*` |
+| DUL + d0 + the three DOLCE modules + the bridge (1208 axioms) is consistent, all 161 classes satisfiable together (317 elements) | `Bridge.consistent`, `Bridge.satisfiable_*` |
+| Bridge entailments: DOLCE reified participation gives DUL participation; every concept that `de:constantClassification`-classifies something is a DUL `Role`; reified relationships satisfy a DUL `Description` and are never `Object`s; `dn:ReifiedTemporalisedRelationship ⊑ TimeIndexedRelation` | `Bridge/Theorems.lean` |
+| Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars | `Bridge/Frictions.lean` |
+| DOLCE-epistemic: `BCNProperty ⊑ ¬∃bcnProperty.⊤` | `DOLCE/Theorems.lean` |
+
+**Reasoner cross-check.** HermiT 1.3.8 (the version bundled with owlready2 0.51) reports
+`db:Endurant`, `db:Perdurant` and `db:Quality` unsatisfiable in DOLCE-basic. That is wrong:
+`DOLCE.Basic.satisfiable_*` exhibits a model. A 13-axiom subset that triggers the bug is in
+`tools/reasoners/hermit138-core.owl`; it involves `SubObjectPropertyOf(... ObjectInverseOf(...))`
+together with transitivity, and the bug disappears when the inverse is replaced by a named
+property. HermiT 1.4.5.519 and Openllet 2.6.5 (`tools/reasoners/`, Maven) find DOLCE-basic and
+the three modules merged consistent with no unsatisfiable class, in agreement with Lean.
+
+**Checking larger models.** The bridge model has 317 elements, and in our measurements Lean's kernel
+spent about 0.2–0.3 ms per iteration of an inner loop that depends on the enclosing loop variable, so checks that
+range over all pairs (`n²` ≈ 100,000 steps) become slow. `DOLCE/Kit.lean` therefore stores each
+property as a list of rows, walks rows with literal indices from `List.range n`, and checks
+inverses, symmetry, asymmetry, chains and `range ⊑ ∃` over the edges only, using an edge list per
+row as a witness (`row = orAll edges`). Generated model files are split into a `Defs` module and
+chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
+
 ## How the models are checked
 
 `DUL/Kit.lean` represents a class as a bit mask over `Fin n` and a property as an `n × n` bit
@@ -84,7 +132,14 @@ DUL/Theorems.lean, DUL/D0/Theorems.lean    hand-written: entailments, d0 polysem
 DUL/Independence.lean, DUL/Extensions.lean hand-written: non-entailments, Lean-only axioms
 models/*.json                              the models found by the chase
 axiom_index*.json                          every axiom: Lean name, OWL syntax, Lean statement
+DOLCE/{Basic,NaryRel,Epistemic}/          generated: DOLCE vocabulary, axioms, models (Model/ is split in chunks)
+DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-checking lemmas, DOLCE findings
+Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
+Bridge/Theorems.lean, Bridge/Frictions.lean hand-written: bridge entailments and friction points
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
+tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
+  gen_model2.py, check.py
+tools/reasoners/                           HermiT 1.4.5 / Openllet harness (Maven) and the HermiT 1.3.8 core
 ```
 
 ## Regenerating after editing the OWL files

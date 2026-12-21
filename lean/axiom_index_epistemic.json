@@ -1,0 +1,1451 @@
+{
+ "module": "epistemic",
+ "ns": "DOLCE.Epistemic",
+ "sfx": "De",
+ "classes": [
+  "de_BCNConcept",
+  "de_BCNProperty",
+  "de_BCNQuality",
+  "de_BasicContent",
+  "de_CCNConjunction",
+  "de_CCNSupport",
+  "de_ComplexContent",
+  "de_Concept",
+  "de_Content",
+  "de_ObsAssertion",
+  "de_ObsConjunction",
+  "de_ObsDenial",
+  "de_Observation",
+  "de_RRelTempClassification"
+ ],
+ "oprops": [
+  "de_bcnEndurant",
+  "de_bcnProperty",
+  "de_bcnTime",
+  "de_ccnConjunction",
+  "de_ccnSupported",
+  "de_ccnSupporting",
+  "de_cnRelata",
+  "de_constantClassification",
+  "de_obsConjunction",
+  "de_obsContent",
+  "de_obsRelata",
+  "de_obsSource",
+  "de_tempClassificationConcept",
+  "de_tempClassifiedParticular"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "de_BCNConcept_sub_de_BasicContent",
+    "owl": "de:BCNConcept \u2291 de:BasicContent",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 de_BasicContent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNConcept"
+     ],
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNConcept_sub_some_de_bcnEndurant_db_Endurant",
+    "owl": "de:BCNConcept \u2291 \u2203de:bcnEndurant.db:Endurant",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 (\u2203 y1, de_bcnEndurant x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNConcept"
+     ],
+     [
+      "some",
+      "de_bcnEndurant",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNConcept_sub_some_de_bcnProperty_de_Concept",
+    "owl": "de:BCNConcept \u2291 \u2203de:bcnProperty.de:Concept",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 (\u2203 y1, de_bcnProperty x y1 \u2227 de_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNConcept"
+     ],
+     [
+      "some",
+      "de_bcnProperty",
+      [
+       "name",
+       "de_Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNConcept_sub_some_de_bcnTime_db_TimeInterval",
+    "owl": "de:BCNConcept \u2291 \u2203de:bcnTime.db:TimeInterval",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 (\u2203 y1, de_bcnTime x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNConcept"
+     ],
+     [
+      "some",
+      "de_bcnTime",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_sub_de_BasicContent",
+    "owl": "de:BCNProperty \u2291 de:BasicContent",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 de_BasicContent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNProperty"
+     ],
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_sub_not_some_de_bcnProperty_db_Region",
+    "owl": "de:BCNProperty \u2291 \u00ac\u2203de:bcnProperty.db:Region",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 \u00ac (\u2203 y1, de_bcnProperty x y1 \u2227 db_Region y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNProperty"
+     ],
+     [
+      "not",
+      [
+       "some",
+       "de_bcnProperty",
+       [
+        "name",
+        "db_Region"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_sub_not_some_de_bcnProperty_de_Concept",
+    "owl": "de:BCNProperty \u2291 \u00ac\u2203de:bcnProperty.de:Concept",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 \u00ac (\u2203 y1, de_bcnProperty x y1 \u2227 de_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNProperty"
+     ],
+     [
+      "not",
+      [
+       "some",
+       "de_bcnProperty",
+       [
+        "name",
+        "de_Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_sub_some_de_bcnEndurant_db_Endurant",
+    "owl": "de:BCNProperty \u2291 \u2203de:bcnEndurant.db:Endurant",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 (\u2203 y1, de_bcnEndurant x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNProperty"
+     ],
+     [
+      "some",
+      "de_bcnEndurant",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_sub_some_de_bcnTime_db_TimeInterval",
+    "owl": "de:BCNProperty \u2291 \u2203de:bcnTime.db:TimeInterval",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 (\u2203 y1, de_bcnTime x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNProperty"
+     ],
+     [
+      "some",
+      "de_bcnTime",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNQuality_sub_de_BasicContent",
+    "owl": "de:BCNQuality \u2291 de:BasicContent",
+    "stmt": "\u2200 x, de_BCNQuality x \u2192 de_BasicContent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNQuality"
+     ],
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNQuality_sub_some_de_bcnEndurant_db_Endurant",
+    "owl": "de:BCNQuality \u2291 \u2203de:bcnEndurant.db:Endurant",
+    "stmt": "\u2200 x, de_BCNQuality x \u2192 (\u2203 y1, de_bcnEndurant x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNQuality"
+     ],
+     [
+      "some",
+      "de_bcnEndurant",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNQuality_sub_some_de_bcnProperty_db_Region",
+    "owl": "de:BCNQuality \u2291 \u2203de:bcnProperty.db:Region",
+    "stmt": "\u2200 x, de_BCNQuality x \u2192 (\u2203 y1, de_bcnProperty x y1 \u2227 db_Region y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNQuality"
+     ],
+     [
+      "some",
+      "de_bcnProperty",
+      [
+       "name",
+       "db_Region"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNQuality_sub_some_de_bcnTime_db_TimeInterval",
+    "owl": "de:BCNQuality \u2291 \u2203de:bcnTime.db:TimeInterval",
+    "stmt": "\u2200 x, de_BCNQuality x \u2192 (\u2203 y1, de_bcnTime x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BCNQuality"
+     ],
+     [
+      "some",
+      "de_bcnTime",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_BasicContent_sub_de_Content",
+    "owl": "de:BasicContent \u2291 de:Content",
+    "stmt": "\u2200 x, de_BasicContent x \u2192 de_Content x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_BasicContent"
+     ],
+     [
+      "name",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_CCNConjunction_sub_atLeast2_de_ccnConjunction_de_Content",
+    "owl": "de:CCNConjunction \u2291 (\u2265 2 de:ccnConjunction.de:Content)",
+    "stmt": "\u2200 x, de_CCNConjunction x \u2192 (\u2203 y1, (de_ccnConjunction x y1 \u2227 de_Content y1) \u2227 \u2203 y2, (de_ccnConjunction x y2 \u2227 de_Content y2) \u2227 y2 \u2260 y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_CCNConjunction"
+     ],
+     [
+      "min",
+      2,
+      "de_ccnConjunction",
+      [
+       "name",
+       "de_Content"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_CCNConjunction_sub_de_ComplexContent",
+    "owl": "de:CCNConjunction \u2291 de:ComplexContent",
+    "stmt": "\u2200 x, de_CCNConjunction x \u2192 de_ComplexContent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_CCNConjunction"
+     ],
+     [
+      "name",
+      "de_ComplexContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_CCNSupport_sub_de_ComplexContent",
+    "owl": "de:CCNSupport \u2291 de:ComplexContent",
+    "stmt": "\u2200 x, de_CCNSupport x \u2192 de_ComplexContent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_CCNSupport"
+     ],
+     [
+      "name",
+      "de_ComplexContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_CCNSupport_sub_some_de_ccnSupported_de_Content_and_some_de_ccnSupporting_de_Content_or_some_de_ccnSupported_de_Observation_and_some_de_ccnSupporting_de_Observation",
+    "owl": "de:CCNSupport \u2291 ((\u2203de:ccnSupported.de:Content \u2293 \u2203de:ccnSupporting.de:Content) \u2294 (\u2203de:ccnSupported.de:Observation \u2293 \u2203de:ccnSupporting.de:Observation))",
+    "stmt": "\u2200 x, de_CCNSupport x \u2192 (((\u2203 y1, de_ccnSupported x y1 \u2227 de_Content y1) \u2227 (\u2203 y2, de_ccnSupporting x y2 \u2227 de_Content y2)) \u2228 ((\u2203 y3, de_ccnSupported x y3 \u2227 de_Observation y3) \u2227 (\u2203 y4, de_ccnSupporting x y4 \u2227 de_Observation y4)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_CCNSupport"
+     ],
+     [
+      "or",
+      [
+       [
+        "and",
+        [
+         [
+          "some",
+          "de_ccnSupported",
+          [
+           "name",
+           "de_Content"
+          ]
+         ],
+         [
+          "some",
+          "de_ccnSupporting",
+          [
+           "name",
+           "de_Content"
+          ]
+         ]
+        ]
+       ],
+       [
+        "and",
+        [
+         [
+          "some",
+          "de_ccnSupported",
+          [
+           "name",
+           "de_Observation"
+          ]
+         ],
+         [
+          "some",
+          "de_ccnSupporting",
+          [
+           "name",
+           "de_Observation"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ComplexContent_sub_de_Content",
+    "owl": "de:ComplexContent \u2291 de:Content",
+    "stmt": "\u2200 x, de_ComplexContent x \u2192 de_Content x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ComplexContent"
+     ],
+     [
+      "name",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_Concept_sub_db_NonAgentiveSocialObject",
+    "owl": "de:Concept \u2291 db:NonAgentiveSocialObject",
+    "stmt": "\u2200 x, de_Concept x \u2192 db_NonAgentiveSocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_Concept"
+     ],
+     [
+      "name",
+      "db_NonAgentiveSocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "de_Content_sub_db_Abstract",
+    "owl": "de:Content \u2291 db:Abstract",
+    "stmt": "\u2200 x, de_Content x \u2192 db_Abstract x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_Content"
+     ],
+     [
+      "name",
+      "db_Abstract"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsAssertion_sub_de_Observation",
+    "owl": "de:ObsAssertion \u2291 de:Observation",
+    "stmt": "\u2200 x, de_ObsAssertion x \u2192 de_Observation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsAssertion"
+     ],
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsAssertion_sub_some_de_obsContent_de_Content",
+    "owl": "de:ObsAssertion \u2291 \u2203de:obsContent.de:Content",
+    "stmt": "\u2200 x, de_ObsAssertion x \u2192 (\u2203 y1, de_obsContent x y1 \u2227 de_Content y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsAssertion"
+     ],
+     [
+      "some",
+      "de_obsContent",
+      [
+       "name",
+       "de_Content"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsAssertion_sub_some_de_obsSource_db_NonPhysicalObject_or_db_PhysicalObject",
+    "owl": "de:ObsAssertion \u2291 \u2203de:obsSource.(db:NonPhysicalObject \u2294 db:PhysicalObject)",
+    "stmt": "\u2200 x, de_ObsAssertion x \u2192 (\u2203 y1, de_obsSource x y1 \u2227 (db_NonPhysicalObject y1 \u2228 db_PhysicalObject y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsAssertion"
+     ],
+     [
+      "some",
+      "de_obsSource",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_NonPhysicalObject"
+        ],
+        [
+         "name",
+         "db_PhysicalObject"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsConjunction_sub_atLeast2_de_obsConjunction_de_Observation",
+    "owl": "de:ObsConjunction \u2291 (\u2265 2 de:obsConjunction.de:Observation)",
+    "stmt": "\u2200 x, de_ObsConjunction x \u2192 (\u2203 y1, (de_obsConjunction x y1 \u2227 de_Observation y1) \u2227 \u2203 y2, (de_obsConjunction x y2 \u2227 de_Observation y2) \u2227 y2 \u2260 y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsConjunction"
+     ],
+     [
+      "min",
+      2,
+      "de_obsConjunction",
+      [
+       "name",
+       "de_Observation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsConjunction_sub_de_Observation",
+    "owl": "de:ObsConjunction \u2291 de:Observation",
+    "stmt": "\u2200 x, de_ObsConjunction x \u2192 de_Observation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsConjunction"
+     ],
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsDenial_sub_de_Observation",
+    "owl": "de:ObsDenial \u2291 de:Observation",
+    "stmt": "\u2200 x, de_ObsDenial x \u2192 de_Observation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsDenial"
+     ],
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsDenial_sub_some_de_obsContent_de_Content",
+    "owl": "de:ObsDenial \u2291 \u2203de:obsContent.de:Content",
+    "stmt": "\u2200 x, de_ObsDenial x \u2192 (\u2203 y1, de_obsContent x y1 \u2227 de_Content y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsDenial"
+     ],
+     [
+      "some",
+      "de_obsContent",
+      [
+       "name",
+       "de_Content"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsDenial_sub_some_de_obsSource_db_NonPhysicalObject_or_db_PhysicalObject",
+    "owl": "de:ObsDenial \u2291 \u2203de:obsSource.(db:NonPhysicalObject \u2294 db:PhysicalObject)",
+    "stmt": "\u2200 x, de_ObsDenial x \u2192 (\u2203 y1, de_obsSource x y1 \u2227 (db_NonPhysicalObject y1 \u2228 db_PhysicalObject y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_ObsDenial"
+     ],
+     [
+      "some",
+      "de_obsSource",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_NonPhysicalObject"
+        ],
+        [
+         "name",
+         "db_PhysicalObject"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_Observation_sub_db_NonAgentiveSocialObject",
+    "owl": "de:Observation \u2291 db:NonAgentiveSocialObject",
+    "stmt": "\u2200 x, de_Observation x \u2192 db_NonAgentiveSocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_Observation"
+     ],
+     [
+      "name",
+      "db_NonAgentiveSocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "de_RRelTempClassification_sub_exactly3_dn_hasArgument_db_Particular",
+    "owl": "de:RRelTempClassification \u2291 (= 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, de_RRelTempClassification x \u2192 ((\u2203 y1, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2227 \u2203 y2, (dn_hasArgument x y2 \u2227 db_Particular y2) \u2227 y2 \u2260 y1 \u2227 \u2203 y3, (dn_hasArgument x y3 \u2227 db_Particular y3) \u2227 y3 \u2260 y1 \u2227 y3 \u2260 y2) \u2227 (\u2200 y4 y5 y6 y7, (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (dn_hasArgument x y6 \u2227 db_Particular y6) \u2192 (dn_hasArgument x y7 \u2227 db_Particular y7) \u2192 (y4 = y5 \u2228 y4 = y6 \u2228 y4 = y7 \u2228 y5 = y6 \u2228 y5 = y7 \u2228 y6 = y7)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ],
+     [
+      "exact",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_RRelTempClassification_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "de:RRelTempClassification \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, de_RRelTempClassification x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "de_RRelTempClassification_sub_some_de_tempClassificationConcept_de_Concept",
+    "owl": "de:RRelTempClassification \u2291 \u2203de:tempClassificationConcept.de:Concept",
+    "stmt": "\u2200 x, de_RRelTempClassification x \u2192 (\u2203 y1, de_tempClassificationConcept x y1 \u2227 de_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ],
+     [
+      "some",
+      "de_tempClassificationConcept",
+      [
+       "name",
+       "de_Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_RRelTempClassification_sub_some_de_tempClassifiedParticular_db_Endurant",
+    "owl": "de:RRelTempClassification \u2291 \u2203de:tempClassifiedParticular.db:Endurant",
+    "stmt": "\u2200 x, de_RRelTempClassification x \u2192 (\u2203 y1, de_tempClassifiedParticular x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ],
+     [
+      "some",
+      "de_tempClassifiedParticular",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "db_Region_disj_de_Content",
+    "owl": "Disjoint(db:Region, de:Content)",
+    "stmt": "\u2200 x, db_Region x \u2192 de_Content x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Region",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNConcept_disj_de_BCNProperty",
+    "owl": "Disjoint(de:BCNConcept, de:BCNProperty)",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 de_BCNProperty x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_BCNConcept",
+      "de_BCNProperty"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNConcept_disj_de_BCNQuality",
+    "owl": "Disjoint(de:BCNConcept, de:BCNQuality)",
+    "stmt": "\u2200 x, de_BCNConcept x \u2192 de_BCNQuality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_BCNConcept",
+      "de_BCNQuality"
+     ]
+    ]
+   },
+   {
+    "name": "de_BCNProperty_disj_de_BCNQuality",
+    "owl": "Disjoint(de:BCNProperty, de:BCNQuality)",
+    "stmt": "\u2200 x, de_BCNProperty x \u2192 de_BCNQuality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_BCNProperty",
+      "de_BCNQuality"
+     ]
+    ]
+   },
+   {
+    "name": "de_BasicContent_disj_de_ComplexContent",
+    "owl": "Disjoint(de:BasicContent, de:ComplexContent)",
+    "stmt": "\u2200 x, de_BasicContent x \u2192 de_ComplexContent x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_BasicContent",
+      "de_ComplexContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_CCNConjunction_disj_de_CCNSupport",
+    "owl": "Disjoint(de:CCNConjunction, de:CCNSupport)",
+    "stmt": "\u2200 x, de_CCNConjunction x \u2192 de_CCNSupport x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_CCNConjunction",
+      "de_CCNSupport"
+     ]
+    ]
+   },
+   {
+    "name": "de_Concept_disj_de_Observation",
+    "owl": "Disjoint(de:Concept, de:Observation)",
+    "stmt": "\u2200 x, de_Concept x \u2192 de_Observation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_Concept",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsAssertion_disj_de_ObsConjunction",
+    "owl": "Disjoint(de:ObsAssertion, de:ObsConjunction)",
+    "stmt": "\u2200 x, de_ObsAssertion x \u2192 de_ObsConjunction x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_ObsAssertion",
+      "de_ObsConjunction"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsAssertion_disj_de_ObsDenial",
+    "owl": "Disjoint(de:ObsAssertion, de:ObsDenial)",
+    "stmt": "\u2200 x, de_ObsAssertion x \u2192 de_ObsDenial x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_ObsAssertion",
+      "de_ObsDenial"
+     ]
+    ]
+   },
+   {
+    "name": "de_ObsConjunction_disj_de_ObsDenial",
+    "owl": "Disjoint(de:ObsConjunction, de:ObsDenial)",
+    "stmt": "\u2200 x, de_ObsConjunction x \u2192 de_ObsDenial x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "de_ObsConjunction",
+      "de_ObsDenial"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "de_bcnEndurant_domain",
+    "owl": "domain(de:bcnEndurant) = de:BasicContent",
+    "stmt": "\u2200 x y, de_bcnEndurant x y \u2192 de_BasicContent x",
+    "ax": [
+     "dom",
+     "de_bcnEndurant",
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_bcnProperty_domain",
+    "owl": "domain(de:bcnProperty) = de:BasicContent",
+    "stmt": "\u2200 x y, de_bcnProperty x y \u2192 de_BasicContent x",
+    "ax": [
+     "dom",
+     "de_bcnProperty",
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_bcnTime_domain",
+    "owl": "domain(de:bcnTime) = de:BasicContent",
+    "stmt": "\u2200 x y, de_bcnTime x y \u2192 de_BasicContent x",
+    "ax": [
+     "dom",
+     "de_bcnTime",
+     [
+      "name",
+      "de_BasicContent"
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnConjunction_domain",
+    "owl": "domain(de:ccnConjunction) = de:CCNConjunction",
+    "stmt": "\u2200 x y, de_ccnConjunction x y \u2192 de_CCNConjunction x",
+    "ax": [
+     "dom",
+     "de_ccnConjunction",
+     [
+      "name",
+      "de_CCNConjunction"
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnSupported_domain",
+    "owl": "domain(de:ccnSupported) = de:CCNSupport",
+    "stmt": "\u2200 x y, de_ccnSupported x y \u2192 de_CCNSupport x",
+    "ax": [
+     "dom",
+     "de_ccnSupported",
+     [
+      "name",
+      "de_CCNSupport"
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnSupporting_domain",
+    "owl": "domain(de:ccnSupporting) = de:CCNSupport",
+    "stmt": "\u2200 x y, de_ccnSupporting x y \u2192 de_CCNSupport x",
+    "ax": [
+     "dom",
+     "de_ccnSupporting",
+     [
+      "name",
+      "de_CCNSupport"
+     ]
+    ]
+   },
+   {
+    "name": "de_cnRelata_domain",
+    "owl": "domain(de:cnRelata) = de:Content",
+    "stmt": "\u2200 x y, de_cnRelata x y \u2192 de_Content x",
+    "ax": [
+     "dom",
+     "de_cnRelata",
+     [
+      "name",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_constantClassification_domain",
+    "owl": "domain(de:constantClassification) = de:Concept",
+    "stmt": "\u2200 x y, de_constantClassification x y \u2192 de_Concept x",
+    "ax": [
+     "dom",
+     "de_constantClassification",
+     [
+      "name",
+      "de_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsConjunction_domain",
+    "owl": "domain(de:obsConjunction) = de:Observation",
+    "stmt": "\u2200 x y, de_obsConjunction x y \u2192 de_Observation x",
+    "ax": [
+     "dom",
+     "de_obsConjunction",
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsContent_domain",
+    "owl": "domain(de:obsContent) = de:Observation",
+    "stmt": "\u2200 x y, de_obsContent x y \u2192 de_Observation x",
+    "ax": [
+     "dom",
+     "de_obsContent",
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsRelata_domain",
+    "owl": "domain(de:obsRelata) = de:Observation",
+    "stmt": "\u2200 x y, de_obsRelata x y \u2192 de_Observation x",
+    "ax": [
+     "dom",
+     "de_obsRelata",
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsSource_domain",
+    "owl": "domain(de:obsSource) = de:Observation",
+    "stmt": "\u2200 x y, de_obsSource x y \u2192 de_Observation x",
+    "ax": [
+     "dom",
+     "de_obsSource",
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_tempClassificationConcept_domain",
+    "owl": "domain(de:tempClassificationConcept) = de:RRelTempClassification",
+    "stmt": "\u2200 x y, de_tempClassificationConcept x y \u2192 de_RRelTempClassification x",
+    "ax": [
+     "dom",
+     "de_tempClassificationConcept",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ]
+    ]
+   },
+   {
+    "name": "de_tempClassifiedParticular_domain",
+    "owl": "domain(de:tempClassifiedParticular) = de:RRelTempClassification",
+    "stmt": "\u2200 x y, de_tempClassifiedParticular x y \u2192 de_RRelTempClassification x",
+    "ax": [
+     "dom",
+     "de_tempClassifiedParticular",
+     [
+      "name",
+      "de_RRelTempClassification"
+     ]
+    ]
+   },
+   {
+    "name": "de_bcnEndurant_range",
+    "owl": "range(de:bcnEndurant) = db:Endurant",
+    "stmt": "\u2200 x y, de_bcnEndurant x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "de_bcnEndurant",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "de_bcnProperty_range",
+    "owl": "range(de:bcnProperty) = (db:Region \u2294 de:Concept)",
+    "stmt": "\u2200 x y, de_bcnProperty x y \u2192 (db_Region y \u2228 de_Concept y)",
+    "ax": [
+     "rng",
+     "de_bcnProperty",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Region"
+       ],
+       [
+        "name",
+        "de_Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_bcnTime_range",
+    "owl": "range(de:bcnTime) = db:TimeInterval",
+    "stmt": "\u2200 x y, de_bcnTime x y \u2192 db_TimeInterval y",
+    "ax": [
+     "rng",
+     "de_bcnTime",
+     [
+      "name",
+      "db_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnConjunction_range",
+    "owl": "range(de:ccnConjunction) = de:Content",
+    "stmt": "\u2200 x y, de_ccnConjunction x y \u2192 de_Content y",
+    "ax": [
+     "rng",
+     "de_ccnConjunction",
+     [
+      "name",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnSupported_range",
+    "owl": "range(de:ccnSupported) = (de:Content \u2294 de:Observation)",
+    "stmt": "\u2200 x y, de_ccnSupported x y \u2192 (de_Content y \u2228 de_Observation y)",
+    "ax": [
+     "rng",
+     "de_ccnSupported",
+     [
+      "or",
+      [
+       [
+        "name",
+        "de_Content"
+       ],
+       [
+        "name",
+        "de_Observation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_ccnSupporting_range",
+    "owl": "range(de:ccnSupporting) = (de:Content \u2294 de:Observation)",
+    "stmt": "\u2200 x y, de_ccnSupporting x y \u2192 (de_Content y \u2228 de_Observation y)",
+    "ax": [
+     "rng",
+     "de_ccnSupporting",
+     [
+      "or",
+      [
+       [
+        "name",
+        "de_Content"
+       ],
+       [
+        "name",
+        "de_Observation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_constantClassification_range",
+    "owl": "range(de:constantClassification) = db:Endurant",
+    "stmt": "\u2200 x y, de_constantClassification x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "de_constantClassification",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsConjunction_range",
+    "owl": "range(de:obsConjunction) = de:Observation",
+    "stmt": "\u2200 x y, de_obsConjunction x y \u2192 de_Observation y",
+    "ax": [
+     "rng",
+     "de_obsConjunction",
+     [
+      "name",
+      "de_Observation"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsContent_range",
+    "owl": "range(de:obsContent) = de:Content",
+    "stmt": "\u2200 x y, de_obsContent x y \u2192 de_Content y",
+    "ax": [
+     "rng",
+     "de_obsContent",
+     [
+      "name",
+      "de_Content"
+     ]
+    ]
+   },
+   {
+    "name": "de_obsSource_range",
+    "owl": "range(de:obsSource) = (db:NonPhysicalObject \u2294 db:PhysicalObject)",
+    "stmt": "\u2200 x y, de_obsSource x y \u2192 (db_NonPhysicalObject y \u2228 db_PhysicalObject y)",
+    "ax": [
+     "rng",
+     "de_obsSource",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_NonPhysicalObject"
+       ],
+       [
+        "name",
+        "db_PhysicalObject"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "de_tempClassificationConcept_range",
+    "owl": "range(de:tempClassificationConcept) = de:Concept",
+    "stmt": "\u2200 x y, de_tempClassificationConcept x y \u2192 de_Concept y",
+    "ax": [
+     "rng",
+     "de_tempClassificationConcept",
+     [
+      "name",
+      "de_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "de_tempClassifiedParticular_range",
+    "owl": "range(de:tempClassifiedParticular) = db:Endurant",
+    "stmt": "\u2200 x y, de_tempClassifiedParticular x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "de_tempClassifiedParticular",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "de_bcnEndurant_sub_de_cnRelata",
+    "owl": "de:bcnEndurant \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_bcnEndurant x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_bcnEndurant",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_bcnProperty_sub_de_cnRelata",
+    "owl": "de:bcnProperty \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_bcnProperty x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_bcnProperty",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_bcnTime_sub_de_cnRelata",
+    "owl": "de:bcnTime \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_bcnTime x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_bcnTime",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_ccnConjunction_sub_de_cnRelata",
+    "owl": "de:ccnConjunction \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_ccnConjunction x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_ccnConjunction",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_ccnSupported_sub_de_cnRelata",
+    "owl": "de:ccnSupported \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_ccnSupported x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_ccnSupported",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_ccnSupporting_sub_de_cnRelata",
+    "owl": "de:ccnSupporting \u2291 de:cnRelata",
+    "stmt": "\u2200 x y, de_ccnSupporting x y \u2192 de_cnRelata x y",
+    "ax": [
+     "subprop",
+     "de_ccnSupporting",
+     "de_cnRelata"
+    ]
+   },
+   {
+    "name": "de_obsConjunction_sub_de_obsRelata",
+    "owl": "de:obsConjunction \u2291 de:obsRelata",
+    "stmt": "\u2200 x y, de_obsConjunction x y \u2192 de_obsRelata x y",
+    "ax": [
+     "subprop",
+     "de_obsConjunction",
+     "de_obsRelata"
+    ]
+   },
+   {
+    "name": "de_obsContent_sub_de_obsRelata",
+    "owl": "de:obsContent \u2291 de:obsRelata",
+    "stmt": "\u2200 x y, de_obsContent x y \u2192 de_obsRelata x y",
+    "ax": [
+     "subprop",
+     "de_obsContent",
+     "de_obsRelata"
+    ]
+   },
+   {
+    "name": "de_obsSource_sub_de_obsRelata",
+    "owl": "de:obsSource \u2291 de:obsRelata",
+    "stmt": "\u2200 x y, de_obsSource x y \u2192 de_obsRelata x y",
+    "ax": [
+     "subprop",
+     "de_obsSource",
+     "de_obsRelata"
+    ]
+   },
+   {
+    "name": "de_tempClassificationConcept_sub_dn_hasArgument",
+    "owl": "de:tempClassificationConcept \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, de_tempClassificationConcept x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "de_tempClassificationConcept",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "de_tempClassifiedParticular_sub_dn_hasArgument",
+    "owl": "de:tempClassifiedParticular \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, de_tempClassifiedParticular x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "de_tempClassifiedParticular",
+     "dn_hasArgument"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "de_bcnEndurant_func",
+    "owl": "Functional(de:bcnEndurant)",
+    "stmt": "\u2200 x y z, de_bcnEndurant x y \u2192 de_bcnEndurant x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_bcnEndurant"
+    ]
+   },
+   {
+    "name": "de_bcnProperty_func",
+    "owl": "Functional(de:bcnProperty)",
+    "stmt": "\u2200 x y z, de_bcnProperty x y \u2192 de_bcnProperty x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_bcnProperty"
+    ]
+   },
+   {
+    "name": "de_bcnTime_func",
+    "owl": "Functional(de:bcnTime)",
+    "stmt": "\u2200 x y z, de_bcnTime x y \u2192 de_bcnTime x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_bcnTime"
+    ]
+   },
+   {
+    "name": "de_ccnSupported_func",
+    "owl": "Functional(de:ccnSupported)",
+    "stmt": "\u2200 x y z, de_ccnSupported x y \u2192 de_ccnSupported x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_ccnSupported"
+    ]
+   },
+   {
+    "name": "de_ccnSupporting_func",
+    "owl": "Functional(de:ccnSupporting)",
+    "stmt": "\u2200 x y z, de_ccnSupporting x y \u2192 de_ccnSupporting x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_ccnSupporting"
+    ]
+   },
+   {
+    "name": "de_obsContent_func",
+    "owl": "Functional(de:obsContent)",
+    "stmt": "\u2200 x y z, de_obsContent x y \u2192 de_obsContent x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_obsContent"
+    ]
+   },
+   {
+    "name": "de_obsSource_func",
+    "owl": "Functional(de:obsSource)",
+    "stmt": "\u2200 x y z, de_obsSource x y \u2192 de_obsSource x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_obsSource"
+    ]
+   },
+   {
+    "name": "de_tempClassificationConcept_func",
+    "owl": "Functional(de:tempClassificationConcept)",
+    "stmt": "\u2200 x y z, de_tempClassificationConcept x y \u2192 de_tempClassificationConcept x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_tempClassificationConcept"
+    ]
+   },
+   {
+    "name": "de_tempClassifiedParticular_func",
+    "owl": "Functional(de:tempClassifiedParticular)",
+    "stmt": "\u2200 x y z, de_tempClassifiedParticular x y \u2192 de_tempClassifiedParticular x z \u2192 y = z",
+    "ax": [
+     "func",
+     "de_tempClassifiedParticular"
+    ]
+   },
+   {
+    "name": "de_constantClassification_irrefl",
+    "owl": "Irreflexive(de:constantClassification)",
+    "stmt": "\u2200 x, \u00ac de_constantClassification x x",
+    "ax": [
+     "irrefl",
+     "de_constantClassification"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "db_presentAt_chain20",
+    "owl": "de:tempClassifiedParticular\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, de_tempClassifiedParticular y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "de_tempClassifiedParticular"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   }
+  ]
+ }
+}

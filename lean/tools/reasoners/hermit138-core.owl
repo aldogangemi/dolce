@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Particular">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantQualeOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2116fafd6b7c4524adc86d4860ef1712">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Perdurant"/>
+    <rdf:rest rdf:nodeID="N6493871c43f941c09da3c29665902748"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne960544bce074080887dab5980a8e51f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#directQualityOf"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Particular"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8d48ec4634144eafae62292ac56257b7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantConstituentOf"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalEndurant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#AbstractQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantConstituentOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:nodeID="N3706c61517e749cca1ec9aedf3437849"/>
+    <rdfs:subPropertyOf rdf:nodeID="Na6031509565046be8515febc9dff514a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N48a17a1c9f2142c5beb76e6019780f56">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Endurant"/>
+    <rdf:rest rdf:nodeID="Nb3a9c242724847ef8d71d5128eda0018"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#State">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#temporallyLocatedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#TemporalRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6493871c43f941c09da3c29665902748">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Quality"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb3a9c242724847ef8d71d5128eda0018">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Quality"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#specificallyDependsOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Perdurant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="N560c2aa91cdb41b185b64777e4125540"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na0a1a223524d4950a043499cf05c7bbe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N2116fafd6b7c4524adc86d4860ef1712"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Society">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N95c8190a665e4b3eb0c02d3ac7e3a2ac">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalEndurant"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#atomicPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#ConstantAtom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:x-autolean:subset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Feature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#SocialAgent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonPhysicalEndurant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="N3489d21ff49148558e7d24a0ebbd2b3e"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Endurant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Quality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="Ne960544bce074080887dab5980a8e51f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3706c61517e749cca1ec9aedf3437849">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N721811cc66c0434aa02e1f952a089177"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#MentalObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#TemporalLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Abstract">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#AgentivePhysicalObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalEndurant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="N8d48ec4634144eafae62292ac56257b7"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Endurant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Stative">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#presentAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7d799cb90ba24bfd966075f65a3c34a6">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Perdurant"/>
+    <rdf:rest rdf:nodeID="N95c8190a665e4b3eb0c02d3ac7e3a2ac"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#temporalPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3489d21ff49148558e7d24a0ebbd2b3e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantConstituentOf"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonPhysicalEndurant"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N730f07d47f4d444399becce20829115d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N48a17a1c9f2142c5beb76e6019780f56"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N721811cc66c0434aa02e1f952a089177">
+    <rdf:first rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonPhysicalEndurant"/>
+    <rdf:rest rdf:nodeID="N7d799cb90ba24bfd966075f65a3c34a6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonAgentiveSocialObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#AmountOfMatter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#SpaceRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Achievement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonAgentivePhysicalObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#TimeInterval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantParticipantOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantAtomicPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#TemporalQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#SocialObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Endurant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#directQualityOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#specificallyDependsOn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#overlaps">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Accomplishment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#NonPhysicalObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N560c2aa91cdb41b185b64777e4125540">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantConstituentOf"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#Perdurant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#qualeOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#SpatialLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#partOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#AgentiveSocialObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Region">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Atom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#ArbitrarySum">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#AbstractRegion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantlyOverlaps">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#PhysicalObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Event">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#properPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#constantProperPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/DOLCE/OWL/DOLCEbasic#Process">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na6031509565046be8515febc9dff514a">
+    <owl:inverseOf rdf:resource="https://w3id.org/DOLCE/OWL/DOLCEbasic#specificallyDependsOn"/>
+  </rdf:Description>
+</rdf:RDF>
