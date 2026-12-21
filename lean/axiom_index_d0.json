@@ -1,0 +1,415 @@
+{
+ "Taxonomy": [
+  {
+   "name": "Action_sub_d0_Activity",
+   "owl": "SubClassOf(Action d0_Activity)",
+   "stmt": "\u2200 x, Action x \u2192 d0_Activity x",
+   "ax": [
+    "sub",
+    "Action",
+    [
+     "name",
+     "d0_Activity"
+    ]
+   ]
+  },
+  {
+   "name": "Parameter_sub_d0_Characteristic",
+   "owl": "SubClassOf(Parameter d0_Characteristic)",
+   "stmt": "\u2200 x, Parameter x \u2192 d0_Characteristic x",
+   "ax": [
+    "sub",
+    "Parameter",
+    [
+     "name",
+     "d0_Characteristic"
+    ]
+   ]
+  },
+  {
+   "name": "PhysicalPlace_sub_d0_Location",
+   "owl": "SubClassOf(PhysicalPlace d0_Location)",
+   "stmt": "\u2200 x, PhysicalPlace x \u2192 d0_Location x",
+   "ax": [
+    "sub",
+    "PhysicalPlace",
+    [
+     "name",
+     "d0_Location"
+    ]
+   ]
+  },
+  {
+   "name": "Place_sub_d0_Location",
+   "owl": "SubClassOf(Place d0_Location)",
+   "stmt": "\u2200 x, Place x \u2192 d0_Location x",
+   "ax": [
+    "sub",
+    "Place",
+    [
+     "name",
+     "d0_Location"
+    ]
+   ]
+  },
+  {
+   "name": "Quality_sub_d0_Characteristic",
+   "owl": "SubClassOf(Quality d0_Characteristic)",
+   "stmt": "\u2200 x, Quality x \u2192 d0_Characteristic x",
+   "ax": [
+    "sub",
+    "Quality",
+    [
+     "name",
+     "d0_Characteristic"
+    ]
+   ]
+  },
+  {
+   "name": "Region_sub_d0_Characteristic",
+   "owl": "SubClassOf(Region d0_Characteristic)",
+   "stmt": "\u2200 x, Region x \u2192 d0_Characteristic x",
+   "ax": [
+    "sub",
+    "Region",
+    [
+     "name",
+     "d0_Characteristic"
+    ]
+   ]
+  },
+  {
+   "name": "SpaceRegion_sub_d0_Location",
+   "owl": "SubClassOf(SpaceRegion d0_Location)",
+   "stmt": "\u2200 x, SpaceRegion x \u2192 d0_Location x",
+   "ax": [
+    "sub",
+    "SpaceRegion",
+    [
+     "name",
+     "d0_Location"
+    ]
+   ]
+  },
+  {
+   "name": "Task_sub_d0_Activity",
+   "owl": "SubClassOf(Task d0_Activity)",
+   "stmt": "\u2200 x, Task x \u2192 d0_Activity x",
+   "ax": [
+    "sub",
+    "Task",
+    [
+     "name",
+     "d0_Activity"
+    ]
+   ]
+  },
+  {
+   "name": "d0_CognitiveEntity_sub_Event_or_Object_or_Quality",
+   "owl": "SubClassOf(d0_CognitiveEntity (Event \u2294 Object \u2294 Quality))",
+   "stmt": "\u2200 x, d0_CognitiveEntity x \u2192 (Event x \u2228 Object x \u2228 Quality x)",
+   "ax": [
+    "sub",
+    "d0_CognitiveEntity",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "Object"
+      ],
+      [
+       "name",
+       "Quality"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_CognitiveEntity_sub_some_hasLocation_PhysicalAgent",
+   "owl": "SubClassOf(d0_CognitiveEntity \u2203hasLocation.PhysicalAgent)",
+   "stmt": "\u2200 x, d0_CognitiveEntity x \u2192 (\u2203 y1, hasLocation x y1 \u2227 PhysicalAgent y1)",
+   "ax": [
+    "sub",
+    "d0_CognitiveEntity",
+    [
+     "some",
+     "hasLocation",
+     [
+      "name",
+      "PhysicalAgent"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Domain_sub_d0_System_and_atLeast2_hasComponent_SocialObject",
+   "owl": "SubClassOf(d0_Domain (d0_System \u2293 (\u2265 2 hasComponent.SocialObject)))",
+   "stmt": "\u2200 x, d0_Domain x \u2192 (d0_System x \u2227 (\u2203 y1 y2, y1 \u2260 y2 \u2227 hasComponent x y1 \u2227 SocialObject y1 \u2227 hasComponent x y2 \u2227 SocialObject y2))",
+   "ax": [
+    "sub",
+    "d0_Domain",
+    [
+     "and",
+     [
+      [
+       "name",
+       "d0_System"
+      ],
+      [
+       "minq",
+       2,
+       "hasComponent",
+       [
+        "name",
+        "SocialObject"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Domain_sub_d0_Subject",
+   "owl": "SubClassOf(d0_Domain d0_Subject)",
+   "stmt": "\u2200 x, d0_Domain x \u2192 d0_Subject x",
+   "ax": [
+    "sub",
+    "d0_Domain",
+    [
+     "name",
+     "d0_Subject"
+    ]
+   ]
+  },
+  {
+   "name": "d0_System_sub_ObjectAggregate_and_atLeast2_hasComponent_Object",
+   "owl": "SubClassOf(d0_System (ObjectAggregate \u2293 (\u2265 2 hasComponent.Object)))",
+   "stmt": "\u2200 x, d0_System x \u2192 (ObjectAggregate x \u2227 (\u2203 y1 y2, y1 \u2260 y2 \u2227 hasComponent x y1 \u2227 Object y1 \u2227 hasComponent x y2 \u2227 Object y2))",
+   "ax": [
+    "sub",
+    "d0_System",
+    [
+     "and",
+     [
+      [
+       "name",
+       "ObjectAggregate"
+      ],
+      [
+       "minq",
+       2,
+       "hasComponent",
+       [
+        "name",
+        "Object"
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "Definitions": [
+  {
+   "name": "d0_Activity_def",
+   "owl": "EquivalentClasses(d0_Activity (Action \u2294 Task))",
+   "stmt": "\u2200 x, d0_Activity x \u2194 (Action x \u2228 Task x)",
+   "ax": [
+    "equiv",
+    "d0_Activity",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Action"
+      ],
+      [
+       "name",
+       "Task"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Characteristic_def",
+   "owl": "EquivalentClasses(d0_Characteristic (Parameter \u2294 Quality \u2294 Region))",
+   "stmt": "\u2200 x, d0_Characteristic x \u2194 (Parameter x \u2228 Quality x \u2228 Region x)",
+   "ax": [
+    "equiv",
+    "d0_Characteristic",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Parameter"
+      ],
+      [
+       "name",
+       "Quality"
+      ],
+      [
+       "name",
+       "Region"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_CollectiveEntity_def",
+   "owl": "EquivalentClasses(d0_CollectiveEntity (Collection \u2294 ObjectAggregate))",
+   "stmt": "\u2200 x, d0_CollectiveEntity x \u2194 (Collection x \u2228 ObjectAggregate x)",
+   "ax": [
+    "equiv",
+    "d0_CollectiveEntity",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Collection"
+      ],
+      [
+       "name",
+       "ObjectAggregate"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Event_def",
+   "owl": "EquivalentClasses(d0_Event (Event \u2294 EventType))",
+   "stmt": "\u2200 x, d0_Event x \u2194 (Event x \u2228 EventType x)",
+   "ax": [
+    "equiv",
+    "d0_Event",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "EventType"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Eventuality_def",
+   "owl": "EquivalentClasses(d0_Eventuality (Event \u2294 EventType \u2294 Situation))",
+   "stmt": "\u2200 x, d0_Eventuality x \u2194 (Event x \u2228 EventType x \u2228 Situation x)",
+   "ax": [
+    "equiv",
+    "d0_Eventuality",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Event"
+      ],
+      [
+       "name",
+       "EventType"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Location_def",
+   "owl": "EquivalentClasses(d0_Location (PhysicalPlace \u2294 Place \u2294 SpaceRegion))",
+   "stmt": "\u2200 x, d0_Location x \u2194 (PhysicalPlace x \u2228 Place x \u2228 SpaceRegion x)",
+   "ax": [
+    "equiv",
+    "d0_Location",
+    [
+     "or",
+     [
+      [
+       "name",
+       "PhysicalPlace"
+      ],
+      [
+       "name",
+       "Place"
+      ],
+      [
+       "name",
+       "SpaceRegion"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "d0_Subject_def",
+   "owl": "EquivalentClasses(d0_Subject \u2203d0_isFocusOf.InformationEntity)",
+   "stmt": "\u2200 x, d0_Subject x \u2194 (\u2203 y1, d0_isFocusOf x y1 \u2227 InformationEntity y1)",
+   "ax": [
+    "equiv",
+    "d0_Subject",
+    [
+     "some",
+     "d0_isFocusOf",
+     [
+      "name",
+      "InformationEntity"
+     ]
+    ]
+   ]
+  }
+ ],
+ "PropertyHierarchy": [
+  {
+   "name": "d0_hasFocus_sub_isAbout",
+   "owl": "SubObjectPropertyOf(d0_hasFocus isAbout)",
+   "stmt": "\u2200 x y, d0_hasFocus x y \u2192 isAbout x y",
+   "ax": [
+    "subprop",
+    "d0_hasFocus",
+    "isAbout"
+   ]
+  },
+  {
+   "name": "d0_isFocusOf_sub_isReferenceOf",
+   "owl": "SubObjectPropertyOf(d0_isFocusOf isReferenceOf)",
+   "stmt": "\u2200 x y, d0_isFocusOf x y \u2192 isReferenceOf x y",
+   "ax": [
+    "subprop",
+    "d0_isFocusOf",
+    "isReferenceOf"
+   ]
+  }
+ ],
+ "Inverses": [
+  {
+   "name": "d0_hasFocus_inv_d0_isFocusOf",
+   "owl": "InverseObjectProperties(d0_hasFocus d0_isFocusOf)",
+   "stmt": "\u2200 x y, d0_hasFocus x y \u2194 d0_isFocusOf y x",
+   "ax": [
+    "inv",
+    "d0_hasFocus",
+    "d0_isFocusOf"
+   ]
+  }
+ ]
+}
