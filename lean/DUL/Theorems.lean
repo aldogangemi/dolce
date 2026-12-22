@@ -18,12 +18,12 @@ theorem entity_universal (x : E) : Entity (L := L) x :=
   hasPart_domain x x (hasPart_refl x)
 
 /-- `Transition ⊑ TimeIndexedRelation`: a transition is a situation that includes (hence is the
-setting for, via `includesEntity`) a time interval. -/
+setting for, via `includesTime ⊑ isSettingFor`) a time interval. -/
 theorem transition_is_timeIndexedRelation (x : E) (h : Transition (L := L) x) :
     TimeIndexedRelation (L := L) x := by
   obtain ⟨y, hy, ht⟩ := Transition_sub_some_includesTime_TimeInterval x h
   exact (TimeIndexedRelation_def x).2
-    ⟨Transition_sub_Situation x h, y, includesEntity_sub_isSettingFor x y (includesTime_sub_includesEntity x y hy), ht⟩
+    ⟨Transition_sub_Situation x h, y, includesTime_sub_isSettingFor x y hy, ht⟩
 
 /-- `WorkflowExecution ⊑ PlanExecution`. -/
 theorem workflowExecution_is_planExecution (x : E) (h : WorkflowExecution (L := L) x) :

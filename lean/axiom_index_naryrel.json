@@ -1,0 +1,3677 @@
+{
+ "module": "naryrel",
+ "ns": "DOLCE.NaryRel",
+ "sfx": "Dn",
+ "classes": [
+  "dn_RRelConstantSum",
+  "dn_RRelSum",
+  "dn_RRelSumAB",
+  "dn_RRelSumPD",
+  "dn_RRelTempAtomicPart",
+  "dn_RRelTempConstitution",
+  "dn_RRelTempConstitutionNPED",
+  "dn_RRelTempConstitutionPD",
+  "dn_RRelTempConstitutionPED",
+  "dn_RRelTempOverlap",
+  "dn_RRelTempPart",
+  "dn_RRelTempParticipation",
+  "dn_RRelTempProperPart",
+  "dn_RRelTempQuale",
+  "dn_RRelTempQualeARAQ",
+  "dn_RRelTempQualePRPQ",
+  "dn_RRelTempSum",
+  "dn_ReifiedRelationship",
+  "dn_ReifiedTemporalisedRelationship"
+ ],
+ "oprops": [
+  "dn_atomAt",
+  "dn_constantSumAddend1",
+  "dn_constantSumAddend2",
+  "dn_constantSumResult",
+  "dn_hasArgument",
+  "dn_rRelTime",
+  "dn_sumAddend1",
+  "dn_sumAddend2",
+  "dn_sumResult",
+  "dn_tempAtomicPart",
+  "dn_tempAtomicWhole",
+  "dn_tempConstitutionConstituent",
+  "dn_tempConstitutionConstituted",
+  "dn_tempOverlapArg1",
+  "dn_tempOverlapArg2",
+  "dn_tempPart",
+  "dn_tempParticipationParticipant",
+  "dn_tempParticipationPerdurant",
+  "dn_tempQualeQuality",
+  "dn_tempQualeRegion",
+  "dn_tempSumAddend1",
+  "dn_tempSumAddend2",
+  "dn_tempSumResult",
+  "dn_tempWhole"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "db_Endurant_sub_some_inv_dn_tempParticipationParticipant_dn_RRelTempParticipation",
+    "owl": "db:Endurant \u2291 \u2203dn:tempParticipationParticipant\u207b.dn:RRelTempParticipation",
+    "stmt": "\u2200 x, db_Endurant x \u2192 (\u2203 y1, dn_tempParticipationParticipant y1 x \u2227 dn_RRelTempParticipation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Endurant"
+     ],
+     [
+      "some",
+      [
+       "inv",
+       "dn_tempParticipationParticipant"
+      ],
+      [
+       "name",
+       "dn_RRelTempParticipation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_sub_atMost3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelConstantSum \u2291 (\u2264 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 (\u2200 y1 y2 y3 y4, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y3 = y4))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ],
+     [
+      "max",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_sub_dn_ReifiedRelationship",
+    "owl": "dn:RRelConstantSum \u2291 dn:ReifiedRelationship",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 dn_ReifiedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ],
+     [
+      "name",
+      "dn_ReifiedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_sub_some_dn_constantSumAddend1_db_Endurant",
+    "owl": "dn:RRelConstantSum \u2291 \u2203dn:constantSumAddend1.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 (\u2203 y1, dn_constantSumAddend1 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ],
+     [
+      "some",
+      "dn_constantSumAddend1",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_sub_some_dn_constantSumAddend2_db_Endurant",
+    "owl": "dn:RRelConstantSum \u2291 \u2203dn:constantSumAddend2.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 (\u2203 y1, dn_constantSumAddend2 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ],
+     [
+      "some",
+      "dn_constantSumAddend2",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_sub_some_dn_constantSumResult_db_Endurant",
+    "owl": "dn:RRelConstantSum \u2291 \u2203dn:constantSumResult.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 (\u2203 y1, dn_constantSumResult x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ],
+     [
+      "some",
+      "dn_constantSumResult",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_sub_atMost3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelSum \u2291 (\u2264 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 (\u2200 y1 y2 y3 y4, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y3 = y4))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "max",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_sub_dn_ReifiedRelationship",
+    "owl": "dn:RRelSum \u2291 dn:ReifiedRelationship",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 dn_ReifiedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "name",
+      "dn_ReifiedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_sub_some_dn_sumAddend1_db_Abstract_or_db_Perdurant",
+    "owl": "dn:RRelSum \u2291 \u2203dn:sumAddend1.(db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 (\u2203 y1, dn_sumAddend1 x y1 \u2227 (db_Abstract y1 \u2228 db_Perdurant y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "some",
+      "dn_sumAddend1",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_Abstract"
+        ],
+        [
+         "name",
+         "db_Perdurant"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_sub_some_dn_sumAddend2_db_Abstract_or_db_Perdurant",
+    "owl": "dn:RRelSum \u2291 \u2203dn:sumAddend2.(db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 (\u2203 y1, dn_sumAddend2 x y1 \u2227 (db_Abstract y1 \u2228 db_Perdurant y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "some",
+      "dn_sumAddend2",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_Abstract"
+        ],
+        [
+         "name",
+         "db_Perdurant"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_sub_some_dn_sumResult_db_Abstract_or_db_Perdurant",
+    "owl": "dn:RRelSum \u2291 \u2203dn:sumResult.(db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 (\u2203 y1, dn_sumResult x y1 \u2227 (db_Abstract y1 \u2228 db_Perdurant y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "some",
+      "dn_sumResult",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_Abstract"
+        ],
+        [
+         "name",
+         "db_Perdurant"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_only_dn_sumAddend1_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2200dn:sumAddend1.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2200 y1, dn_sumAddend1 x y1 \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "all",
+      "dn_sumAddend1",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_only_dn_sumAddend2_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2200dn:sumAddend2.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2200 y1, dn_sumAddend2 x y1 \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "all",
+      "dn_sumAddend2",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_only_dn_sumResult_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2200dn:sumResult.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2200 y1, dn_sumResult x y1 \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "all",
+      "dn_sumResult",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_dn_RRelSum",
+    "owl": "dn:RRelSumAB \u2291 dn:RRelSum",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 dn_RRelSum x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "name",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_some_dn_sumAddend1_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2203dn:sumAddend1.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2203 y1, dn_sumAddend1 x y1 \u2227 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "some",
+      "dn_sumAddend1",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_some_dn_sumAddend2_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2203dn:sumAddend2.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2203 y1, dn_sumAddend2 x y1 \u2227 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "some",
+      "dn_sumAddend2",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_sub_some_dn_sumResult_db_Abstract",
+    "owl": "dn:RRelSumAB \u2291 \u2203dn:sumResult.db:Abstract",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 (\u2203 y1, dn_sumResult x y1 \u2227 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumAB"
+     ],
+     [
+      "some",
+      "dn_sumResult",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_only_dn_sumAddend1_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2200dn:sumAddend1.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2200 y1, dn_sumAddend1 x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "all",
+      "dn_sumAddend1",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_only_dn_sumAddend2_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2200dn:sumAddend2.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2200 y1, dn_sumAddend2 x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "all",
+      "dn_sumAddend2",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_only_dn_sumResult_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2200dn:sumResult.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2200 y1, dn_sumResult x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "all",
+      "dn_sumResult",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_dn_RRelSum",
+    "owl": "dn:RRelSumPD \u2291 dn:RRelSum",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 dn_RRelSum x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "name",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_some_dn_sumAddend1_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2203dn:sumAddend1.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2203 y1, dn_sumAddend1 x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "some",
+      "dn_sumAddend1",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_some_dn_sumAddend2_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2203dn:sumAddend2.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2203 y1, dn_sumAddend2 x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "some",
+      "dn_sumAddend2",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumPD_sub_some_dn_sumResult_db_Perdurant",
+    "owl": "dn:RRelSumPD \u2291 \u2203dn:sumResult.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelSumPD x \u2192 (\u2203 y1, dn_sumResult x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelSumPD"
+     ],
+     [
+      "some",
+      "dn_sumResult",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_sub_atMost3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempAtomicPart \u2291 (\u2264 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 (\u2200 y1 y2 y3 y4, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y3 = y4))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ],
+     [
+      "max",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempAtomicPart \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_sub_some_dn_tempAtomicPart_db_Endurant",
+    "owl": "dn:RRelTempAtomicPart \u2291 \u2203dn:tempAtomicPart.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 (\u2203 y1, dn_tempAtomicPart x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ],
+     [
+      "some",
+      "dn_tempAtomicPart",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_sub_some_dn_tempAtomicWhole_db_Endurant",
+    "owl": "dn:RRelTempAtomicPart \u2291 \u2203dn:tempAtomicWhole.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 (\u2203 y1, dn_tempAtomicWhole x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ],
+     [
+      "some",
+      "dn_tempAtomicWhole",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_sub_exactly3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempConstitution \u2291 (= 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 ((\u2203 y1, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2227 \u2203 y2, (dn_hasArgument x y2 \u2227 db_Particular y2) \u2227 y2 \u2260 y1 \u2227 \u2203 y3, (dn_hasArgument x y3 \u2227 db_Particular y3) \u2227 y3 \u2260 y1 \u2227 y3 \u2260 y2) \u2227 (\u2200 y4 y5 y6 y7, (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (dn_hasArgument x y6 \u2227 db_Particular y6) \u2192 (dn_hasArgument x y7 \u2227 db_Particular y7) \u2192 (y4 = y5 \u2228 y4 = y6 \u2228 y4 = y7 \u2228 y5 = y6 \u2228 y5 = y7 \u2228 y6 = y7)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ],
+     [
+      "exact",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempConstitution \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_sub_some_dn_tempConstitutionConstituent_db_NonPhysicalEndurant_or_db_Perdurant_or_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitution \u2291 \u2203dn:tempConstitutionConstituent.(db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 (\u2203 y1, dn_tempConstitutionConstituent x y1 \u2227 (db_NonPhysicalEndurant y1 \u2228 db_Perdurant y1 \u2228 db_PhysicalEndurant y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituent",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_NonPhysicalEndurant"
+        ],
+        [
+         "name",
+         "db_Perdurant"
+        ],
+        [
+         "name",
+         "db_PhysicalEndurant"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_sub_some_dn_tempConstitutionConstituted_db_NonPhysicalEndurant_or_db_Perdurant_or_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitution \u2291 \u2203dn:tempConstitutionConstituted.(db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 (\u2203 y1, dn_tempConstitutionConstituted x y1 \u2227 (db_NonPhysicalEndurant y1 \u2228 db_Perdurant y1 \u2228 db_PhysicalEndurant y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituted",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_NonPhysicalEndurant"
+        ],
+        [
+         "name",
+         "db_Perdurant"
+        ],
+        [
+         "name",
+         "db_PhysicalEndurant"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_sub_only_dn_tempConstitutionConstituent_db_NonPhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionNPED \u2291 \u2200dn:tempConstitutionConstituent.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 (\u2200 y1, dn_tempConstitutionConstituent x y1 \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionNPED"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_sub_only_dn_tempConstitutionConstituted_db_NonPhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionNPED \u2291 \u2200dn:tempConstitutionConstituted.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 (\u2200 y1, dn_tempConstitutionConstituted x y1 \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionNPED"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_sub_dn_RRelTempConstitution",
+    "owl": "dn:RRelTempConstitutionNPED \u2291 dn:RRelTempConstitution",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 dn_RRelTempConstitution x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionNPED"
+     ],
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_sub_some_dn_tempConstitutionConstituent_db_NonPhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionNPED \u2291 \u2203dn:tempConstitutionConstituent.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 (\u2203 y1, dn_tempConstitutionConstituent x y1 \u2227 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionNPED"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_sub_some_dn_tempConstitutionConstituted_db_NonPhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionNPED \u2291 \u2203dn:tempConstitutionConstituted.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 (\u2203 y1, dn_tempConstitutionConstituted x y1 \u2227 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionNPED"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_sub_only_dn_tempConstitutionConstituent_db_Perdurant",
+    "owl": "dn:RRelTempConstitutionPD \u2291 \u2200dn:tempConstitutionConstituent.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 (\u2200 y1, dn_tempConstitutionConstituent x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPD"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_sub_only_dn_tempConstitutionConstituted_db_Perdurant",
+    "owl": "dn:RRelTempConstitutionPD \u2291 \u2200dn:tempConstitutionConstituted.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 (\u2200 y1, dn_tempConstitutionConstituted x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPD"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_sub_dn_RRelTempConstitution",
+    "owl": "dn:RRelTempConstitutionPD \u2291 dn:RRelTempConstitution",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 dn_RRelTempConstitution x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPD"
+     ],
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_sub_some_dn_tempConstitutionConstituent_db_Perdurant",
+    "owl": "dn:RRelTempConstitutionPD \u2291 \u2203dn:tempConstitutionConstituent.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 (\u2203 y1, dn_tempConstitutionConstituent x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPD"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_sub_some_dn_tempConstitutionConstituted_db_Perdurant",
+    "owl": "dn:RRelTempConstitutionPD \u2291 \u2203dn:tempConstitutionConstituted.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 (\u2203 y1, dn_tempConstitutionConstituted x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPD"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPED_sub_only_dn_tempConstitutionConstituent_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionPED \u2291 \u2200dn:tempConstitutionConstituent.db:PhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPED x \u2192 (\u2200 y1, dn_tempConstitutionConstituent x y1 \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPED"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPED_sub_only_dn_tempConstitutionConstituted_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionPED \u2291 \u2200dn:tempConstitutionConstituted.db:PhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPED x \u2192 (\u2200 y1, dn_tempConstitutionConstituted x y1 \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPED"
+     ],
+     [
+      "all",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPED_sub_dn_RRelTempConstitution",
+    "owl": "dn:RRelTempConstitutionPED \u2291 dn:RRelTempConstitution",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPED x \u2192 dn_RRelTempConstitution x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPED"
+     ],
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPED_sub_some_dn_tempConstitutionConstituent_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionPED \u2291 \u2203dn:tempConstitutionConstituent.db:PhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPED x \u2192 (\u2203 y1, dn_tempConstitutionConstituent x y1 \u2227 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPED"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituent",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPED_sub_some_dn_tempConstitutionConstituted_db_PhysicalEndurant",
+    "owl": "dn:RRelTempConstitutionPED \u2291 \u2203dn:tempConstitutionConstituted.db:PhysicalEndurant",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPED x \u2192 (\u2203 y1, dn_tempConstitutionConstituted x y1 \u2227 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempConstitutionPED"
+     ],
+     [
+      "some",
+      "dn_tempConstitutionConstituted",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_sub_atMost3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempOverlap \u2291 (\u2264 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 (\u2200 y1 y2 y3 y4, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y3 = y4))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ],
+     [
+      "max",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempOverlap \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_sub_some_dn_tempOverlapArg1_db_Endurant",
+    "owl": "dn:RRelTempOverlap \u2291 \u2203dn:tempOverlapArg1.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 (\u2203 y1, dn_tempOverlapArg1 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ],
+     [
+      "some",
+      "dn_tempOverlapArg1",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_sub_some_dn_tempOverlapArg2_db_Endurant",
+    "owl": "dn:RRelTempOverlap \u2291 \u2203dn:tempOverlapArg2.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 (\u2203 y1, dn_tempOverlapArg2 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ],
+     [
+      "some",
+      "dn_tempOverlapArg2",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_sub_atMost3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempPart \u2291 (\u2264 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 (\u2200 y1 y2 y3 y4, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y3 = y4))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempPart"
+     ],
+     [
+      "max",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempPart \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempPart"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_sub_some_dn_tempPart_db_Endurant",
+    "owl": "dn:RRelTempPart \u2291 \u2203dn:tempPart.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 (\u2203 y1, dn_tempPart x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempPart"
+     ],
+     [
+      "some",
+      "dn_tempPart",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_sub_some_dn_tempWhole_db_Endurant",
+    "owl": "dn:RRelTempPart \u2291 \u2203dn:tempWhole.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 (\u2203 y1, dn_tempWhole x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempPart"
+     ],
+     [
+      "some",
+      "dn_tempWhole",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_sub_exactly3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempParticipation \u2291 (= 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 ((\u2203 y1, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2227 \u2203 y2, (dn_hasArgument x y2 \u2227 db_Particular y2) \u2227 y2 \u2260 y1 \u2227 \u2203 y3, (dn_hasArgument x y3 \u2227 db_Particular y3) \u2227 y3 \u2260 y1 \u2227 y3 \u2260 y2) \u2227 (\u2200 y4 y5 y6 y7, (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (dn_hasArgument x y6 \u2227 db_Particular y6) \u2192 (dn_hasArgument x y7 \u2227 db_Particular y7) \u2192 (y4 = y5 \u2228 y4 = y6 \u2228 y4 = y7 \u2228 y5 = y6 \u2228 y5 = y7 \u2228 y6 = y7)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ],
+     [
+      "exact",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempParticipation \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_sub_some_dn_tempParticipationParticipant_db_Endurant",
+    "owl": "dn:RRelTempParticipation \u2291 \u2203dn:tempParticipationParticipant.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 (\u2203 y1, dn_tempParticipationParticipant x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ],
+     [
+      "some",
+      "dn_tempParticipationParticipant",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_sub_some_dn_tempParticipationPerdurant_db_Perdurant",
+    "owl": "dn:RRelTempParticipation \u2291 \u2203dn:tempParticipationPerdurant.db:Perdurant",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 (\u2203 y1, dn_tempParticipationPerdurant x y1 \u2227 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ],
+     [
+      "some",
+      "dn_tempParticipationPerdurant",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_sub_exactly3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempProperPart \u2291 (= 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 ((\u2203 y1, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2227 \u2203 y2, (dn_hasArgument x y2 \u2227 db_Particular y2) \u2227 y2 \u2260 y1 \u2227 \u2203 y3, (dn_hasArgument x y3 \u2227 db_Particular y3) \u2227 y3 \u2260 y1 \u2227 y3 \u2260 y2) \u2227 (\u2200 y4 y5 y6 y7, (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (dn_hasArgument x y6 \u2227 db_Particular y6) \u2192 (dn_hasArgument x y7 \u2227 db_Particular y7) \u2192 (y4 = y5 \u2228 y4 = y6 \u2228 y4 = y7 \u2228 y5 = y6 \u2228 y5 = y7 \u2228 y6 = y7)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempProperPart"
+     ],
+     [
+      "exact",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempProperPart \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempProperPart"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_sub_some_dn_tempPart_db_Endurant",
+    "owl": "dn:RRelTempProperPart \u2291 \u2203dn:tempPart.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 (\u2203 y1, dn_tempPart x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempProperPart"
+     ],
+     [
+      "some",
+      "dn_tempPart",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_sub_some_dn_tempWhole_db_Endurant",
+    "owl": "dn:RRelTempProperPart \u2291 \u2203dn:tempWhole.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 (\u2203 y1, dn_tempWhole x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempProperPart"
+     ],
+     [
+      "some",
+      "dn_tempWhole",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_sub_exactly3_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempQuale \u2291 (= 3 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 ((\u2203 y1, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2227 \u2203 y2, (dn_hasArgument x y2 \u2227 db_Particular y2) \u2227 y2 \u2260 y1 \u2227 \u2203 y3, (dn_hasArgument x y3 \u2227 db_Particular y3) \u2227 y3 \u2260 y1 \u2227 y3 \u2260 y2) \u2227 (\u2200 y4 y5 y6 y7, (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (dn_hasArgument x y6 \u2227 db_Particular y6) \u2192 (dn_hasArgument x y7 \u2227 db_Particular y7) \u2192 (y4 = y5 \u2228 y4 = y6 \u2228 y4 = y7 \u2228 y5 = y6 \u2228 y5 = y7 \u2228 y6 = y7)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "exact",
+      3,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempQuale \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_sub_some_dn_tempQualeQuality_db_AbstractQuality_or_db_PhysicalQuality",
+    "owl": "dn:RRelTempQuale \u2291 \u2203dn:tempQualeQuality.(db:AbstractQuality \u2294 db:PhysicalQuality)",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 (\u2203 y1, dn_tempQualeQuality x y1 \u2227 (db_AbstractQuality y1 \u2228 db_PhysicalQuality y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "some",
+      "dn_tempQualeQuality",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_AbstractQuality"
+        ],
+        [
+         "name",
+         "db_PhysicalQuality"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_sub_some_dn_tempQualeRegion_db_AbstractRegion_or_db_PhysicalRegion",
+    "owl": "dn:RRelTempQuale \u2291 \u2203dn:tempQualeRegion.(db:AbstractRegion \u2294 db:PhysicalRegion)",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 (\u2203 y1, dn_tempQualeRegion x y1 \u2227 (db_AbstractRegion y1 \u2228 db_PhysicalRegion y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "some",
+      "dn_tempQualeRegion",
+      [
+       "or",
+       [
+        [
+         "name",
+         "db_AbstractRegion"
+        ],
+        [
+         "name",
+         "db_PhysicalRegion"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_sub_only_dn_tempQualeQuality_db_AbstractQuality",
+    "owl": "dn:RRelTempQualeARAQ \u2291 \u2200dn:tempQualeQuality.db:AbstractQuality",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 (\u2200 y1, dn_tempQualeQuality x y1 \u2192 db_AbstractQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualeARAQ"
+     ],
+     [
+      "all",
+      "dn_tempQualeQuality",
+      [
+       "name",
+       "db_AbstractQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_sub_only_dn_tempQualeRegion_db_AbstractRegion",
+    "owl": "dn:RRelTempQualeARAQ \u2291 \u2200dn:tempQualeRegion.db:AbstractRegion",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 (\u2200 y1, dn_tempQualeRegion x y1 \u2192 db_AbstractRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualeARAQ"
+     ],
+     [
+      "all",
+      "dn_tempQualeRegion",
+      [
+       "name",
+       "db_AbstractRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_sub_dn_RRelTempQuale",
+    "owl": "dn:RRelTempQualeARAQ \u2291 dn:RRelTempQuale",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 dn_RRelTempQuale x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualeARAQ"
+     ],
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_sub_some_dn_tempQualeQuality_db_AbstractQuality",
+    "owl": "dn:RRelTempQualeARAQ \u2291 \u2203dn:tempQualeQuality.db:AbstractQuality",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 (\u2203 y1, dn_tempQualeQuality x y1 \u2227 db_AbstractQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualeARAQ"
+     ],
+     [
+      "some",
+      "dn_tempQualeQuality",
+      [
+       "name",
+       "db_AbstractQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_sub_some_dn_tempQualeRegion_db_AbstractRegion",
+    "owl": "dn:RRelTempQualeARAQ \u2291 \u2203dn:tempQualeRegion.db:AbstractRegion",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 (\u2203 y1, dn_tempQualeRegion x y1 \u2227 db_AbstractRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualeARAQ"
+     ],
+     [
+      "some",
+      "dn_tempQualeRegion",
+      [
+       "name",
+       "db_AbstractRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualePRPQ_sub_only_dn_tempQualeQuality_db_PhysicalQuality",
+    "owl": "dn:RRelTempQualePRPQ \u2291 \u2200dn:tempQualeQuality.db:PhysicalQuality",
+    "stmt": "\u2200 x, dn_RRelTempQualePRPQ x \u2192 (\u2200 y1, dn_tempQualeQuality x y1 \u2192 db_PhysicalQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualePRPQ"
+     ],
+     [
+      "all",
+      "dn_tempQualeQuality",
+      [
+       "name",
+       "db_PhysicalQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualePRPQ_sub_only_dn_tempQualeRegion_db_PhysicalRegion",
+    "owl": "dn:RRelTempQualePRPQ \u2291 \u2200dn:tempQualeRegion.db:PhysicalRegion",
+    "stmt": "\u2200 x, dn_RRelTempQualePRPQ x \u2192 (\u2200 y1, dn_tempQualeRegion x y1 \u2192 db_PhysicalRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualePRPQ"
+     ],
+     [
+      "all",
+      "dn_tempQualeRegion",
+      [
+       "name",
+       "db_PhysicalRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualePRPQ_sub_dn_RRelTempQuale",
+    "owl": "dn:RRelTempQualePRPQ \u2291 dn:RRelTempQuale",
+    "stmt": "\u2200 x, dn_RRelTempQualePRPQ x \u2192 dn_RRelTempQuale x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualePRPQ"
+     ],
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualePRPQ_sub_some_dn_tempQualeQuality_db_PhysicalQuality",
+    "owl": "dn:RRelTempQualePRPQ \u2291 \u2203dn:tempQualeQuality.db:PhysicalQuality",
+    "stmt": "\u2200 x, dn_RRelTempQualePRPQ x \u2192 (\u2203 y1, dn_tempQualeQuality x y1 \u2227 db_PhysicalQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualePRPQ"
+     ],
+     [
+      "some",
+      "dn_tempQualeQuality",
+      [
+       "name",
+       "db_PhysicalQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualePRPQ_sub_some_dn_tempQualeRegion_db_PhysicalRegion",
+    "owl": "dn:RRelTempQualePRPQ \u2291 \u2203dn:tempQualeRegion.db:PhysicalRegion",
+    "stmt": "\u2200 x, dn_RRelTempQualePRPQ x \u2192 (\u2203 y1, dn_tempQualeRegion x y1 \u2227 db_PhysicalRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQualePRPQ"
+     ],
+     [
+      "some",
+      "dn_tempQualeRegion",
+      [
+       "name",
+       "db_PhysicalRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempSum_sub_atMost4_dn_hasArgument_db_Particular",
+    "owl": "dn:RRelTempSum \u2291 (\u2264 4 dn:hasArgument.db:Particular)",
+    "stmt": "\u2200 x, dn_RRelTempSum x \u2192 (\u2200 y1 y2 y3 y4 y5, (dn_hasArgument x y1 \u2227 db_Particular y1) \u2192 (dn_hasArgument x y2 \u2227 db_Particular y2) \u2192 (dn_hasArgument x y3 \u2227 db_Particular y3) \u2192 (dn_hasArgument x y4 \u2227 db_Particular y4) \u2192 (dn_hasArgument x y5 \u2227 db_Particular y5) \u2192 (y1 = y2 \u2228 y1 = y3 \u2228 y1 = y4 \u2228 y1 = y5 \u2228 y2 = y3 \u2228 y2 = y4 \u2228 y2 = y5 \u2228 y3 = y4 \u2228 y3 = y5 \u2228 y4 = y5))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ],
+     [
+      "max",
+      4,
+      "dn_hasArgument",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempSum_sub_dn_ReifiedTemporalisedRelationship",
+    "owl": "dn:RRelTempSum \u2291 dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x, dn_RRelTempSum x \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ],
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempSum_sub_some_dn_tempSumAddend1_db_Endurant",
+    "owl": "dn:RRelTempSum \u2291 \u2203dn:tempSumAddend1.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempSum x \u2192 (\u2203 y1, dn_tempSumAddend1 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ],
+     [
+      "some",
+      "dn_tempSumAddend1",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempSum_sub_some_dn_tempSumAddend2_db_Endurant",
+    "owl": "dn:RRelTempSum \u2291 \u2203dn:tempSumAddend2.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempSum x \u2192 (\u2203 y1, dn_tempSumAddend2 x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ],
+     [
+      "some",
+      "dn_tempSumAddend2",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempSum_sub_some_dn_tempSumResult_db_Endurant",
+    "owl": "dn:RRelTempSum \u2291 \u2203dn:tempSumResult.db:Endurant",
+    "stmt": "\u2200 x, dn_RRelTempSum x \u2192 (\u2203 y1, dn_tempSumResult x y1 \u2227 db_Endurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ],
+     [
+      "some",
+      "dn_tempSumResult",
+      [
+       "name",
+       "db_Endurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_ReifiedTemporalisedRelationship_sub_dn_ReifiedRelationship",
+    "owl": "dn:ReifiedTemporalisedRelationship \u2291 dn:ReifiedRelationship",
+    "stmt": "\u2200 x, dn_ReifiedTemporalisedRelationship x \u2192 dn_ReifiedRelationship x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ],
+     [
+      "name",
+      "dn_ReifiedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_ReifiedTemporalisedRelationship_sub_some_dn_rRelTime_db_TimeInterval",
+    "owl": "dn:ReifiedTemporalisedRelationship \u2291 \u2203dn:rRelTime.db:TimeInterval",
+    "stmt": "\u2200 x, dn_ReifiedTemporalisedRelationship x \u2192 (\u2203 y1, dn_rRelTime x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ],
+     [
+      "some",
+      "dn_rRelTime",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "dn_RRelSum_def",
+    "owl": "dn:RRelSum \u2261 (dn:RRelSumAB \u2294 dn:RRelSumPD)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2194 (dn_RRelSumAB x \u2228 dn_RRelSumPD x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "dn_RRelSum"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "dn_RRelSumAB"
+       ],
+       [
+        "name",
+        "dn_RRelSumPD"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_def",
+    "owl": "dn:RRelTempConstitution \u2261 (dn:RRelTempConstitutionNPED \u2294 dn:RRelTempConstitutionPD \u2294 dn:RRelTempConstitutionPED)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2194 (dn_RRelTempConstitutionNPED x \u2228 dn_RRelTempConstitutionPD x \u2228 dn_RRelTempConstitutionPED x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "dn_RRelTempConstitutionNPED"
+       ],
+       [
+        "name",
+        "dn_RRelTempConstitutionPD"
+       ],
+       [
+        "name",
+        "dn_RRelTempConstitutionPED"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_def",
+    "owl": "dn:RRelTempQuale \u2261 (dn:RRelTempQualeARAQ \u2294 dn:RRelTempQualePRPQ)",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2194 (dn_RRelTempQualeARAQ x \u2228 dn_RRelTempQualePRPQ x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "dn_RRelTempQualeARAQ"
+       ],
+       [
+        "name",
+        "dn_RRelTempQualePRPQ"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "db_Particular_disj_dn_ReifiedRelationship",
+    "owl": "Disjoint(db:Particular, dn:ReifiedRelationship)",
+    "stmt": "\u2200 x, db_Particular x \u2192 dn_ReifiedRelationship x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Particular",
+      "dn_ReifiedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_disj_dn_RRelSum",
+    "owl": "Disjoint(dn:RRelConstantSum, dn:RRelSum)",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 dn_RRelSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelConstantSum",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelConstantSum_disj_dn_ReifiedTemporalisedRelationship",
+    "owl": "Disjoint(dn:RRelConstantSum, dn:ReifiedTemporalisedRelationship)",
+    "stmt": "\u2200 x, dn_RRelConstantSum x \u2192 dn_ReifiedTemporalisedRelationship x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelConstantSum",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSum_disj_dn_ReifiedTemporalisedRelationship",
+    "owl": "Disjoint(dn:RRelSum, dn:ReifiedTemporalisedRelationship)",
+    "stmt": "\u2200 x, dn_RRelSum x \u2192 dn_ReifiedTemporalisedRelationship x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelSum",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelSumAB_disj_dn_RRelSumPD",
+    "owl": "Disjoint(dn:RRelSumAB, dn:RRelSumPD)",
+    "stmt": "\u2200 x, dn_RRelSumAB x \u2192 dn_RRelSumPD x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelSumAB",
+      "dn_RRelSumPD"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempConstitution",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempConstitution)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempConstitution x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempOverlap",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempOverlap)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempOverlap x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempOverlap"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempPart",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempPart)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempParticipation",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempParticipation)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempParticipation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempProperPart",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempProperPart)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempProperPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempProperPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempAtomicPart_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempAtomicPart, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempAtomicPart x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempAtomicPart",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempOverlap",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempOverlap)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempOverlap x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempOverlap"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempPart",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempPart)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempParticipation",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempParticipation)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempParticipation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempProperPart",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempProperPart)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempProperPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempProperPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitution_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempConstitution, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempConstitution x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitution",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPD",
+    "owl": "Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPD)",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 dn_RRelTempConstitutionPD x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitutionNPED",
+      "dn_RRelTempConstitutionPD"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPED",
+    "owl": "Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPED)",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionNPED x \u2192 dn_RRelTempConstitutionPED x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitutionNPED",
+      "dn_RRelTempConstitutionPED"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempConstitutionPD_disj_dn_RRelTempConstitutionPED",
+    "owl": "Disjoint(dn:RRelTempConstitutionPD, dn:RRelTempConstitutionPED)",
+    "stmt": "\u2200 x, dn_RRelTempConstitutionPD x \u2192 dn_RRelTempConstitutionPED x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempConstitutionPD",
+      "dn_RRelTempConstitutionPED"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_disj_dn_RRelTempPart",
+    "owl": "Disjoint(dn:RRelTempOverlap, dn:RRelTempPart)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_RRelTempPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempOverlap",
+      "dn_RRelTempPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_disj_dn_RRelTempParticipation",
+    "owl": "Disjoint(dn:RRelTempOverlap, dn:RRelTempParticipation)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_RRelTempParticipation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempOverlap",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_disj_dn_RRelTempProperPart",
+    "owl": "Disjoint(dn:RRelTempOverlap, dn:RRelTempProperPart)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_RRelTempProperPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempOverlap",
+      "dn_RRelTempProperPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempOverlap, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempOverlap",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempOverlap_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempOverlap, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempOverlap x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempOverlap",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_disj_dn_RRelTempParticipation",
+    "owl": "Disjoint(dn:RRelTempPart, dn:RRelTempParticipation)",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 dn_RRelTempParticipation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempPart",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_disj_dn_RRelTempProperPart",
+    "owl": "Disjoint(dn:RRelTempPart, dn:RRelTempProperPart)",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 dn_RRelTempProperPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempPart",
+      "dn_RRelTempProperPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempPart, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempPart",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempPart_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempPart, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempPart x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempPart",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_disj_dn_RRelTempProperPart",
+    "owl": "Disjoint(dn:RRelTempParticipation, dn:RRelTempProperPart)",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 dn_RRelTempProperPart x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempParticipation",
+      "dn_RRelTempProperPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempParticipation, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempParticipation",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempParticipation_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempParticipation, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempParticipation x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempParticipation",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_disj_dn_RRelTempQuale",
+    "owl": "Disjoint(dn:RRelTempProperPart, dn:RRelTempQuale)",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 dn_RRelTempQuale x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempProperPart",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempProperPart_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempProperPart, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempProperPart x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempProperPart",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_disj_dn_RRelTempSum",
+    "owl": "Disjoint(dn:RRelTempQuale, dn:RRelTempSum)",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 dn_RRelTempSum x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempQuale",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQualeARAQ_disj_dn_RRelTempQualePRPQ",
+    "owl": "Disjoint(dn:RRelTempQualeARAQ, dn:RRelTempQualePRPQ)",
+    "stmt": "\u2200 x, dn_RRelTempQualeARAQ x \u2192 dn_RRelTempQualePRPQ x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "dn_RRelTempQualeARAQ",
+      "dn_RRelTempQualePRPQ"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "dn_atomAt_domain",
+    "owl": "domain(dn:atomAt) = db:Endurant",
+    "stmt": "\u2200 x y, dn_atomAt x y \u2192 db_Endurant x",
+    "ax": [
+     "dom",
+     "dn_atomAt",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend1_domain",
+    "owl": "domain(dn:constantSumAddend1) = dn:RRelConstantSum",
+    "stmt": "\u2200 x y, dn_constantSumAddend1 x y \u2192 dn_RRelConstantSum x",
+    "ax": [
+     "dom",
+     "dn_constantSumAddend1",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend2_domain",
+    "owl": "domain(dn:constantSumAddend2) = dn:RRelConstantSum",
+    "stmt": "\u2200 x y, dn_constantSumAddend2 x y \u2192 dn_RRelConstantSum x",
+    "ax": [
+     "dom",
+     "dn_constantSumAddend2",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumResult_domain",
+    "owl": "domain(dn:constantSumResult) = dn:RRelConstantSum",
+    "stmt": "\u2200 x y, dn_constantSumResult x y \u2192 dn_RRelConstantSum x",
+    "ax": [
+     "dom",
+     "dn_constantSumResult",
+     [
+      "name",
+      "dn_RRelConstantSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_hasArgument_domain",
+    "owl": "domain(dn:hasArgument) = dn:ReifiedRelationship",
+    "stmt": "\u2200 x y, dn_hasArgument x y \u2192 dn_ReifiedRelationship x",
+    "ax": [
+     "dom",
+     "dn_hasArgument",
+     [
+      "name",
+      "dn_ReifiedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_rRelTime_domain",
+    "owl": "domain(dn:rRelTime) = dn:ReifiedTemporalisedRelationship",
+    "stmt": "\u2200 x y, dn_rRelTime x y \u2192 dn_ReifiedTemporalisedRelationship x",
+    "ax": [
+     "dom",
+     "dn_rRelTime",
+     [
+      "name",
+      "dn_ReifiedTemporalisedRelationship"
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumAddend1_domain",
+    "owl": "domain(dn:sumAddend1) = dn:RRelSum",
+    "stmt": "\u2200 x y, dn_sumAddend1 x y \u2192 dn_RRelSum x",
+    "ax": [
+     "dom",
+     "dn_sumAddend1",
+     [
+      "name",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumAddend2_domain",
+    "owl": "domain(dn:sumAddend2) = dn:RRelSum",
+    "stmt": "\u2200 x y, dn_sumAddend2 x y \u2192 dn_RRelSum x",
+    "ax": [
+     "dom",
+     "dn_sumAddend2",
+     [
+      "name",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumResult_domain",
+    "owl": "domain(dn:sumResult) = dn:RRelSum",
+    "stmt": "\u2200 x y, dn_sumResult x y \u2192 dn_RRelSum x",
+    "ax": [
+     "dom",
+     "dn_sumResult",
+     [
+      "name",
+      "dn_RRelSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempAtomicPart_domain",
+    "owl": "domain(dn:tempAtomicPart) = dn:RRelTempAtomicPart",
+    "stmt": "\u2200 x y, dn_tempAtomicPart x y \u2192 dn_RRelTempAtomicPart x",
+    "ax": [
+     "dom",
+     "dn_tempAtomicPart",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempAtomicWhole_domain",
+    "owl": "domain(dn:tempAtomicWhole) = dn:RRelTempAtomicPart",
+    "stmt": "\u2200 x y, dn_tempAtomicWhole x y \u2192 dn_RRelTempAtomicPart x",
+    "ax": [
+     "dom",
+     "dn_tempAtomicWhole",
+     [
+      "name",
+      "dn_RRelTempAtomicPart"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituent_domain",
+    "owl": "domain(dn:tempConstitutionConstituent) = dn:RRelTempConstitution",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituent x y \u2192 dn_RRelTempConstitution x",
+    "ax": [
+     "dom",
+     "dn_tempConstitutionConstituent",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituted_domain",
+    "owl": "domain(dn:tempConstitutionConstituted) = dn:RRelTempConstitution",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituted x y \u2192 dn_RRelTempConstitution x",
+    "ax": [
+     "dom",
+     "dn_tempConstitutionConstituted",
+     [
+      "name",
+      "dn_RRelTempConstitution"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg1_domain",
+    "owl": "domain(dn:tempOverlapArg1) = dn:RRelTempOverlap",
+    "stmt": "\u2200 x y, dn_tempOverlapArg1 x y \u2192 dn_RRelTempOverlap x",
+    "ax": [
+     "dom",
+     "dn_tempOverlapArg1",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg2_domain",
+    "owl": "domain(dn:tempOverlapArg2) = dn:RRelTempOverlap",
+    "stmt": "\u2200 x y, dn_tempOverlapArg2 x y \u2192 dn_RRelTempOverlap x",
+    "ax": [
+     "dom",
+     "dn_tempOverlapArg2",
+     [
+      "name",
+      "dn_RRelTempOverlap"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempPart_domain",
+    "owl": "domain(dn:tempPart) = (dn:RRelTempPart \u2294 dn:RRelTempProperPart)",
+    "stmt": "\u2200 x y, dn_tempPart x y \u2192 (dn_RRelTempPart x \u2228 dn_RRelTempProperPart x)",
+    "ax": [
+     "dom",
+     "dn_tempPart",
+     [
+      "or",
+      [
+       [
+        "name",
+        "dn_RRelTempPart"
+       ],
+       [
+        "name",
+        "dn_RRelTempProperPart"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempParticipationParticipant_domain",
+    "owl": "domain(dn:tempParticipationParticipant) = dn:RRelTempParticipation",
+    "stmt": "\u2200 x y, dn_tempParticipationParticipant x y \u2192 dn_RRelTempParticipation x",
+    "ax": [
+     "dom",
+     "dn_tempParticipationParticipant",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempParticipationPerdurant_domain",
+    "owl": "domain(dn:tempParticipationPerdurant) = dn:RRelTempParticipation",
+    "stmt": "\u2200 x y, dn_tempParticipationPerdurant x y \u2192 dn_RRelTempParticipation x",
+    "ax": [
+     "dom",
+     "dn_tempParticipationPerdurant",
+     [
+      "name",
+      "dn_RRelTempParticipation"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempQualeQuality_domain",
+    "owl": "domain(dn:tempQualeQuality) = dn:RRelTempQuale",
+    "stmt": "\u2200 x y, dn_tempQualeQuality x y \u2192 dn_RRelTempQuale x",
+    "ax": [
+     "dom",
+     "dn_tempQualeQuality",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempQualeRegion_domain",
+    "owl": "domain(dn:tempQualeRegion) = dn:RRelTempQuale",
+    "stmt": "\u2200 x y, dn_tempQualeRegion x y \u2192 dn_RRelTempQuale x",
+    "ax": [
+     "dom",
+     "dn_tempQualeRegion",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend1_domain",
+    "owl": "domain(dn:tempSumAddend1) = dn:RRelTempSum",
+    "stmt": "\u2200 x y, dn_tempSumAddend1 x y \u2192 dn_RRelTempSum x",
+    "ax": [
+     "dom",
+     "dn_tempSumAddend1",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend2_domain",
+    "owl": "domain(dn:tempSumAddend2) = dn:RRelTempSum",
+    "stmt": "\u2200 x y, dn_tempSumAddend2 x y \u2192 dn_RRelTempSum x",
+    "ax": [
+     "dom",
+     "dn_tempSumAddend2",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumResult_domain",
+    "owl": "domain(dn:tempSumResult) = dn:RRelTempSum",
+    "stmt": "\u2200 x y, dn_tempSumResult x y \u2192 dn_RRelTempSum x",
+    "ax": [
+     "dom",
+     "dn_tempSumResult",
+     [
+      "name",
+      "dn_RRelTempSum"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempWhole_domain",
+    "owl": "domain(dn:tempWhole) = (dn:RRelTempPart \u2294 dn:RRelTempProperPart)",
+    "stmt": "\u2200 x y, dn_tempWhole x y \u2192 (dn_RRelTempPart x \u2228 dn_RRelTempProperPart x)",
+    "ax": [
+     "dom",
+     "dn_tempWhole",
+     [
+      "or",
+      [
+       [
+        "name",
+        "dn_RRelTempPart"
+       ],
+       [
+        "name",
+        "dn_RRelTempProperPart"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_atomAt_range",
+    "owl": "range(dn:atomAt) = db:TimeInterval",
+    "stmt": "\u2200 x y, dn_atomAt x y \u2192 db_TimeInterval y",
+    "ax": [
+     "rng",
+     "dn_atomAt",
+     [
+      "name",
+      "db_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend1_range",
+    "owl": "range(dn:constantSumAddend1) = db:Endurant",
+    "stmt": "\u2200 x y, dn_constantSumAddend1 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_constantSumAddend1",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend1_range_2",
+    "owl": "range(dn:constantSumAddend1) = \u2203db:presentAt.db:TimeInterval",
+    "stmt": "\u2200 x y, dn_constantSumAddend1 x y \u2192 (\u2203 y1, db_presentAt y y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "rng",
+     "dn_constantSumAddend1",
+     [
+      "some",
+      "db_presentAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend2_range",
+    "owl": "range(dn:constantSumAddend2) = db:Endurant",
+    "stmt": "\u2200 x y, dn_constantSumAddend2 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_constantSumAddend2",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend2_range_2",
+    "owl": "range(dn:constantSumAddend2) = \u2203db:presentAt.db:TimeInterval",
+    "stmt": "\u2200 x y, dn_constantSumAddend2 x y \u2192 (\u2203 y1, db_presentAt y y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "rng",
+     "dn_constantSumAddend2",
+     [
+      "some",
+      "db_presentAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumResult_range",
+    "owl": "range(dn:constantSumResult) = db:Endurant",
+    "stmt": "\u2200 x y, dn_constantSumResult x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_constantSumResult",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_constantSumResult_range_2",
+    "owl": "range(dn:constantSumResult) = \u2203db:presentAt.db:TimeInterval",
+    "stmt": "\u2200 x y, dn_constantSumResult x y \u2192 (\u2203 y1, db_presentAt y y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "rng",
+     "dn_constantSumResult",
+     [
+      "some",
+      "db_presentAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_hasArgument_range",
+    "owl": "range(dn:hasArgument) = db:Particular",
+    "stmt": "\u2200 x y, dn_hasArgument x y \u2192 db_Particular y",
+    "ax": [
+     "rng",
+     "dn_hasArgument",
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "dn_rRelTime_range",
+    "owl": "range(dn:rRelTime) = db:TimeInterval",
+    "stmt": "\u2200 x y, dn_rRelTime x y \u2192 db_TimeInterval y",
+    "ax": [
+     "rng",
+     "dn_rRelTime",
+     [
+      "name",
+      "db_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumAddend1_range",
+    "owl": "range(dn:sumAddend1) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, dn_sumAddend1 x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "dn_sumAddend1",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumAddend2_range",
+    "owl": "range(dn:sumAddend2) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, dn_sumAddend2 x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "dn_sumAddend2",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_sumResult_range",
+    "owl": "range(dn:sumResult) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, dn_sumResult x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "dn_sumResult",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempAtomicPart_range",
+    "owl": "range(dn:tempAtomicPart) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempAtomicPart x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempAtomicPart",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempAtomicWhole_range",
+    "owl": "range(dn:tempAtomicWhole) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempAtomicWhole x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempAtomicWhole",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituent_range",
+    "owl": "range(dn:tempConstitutionConstituent) = (db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituent x y \u2192 (db_NonPhysicalEndurant y \u2228 db_Perdurant y \u2228 db_PhysicalEndurant y)",
+    "ax": [
+     "rng",
+     "dn_tempConstitutionConstituent",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_NonPhysicalEndurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituted_range",
+    "owl": "range(dn:tempConstitutionConstituted) = (db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituted x y \u2192 (db_NonPhysicalEndurant y \u2228 db_Perdurant y \u2228 db_PhysicalEndurant y)",
+    "ax": [
+     "rng",
+     "dn_tempConstitutionConstituted",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_NonPhysicalEndurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg1_range",
+    "owl": "range(dn:tempOverlapArg1) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempOverlapArg1 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempOverlapArg1",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg2_range",
+    "owl": "range(dn:tempOverlapArg2) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempOverlapArg2 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempOverlapArg2",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempPart_range",
+    "owl": "range(dn:tempPart) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempPart x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempPart",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempParticipationParticipant_range",
+    "owl": "range(dn:tempParticipationParticipant) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempParticipationParticipant x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempParticipationParticipant",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempParticipationPerdurant_range",
+    "owl": "range(dn:tempParticipationPerdurant) = db:Perdurant",
+    "stmt": "\u2200 x y, dn_tempParticipationPerdurant x y \u2192 db_Perdurant y",
+    "ax": [
+     "rng",
+     "dn_tempParticipationPerdurant",
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempQualeQuality_range",
+    "owl": "range(dn:tempQualeQuality) = (db:AbstractQuality \u2294 db:PhysicalQuality)",
+    "stmt": "\u2200 x y, dn_tempQualeQuality x y \u2192 (db_AbstractQuality y \u2228 db_PhysicalQuality y)",
+    "ax": [
+     "rng",
+     "dn_tempQualeQuality",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractQuality"
+       ],
+       [
+        "name",
+        "db_PhysicalQuality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempQualeRegion_range",
+    "owl": "range(dn:tempQualeRegion) = (db:AbstractRegion \u2294 db:PhysicalRegion)",
+    "stmt": "\u2200 x y, dn_tempQualeRegion x y \u2192 (db_AbstractRegion y \u2228 db_PhysicalRegion y)",
+    "ax": [
+     "rng",
+     "dn_tempQualeRegion",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractRegion"
+       ],
+       [
+        "name",
+        "db_PhysicalRegion"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend1_range",
+    "owl": "range(dn:tempSumAddend1) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempSumAddend1 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempSumAddend1",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend2_range",
+    "owl": "range(dn:tempSumAddend2) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempSumAddend2 x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempSumAddend2",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempSumResult_range",
+    "owl": "range(dn:tempSumResult) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempSumResult x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempSumResult",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "dn_tempWhole_range",
+    "owl": "range(dn:tempWhole) = db:Endurant",
+    "stmt": "\u2200 x y, dn_tempWhole x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "dn_tempWhole",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "dn_constantSumAddend1_sub_dn_hasArgument",
+    "owl": "dn:constantSumAddend1 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_constantSumAddend1 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_constantSumAddend1",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend2_sub_dn_hasArgument",
+    "owl": "dn:constantSumAddend2 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_constantSumAddend2 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_constantSumAddend2",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_constantSumResult_sub_dn_hasArgument",
+    "owl": "dn:constantSumResult \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_constantSumResult x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_constantSumResult",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_rRelTime_sub_dn_hasArgument",
+    "owl": "dn:rRelTime \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_rRelTime x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_rRelTime",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_sumAddend1_sub_dn_hasArgument",
+    "owl": "dn:sumAddend1 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_sumAddend1 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_sumAddend1",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_sumAddend2_sub_dn_hasArgument",
+    "owl": "dn:sumAddend2 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_sumAddend2 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_sumAddend2",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_sumResult_sub_dn_hasArgument",
+    "owl": "dn:sumResult \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_sumResult x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_sumResult",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempAtomicPart_sub_dn_hasArgument",
+    "owl": "dn:tempAtomicPart \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempAtomicPart x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempAtomicPart",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempAtomicWhole_sub_dn_hasArgument",
+    "owl": "dn:tempAtomicWhole \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempAtomicWhole x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempAtomicWhole",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituent_sub_dn_hasArgument",
+    "owl": "dn:tempConstitutionConstituent \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituent x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempConstitutionConstituent",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituted_sub_dn_hasArgument",
+    "owl": "dn:tempConstitutionConstituted \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempConstitutionConstituted x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempConstitutionConstituted",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg1_sub_dn_hasArgument",
+    "owl": "dn:tempOverlapArg1 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempOverlapArg1 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempOverlapArg1",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg2_sub_dn_hasArgument",
+    "owl": "dn:tempOverlapArg2 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempOverlapArg2 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempOverlapArg2",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempPart_sub_dn_hasArgument",
+    "owl": "dn:tempPart \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempPart x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempPart",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempParticipationParticipant_sub_dn_hasArgument",
+    "owl": "dn:tempParticipationParticipant \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempParticipationParticipant x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempParticipationParticipant",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempParticipationPerdurant_sub_dn_hasArgument",
+    "owl": "dn:tempParticipationPerdurant \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempParticipationPerdurant x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempParticipationPerdurant",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempQualeQuality_sub_dn_hasArgument",
+    "owl": "dn:tempQualeQuality \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempQualeQuality x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempQualeQuality",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempQualeRegion_sub_dn_hasArgument",
+    "owl": "dn:tempQualeRegion \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempQualeRegion x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempQualeRegion",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend1_sub_dn_hasArgument",
+    "owl": "dn:tempSumAddend1 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempSumAddend1 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempSumAddend1",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend2_sub_dn_hasArgument",
+    "owl": "dn:tempSumAddend2 \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempSumAddend2 x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempSumAddend2",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempSumResult_sub_dn_hasArgument",
+    "owl": "dn:tempSumResult \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempSumResult x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempSumResult",
+     "dn_hasArgument"
+    ]
+   },
+   {
+    "name": "dn_tempWhole_sub_dn_hasArgument",
+    "owl": "dn:tempWhole \u2291 dn:hasArgument",
+    "stmt": "\u2200 x y, dn_tempWhole x y \u2192 dn_hasArgument x y",
+    "ax": [
+     "subprop",
+     "dn_tempWhole",
+     "dn_hasArgument"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "dn_constantSumAddend1_func",
+    "owl": "Functional(dn:constantSumAddend1)",
+    "stmt": "\u2200 x y z, dn_constantSumAddend1 x y \u2192 dn_constantSumAddend1 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_constantSumAddend1"
+    ]
+   },
+   {
+    "name": "dn_constantSumAddend2_func",
+    "owl": "Functional(dn:constantSumAddend2)",
+    "stmt": "\u2200 x y z, dn_constantSumAddend2 x y \u2192 dn_constantSumAddend2 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_constantSumAddend2"
+    ]
+   },
+   {
+    "name": "dn_constantSumResult_func",
+    "owl": "Functional(dn:constantSumResult)",
+    "stmt": "\u2200 x y z, dn_constantSumResult x y \u2192 dn_constantSumResult x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_constantSumResult"
+    ]
+   },
+   {
+    "name": "dn_rRelTime_func",
+    "owl": "Functional(dn:rRelTime)",
+    "stmt": "\u2200 x y z, dn_rRelTime x y \u2192 dn_rRelTime x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_rRelTime"
+    ]
+   },
+   {
+    "name": "dn_sumAddend1_func",
+    "owl": "Functional(dn:sumAddend1)",
+    "stmt": "\u2200 x y z, dn_sumAddend1 x y \u2192 dn_sumAddend1 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_sumAddend1"
+    ]
+   },
+   {
+    "name": "dn_sumAddend2_func",
+    "owl": "Functional(dn:sumAddend2)",
+    "stmt": "\u2200 x y z, dn_sumAddend2 x y \u2192 dn_sumAddend2 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_sumAddend2"
+    ]
+   },
+   {
+    "name": "dn_sumResult_func",
+    "owl": "Functional(dn:sumResult)",
+    "stmt": "\u2200 x y z, dn_sumResult x y \u2192 dn_sumResult x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_sumResult"
+    ]
+   },
+   {
+    "name": "dn_tempAtomicPart_func",
+    "owl": "Functional(dn:tempAtomicPart)",
+    "stmt": "\u2200 x y z, dn_tempAtomicPart x y \u2192 dn_tempAtomicPart x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempAtomicPart"
+    ]
+   },
+   {
+    "name": "dn_tempAtomicWhole_func",
+    "owl": "Functional(dn:tempAtomicWhole)",
+    "stmt": "\u2200 x y z, dn_tempAtomicWhole x y \u2192 dn_tempAtomicWhole x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempAtomicWhole"
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituent_func",
+    "owl": "Functional(dn:tempConstitutionConstituent)",
+    "stmt": "\u2200 x y z, dn_tempConstitutionConstituent x y \u2192 dn_tempConstitutionConstituent x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempConstitutionConstituent"
+    ]
+   },
+   {
+    "name": "dn_tempConstitutionConstituted_func",
+    "owl": "Functional(dn:tempConstitutionConstituted)",
+    "stmt": "\u2200 x y z, dn_tempConstitutionConstituted x y \u2192 dn_tempConstitutionConstituted x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempConstitutionConstituted"
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg1_func",
+    "owl": "Functional(dn:tempOverlapArg1)",
+    "stmt": "\u2200 x y z, dn_tempOverlapArg1 x y \u2192 dn_tempOverlapArg1 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempOverlapArg1"
+    ]
+   },
+   {
+    "name": "dn_tempOverlapArg2_func",
+    "owl": "Functional(dn:tempOverlapArg2)",
+    "stmt": "\u2200 x y z, dn_tempOverlapArg2 x y \u2192 dn_tempOverlapArg2 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempOverlapArg2"
+    ]
+   },
+   {
+    "name": "dn_tempPart_func",
+    "owl": "Functional(dn:tempPart)",
+    "stmt": "\u2200 x y z, dn_tempPart x y \u2192 dn_tempPart x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempPart"
+    ]
+   },
+   {
+    "name": "dn_tempParticipationParticipant_func",
+    "owl": "Functional(dn:tempParticipationParticipant)",
+    "stmt": "\u2200 x y z, dn_tempParticipationParticipant x y \u2192 dn_tempParticipationParticipant x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempParticipationParticipant"
+    ]
+   },
+   {
+    "name": "dn_tempParticipationPerdurant_func",
+    "owl": "Functional(dn:tempParticipationPerdurant)",
+    "stmt": "\u2200 x y z, dn_tempParticipationPerdurant x y \u2192 dn_tempParticipationPerdurant x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempParticipationPerdurant"
+    ]
+   },
+   {
+    "name": "dn_tempQualeQuality_func",
+    "owl": "Functional(dn:tempQualeQuality)",
+    "stmt": "\u2200 x y z, dn_tempQualeQuality x y \u2192 dn_tempQualeQuality x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempQualeQuality"
+    ]
+   },
+   {
+    "name": "dn_tempQualeRegion_func",
+    "owl": "Functional(dn:tempQualeRegion)",
+    "stmt": "\u2200 x y z, dn_tempQualeRegion x y \u2192 dn_tempQualeRegion x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempQualeRegion"
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend1_func",
+    "owl": "Functional(dn:tempSumAddend1)",
+    "stmt": "\u2200 x y z, dn_tempSumAddend1 x y \u2192 dn_tempSumAddend1 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempSumAddend1"
+    ]
+   },
+   {
+    "name": "dn_tempSumAddend2_func",
+    "owl": "Functional(dn:tempSumAddend2)",
+    "stmt": "\u2200 x y z, dn_tempSumAddend2 x y \u2192 dn_tempSumAddend2 x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempSumAddend2"
+    ]
+   },
+   {
+    "name": "dn_tempSumResult_func",
+    "owl": "Functional(dn:tempSumResult)",
+    "stmt": "\u2200 x y z, dn_tempSumResult x y \u2192 dn_tempSumResult x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempSumResult"
+    ]
+   },
+   {
+    "name": "dn_tempWhole_func",
+    "owl": "Functional(dn:tempWhole)",
+    "stmt": "\u2200 x y z, dn_tempWhole x y \u2192 dn_tempWhole x z \u2192 y = z",
+    "ax": [
+     "func",
+     "dn_tempWhole"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "db_partOf_chain1",
+    "owl": "dn:sumAddend1\u207b \u2218 dn:sumResult \u2291 db:partOf",
+    "stmt": "\u2200 x y z, dn_sumAddend1 y x \u2192 dn_sumResult y z \u2192 db_partOf x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_sumAddend1"
+      ],
+      "dn_sumResult"
+     ],
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "db_partOf_chain2",
+    "owl": "dn:sumAddend2\u207b \u2218 dn:sumResult \u2291 db:partOf",
+    "stmt": "\u2200 x y z, dn_sumAddend2 y x \u2192 dn_sumResult y z \u2192 db_partOf x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_sumAddend2"
+      ],
+      "dn_sumResult"
+     ],
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "dn_atomAt_chain1",
+    "owl": "dn:tempAtomicPart\u207b \u2218 dn:rRelTime \u2291 dn:atomAt",
+    "stmt": "\u2200 x y z, dn_tempAtomicPart y x \u2192 dn_rRelTime y z \u2192 dn_atomAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempAtomicPart"
+      ],
+      "dn_rRelTime"
+     ],
+     "dn_atomAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain11",
+    "owl": "dn:tempConstitutionConstituent\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempConstitutionConstituent y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempConstitutionConstituent"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain12",
+    "owl": "dn:tempConstitutionConstituted\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempConstitutionConstituted y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempConstitutionConstituted"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain13",
+    "owl": "dn:tempOverlapArg1\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempOverlapArg1 y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempOverlapArg1"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain14",
+    "owl": "dn:tempOverlapArg2\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempOverlapArg2 y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempOverlapArg2"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain15",
+    "owl": "dn:tempPart\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempPart y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempPart"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain16",
+    "owl": "dn:tempParticipationParticipant\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempParticipationParticipant y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempParticipationParticipant"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain17",
+    "owl": "dn:tempParticipationPerdurant\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempParticipationPerdurant y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempParticipationPerdurant"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain18",
+    "owl": "dn:tempQualeQuality\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempQualeQuality y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempQualeQuality"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain19",
+    "owl": "dn:tempWhole\u207b \u2218 dn:rRelTime \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, dn_tempWhole y x \u2192 dn_rRelTime y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "dn_tempWhole"
+      ],
+      "dn_rRelTime"
+     ],
+     "db_presentAt"
+    ]
+   }
+  ]
+ }
+}

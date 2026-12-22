@@ -1,0 +1,3232 @@
+{
+ "module": "basic",
+ "ns": "DOLCE.Basic",
+ "sfx": "Db",
+ "classes": [
+  "db_Abstract",
+  "db_AbstractQuality",
+  "db_AbstractRegion",
+  "db_Accomplishment",
+  "db_Achievement",
+  "db_AgentivePhysicalObject",
+  "db_AgentiveSocialObject",
+  "db_AmountOfMatter",
+  "db_ArbitrarySum",
+  "db_Atom",
+  "db_ConstantAtom",
+  "db_Endurant",
+  "db_Event",
+  "db_Feature",
+  "db_MentalObject",
+  "db_NonAgentivePhysicalObject",
+  "db_NonAgentiveSocialObject",
+  "db_NonPhysicalEndurant",
+  "db_NonPhysicalObject",
+  "db_Particular",
+  "db_Perdurant",
+  "db_PhysicalEndurant",
+  "db_PhysicalObject",
+  "db_PhysicalQuality",
+  "db_PhysicalRegion",
+  "db_Process",
+  "db_Quality",
+  "db_Region",
+  "db_SocialAgent",
+  "db_SocialObject",
+  "db_Society",
+  "db_SpaceRegion",
+  "db_SpatialLocation",
+  "db_State",
+  "db_Stative",
+  "db_TemporalLocation",
+  "db_TemporalQuality",
+  "db_TemporalRegion",
+  "db_TimeInterval"
+ ],
+ "oprops": [
+  "db_atomicPartOf",
+  "db_constantAtomicPartOf",
+  "db_constantConstituentOf",
+  "db_constantPartOf",
+  "db_constantParticipantOf",
+  "db_constantProperPartOf",
+  "db_constantQualeOf",
+  "db_constantlyOverlaps",
+  "db_directQualityOf",
+  "db_overlaps",
+  "db_partOf",
+  "db_presentAt",
+  "db_properPartOf",
+  "db_qualeOf",
+  "db_specificallyDependsOn",
+  "db_temporalPartOf",
+  "db_temporallyLocatedAt"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "db_Abstract_sub_only_db_overlaps_db_Abstract",
+    "owl": "db:Abstract \u2291 \u2200db:overlaps.db:Abstract",
+    "stmt": "\u2200 x, db_Abstract x \u2192 (\u2200 y1, db_overlaps x y1 \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "all",
+      "db_overlaps",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_sub_only_db_partOf_db_Abstract",
+    "owl": "db:Abstract \u2291 \u2200db:partOf.db:Abstract",
+    "stmt": "\u2200 x, db_Abstract x \u2192 (\u2200 y1, db_partOf x y1 \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "all",
+      "db_partOf",
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_sub_only_inv_db_overlaps_db_Abstract",
+    "owl": "db:Abstract \u2291 \u2200db:overlaps\u207b.db:Abstract",
+    "stmt": "\u2200 x, db_Abstract x \u2192 (\u2200 y1, db_overlaps y1 x \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_overlaps"
+      ],
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_sub_only_inv_db_partOf_db_Abstract",
+    "owl": "db:Abstract \u2291 \u2200db:partOf\u207b.db:Abstract",
+    "stmt": "\u2200 x, db_Abstract x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_Abstract y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_Abstract"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_sub_db_Particular",
+    "owl": "db:Abstract \u2291 db:Particular",
+    "stmt": "\u2200 x, db_Abstract x \u2192 db_Particular x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Abstract"
+     ],
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractQuality_sub_only_db_directQualityOf_db_NonPhysicalEndurant",
+    "owl": "db:AbstractQuality \u2291 \u2200db:directQualityOf.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, db_AbstractQuality x \u2192 (\u2200 y1, db_directQualityOf x y1 \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractQuality"
+     ],
+     [
+      "all",
+      "db_directQualityOf",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractQuality_sub_only_inv_db_constantQualeOf_db_AbstractRegion",
+    "owl": "db:AbstractQuality \u2291 \u2200db:constantQualeOf\u207b.db:AbstractRegion",
+    "stmt": "\u2200 x, db_AbstractQuality x \u2192 (\u2200 y1, db_constantQualeOf y1 x \u2192 db_AbstractRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractQuality"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantQualeOf"
+      ],
+      [
+       "name",
+       "db_AbstractRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractQuality_sub_db_Quality",
+    "owl": "db:AbstractQuality \u2291 db:Quality",
+    "stmt": "\u2200 x, db_AbstractQuality x \u2192 db_Quality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractQuality"
+     ],
+     [
+      "name",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_sub_only_db_constantQualeOf_db_AbstractQuality",
+    "owl": "db:AbstractRegion \u2291 \u2200db:constantQualeOf.db:AbstractQuality",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 (\u2200 y1, db_constantQualeOf x y1 \u2192 db_AbstractQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractRegion"
+     ],
+     [
+      "all",
+      "db_constantQualeOf",
+      [
+       "name",
+       "db_AbstractQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_sub_only_db_partOf_db_AbstractRegion",
+    "owl": "db:AbstractRegion \u2291 \u2200db:partOf.db:AbstractRegion",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 (\u2200 y1, db_partOf x y1 \u2192 db_AbstractRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractRegion"
+     ],
+     [
+      "all",
+      "db_partOf",
+      [
+       "name",
+       "db_AbstractRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_sub_only_inv_db_partOf_db_AbstractRegion",
+    "owl": "db:AbstractRegion \u2291 \u2200db:partOf\u207b.db:AbstractRegion",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_AbstractRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractRegion"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_AbstractRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_sub_db_Region",
+    "owl": "db:AbstractRegion \u2291 db:Region",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 db_Region x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AbstractRegion"
+     ],
+     [
+      "name",
+      "db_Region"
+     ]
+    ]
+   },
+   {
+    "name": "db_Accomplishment_sub_db_Event",
+    "owl": "db:Accomplishment \u2291 db:Event",
+    "stmt": "\u2200 x, db_Accomplishment x \u2192 db_Event x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Accomplishment"
+     ],
+     [
+      "name",
+      "db_Event"
+     ]
+    ]
+   },
+   {
+    "name": "db_Accomplishment_sub_not_some_db_temporallyLocatedAt_db_Atom",
+    "owl": "db:Accomplishment \u2291 \u00ac\u2203db:temporallyLocatedAt.db:Atom",
+    "stmt": "\u2200 x, db_Accomplishment x \u2192 \u00ac (\u2203 y1, db_temporallyLocatedAt x y1 \u2227 db_Atom y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Accomplishment"
+     ],
+     [
+      "not",
+      [
+       "some",
+       "db_temporallyLocatedAt",
+       [
+        "name",
+        "db_Atom"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Achievement_sub_db_Event",
+    "owl": "db:Achievement \u2291 db:Event",
+    "stmt": "\u2200 x, db_Achievement x \u2192 db_Event x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Achievement"
+     ],
+     [
+      "name",
+      "db_Event"
+     ]
+    ]
+   },
+   {
+    "name": "db_Achievement_sub_some_db_temporallyLocatedAt_db_Atom",
+    "owl": "db:Achievement \u2291 \u2203db:temporallyLocatedAt.db:Atom",
+    "stmt": "\u2200 x, db_Achievement x \u2192 (\u2203 y1, db_temporallyLocatedAt x y1 \u2227 db_Atom y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Achievement"
+     ],
+     [
+      "some",
+      "db_temporallyLocatedAt",
+      [
+       "name",
+       "db_Atom"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentivePhysicalObject_sub_db_PhysicalObject",
+    "owl": "db:AgentivePhysicalObject \u2291 db:PhysicalObject",
+    "stmt": "\u2200 x, db_AgentivePhysicalObject x \u2192 db_PhysicalObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AgentivePhysicalObject"
+     ],
+     [
+      "name",
+      "db_PhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentiveSocialObject_sub_db_SocialObject",
+    "owl": "db:AgentiveSocialObject \u2291 db:SocialObject",
+    "stmt": "\u2200 x, db_AgentiveSocialObject x \u2192 db_SocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AgentiveSocialObject"
+     ],
+     [
+      "name",
+      "db_SocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_AmountOfMatter_sub_db_PhysicalEndurant",
+    "owl": "db:AmountOfMatter \u2291 db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_AmountOfMatter x \u2192 db_PhysicalEndurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_AmountOfMatter"
+     ],
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_ArbitrarySum_sub_db_Endurant",
+    "owl": "db:ArbitrarySum \u2291 db:Endurant",
+    "stmt": "\u2200 x, db_ArbitrarySum x \u2192 db_Endurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_ArbitrarySum"
+     ],
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Atom_sub_db_Particular",
+    "owl": "db:Atom \u2291 db:Particular",
+    "stmt": "\u2200 x, db_Atom x \u2192 db_Particular x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Atom"
+     ],
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "db_Atom_sub_not_some_inv_db_properPartOf_db_Particular",
+    "owl": "db:Atom \u2291 \u00ac\u2203db:properPartOf\u207b.db:Particular",
+    "stmt": "\u2200 x, db_Atom x \u2192 \u00ac (\u2203 y1, db_properPartOf y1 x \u2227 db_Particular y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Atom"
+     ],
+     [
+      "not",
+      [
+       "some",
+       [
+        "inv",
+        "db_properPartOf"
+       ],
+       [
+        "name",
+        "db_Particular"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Atom_sub_db_Abstract_or_db_Perdurant",
+    "owl": "db:Atom \u2291 (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x, db_Atom x \u2192 (db_Abstract x \u2228 db_Perdurant x)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Atom"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_ConstantAtom_sub_db_Endurant",
+    "owl": "db:ConstantAtom \u2291 db:Endurant",
+    "stmt": "\u2200 x, db_ConstantAtom x \u2192 db_Endurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_ConstantAtom"
+     ],
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_ConstantAtom_sub_not_some_inv_db_constantProperPartOf_db_Particular",
+    "owl": "db:ConstantAtom \u2291 \u00ac\u2203db:constantProperPartOf\u207b.db:Particular",
+    "stmt": "\u2200 x, db_ConstantAtom x \u2192 \u00ac (\u2203 y1, db_constantProperPartOf y1 x \u2227 db_Particular y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_ConstantAtom"
+     ],
+     [
+      "not",
+      [
+       "some",
+       [
+        "inv",
+        "db_constantProperPartOf"
+       ],
+       [
+        "name",
+        "db_Particular"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Endurant_sub_db_Particular",
+    "owl": "db:Endurant \u2291 db:Particular",
+    "stmt": "\u2200 x, db_Endurant x \u2192 db_Particular x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Endurant"
+     ],
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "db_Endurant_sub_some_db_temporallyLocatedAt_db_TimeInterval",
+    "owl": "db:Endurant \u2291 \u2203db:temporallyLocatedAt.db:TimeInterval",
+    "stmt": "\u2200 x, db_Endurant x \u2192 (\u2203 y1, db_temporallyLocatedAt x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Endurant"
+     ],
+     [
+      "some",
+      "db_temporallyLocatedAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Event_sub_db_Perdurant",
+    "owl": "db:Event \u2291 db:Perdurant",
+    "stmt": "\u2200 x, db_Event x \u2192 db_Perdurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Event"
+     ],
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Feature_sub_db_PhysicalEndurant",
+    "owl": "db:Feature \u2291 db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_Feature x \u2192 db_PhysicalEndurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Feature"
+     ],
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_MentalObject_sub_db_NonPhysicalObject",
+    "owl": "db:MentalObject \u2291 db:NonPhysicalObject",
+    "stmt": "\u2200 x, db_MentalObject x \u2192 db_NonPhysicalObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_MentalObject"
+     ],
+     [
+      "name",
+      "db_NonPhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_MentalObject_sub_some_db_specificallyDependsOn_db_AgentivePhysicalObject",
+    "owl": "db:MentalObject \u2291 \u2203db:specificallyDependsOn.db:AgentivePhysicalObject",
+    "stmt": "\u2200 x, db_MentalObject x \u2192 (\u2203 y1, db_specificallyDependsOn x y1 \u2227 db_AgentivePhysicalObject y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_MentalObject"
+     ],
+     [
+      "some",
+      "db_specificallyDependsOn",
+      [
+       "name",
+       "db_AgentivePhysicalObject"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonAgentivePhysicalObject_sub_db_PhysicalObject",
+    "owl": "db:NonAgentivePhysicalObject \u2291 db:PhysicalObject",
+    "stmt": "\u2200 x, db_NonAgentivePhysicalObject x \u2192 db_PhysicalObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonAgentivePhysicalObject"
+     ],
+     [
+      "name",
+      "db_PhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_NonAgentiveSocialObject_sub_db_SocialObject",
+    "owl": "db:NonAgentiveSocialObject \u2291 db:SocialObject",
+    "stmt": "\u2200 x, db_NonAgentiveSocialObject x \u2192 db_SocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonAgentiveSocialObject"
+     ],
+     [
+      "name",
+      "db_SocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_only_db_constantConstituentOf_db_NonPhysicalEndurant",
+    "owl": "db:NonPhysicalEndurant \u2291 \u2200db:constantConstituentOf.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 (\u2200 y1, db_constantConstituentOf x y1 \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "all",
+      "db_constantConstituentOf",
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_NonPhysicalEndurant",
+    "owl": "db:NonPhysicalEndurant \u2291 \u2200db:constantConstituentOf\u207b.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 (\u2200 y1, db_constantConstituentOf y1 x \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantConstituentOf"
+      ],
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_only_inv_db_constantPartOf_db_NonPhysicalEndurant",
+    "owl": "db:NonPhysicalEndurant \u2291 \u2200db:constantPartOf\u207b.db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 (\u2200 y1, db_constantPartOf y1 x \u2192 db_NonPhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantPartOf"
+      ],
+      [
+       "name",
+       "db_NonPhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_only_inv_db_directQualityOf_db_AbstractQuality",
+    "owl": "db:NonPhysicalEndurant \u2291 \u2200db:directQualityOf\u207b.db:AbstractQuality",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 (\u2200 y1, db_directQualityOf y1 x \u2192 db_AbstractQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      [
+       "name",
+       "db_AbstractQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_db_Endurant",
+    "owl": "db:NonPhysicalEndurant \u2291 db:Endurant",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 db_Endurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_sub_not_some_db_constantlyOverlaps_db_PhysicalEndurant",
+    "owl": "db:NonPhysicalEndurant \u2291 \u00ac\u2203db:constantlyOverlaps.db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 \u00ac (\u2203 y1, db_constantlyOverlaps x y1 \u2227 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ],
+     [
+      "not",
+      [
+       "some",
+       "db_constantlyOverlaps",
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalObject_sub_db_NonPhysicalEndurant",
+    "owl": "db:NonPhysicalObject \u2291 db:NonPhysicalEndurant",
+    "stmt": "\u2200 x, db_NonPhysicalObject x \u2192 db_NonPhysicalEndurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_NonPhysicalObject"
+     ],
+     [
+      "name",
+      "db_NonPhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_db_constantConstituentOf_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:constantConstituentOf.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_constantConstituentOf x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      "db_constantConstituentOf",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_db_overlaps_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:overlaps.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_overlaps x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      "db_overlaps",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_db_partOf_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:partOf.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_partOf x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      "db_partOf",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_inv_db_constantConstituentOf_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:constantConstituentOf\u207b.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_constantConstituentOf y1 x \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantConstituentOf"
+      ],
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_inv_db_directQualityOf_db_TemporalQuality",
+    "owl": "db:Perdurant \u2291 \u2200db:directQualityOf\u207b.db:TemporalQuality",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_directQualityOf y1 x \u2192 db_TemporalQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      [
+       "name",
+       "db_TemporalQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_inv_db_overlaps_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:overlaps\u207b.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_overlaps y1 x \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_overlaps"
+      ],
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_only_inv_db_partOf_db_Perdurant",
+    "owl": "db:Perdurant \u2291 \u2200db:partOf\u207b.db:Perdurant",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_db_Particular",
+    "owl": "db:Perdurant \u2291 db:Particular",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 db_Particular x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_some_db_temporallyLocatedAt_db_TimeInterval",
+    "owl": "db:Perdurant \u2291 \u2203db:temporallyLocatedAt.db:TimeInterval",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2203 y1, db_temporallyLocatedAt x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "some",
+      "db_temporallyLocatedAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_sub_some_inv_db_directQualityOf_db_TemporalLocation",
+    "owl": "db:Perdurant \u2291 \u2203db:directQualityOf\u207b.db:TemporalLocation",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 (\u2203 y1, db_directQualityOf y1 x \u2227 db_TemporalLocation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Perdurant"
+     ],
+     [
+      "some",
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      [
+       "name",
+       "db_TemporalLocation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_only_db_constantConstituentOf_db_PhysicalEndurant",
+    "owl": "db:PhysicalEndurant \u2291 \u2200db:constantConstituentOf.db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 (\u2200 y1, db_constantConstituentOf x y1 \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "all",
+      "db_constantConstituentOf",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_PhysicalEndurant",
+    "owl": "db:PhysicalEndurant \u2291 \u2200db:constantConstituentOf\u207b.db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 (\u2200 y1, db_constantConstituentOf y1 x \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantConstituentOf"
+      ],
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_only_inv_db_constantPartOf_db_PhysicalEndurant",
+    "owl": "db:PhysicalEndurant \u2291 \u2200db:constantPartOf\u207b.db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 (\u2200 y1, db_constantPartOf y1 x \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantPartOf"
+      ],
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_only_inv_db_directQualityOf_db_PhysicalQuality",
+    "owl": "db:PhysicalEndurant \u2291 \u2200db:directQualityOf\u207b.db:PhysicalQuality",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 (\u2200 y1, db_directQualityOf y1 x \u2192 db_PhysicalQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      [
+       "name",
+       "db_PhysicalQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_db_Endurant",
+    "owl": "db:PhysicalEndurant \u2291 db:Endurant",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 db_Endurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalEndurant_sub_some_inv_db_directQualityOf_db_SpatialLocation",
+    "owl": "db:PhysicalEndurant \u2291 \u2203db:directQualityOf\u207b.db:SpatialLocation",
+    "stmt": "\u2200 x, db_PhysicalEndurant x \u2192 (\u2203 y1, db_directQualityOf y1 x \u2227 db_SpatialLocation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ],
+     [
+      "some",
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      [
+       "name",
+       "db_SpatialLocation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalObject_sub_db_PhysicalEndurant",
+    "owl": "db:PhysicalObject \u2291 db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_PhysicalObject x \u2192 db_PhysicalEndurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalObject"
+     ],
+     [
+      "name",
+      "db_PhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalQuality_sub_only_db_directQualityOf_db_PhysicalEndurant",
+    "owl": "db:PhysicalQuality \u2291 \u2200db:directQualityOf.db:PhysicalEndurant",
+    "stmt": "\u2200 x, db_PhysicalQuality x \u2192 (\u2200 y1, db_directQualityOf x y1 \u2192 db_PhysicalEndurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalQuality"
+     ],
+     [
+      "all",
+      "db_directQualityOf",
+      [
+       "name",
+       "db_PhysicalEndurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalQuality_sub_only_inv_db_constantQualeOf_db_PhysicalRegion",
+    "owl": "db:PhysicalQuality \u2291 \u2200db:constantQualeOf\u207b.db:PhysicalRegion",
+    "stmt": "\u2200 x, db_PhysicalQuality x \u2192 (\u2200 y1, db_constantQualeOf y1 x \u2192 db_PhysicalRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalQuality"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_constantQualeOf"
+      ],
+      [
+       "name",
+       "db_PhysicalRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalQuality_sub_db_Quality",
+    "owl": "db:PhysicalQuality \u2291 db:Quality",
+    "stmt": "\u2200 x, db_PhysicalQuality x \u2192 db_Quality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalQuality"
+     ],
+     [
+      "name",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalRegion_sub_only_db_constantQualeOf_db_PhysicalQuality",
+    "owl": "db:PhysicalRegion \u2291 \u2200db:constantQualeOf.db:PhysicalQuality",
+    "stmt": "\u2200 x, db_PhysicalRegion x \u2192 (\u2200 y1, db_constantQualeOf x y1 \u2192 db_PhysicalQuality y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalRegion"
+     ],
+     [
+      "all",
+      "db_constantQualeOf",
+      [
+       "name",
+       "db_PhysicalQuality"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalRegion_sub_db_Region",
+    "owl": "db:PhysicalRegion \u2291 db:Region",
+    "stmt": "\u2200 x, db_PhysicalRegion x \u2192 db_Region x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_PhysicalRegion"
+     ],
+     [
+      "name",
+      "db_Region"
+     ]
+    ]
+   },
+   {
+    "name": "db_Process_sub_db_Stative",
+    "owl": "db:Process \u2291 db:Stative",
+    "stmt": "\u2200 x, db_Process x \u2192 db_Stative x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Process"
+     ],
+     [
+      "name",
+      "db_Stative"
+     ]
+    ]
+   },
+   {
+    "name": "db_Quality_sub_db_Particular",
+    "owl": "db:Quality \u2291 db:Particular",
+    "stmt": "\u2200 x, db_Quality x \u2192 db_Particular x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Quality"
+     ],
+     [
+      "name",
+      "db_Particular"
+     ]
+    ]
+   },
+   {
+    "name": "db_Quality_sub_some_db_directQualityOf_db_Particular",
+    "owl": "db:Quality \u2291 \u2203db:directQualityOf.db:Particular",
+    "stmt": "\u2200 x, db_Quality x \u2192 (\u2203 y1, db_directQualityOf x y1 \u2227 db_Particular y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Quality"
+     ],
+     [
+      "some",
+      "db_directQualityOf",
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Quality_sub_some_db_temporallyLocatedAt_db_TimeInterval",
+    "owl": "db:Quality \u2291 \u2203db:temporallyLocatedAt.db:TimeInterval",
+    "stmt": "\u2200 x, db_Quality x \u2192 (\u2203 y1, db_temporallyLocatedAt x y1 \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Quality"
+     ],
+     [
+      "some",
+      "db_temporallyLocatedAt",
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Region_sub_db_Abstract",
+    "owl": "db:Region \u2291 db:Abstract",
+    "stmt": "\u2200 x, db_Region x \u2192 db_Abstract x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Region"
+     ],
+     [
+      "name",
+      "db_Abstract"
+     ]
+    ]
+   },
+   {
+    "name": "db_SocialAgent_sub_db_AgentiveSocialObject",
+    "owl": "db:SocialAgent \u2291 db:AgentiveSocialObject",
+    "stmt": "\u2200 x, db_SocialAgent x \u2192 db_AgentiveSocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SocialAgent"
+     ],
+     [
+      "name",
+      "db_AgentiveSocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_SocialObject_sub_db_NonPhysicalObject",
+    "owl": "db:SocialObject \u2291 db:NonPhysicalObject",
+    "stmt": "\u2200 x, db_SocialObject x \u2192 db_NonPhysicalObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SocialObject"
+     ],
+     [
+      "name",
+      "db_NonPhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_Society_sub_db_AgentiveSocialObject",
+    "owl": "db:Society \u2291 db:AgentiveSocialObject",
+    "stmt": "\u2200 x, db_Society x \u2192 db_AgentiveSocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Society"
+     ],
+     [
+      "name",
+      "db_AgentiveSocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_SpaceRegion_sub_only_db_constantQualeOf_db_SpatialLocation",
+    "owl": "db:SpaceRegion \u2291 \u2200db:constantQualeOf.db:SpatialLocation",
+    "stmt": "\u2200 x, db_SpaceRegion x \u2192 (\u2200 y1, db_constantQualeOf x y1 \u2192 db_SpatialLocation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SpaceRegion"
+     ],
+     [
+      "all",
+      "db_constantQualeOf",
+      [
+       "name",
+       "db_SpatialLocation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_SpaceRegion_sub_only_db_partOf_db_SpaceRegion",
+    "owl": "db:SpaceRegion \u2291 \u2200db:partOf.db:SpaceRegion",
+    "stmt": "\u2200 x, db_SpaceRegion x \u2192 (\u2200 y1, db_partOf x y1 \u2192 db_SpaceRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SpaceRegion"
+     ],
+     [
+      "all",
+      "db_partOf",
+      [
+       "name",
+       "db_SpaceRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_SpaceRegion_sub_only_inv_db_partOf_db_SpaceRegion",
+    "owl": "db:SpaceRegion \u2291 \u2200db:partOf\u207b.db:SpaceRegion",
+    "stmt": "\u2200 x, db_SpaceRegion x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_SpaceRegion y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SpaceRegion"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_SpaceRegion"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_SpaceRegion_sub_db_PhysicalRegion",
+    "owl": "db:SpaceRegion \u2291 db:PhysicalRegion",
+    "stmt": "\u2200 x, db_SpaceRegion x \u2192 db_PhysicalRegion x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SpaceRegion"
+     ],
+     [
+      "name",
+      "db_PhysicalRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_SpatialLocation_sub_db_PhysicalQuality",
+    "owl": "db:SpatialLocation \u2291 db:PhysicalQuality",
+    "stmt": "\u2200 x, db_SpatialLocation x \u2192 db_PhysicalQuality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_SpatialLocation"
+     ],
+     [
+      "name",
+      "db_PhysicalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_State_sub_only_inv_db_partOf_db_State",
+    "owl": "db:State \u2291 \u2200db:partOf\u207b.db:State",
+    "stmt": "\u2200 x, db_State x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_State y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_State"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_State"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_State_sub_db_Stative",
+    "owl": "db:State \u2291 db:Stative",
+    "stmt": "\u2200 x, db_State x \u2192 db_Stative x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_State"
+     ],
+     [
+      "name",
+      "db_Stative"
+     ]
+    ]
+   },
+   {
+    "name": "db_Stative_sub_db_Perdurant",
+    "owl": "db:Stative \u2291 db:Perdurant",
+    "stmt": "\u2200 x, db_Stative x \u2192 db_Perdurant x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_Stative"
+     ],
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalLocation_sub_db_TemporalQuality",
+    "owl": "db:TemporalLocation \u2291 db:TemporalQuality",
+    "stmt": "\u2200 x, db_TemporalLocation x \u2192 db_TemporalQuality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalLocation"
+     ],
+     [
+      "name",
+      "db_TemporalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalLocation_sub_some_inv_db_qualeOf_db_TimeInterval",
+    "owl": "db:TemporalLocation \u2291 \u2203db:qualeOf\u207b.db:TimeInterval",
+    "stmt": "\u2200 x, db_TemporalLocation x \u2192 (\u2203 y1, db_qualeOf y1 x \u2227 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalLocation"
+     ],
+     [
+      "some",
+      [
+       "inv",
+       "db_qualeOf"
+      ],
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalQuality_sub_only_db_directQualityOf_db_Perdurant",
+    "owl": "db:TemporalQuality \u2291 \u2200db:directQualityOf.db:Perdurant",
+    "stmt": "\u2200 x, db_TemporalQuality x \u2192 (\u2200 y1, db_directQualityOf x y1 \u2192 db_Perdurant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalQuality"
+     ],
+     [
+      "all",
+      "db_directQualityOf",
+      [
+       "name",
+       "db_Perdurant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalQuality_sub_db_Quality",
+    "owl": "db:TemporalQuality \u2291 db:Quality",
+    "stmt": "\u2200 x, db_TemporalQuality x \u2192 db_Quality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalQuality"
+     ],
+     [
+      "name",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalQuality_sub_some_inv_db_qualeOf_db_Particular",
+    "owl": "db:TemporalQuality \u2291 \u2203db:qualeOf\u207b.db:Particular",
+    "stmt": "\u2200 x, db_TemporalQuality x \u2192 (\u2203 y1, db_qualeOf y1 x \u2227 db_Particular y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalQuality"
+     ],
+     [
+      "some",
+      [
+       "inv",
+       "db_qualeOf"
+      ],
+      [
+       "name",
+       "db_Particular"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_TemporalRegion_sub_db_Region",
+    "owl": "db:TemporalRegion \u2291 db:Region",
+    "stmt": "\u2200 x, db_TemporalRegion x \u2192 db_Region x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TemporalRegion"
+     ],
+     [
+      "name",
+      "db_Region"
+     ]
+    ]
+   },
+   {
+    "name": "db_TimeInterval_sub_only_inv_db_partOf_db_TimeInterval",
+    "owl": "db:TimeInterval \u2291 \u2200db:partOf\u207b.db:TimeInterval",
+    "stmt": "\u2200 x, db_TimeInterval x \u2192 (\u2200 y1, db_partOf y1 x \u2192 db_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TimeInterval"
+     ],
+     [
+      "all",
+      [
+       "inv",
+       "db_partOf"
+      ],
+      [
+       "name",
+       "db_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_TimeInterval_sub_db_TemporalRegion",
+    "owl": "db:TimeInterval \u2291 db:TemporalRegion",
+    "stmt": "\u2200 x, db_TimeInterval x \u2192 db_TemporalRegion x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "db_TimeInterval"
+     ],
+     [
+      "name",
+      "db_TemporalRegion"
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "db_Endurant_def",
+    "owl": "db:Endurant \u2261 (db:ArbitrarySum \u2294 db:NonPhysicalEndurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x, db_Endurant x \u2194 (db_ArbitrarySum x \u2228 db_NonPhysicalEndurant x \u2228 db_PhysicalEndurant x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Endurant"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_ArbitrarySum"
+       ],
+       [
+        "name",
+        "db_NonPhysicalEndurant"
+       ],
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Particular_def",
+    "owl": "db:Particular \u2261 (db:Abstract \u2294 db:Endurant \u2294 db:Perdurant \u2294 db:Quality)",
+    "stmt": "\u2200 x, db_Particular x \u2194 (db_Abstract x \u2228 db_Endurant x \u2228 db_Perdurant x \u2228 db_Quality x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Particular"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_Quality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalObject_def",
+    "owl": "db:PhysicalObject \u2261 (db:AgentivePhysicalObject \u2294 db:NonAgentivePhysicalObject)",
+    "stmt": "\u2200 x, db_PhysicalObject x \u2194 (db_AgentivePhysicalObject x \u2228 db_NonAgentivePhysicalObject x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_PhysicalObject"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AgentivePhysicalObject"
+       ],
+       [
+        "name",
+        "db_NonAgentivePhysicalObject"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Quality_def",
+    "owl": "db:Quality \u2261 (db:AbstractQuality \u2294 db:PhysicalQuality \u2294 db:TemporalQuality)",
+    "stmt": "\u2200 x, db_Quality x \u2194 (db_AbstractQuality x \u2228 db_PhysicalQuality x \u2228 db_TemporalQuality x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Quality"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractQuality"
+       ],
+       [
+        "name",
+        "db_PhysicalQuality"
+       ],
+       [
+        "name",
+        "db_TemporalQuality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_Region_def",
+    "owl": "db:Region \u2261 (db:AbstractRegion \u2294 db:PhysicalRegion \u2294 db:TemporalRegion)",
+    "stmt": "\u2200 x, db_Region x \u2194 (db_AbstractRegion x \u2228 db_PhysicalRegion x \u2228 db_TemporalRegion x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_Region"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractRegion"
+       ],
+       [
+        "name",
+        "db_PhysicalRegion"
+       ],
+       [
+        "name",
+        "db_TemporalRegion"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_SocialObject_def",
+    "owl": "db:SocialObject \u2261 (db:AgentiveSocialObject \u2294 db:NonAgentiveSocialObject)",
+    "stmt": "\u2200 x, db_SocialObject x \u2194 (db_AgentiveSocialObject x \u2228 db_NonAgentiveSocialObject x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "db_SocialObject"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AgentiveSocialObject"
+       ],
+       [
+        "name",
+        "db_NonAgentiveSocialObject"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "db_Abstract_disj_db_Endurant",
+    "owl": "Disjoint(db:Abstract, db:Endurant)",
+    "stmt": "\u2200 x, db_Abstract x \u2192 db_Endurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Abstract",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_disj_db_Perdurant",
+    "owl": "Disjoint(db:Abstract, db:Perdurant)",
+    "stmt": "\u2200 x, db_Abstract x \u2192 db_Perdurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Abstract",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Abstract_disj_db_Quality",
+    "owl": "Disjoint(db:Abstract, db:Quality)",
+    "stmt": "\u2200 x, db_Abstract x \u2192 db_Quality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Abstract",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_Endurant_disj_db_Perdurant",
+    "owl": "Disjoint(db:Endurant, db:Perdurant)",
+    "stmt": "\u2200 x, db_Endurant x \u2192 db_Perdurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Endurant",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Endurant_disj_db_Quality",
+    "owl": "Disjoint(db:Endurant, db:Quality)",
+    "stmt": "\u2200 x, db_Endurant x \u2192 db_Quality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Endurant",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_Perdurant_disj_db_Quality",
+    "owl": "Disjoint(db:Perdurant, db:Quality)",
+    "stmt": "\u2200 x, db_Perdurant x \u2192 db_Quality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Perdurant",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractQuality_disj_db_PhysicalQuality",
+    "owl": "Disjoint(db:AbstractQuality, db:PhysicalQuality)",
+    "stmt": "\u2200 x, db_AbstractQuality x \u2192 db_PhysicalQuality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AbstractQuality",
+      "db_PhysicalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractQuality_disj_db_TemporalQuality",
+    "owl": "Disjoint(db:AbstractQuality, db:TemporalQuality)",
+    "stmt": "\u2200 x, db_AbstractQuality x \u2192 db_TemporalQuality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AbstractQuality",
+      "db_TemporalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalQuality_disj_db_TemporalQuality",
+    "owl": "Disjoint(db:PhysicalQuality, db:TemporalQuality)",
+    "stmt": "\u2200 x, db_PhysicalQuality x \u2192 db_TemporalQuality x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_PhysicalQuality",
+      "db_TemporalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_disj_db_PhysicalRegion",
+    "owl": "Disjoint(db:AbstractRegion, db:PhysicalRegion)",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 db_PhysicalRegion x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AbstractRegion",
+      "db_PhysicalRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_AbstractRegion_disj_db_TemporalRegion",
+    "owl": "Disjoint(db:AbstractRegion, db:TemporalRegion)",
+    "stmt": "\u2200 x, db_AbstractRegion x \u2192 db_TemporalRegion x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AbstractRegion",
+      "db_TemporalRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_PhysicalRegion_disj_db_TemporalRegion",
+    "owl": "Disjoint(db:PhysicalRegion, db:TemporalRegion)",
+    "stmt": "\u2200 x, db_PhysicalRegion x \u2192 db_TemporalRegion x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_PhysicalRegion",
+      "db_TemporalRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_Accomplishment_disj_db_Achievement",
+    "owl": "Disjoint(db:Accomplishment, db:Achievement)",
+    "stmt": "\u2200 x, db_Accomplishment x \u2192 db_Achievement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Accomplishment",
+      "db_Achievement"
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentivePhysicalObject_disj_db_NonAgentivePhysicalObject",
+    "owl": "Disjoint(db:AgentivePhysicalObject, db:NonAgentivePhysicalObject)",
+    "stmt": "\u2200 x, db_AgentivePhysicalObject x \u2192 db_NonAgentivePhysicalObject x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AgentivePhysicalObject",
+      "db_NonAgentivePhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_AgentiveSocialObject_disj_db_NonAgentiveSocialObject",
+    "owl": "Disjoint(db:AgentiveSocialObject, db:NonAgentiveSocialObject)",
+    "stmt": "\u2200 x, db_AgentiveSocialObject x \u2192 db_NonAgentiveSocialObject x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AgentiveSocialObject",
+      "db_NonAgentiveSocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_AmountOfMatter_disj_db_Feature",
+    "owl": "Disjoint(db:AmountOfMatter, db:Feature)",
+    "stmt": "\u2200 x, db_AmountOfMatter x \u2192 db_Feature x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AmountOfMatter",
+      "db_Feature"
+     ]
+    ]
+   },
+   {
+    "name": "db_AmountOfMatter_disj_db_PhysicalObject",
+    "owl": "Disjoint(db:AmountOfMatter, db:PhysicalObject)",
+    "stmt": "\u2200 x, db_AmountOfMatter x \u2192 db_PhysicalObject x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_AmountOfMatter",
+      "db_PhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_ArbitrarySum_disj_db_NonPhysicalEndurant",
+    "owl": "Disjoint(db:ArbitrarySum, db:NonPhysicalEndurant)",
+    "stmt": "\u2200 x, db_ArbitrarySum x \u2192 db_NonPhysicalEndurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_ArbitrarySum",
+      "db_NonPhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_ArbitrarySum_disj_db_PhysicalEndurant",
+    "owl": "Disjoint(db:ArbitrarySum, db:PhysicalEndurant)",
+    "stmt": "\u2200 x, db_ArbitrarySum x \u2192 db_PhysicalEndurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_ArbitrarySum",
+      "db_PhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_NonPhysicalEndurant_disj_db_PhysicalEndurant",
+    "owl": "Disjoint(db:NonPhysicalEndurant, db:PhysicalEndurant)",
+    "stmt": "\u2200 x, db_NonPhysicalEndurant x \u2192 db_PhysicalEndurant x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_NonPhysicalEndurant",
+      "db_PhysicalEndurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_Event_disj_db_Stative",
+    "owl": "Disjoint(db:Event, db:Stative)",
+    "stmt": "\u2200 x, db_Event x \u2192 db_Stative x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Event",
+      "db_Stative"
+     ]
+    ]
+   },
+   {
+    "name": "db_Feature_disj_db_PhysicalObject",
+    "owl": "Disjoint(db:Feature, db:PhysicalObject)",
+    "stmt": "\u2200 x, db_Feature x \u2192 db_PhysicalObject x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Feature",
+      "db_PhysicalObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_MentalObject_disj_db_SocialObject",
+    "owl": "Disjoint(db:MentalObject, db:SocialObject)",
+    "stmt": "\u2200 x, db_MentalObject x \u2192 db_SocialObject x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_MentalObject",
+      "db_SocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "db_Process_disj_db_State",
+    "owl": "Disjoint(db:Process, db:State)",
+    "stmt": "\u2200 x, db_Process x \u2192 db_State x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_Process",
+      "db_State"
+     ]
+    ]
+   },
+   {
+    "name": "db_SocialAgent_disj_db_Society",
+    "owl": "Disjoint(db:SocialAgent, db:Society)",
+    "stmt": "\u2200 x, db_SocialAgent x \u2192 db_Society x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "db_SocialAgent",
+      "db_Society"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "db_atomicPartOf_domain",
+    "owl": "domain(db:atomicPartOf) = db:Atom",
+    "stmt": "\u2200 x y, db_atomicPartOf x y \u2192 db_Atom x",
+    "ax": [
+     "dom",
+     "db_atomicPartOf",
+     [
+      "name",
+      "db_Atom"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantAtomicPartOf_domain",
+    "owl": "domain(db:constantAtomicPartOf) = db:ConstantAtom",
+    "stmt": "\u2200 x y, db_constantAtomicPartOf x y \u2192 db_ConstantAtom x",
+    "ax": [
+     "dom",
+     "db_constantAtomicPartOf",
+     [
+      "name",
+      "db_ConstantAtom"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantConstituentOf_domain",
+    "owl": "domain(db:constantConstituentOf) = (db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x y, db_constantConstituentOf x y \u2192 (db_NonPhysicalEndurant x \u2228 db_Perdurant x \u2228 db_PhysicalEndurant x)",
+    "ax": [
+     "dom",
+     "db_constantConstituentOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_NonPhysicalEndurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_constantPartOf_domain",
+    "owl": "domain(db:constantPartOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantPartOf x y \u2192 db_Endurant x",
+    "ax": [
+     "dom",
+     "db_constantPartOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantParticipantOf_domain",
+    "owl": "domain(db:constantParticipantOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantParticipantOf x y \u2192 db_Endurant x",
+    "ax": [
+     "dom",
+     "db_constantParticipantOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantProperPartOf_domain",
+    "owl": "domain(db:constantProperPartOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantProperPartOf x y \u2192 db_Endurant x",
+    "ax": [
+     "dom",
+     "db_constantProperPartOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantQualeOf_domain",
+    "owl": "domain(db:constantQualeOf) = (db:AbstractRegion \u2294 db:PhysicalRegion)",
+    "stmt": "\u2200 x y, db_constantQualeOf x y \u2192 (db_AbstractRegion x \u2228 db_PhysicalRegion x)",
+    "ax": [
+     "dom",
+     "db_constantQualeOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractRegion"
+       ],
+       [
+        "name",
+        "db_PhysicalRegion"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_constantlyOverlaps_domain",
+    "owl": "domain(db:constantlyOverlaps) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantlyOverlaps x y \u2192 db_Endurant x",
+    "ax": [
+     "dom",
+     "db_constantlyOverlaps",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_directQualityOf_domain",
+    "owl": "domain(db:directQualityOf) = db:Quality",
+    "stmt": "\u2200 x y, db_directQualityOf x y \u2192 db_Quality x",
+    "ax": [
+     "dom",
+     "db_directQualityOf",
+     [
+      "name",
+      "db_Quality"
+     ]
+    ]
+   },
+   {
+    "name": "db_overlaps_domain",
+    "owl": "domain(db:overlaps) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_overlaps x y \u2192 (db_Abstract x \u2228 db_Perdurant x)",
+    "ax": [
+     "dom",
+     "db_overlaps",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_partOf_domain",
+    "owl": "domain(db:partOf) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_partOf x y \u2192 (db_Abstract x \u2228 db_Perdurant x)",
+    "ax": [
+     "dom",
+     "db_partOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_presentAt_domain",
+    "owl": "domain(db:presentAt) = (db:Endurant \u2294 db:Perdurant \u2294 db:Quality)",
+    "stmt": "\u2200 x y, db_presentAt x y \u2192 (db_Endurant x \u2228 db_Perdurant x \u2228 db_Quality x)",
+    "ax": [
+     "dom",
+     "db_presentAt",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_Quality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_properPartOf_domain",
+    "owl": "domain(db:properPartOf) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_properPartOf x y \u2192 (db_Abstract x \u2228 db_Perdurant x)",
+    "ax": [
+     "dom",
+     "db_properPartOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_qualeOf_domain",
+    "owl": "domain(db:qualeOf) = db:TemporalRegion",
+    "stmt": "\u2200 x y, db_qualeOf x y \u2192 db_TemporalRegion x",
+    "ax": [
+     "dom",
+     "db_qualeOf",
+     [
+      "name",
+      "db_TemporalRegion"
+     ]
+    ]
+   },
+   {
+    "name": "db_specificallyDependsOn_domain",
+    "owl": "domain(db:specificallyDependsOn) = (db:Endurant \u2294 db:Perdurant \u2294 db:Quality)",
+    "stmt": "\u2200 x y, db_specificallyDependsOn x y \u2192 (db_Endurant x \u2228 db_Perdurant x \u2228 db_Quality x)",
+    "ax": [
+     "dom",
+     "db_specificallyDependsOn",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_Quality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_temporalPartOf_domain",
+    "owl": "domain(db:temporalPartOf) = db:Perdurant",
+    "stmt": "\u2200 x y, db_temporalPartOf x y \u2192 db_Perdurant x",
+    "ax": [
+     "dom",
+     "db_temporalPartOf",
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_temporallyLocatedAt_domain",
+    "owl": "domain(db:temporallyLocatedAt) = (db:Endurant \u2294 db:Perdurant \u2294 db:Quality)",
+    "stmt": "\u2200 x y, db_temporallyLocatedAt x y \u2192 (db_Endurant x \u2228 db_Perdurant x \u2228 db_Quality x)",
+    "ax": [
+     "dom",
+     "db_temporallyLocatedAt",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_Quality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_atomicPartOf_range",
+    "owl": "range(db:atomicPartOf) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_atomicPartOf x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "db_atomicPartOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_constantAtomicPartOf_range",
+    "owl": "range(db:constantAtomicPartOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantAtomicPartOf x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "db_constantAtomicPartOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantConstituentOf_range",
+    "owl": "range(db:constantConstituentOf) = (db:NonPhysicalEndurant \u2294 db:Perdurant \u2294 db:PhysicalEndurant)",
+    "stmt": "\u2200 x y, db_constantConstituentOf x y \u2192 (db_NonPhysicalEndurant y \u2228 db_Perdurant y \u2228 db_PhysicalEndurant y)",
+    "ax": [
+     "rng",
+     "db_constantConstituentOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_NonPhysicalEndurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_PhysicalEndurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_constantPartOf_range",
+    "owl": "range(db:constantPartOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantPartOf x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "db_constantPartOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantParticipantOf_range",
+    "owl": "range(db:constantParticipantOf) = db:Perdurant",
+    "stmt": "\u2200 x y, db_constantParticipantOf x y \u2192 db_Perdurant y",
+    "ax": [
+     "rng",
+     "db_constantParticipantOf",
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantProperPartOf_range",
+    "owl": "range(db:constantProperPartOf) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantProperPartOf x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "db_constantProperPartOf",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantQualeOf_range",
+    "owl": "range(db:constantQualeOf) = (db:AbstractQuality \u2294 db:PhysicalQuality)",
+    "stmt": "\u2200 x y, db_constantQualeOf x y \u2192 (db_AbstractQuality y \u2228 db_PhysicalQuality y)",
+    "ax": [
+     "rng",
+     "db_constantQualeOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_AbstractQuality"
+       ],
+       [
+        "name",
+        "db_PhysicalQuality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_constantlyOverlaps_range",
+    "owl": "range(db:constantlyOverlaps) = db:Endurant",
+    "stmt": "\u2200 x y, db_constantlyOverlaps x y \u2192 db_Endurant y",
+    "ax": [
+     "rng",
+     "db_constantlyOverlaps",
+     [
+      "name",
+      "db_Endurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_directQualityOf_range",
+    "owl": "range(db:directQualityOf) = (db:Endurant \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_directQualityOf x y \u2192 (db_Endurant y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "db_directQualityOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_overlaps_range",
+    "owl": "range(db:overlaps) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_overlaps x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "db_overlaps",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_partOf_range",
+    "owl": "range(db:partOf) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_partOf x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "db_partOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_presentAt_range",
+    "owl": "range(db:presentAt) = db:TimeInterval",
+    "stmt": "\u2200 x y, db_presentAt x y \u2192 db_TimeInterval y",
+    "ax": [
+     "rng",
+     "db_presentAt",
+     [
+      "name",
+      "db_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "db_properPartOf_range",
+    "owl": "range(db:properPartOf) = (db:Abstract \u2294 db:Perdurant)",
+    "stmt": "\u2200 x y, db_properPartOf x y \u2192 (db_Abstract y \u2228 db_Perdurant y)",
+    "ax": [
+     "rng",
+     "db_properPartOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Abstract"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_qualeOf_range",
+    "owl": "range(db:qualeOf) = db:TemporalQuality",
+    "stmt": "\u2200 x y, db_qualeOf x y \u2192 db_TemporalQuality y",
+    "ax": [
+     "rng",
+     "db_qualeOf",
+     [
+      "name",
+      "db_TemporalQuality"
+     ]
+    ]
+   },
+   {
+    "name": "db_specificallyDependsOn_range",
+    "owl": "range(db:specificallyDependsOn) = (db:Endurant \u2294 db:Perdurant \u2294 db:Quality)",
+    "stmt": "\u2200 x y, db_specificallyDependsOn x y \u2192 (db_Endurant y \u2228 db_Perdurant y \u2228 db_Quality y)",
+    "ax": [
+     "rng",
+     "db_specificallyDependsOn",
+     [
+      "or",
+      [
+       [
+        "name",
+        "db_Endurant"
+       ],
+       [
+        "name",
+        "db_Perdurant"
+       ],
+       [
+        "name",
+        "db_Quality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "db_temporalPartOf_range",
+    "owl": "range(db:temporalPartOf) = db:Perdurant",
+    "stmt": "\u2200 x y, db_temporalPartOf x y \u2192 db_Perdurant y",
+    "ax": [
+     "rng",
+     "db_temporalPartOf",
+     [
+      "name",
+      "db_Perdurant"
+     ]
+    ]
+   },
+   {
+    "name": "db_temporallyLocatedAt_range",
+    "owl": "range(db:temporallyLocatedAt) = db:TimeInterval",
+    "stmt": "\u2200 x y, db_temporallyLocatedAt x y \u2192 db_TimeInterval y",
+    "ax": [
+     "rng",
+     "db_temporallyLocatedAt",
+     [
+      "name",
+      "db_TimeInterval"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "db_atomicPartOf_sub_db_partOf",
+    "owl": "db:atomicPartOf \u2291 db:partOf",
+    "stmt": "\u2200 x y, db_atomicPartOf x y \u2192 db_partOf x y",
+    "ax": [
+     "subprop",
+     "db_atomicPartOf",
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "db_constantAtomicPartOf_sub_db_constantPartOf",
+    "owl": "db:constantAtomicPartOf \u2291 db:constantPartOf",
+    "stmt": "\u2200 x y, db_constantAtomicPartOf x y \u2192 db_constantPartOf x y",
+    "ax": [
+     "subprop",
+     "db_constantAtomicPartOf",
+     "db_constantPartOf"
+    ]
+   },
+   {
+    "name": "db_constantConstituentOf_sub_inv_db_specificallyDependsOn",
+    "owl": "db:constantConstituentOf \u2291 db:specificallyDependsOn\u207b",
+    "stmt": "\u2200 x y, db_constantConstituentOf x y \u2192 db_specificallyDependsOn y x",
+    "ax": [
+     "subprop",
+     "db_constantConstituentOf",
+     [
+      "inv",
+      "db_specificallyDependsOn"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantPartOf_sub_db_constantlyOverlaps",
+    "owl": "db:constantPartOf \u2291 db:constantlyOverlaps",
+    "stmt": "\u2200 x y, db_constantPartOf x y \u2192 db_constantlyOverlaps x y",
+    "ax": [
+     "subprop",
+     "db_constantPartOf",
+     "db_constantlyOverlaps"
+    ]
+   },
+   {
+    "name": "db_constantParticipantOf_sub_inv_db_specificallyDependsOn",
+    "owl": "db:constantParticipantOf \u2291 db:specificallyDependsOn\u207b",
+    "stmt": "\u2200 x y, db_constantParticipantOf x y \u2192 db_specificallyDependsOn y x",
+    "ax": [
+     "subprop",
+     "db_constantParticipantOf",
+     [
+      "inv",
+      "db_specificallyDependsOn"
+     ]
+    ]
+   },
+   {
+    "name": "db_constantProperPartOf_sub_db_constantPartOf",
+    "owl": "db:constantProperPartOf \u2291 db:constantPartOf",
+    "stmt": "\u2200 x y, db_constantProperPartOf x y \u2192 db_constantPartOf x y",
+    "ax": [
+     "subprop",
+     "db_constantProperPartOf",
+     "db_constantPartOf"
+    ]
+   },
+   {
+    "name": "db_directQualityOf_sub_db_specificallyDependsOn",
+    "owl": "db:directQualityOf \u2291 db:specificallyDependsOn",
+    "stmt": "\u2200 x y, db_directQualityOf x y \u2192 db_specificallyDependsOn x y",
+    "ax": [
+     "subprop",
+     "db_directQualityOf",
+     "db_specificallyDependsOn"
+    ]
+   },
+   {
+    "name": "db_partOf_sub_db_overlaps",
+    "owl": "db:partOf \u2291 db:overlaps",
+    "stmt": "\u2200 x y, db_partOf x y \u2192 db_overlaps x y",
+    "ax": [
+     "subprop",
+     "db_partOf",
+     "db_overlaps"
+    ]
+   },
+   {
+    "name": "db_properPartOf_sub_db_partOf",
+    "owl": "db:properPartOf \u2291 db:partOf",
+    "stmt": "\u2200 x y, db_properPartOf x y \u2192 db_partOf x y",
+    "ax": [
+     "subprop",
+     "db_properPartOf",
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "db_temporalPartOf_sub_db_partOf",
+    "owl": "db:temporalPartOf \u2291 db:partOf",
+    "stmt": "\u2200 x y, db_temporalPartOf x y \u2192 db_partOf x y",
+    "ax": [
+     "subprop",
+     "db_temporalPartOf",
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "db_temporallyLocatedAt_sub_db_presentAt",
+    "owl": "db:temporallyLocatedAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y, db_temporallyLocatedAt x y \u2192 db_presentAt x y",
+    "ax": [
+     "subprop",
+     "db_temporallyLocatedAt",
+     "db_presentAt"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "db_directQualityOf_func",
+    "owl": "Functional(db:directQualityOf)",
+    "stmt": "\u2200 x y z, db_directQualityOf x y \u2192 db_directQualityOf x z \u2192 y = z",
+    "ax": [
+     "func",
+     "db_directQualityOf"
+    ]
+   },
+   {
+    "name": "db_temporallyLocatedAt_func",
+    "owl": "Functional(db:temporallyLocatedAt)",
+    "stmt": "\u2200 x y z, db_temporallyLocatedAt x y \u2192 db_temporallyLocatedAt x z \u2192 y = z",
+    "ax": [
+     "func",
+     "db_temporallyLocatedAt"
+    ]
+   },
+   {
+    "name": "db_qualeOf_ifunc",
+    "owl": "InverseFunctional(db:qualeOf)",
+    "stmt": "\u2200 x y z, db_qualeOf x z \u2192 db_qualeOf y z \u2192 x = y",
+    "ax": [
+     "ifunc",
+     "db_qualeOf"
+    ]
+   },
+   {
+    "name": "db_constantlyOverlaps_symm",
+    "owl": "Symmetric(db:constantlyOverlaps)",
+    "stmt": "\u2200 x y, db_constantlyOverlaps x y \u2192 db_constantlyOverlaps y x",
+    "ax": [
+     "sym",
+     "db_constantlyOverlaps"
+    ]
+   },
+   {
+    "name": "db_overlaps_symm",
+    "owl": "Symmetric(db:overlaps)",
+    "stmt": "\u2200 x y, db_overlaps x y \u2192 db_overlaps y x",
+    "ax": [
+     "sym",
+     "db_overlaps"
+    ]
+   },
+   {
+    "name": "db_constantConstituentOf_trans",
+    "owl": "Transitive(db:constantConstituentOf)",
+    "stmt": "\u2200 x y z, db_constantConstituentOf x y \u2192 db_constantConstituentOf y z \u2192 db_constantConstituentOf x z",
+    "ax": [
+     "trans",
+     "db_constantConstituentOf"
+    ]
+   },
+   {
+    "name": "db_constantPartOf_trans",
+    "owl": "Transitive(db:constantPartOf)",
+    "stmt": "\u2200 x y z, db_constantPartOf x y \u2192 db_constantPartOf y z \u2192 db_constantPartOf x z",
+    "ax": [
+     "trans",
+     "db_constantPartOf"
+    ]
+   },
+   {
+    "name": "db_constantProperPartOf_trans",
+    "owl": "Transitive(db:constantProperPartOf)",
+    "stmt": "\u2200 x y z, db_constantProperPartOf x y \u2192 db_constantProperPartOf y z \u2192 db_constantProperPartOf x z",
+    "ax": [
+     "trans",
+     "db_constantProperPartOf"
+    ]
+   },
+   {
+    "name": "db_partOf_trans",
+    "owl": "Transitive(db:partOf)",
+    "stmt": "\u2200 x y z, db_partOf x y \u2192 db_partOf y z \u2192 db_partOf x z",
+    "ax": [
+     "trans",
+     "db_partOf"
+    ]
+   },
+   {
+    "name": "db_properPartOf_trans",
+    "owl": "Transitive(db:properPartOf)",
+    "stmt": "\u2200 x y z, db_properPartOf x y \u2192 db_properPartOf y z \u2192 db_properPartOf x z",
+    "ax": [
+     "trans",
+     "db_properPartOf"
+    ]
+   },
+   {
+    "name": "db_specificallyDependsOn_trans",
+    "owl": "Transitive(db:specificallyDependsOn)",
+    "stmt": "\u2200 x y z, db_specificallyDependsOn x y \u2192 db_specificallyDependsOn y z \u2192 db_specificallyDependsOn x z",
+    "ax": [
+     "trans",
+     "db_specificallyDependsOn"
+    ]
+   },
+   {
+    "name": "db_temporalPartOf_trans",
+    "owl": "Transitive(db:temporalPartOf)",
+    "stmt": "\u2200 x y z, db_temporalPartOf x y \u2192 db_temporalPartOf y z \u2192 db_temporalPartOf x z",
+    "ax": [
+     "trans",
+     "db_temporalPartOf"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "db_presentAt_chain1",
+    "owl": "db:constantAtomicPartOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_constantAtomicPartOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_constantAtomicPartOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain2",
+    "owl": "db:constantConstituentOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_constantConstituentOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_constantConstituentOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain3",
+    "owl": "db:constantPartOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_constantPartOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_constantPartOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain4",
+    "owl": "db:constantParticipantOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_constantParticipantOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_constantParticipantOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain5",
+    "owl": "db:constantProperPartOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_constantProperPartOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_constantProperPartOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain6",
+    "owl": "db:directQualityOf \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_directQualityOf x y \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_directQualityOf",
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain7",
+    "owl": "db:presentAt \u2218 db:partOf\u207b \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_presentAt x y \u2192 db_partOf z y \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      "db_presentAt",
+      [
+       "inv",
+       "db_partOf"
+      ]
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_constantlyOverlaps_chain1",
+    "owl": "db:constantPartOf\u207b \u2218 db:constantPartOf \u2291 db:constantlyOverlaps",
+    "stmt": "\u2200 x y z, db_constantPartOf y x \u2192 db_constantPartOf y z \u2192 db_constantlyOverlaps x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_constantPartOf"
+      ],
+      "db_constantPartOf"
+     ],
+     "db_constantlyOverlaps"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain8",
+    "owl": "db:directQualityOf\u207b \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_directQualityOf y x \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_directQualityOf"
+      ],
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_overlaps_chain1",
+    "owl": "db:partOf\u207b \u2218 db:partOf \u2291 db:overlaps",
+    "stmt": "\u2200 x y z, db_partOf y x \u2192 db_partOf y z \u2192 db_overlaps x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_partOf"
+      ],
+      "db_partOf"
+     ],
+     "db_overlaps"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain9",
+    "owl": "db:partOf\u207b \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_partOf y x \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_partOf"
+      ],
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   },
+   {
+    "name": "db_overlaps_chain2",
+    "owl": "db:presentAt\u207b \u2218 db:temporallyLocatedAt \u2291 db:overlaps",
+    "stmt": "\u2200 x y z, db_presentAt y x \u2192 db_temporallyLocatedAt y z \u2192 db_overlaps x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_presentAt"
+      ],
+      "db_temporallyLocatedAt"
+     ],
+     "db_overlaps"
+    ]
+   },
+   {
+    "name": "db_presentAt_chain10",
+    "owl": "db:specificallyDependsOn\u207b \u2218 db:presentAt \u2291 db:presentAt",
+    "stmt": "\u2200 x y z, db_specificallyDependsOn y x \u2192 db_presentAt y z \u2192 db_presentAt x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "db_specificallyDependsOn"
+      ],
+      "db_presentAt"
+     ],
+     "db_presentAt"
+    ]
+   }
+  ]
+ }
+}

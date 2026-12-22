@@ -13,6 +13,8 @@ theorem extended_satisfiable_Agent : ∃ (E : Type) (L : Type) (_ : TheoryExtend
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Agent⟩
 theorem extended_satisfiable_Amount : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Amount (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Amount⟩
+theorem extended_satisfiable_Attribution : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Attribution (L := L) x :=
+  ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Attribution⟩
 theorem extended_satisfiable_BeingAt : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.BeingAt (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_BeingAt⟩
 theorem extended_satisfiable_BiologicalObject : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.BiologicalObject (L := L) x :=
@@ -45,6 +47,8 @@ theorem extended_satisfiable_DesignedSubstance : ∃ (E : Type) (L : Type) (_ : 
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_DesignedSubstance⟩
 theorem extended_satisfiable_Diagnosis : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Diagnosis (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Diagnosis⟩
+theorem extended_satisfiable_DimensionalAttribution : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.DimensionalAttribution (L := L) x :=
+  ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_DimensionalAttribution⟩
 theorem extended_satisfiable_Entity : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Entity (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Entity⟩
 theorem extended_satisfiable_Event : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Event (L := L) x :=
@@ -59,6 +63,8 @@ theorem extended_satisfiable_Goal : ∃ (E : Type) (L : Type) (_ : TheoryExtende
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Goal⟩
 theorem extended_satisfiable_Group : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.Group (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_Group⟩
+theorem extended_satisfiable_IndividualAttribution : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.IndividualAttribution (L := L) x :=
+  ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_IndividualAttribution⟩
 theorem extended_satisfiable_InformationEntity : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.InformationEntity (L := L) x :=
   ⟨Model.E, Model.L, Model.modelExtended, Model.inhabited_InformationEntity⟩
 theorem extended_satisfiable_InformationObject : ∃ (E : Type) (L : Type) (_ : TheoryExtended E L) (x : E), DUL.Signature.InformationObject (L := L) x :=
@@ -171,6 +177,8 @@ theorem extendedD0_satisfiable_Agent : ∃ (E : Type) (L : Type) (_ : TheoryExte
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Agent⟩
 theorem extendedD0_satisfiable_Amount : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Amount (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Amount⟩
+theorem extendedD0_satisfiable_Attribution : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Attribution (L := L) x :=
+  ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Attribution⟩
 theorem extendedD0_satisfiable_BeingAt : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.BeingAt (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_BeingAt⟩
 theorem extendedD0_satisfiable_BiologicalObject : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.BiologicalObject (L := L) x :=
@@ -203,6 +211,8 @@ theorem extendedD0_satisfiable_DesignedSubstance : ∃ (E : Type) (L : Type) (_ 
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_DesignedSubstance⟩
 theorem extendedD0_satisfiable_Diagnosis : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Diagnosis (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Diagnosis⟩
+theorem extendedD0_satisfiable_DimensionalAttribution : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.DimensionalAttribution (L := L) x :=
+  ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_DimensionalAttribution⟩
 theorem extendedD0_satisfiable_Entity : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Entity (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Entity⟩
 theorem extendedD0_satisfiable_Event : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Event (L := L) x :=
@@ -217,6 +227,8 @@ theorem extendedD0_satisfiable_Goal : ∃ (E : Type) (L : Type) (_ : TheoryExten
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Goal⟩
 theorem extendedD0_satisfiable_Group : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.Group (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_Group⟩
+theorem extendedD0_satisfiable_IndividualAttribution : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.IndividualAttribution (L := L) x :=
+  ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_IndividualAttribution⟩
 theorem extendedD0_satisfiable_InformationEntity : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.InformationEntity (L := L) x :=
   ⟨D0Model.E, D0Model.L, D0Model.modelExtended, D0Model.inhabited_InformationEntity⟩
 theorem extendedD0_satisfiable_InformationObject : ∃ (E : Type) (L : Type) (_ : TheoryExtendedD0 E L) (x : E), DUL.Signature.InformationObject (L := L) x :=

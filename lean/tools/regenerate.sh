@@ -11,3 +11,16 @@ python3 $T/gen_model.py axiom_index.json models/model_DUL.json DUL/Model.lean Mo
 python3 $T/gen_model.py axiom_index.json,axiom_index_d0.json models/model_DUL_d0.json DUL/D0/Model.lean D0Model full
 python3 $T/gen_model.py axiom_index.json models/model_preorder.json DUL/PreorderModel.lean PreorderModel mini
 python3 $T/gen_ext_sat.py models/model_DUL.json models/model_DUL_d0.json DUL/ExtensionsSat.lean
+# DOLCE branches (../dolce-branches) and the DUL-DOLCE bridge (../DUL-DOLCE-bridge.ttl)
+python3 $T/gen_lean.py basic naryrel epistemic bridge
+python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl models/model_dolce_basic.json
+python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl models/model_dolce_naryrel.json
+python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl,../dolce-branches/DOLCEepistemic.owl models/model_dolce_epistemic.json
+python3 $T/chase2.py ../DUL.owl,../d0.owl,../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl,../dolce-branches/DOLCEepistemic.owl,../DUL-DOLCE-bridge.ttl models/model_bridge.json --universal Entity
+I=axiom_index_basic.json
+python3 $T/gen_model2.py models/model_dolce_basic.json DOLCE/Basic/Model.lean DOLCE.Basic.Model DOLCE.Basic.TheoryDb $I
+I=$I,axiom_index_naryrel.json
+python3 $T/gen_model2.py models/model_dolce_naryrel.json DOLCE/NaryRel/Model.lean DOLCE.NaryRel.Model DOLCE.NaryRel.TheoryDn $I
+I=$I,axiom_index_epistemic.json
+python3 $T/gen_model2.py models/model_dolce_epistemic.json DOLCE/Epistemic/Model.lean DOLCE.Epistemic.Model DOLCE.Epistemic.TheoryDe $I
+python3 $T/gen_model2.py models/model_bridge.json Bridge/Model.lean Bridge.Model Bridge.TheoryWithKeysBr axiom_index.json,axiom_index_d0.json,$I,axiom_index_bridge.json

@@ -37,6 +37,12 @@ class IR:
         self.oprops = sorted(local(p) for p in g.subjects(RDF.type, OWL.ObjectProperty) if owned(p))
         self.dprops = sorted(local(p) for p in g.subjects(RDF.type, OWL.DatatypeProperty) if owned(p))
         self.datatypes = sorted(local(d) for d in g.subjects(RDF.type, RDFS.Datatype))
+        # Properties used in a HasKey without any declaration (DUL 4.4 + Attribution uses
+        # includesQuality, includesRegion): read as object properties, and reported.
+        self.undeclared = sorted({local(y) for _, o in g.subject_objects(OWL.hasKey)
+                                  for y in Collection(g, o) if owned(y)}
+                                 - set(self.oprops) - set(self.dprops))
+        self.oprops = sorted(self.oprops + self.undeclared)
         self.ax = []   # list of tuples
         self.doc = {}  # name -> (label, comment)
         for kind in (self.classes, self.oprops, self.dprops):
@@ -44,7 +50,9 @@ class IR:
                 u = rdflib.URIRef(D0 + n[3:]) if n.startswith('d0_') else rdflib.URIRef(DUL + n)
                 lab = [str(l) for l in g.objects(u, RDFS.label) if getattr(l, 'language', None) in (None, 'en')]
                 com = [str(c) for c in g.objects(u, RDFS.comment)]
-                self.doc[n] = (lab[0] if lab else n, com[0] if com else '')
+                self.doc[n] = (lab[0] if lab else n, com[0] if com else
+                               ('Not declared in the source: used only in a HasKey axiom, read here as an object property.'
+                                if n in self.undeclared else ''))
         self._axioms()
 
     def lst(self, x):

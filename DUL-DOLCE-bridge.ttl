@@ -1,0 +1,82 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix d0:   <http://www.ontologydesignpatterns.org/ont/d0.owl#> .
+@prefix db:   <https://w3id.org/DOLCE/OWL/DOLCEbasic#> .
+@prefix dn:   <https://w3id.org/DOLCE/OWL/DOLCEnaryRel#> .
+@prefix de:   <https://w3id.org/DOLCE/OWL/DOLCEepistemic#> .
+
+# Draft alignment between DUL 4.4 + DOLCE-Zero 1.7 and the DOLCE branches of appliedontolab
+# (DOLCE-basic 3.5, DOLCE n-ary relations 4.5, DOLCE epistemic). It adds no vocabulary: every
+# axiom relates existing terms. It is translated to Lean (lean/Bridge/) and its consistency
+# together with all five ontologies is kernel-checked on a finite model (lean/Bridge/Model.lean).
+# Stronger mappings that were tried and fail are documented in lean/Bridge/Frictions.lean.
+
+<https://github.com/aldogangemi/dolce/DUL-DOLCE-bridge.ttl> a owl:Ontology ;
+    rdfs:label "DUL+d0 to DOLCE-basic/n-ary/epistemic bridge (draft)" ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ,
+                <http://www.ontologydesignpatterns.org/ont/d0.owl> ,
+                <https://w3id.org/DOLCE/OWL/DOLCEepistemic> .
+
+## 1. Top-level categories: same extension, different names in places
+
+db:Endurant              owl:equivalentClass dul:Object .
+db:Perdurant             owl:equivalentClass dul:Event .        # NB: db:Event is only the non-stative perdurants
+db:Quality               owl:equivalentClass dul:Quality .
+db:Abstract              owl:equivalentClass dul:Abstract .
+db:Region                owl:equivalentClass dul:Region .
+db:TimeInterval          owl:equivalentClass dul:TimeInterval .
+db:SpaceRegion           owl:equivalentClass dul:SpaceRegion .
+db:PhysicalEndurant      owl:equivalentClass dul:PhysicalObject .  # NB: db:PhysicalObject excludes amounts of matter and features
+db:SocialObject          owl:equivalentClass dul:SocialObject .
+db:AgentivePhysicalObject owl:equivalentClass dul:PhysicalAgent .
+db:AgentiveSocialObject  owl:equivalentClass dul:SocialAgent .   # NB: not db:SocialAgent, which DOLCE makes disjoint from db:Society
+db:Society               rdfs:subClassOf dul:CollectiveAgent .
+
+## 2. Binary relations of DOLCE-basic under DUL's relations
+
+db:partOf                rdfs:subPropertyOf dul:isPartOf .
+db:constantPartOf        rdfs:subPropertyOf dul:isPartOf .
+db:properPartOf          rdfs:subPropertyOf dul:isPropertPartOf .   # sic: DUL's name for the inverse of hasProperPart
+db:overlaps              rdfs:subPropertyOf dul:overlaps .
+db:constantlyOverlaps    rdfs:subPropertyOf dul:overlaps .
+db:constantConstituentOf rdfs:subPropertyOf dul:isConstituentOf .
+db:constantParticipantOf rdfs:subPropertyOf dul:isParticipantIn .
+db:directQualityOf       rdfs:subPropertyOf dul:isQualityOf .
+db:constantQualeOf       rdfs:subPropertyOf dul:isRegionFor .
+db:qualeOf               rdfs:subPropertyOf dul:isRegionFor .
+db:presentAt             rdfs:subPropertyOf dul:isObservableAt .
+db:specificallyDependsOn rdfs:subPropertyOf dul:associatedWith .
+
+## 3. N-ary relations (reified) as D&S situations
+
+dn:ReifiedRelationship   rdfs:subClassOf dul:Situation .
+dn:hasArgument           rdfs:subPropertyOf dul:isSettingFor .
+dn:rRelTime              rdfs:subPropertyOf dul:includesTime .
+dn:RRelTempPart          rdfs:subClassOf dul:Parthood .
+dn:RRelTempProperPart    rdfs:subClassOf dul:Parthood .
+dn:tempPart              rdfs:subPropertyOf dul:includesPart .
+dn:tempWhole             rdfs:subPropertyOf dul:includesWhole .
+
+# projections of the reified relations onto DUL's binary relations
+dul:isParticipantIn owl:propertyChainAxiom ( [ owl:inverseOf dn:tempParticipationParticipant ] dn:tempParticipationPerdurant ) .
+dul:hasRegion       owl:propertyChainAxiom ( [ owl:inverseOf dn:tempQualeQuality ] dn:tempQualeRegion ) .
+
+# time-indexed qualia as DUL attributions (DUL with Attribution, Dec 2026): the quality is the
+# attributee, the region its dimensional attribute
+dn:RRelTempQuale         rdfs:subClassOf dul:DimensionalAttribution .
+dn:tempQualeQuality      rdfs:subPropertyOf dul:includesEntity .
+dn:tempQualeRegion       rdfs:subPropertyOf dul:includesAttribute .
+# Not stated, because entailed: db:temporallyLocatedAt ⊑ db:presentAt ⊑ dul:isObservableAt, and
+# de:Content ⊑ db:Abstract ≡ dul:Abstract.
+
+## 4. Epistemic extension and D&S
+
+de:Concept                  owl:equivalentClass dul:Role .   # de:Concept classifies endurants only (Aldo, Dec 2026)
+de:constantClassification   rdfs:subPropertyOf dul:classifies .
+de:RRelTempClassification   rdfs:subClassOf dul:Classification .
+dul:classifies owl:propertyChainAxiom ( [ owl:inverseOf de:tempClassificationConcept ] de:tempClassifiedParticular ) .
+de:Observation              rdfs:subClassOf dul:Description .
+de:obsRelata                rdfs:subPropertyOf dul:associatedWith .
+de:cnRelata                 rdfs:subPropertyOf dul:associatedWith .
