@@ -73,7 +73,7 @@ dn:tempQualeRegion       rdfs:subPropertyOf dul:includesAttribute .
 
 ## 4. Epistemic extension and D&S
 
-de:Concept                  owl:equivalentClass dul:Role .   # de:Concept classifies endurants only (Aldo, Dec 2026)
+de:Concept                  owl:equivalentClass dul:Role .
 de:constantClassification   rdfs:subPropertyOf dul:classifies .
 de:RRelTempClassification   rdfs:subClassOf dul:Classification .
 dul:classifies owl:propertyChainAxiom ( [ owl:inverseOf de:tempClassificationConcept ] de:tempClassifiedParticular ) .
