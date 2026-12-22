@@ -31,6 +31,12 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A quantity, independently from how it is measured, computed, etc. -/
   Amount : E → Prop
+  /-- **attribution**
+
+  A kind of time-indexed situation that allows situations of attributing a quality or a region to an entity.
+  For example, if a Situation s 'finally, my bike is two year old and has a personality' isSettingFor the entity 'my bike' and the TimeInterval 'now', or more specifically 'its personality', we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+  A key is also added to ensure identification constraints of attribution. Two types of attribution include individual (for qualities) and dimensional (for regions). -/
+  Attribution : E → Prop
   /-- **being at**
 
   A special kind of Situation that allows to include time indexing for the hasLocation relation in situations.
@@ -105,6 +111,12 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A Description of the Situation of a system, usually applied in order to control a normal behaviour, or to explain a notable behavior (e.g. a functional breakdown). -/
   Diagnosis : E → Prop
+  /-- **dimensional attribution**
+
+  A kind of time-indexed situation that allows situations of attributing a region to an entity.
+  For example, if a Situation s 'finally, my bike is two year old and has a personality' isSettingFor the entity 'my bike' and the TimeInterval 'now', or more specifically 'its personality', we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+  A key is also added to ensure identification constraints of dimensional attribution. -/
+  DimensionalAttribution : E → Prop
   /-- **Entity**
 
   Anything: real, possible, or imaginary, which some modeller wants to talk about for some purpose. -/
@@ -172,6 +184,12 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A CollectiveAgent whose acting agents conceptualize a same SocialRelation . -/
   Group : E → Prop
+  /-- **individual attribution**
+
+  A kind of time-indexed situation that allows situations of attributing a quality to an entity.
+  For example, if a Situation s 'finally, my bike is two year old and has a personality' isSettingFor the entity 'my bike' and the TimeInterval 'now', or more specifically 'its personality', we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+  A key is also added to ensure identification constraints of individual attribution. -/
+  IndividualAttribution : E → Prop
   /-- **Information entity**
 
   A piece of information, be it concretely realized or not. It is a catchall class, intended to bypass the ambiguities of many data or text that could denote either a an expression or a concrete realization of that expression.
@@ -610,6 +628,10 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A relation between situations and persons, e.g. 'this morning I've prepared my coffee and had my fingers burnt' (i.e.: the preparation of my coffee this morning included me). -/
   includesAgent : E → E → Prop
+  /-- **includes attribute**
+
+  A relation between situations and either qualities or region. -/
+  includesAttribute : E → E → Prop
   /-- **includes entity**
 
   A relation between situations and entities, e.g. 'this morning I've prepared my coffee and in the courtyard' (i.e.: the preparation of my coffee this morning included the preparation, the coffee, the courtyard, etc.). -/
@@ -628,6 +650,14 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A relation between situations and persons, e.g. 'this morning I've prepared my coffee and had my fingers burnt' (i.e.: the preparation of my coffee this morning included the courtyard.). -/
   includesPlace : E → E → Prop
+  /-- **includesQuality**
+
+  Not declared in the source: used only in a HasKey axiom, read here as an object property. -/
+  includesQuality : E → E → Prop
+  /-- **includesRegion**
+
+  Not declared in the source: used only in a HasKey axiom, read here as an object property. -/
+  includesRegion : E → E → Prop
   /-- **includes time**
 
   A relation between situations and time intervals, e.g. 'this morning I've prepared my coffee and had my fingers burnt' (i.e.: preparing my coffee was held this morning). A data value attached to the time interval typically complements this modelling pattern. -/

@@ -4,6 +4,54 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `db:Perdurant ⊑ ∃db:temporallyLocatedAt.db:TimeInterval` -/
+theorem ax_db_Perdurant_sub_some_db_temporallyLocatedAt_db_TimeInterval : ∀ x, db_Perdurant x → (∃ y1, db_temporallyLocatedAt x y1 ∧ db_TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_db_Perdurant) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `db:Perdurant ⊑ ∃db:directQualityOf⁻.db:TemporalLocation` -/
+theorem ax_db_Perdurant_sub_some_inv_db_directQualityOf_db_TemporalLocation : ∀ x, db_Perdurant x → (∃ y1, db_directQualityOf y1 x ∧ db_TemporalLocation y1) :=
+  fun x hx => (DOLCE.Kit.someInvL (n := N) (A := m_db_Perdurant) (R := rl_db_directQualityOf) (D := m_db_TemporalLocation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `db:PhysicalEndurant ⊑ ∀db:constantConstituentOf.db:PhysicalEndurant` -/
+theorem ax_db_PhysicalEndurant_sub_only_db_constantConstituentOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantConstituentOf x y1 → db_PhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
+/-- `db:PhysicalEndurant ⊑ ∀db:constantConstituentOf⁻.db:PhysicalEndurant` -/
+theorem ax_db_PhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantConstituentOf y1 x → db_PhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
+/-- `db:PhysicalEndurant ⊑ ∀db:constantPartOf⁻.db:PhysicalEndurant` -/
+theorem ax_db_PhysicalEndurant_sub_only_inv_db_constantPartOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantPartOf y1 x → db_PhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantPartOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
+/-- `db:PhysicalEndurant ⊑ ∀db:directQualityOf⁻.db:PhysicalQuality` -/
+theorem ax_db_PhysicalEndurant_sub_only_inv_db_directQualityOf_db_PhysicalQuality : ∀ x, db_PhysicalEndurant x → (∀ y1, db_directQualityOf y1 x → db_PhysicalQuality y1) :=
+  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_directQualityOf) (D := m_db_PhysicalQuality) (by decide +kernel) x hx y hy
+/-- `db:PhysicalEndurant ⊑ db:Endurant` -/
+theorem ax_db_PhysicalEndurant_sub_db_Endurant : ∀ x, db_PhysicalEndurant x → db_Endurant x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalEndurant) (B := m_db_Endurant) (by decide +kernel) x h
+/-- `db:PhysicalEndurant ⊑ ∃db:directQualityOf⁻.db:SpatialLocation` -/
+theorem ax_db_PhysicalEndurant_sub_some_inv_db_directQualityOf_db_SpatialLocation : ∀ x, db_PhysicalEndurant x → (∃ y1, db_directQualityOf y1 x ∧ db_SpatialLocation y1) :=
+  fun x hx => (DOLCE.Kit.someInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_directQualityOf) (D := m_db_SpatialLocation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `db:PhysicalObject ⊑ db:PhysicalEndurant` -/
+theorem ax_db_PhysicalObject_sub_db_PhysicalEndurant : ∀ x, db_PhysicalObject x → db_PhysicalEndurant x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalObject) (B := m_db_PhysicalEndurant) (by decide +kernel) x h
+/-- `db:PhysicalQuality ⊑ ∀db:directQualityOf.db:PhysicalEndurant` -/
+theorem ax_db_PhysicalQuality_sub_only_db_directQualityOf_db_PhysicalEndurant : ∀ x, db_PhysicalQuality x → (∀ y1, db_directQualityOf x y1 → db_PhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalQuality) (R := rl_db_directQualityOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
+/-- `db:PhysicalQuality ⊑ ∀db:constantQualeOf⁻.db:PhysicalRegion` -/
+theorem ax_db_PhysicalQuality_sub_only_inv_db_constantQualeOf_db_PhysicalRegion : ∀ x, db_PhysicalQuality x → (∀ y1, db_constantQualeOf y1 x → db_PhysicalRegion y1) :=
+  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalQuality) (R := rl_db_constantQualeOf) (D := m_db_PhysicalRegion) (by decide +kernel) x hx y hy
+/-- `db:PhysicalQuality ⊑ db:Quality` -/
+theorem ax_db_PhysicalQuality_sub_db_Quality : ∀ x, db_PhysicalQuality x → db_Quality x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalQuality) (B := m_db_Quality) (by decide +kernel) x h
+/-- `db:PhysicalRegion ⊑ ∀db:constantQualeOf.db:PhysicalQuality` -/
+theorem ax_db_PhysicalRegion_sub_only_db_constantQualeOf_db_PhysicalQuality : ∀ x, db_PhysicalRegion x → (∀ y1, db_constantQualeOf x y1 → db_PhysicalQuality y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalRegion) (R := rl_db_constantQualeOf) (D := m_db_PhysicalQuality) (by decide +kernel) x hx y hy
+/-- `db:PhysicalRegion ⊑ db:Region` -/
+theorem ax_db_PhysicalRegion_sub_db_Region : ∀ x, db_PhysicalRegion x → db_Region x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalRegion) (B := m_db_Region) (by decide +kernel) x h
+/-- `db:Process ⊑ db:Stative` -/
+theorem ax_db_Process_sub_db_Stative : ∀ x, db_Process x → db_Stative x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Process) (B := m_db_Stative) (by decide +kernel) x h
 /-- `db:Quality ⊑ db:Particular` -/
 theorem ax_db_Quality_sub_db_Particular : ∀ x, db_Quality x → db_Particular x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Quality) (B := m_db_Particular) (by decide +kernel) x h
@@ -319,50 +367,5 @@ theorem ax_db_overlaps_symm : ∀ x y, db_overlaps x y → db_overlaps y x :=
 /-- `Transitive(db:constantConstituentOf)` -/
 theorem ax_db_constantConstituentOf_trans : ∀ x y z, db_constantConstituentOf x y → db_constantConstituentOf y z → db_constantConstituentOf x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_constantConstituentOf) (T := rl_db_constantConstituentOf) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
-/-- `Transitive(db:constantPartOf)` -/
-theorem ax_db_constantPartOf_trans : ∀ x y z, db_constantPartOf x y → db_constantPartOf y z → db_constantPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantPartOf) (T := rl_db_constantPartOf) (ER := el_rl_db_constantPartOf) (by decide +kernel)
-/-- `Transitive(db:constantProperPartOf)` -/
-theorem ax_db_constantProperPartOf_trans : ∀ x y z, db_constantProperPartOf x y → db_constantProperPartOf y z → db_constantProperPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantProperPartOf) (S := rl_db_constantProperPartOf) (T := rl_db_constantProperPartOf) (ER := el_rl_db_constantProperPartOf) (by decide +kernel)
-/-- `Transitive(db:partOf)` -/
-theorem ax_db_partOf_trans : ∀ x y z, db_partOf x y → db_partOf y z → db_partOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_partOf) (S := rl_db_partOf) (T := rl_db_partOf) (ER := el_rl_db_partOf) (by decide +kernel)
-/-- `Transitive(db:properPartOf)` -/
-theorem ax_db_properPartOf_trans : ∀ x y z, db_properPartOf x y → db_properPartOf y z → db_properPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_properPartOf) (S := rl_db_properPartOf) (T := rl_db_properPartOf) (ER := el_rl_db_properPartOf) (by decide +kernel)
-/-- `Transitive(db:specificallyDependsOn)` -/
-theorem ax_db_specificallyDependsOn_trans : ∀ x y z, db_specificallyDependsOn x y → db_specificallyDependsOn y z → db_specificallyDependsOn x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_specificallyDependsOn) (S := rl_db_specificallyDependsOn) (T := rl_db_specificallyDependsOn) (ER := el_rl_db_specificallyDependsOn) (by decide +kernel)
-/-- `Transitive(db:temporalPartOf)` -/
-theorem ax_db_temporalPartOf_trans : ∀ x y z, db_temporalPartOf x y → db_temporalPartOf y z → db_temporalPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_temporalPartOf) (S := rl_db_temporalPartOf) (T := rl_db_temporalPartOf) (ER := el_rl_db_temporalPartOf) (by decide +kernel)
-/-- `db:constantAtomicPartOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain1 : ∀ x y z, db_constantAtomicPartOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantAtomicPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantAtomicPartOf) (by decide +kernel)
-/-- `db:constantConstituentOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain2 : ∀ x y z, db_constantConstituentOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
-/-- `db:constantPartOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain3 : ∀ x y z, db_constantPartOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantPartOf) (by decide +kernel)
-/-- `db:constantParticipantOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain4 : ∀ x y z, db_constantParticipantOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantParticipantOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantParticipantOf) (by decide +kernel)
-/-- `db:constantProperPartOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain5 : ∀ x y z, db_constantProperPartOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_constantProperPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantProperPartOf) (by decide +kernel)
-/-- `db:directQualityOf ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain6 : ∀ x y z, db_directQualityOf x y → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_db_directQualityOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_directQualityOf) (by decide +kernel)
-/-- `db:presentAt ∘ db:partOf⁻ ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain7 : ∀ x y z, db_presentAt x y → db_partOf z y → db_presentAt x z :=
-  fun x y z h1 h2 => DOLCE.Kit.chainE (n := N) (R := rl_db_presentAt) (S := tl_db_partOf) (T := rl_db_presentAt) (ER := el_rl_db_presentAt) (by decide +kernel) x y z h1 ((tinv_db_partOf y z).mpr h2)
-/-- `db:constantPartOf⁻ ∘ db:constantPartOf ⊑ db:constantlyOverlaps` -/
-theorem ax_db_constantlyOverlaps_chain1 : ∀ x y z, db_constantPartOf y x → db_constantPartOf y z → db_constantlyOverlaps x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantPartOf) (T := rl_db_constantlyOverlaps) (ER := el_rl_db_constantPartOf) (by decide +kernel)
-/-- `db:directQualityOf⁻ ∘ db:presentAt ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain8 : ∀ x y z, db_directQualityOf y x → db_presentAt y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_db_directQualityOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_directQualityOf) (by decide +kernel)
 
 end Bridge.Model

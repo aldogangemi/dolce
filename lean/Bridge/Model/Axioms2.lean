@@ -4,6 +4,36 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `SubClassOf(Right ∃definesTask.Task)` -/
+theorem ax_Right_sub_some_definesTask_Task : ∀ x, Right x → (∃ y1, definesTask x y1 ∧ Task y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Role ∀classifies.Object)` -/
+theorem ax_Role_sub_only_classifies_Object : ∀ x, Role x → (∀ y1, classifies x y1 → Object y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_classifies) (D := m_Object) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Role ∀hasPart.Role)` -/
+theorem ax_Role_sub_only_hasPart_Role : ∀ x, Role x → (∀ y1, hasPart x y1 → Role y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_hasPart) (D := m_Role) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Role Concept)` -/
+theorem ax_Role_sub_Concept : ∀ x, Role x → Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Role) (B := m_Concept) (by decide +kernel) x h
+/-- `SubClassOf(Set FormalEntity)` -/
+theorem ax_Set_sub_FormalEntity : ∀ x, Set x → FormalEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Set) (B := m_FormalEntity) (by decide +kernel) x h
+/-- `SubClassOf(Situation Entity)` -/
+theorem ax_Situation_sub_Entity : ∀ x, Situation x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Situation) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(SocialAgent Agent)` -/
+theorem ax_SocialAgent_sub_Agent : ∀ x, SocialAgent x → Agent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_SocialAgent) (B := m_Agent) (by decide +kernel) x h
+/-- `SubClassOf(SocialAgent SocialObject)` -/
+theorem ax_SocialAgent_sub_SocialObject : ∀ x, SocialAgent x → SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_SocialAgent) (B := m_SocialObject) (by decide +kernel) x h
+/-- `SubClassOf(SocialAgent ∃actsThrough.PhysicalAgent)` -/
+theorem ax_SocialAgent_sub_some_actsThrough_PhysicalAgent : ∀ x, SocialAgent x → (∃ y1, actsThrough x y1 ∧ PhysicalAgent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_SocialAgent) (R := rl_actsThrough) (D := m_PhysicalAgent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `SubClassOf(SocialObject ∀hasPart.SocialObject)` -/
 theorem ax_SocialObject_sub_only_hasPart_SocialObject : ∀ x, SocialObject x → (∀ y1, hasPart x y1 → SocialObject y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_SocialObject) (R := rl_hasPart) (D := m_SocialObject) (by decide +kernel) x hx y hy
@@ -310,6 +340,9 @@ theorem ax_includesAction_domain : ∀ x y, includesAction x y → Situation x :
 /-- `ObjectPropertyDomain(includesAgent Situation)` -/
 theorem ax_includesAgent_domain : ∀ x y, includesAgent x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesAgent) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(includesAttribute Situation)` -/
+theorem ax_includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesAttribute) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(includesEntity Situation)` -/
 theorem ax_includesEntity_domain : ∀ x y, includesEntity x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesEntity) (D := m_Situation) (by decide +kernel) x y h
@@ -334,35 +367,5 @@ theorem ax_involvesAgent_domain : ∀ x y, involvesAgent x y → Event x :=
 /-- `ObjectPropertyDomain(isAbout InformationObject)` -/
 theorem ax_isAbout_domain : ∀ x y, isAbout x y → InformationObject x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAbout) (D := m_InformationObject) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isActionIncludedIn Action)` -/
-theorem ax_isActionIncludedIn_domain : ∀ x y, isActionIncludedIn x y → Action x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isActionIncludedIn) (D := m_Action) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isAgentIncludedIn Agent)` -/
-theorem ax_isAgentIncludedIn_domain : ∀ x y, isAgentIncludedIn x y → Agent x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAgentIncludedIn) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isAgentInvolvedIn Agent)` -/
-theorem ax_isAgentInvolvedIn_domain : ∀ x y, isAgentInvolvedIn x y → Agent x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAgentInvolvedIn) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isCharacterizedBy Collection)` -/
-theorem ax_isCharacterizedBy_domain : ∀ x y, isCharacterizedBy x y → Collection x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isCharacterizedBy) (D := m_Collection) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isClassifiedBy Entity)` -/
-theorem ax_isClassifiedBy_domain : ∀ x y, isClassifiedBy x y → Entity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isClassifiedBy) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isComponentOf Entity)` -/
-theorem ax_isComponentOf_domain : ∀ x y, isComponentOf x y → Entity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isComponentOf) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isConceptExpressedBy Concept)` -/
-theorem ax_isConceptExpressedBy_domain : ∀ x y, isConceptExpressedBy x y → Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptExpressedBy) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
-theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptUsedIn) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isConceptualizedBy SocialObject)` -/
-theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → SocialObject x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptualizedBy) (D := m_SocialObject) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isConcretelyExpressedBy SocialObject)` -/
-theorem ax_isConcretelyExpressedBy_domain : ∀ x y, isConcretelyExpressedBy x y → SocialObject x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConcretelyExpressedBy) (D := m_SocialObject) (by decide +kernel) x y h
 
 end Bridge.Model

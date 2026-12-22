@@ -87,6 +87,62 @@
    ]
   },
   {
+   "name": "Attribution_sub_TimeIndexedRelation",
+   "owl": "SubClassOf(Attribution TimeIndexedRelation)",
+   "stmt": "\u2200 x, Attribution x \u2192 TimeIndexedRelation x",
+   "ax": [
+    "sub",
+    "Attribution",
+    [
+     "name",
+     "TimeIndexedRelation"
+    ]
+   ]
+  },
+  {
+   "name": "Attribution_sub_some_includesAttribute_Quality_or_Region",
+   "owl": "SubClassOf(Attribution \u2203includesAttribute.(Quality \u2294 Region))",
+   "stmt": "\u2200 x, Attribution x \u2192 (\u2203 y1, includesAttribute x y1 \u2227 (Quality y1 \u2228 Region y1))",
+   "ax": [
+    "sub",
+    "Attribution",
+    [
+     "some",
+     "includesAttribute",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Quality"
+       ],
+       [
+        "name",
+        "Region"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Attribution_sub_some_includesEntity_Entity",
+   "owl": "SubClassOf(Attribution \u2203includesEntity.Entity)",
+   "stmt": "\u2200 x, Attribution x \u2192 (\u2203 y1, includesEntity x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "Attribution",
+    [
+     "some",
+     "includesEntity",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
    "name": "BeingAt_sub_TimeIndexedRelation",
    "owl": "SubClassOf(BeingAt TimeIndexedRelation)",
    "stmt": "\u2200 x, BeingAt x \u2192 TimeIndexedRelation x",
@@ -512,6 +568,53 @@
    ]
   },
   {
+   "name": "DimensionalAttribution_sub_Attribution",
+   "owl": "SubClassOf(DimensionalAttribution Attribution)",
+   "stmt": "\u2200 x, DimensionalAttribution x \u2192 Attribution x",
+   "ax": [
+    "sub",
+    "DimensionalAttribution",
+    [
+     "name",
+     "Attribution"
+    ]
+   ]
+  },
+  {
+   "name": "DimensionalAttribution_sub_some_includesAttribute_Region",
+   "owl": "SubClassOf(DimensionalAttribution \u2203includesAttribute.Region)",
+   "stmt": "\u2200 x, DimensionalAttribution x \u2192 (\u2203 y1, includesAttribute x y1 \u2227 Region y1)",
+   "ax": [
+    "sub",
+    "DimensionalAttribution",
+    [
+     "some",
+     "includesAttribute",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "DimensionalAttribution_sub_some_includesEntity_Entity",
+   "owl": "SubClassOf(DimensionalAttribution \u2203includesEntity.Entity)",
+   "stmt": "\u2200 x, DimensionalAttribution x \u2192 (\u2203 y1, includesEntity x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "DimensionalAttribution",
+    [
+     "some",
+     "includesEntity",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   ]
+  },
+  {
    "name": "Event_sub_only_hasConstituent_Event",
    "owl": "SubClassOf(Event \u2200hasConstituent.Event)",
    "stmt": "\u2200 x, Event x \u2192 (\u2200 y1, hasConstituent x y1 \u2192 Event y1)",
@@ -687,6 +790,53 @@
      [
       "name",
       "Plan"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "IndividualAttribution_sub_Attribution",
+   "owl": "SubClassOf(IndividualAttribution Attribution)",
+   "stmt": "\u2200 x, IndividualAttribution x \u2192 Attribution x",
+   "ax": [
+    "sub",
+    "IndividualAttribution",
+    [
+     "name",
+     "Attribution"
+    ]
+   ]
+  },
+  {
+   "name": "IndividualAttribution_sub_some_includesAttribute_Quality",
+   "owl": "SubClassOf(IndividualAttribution \u2203includesAttribute.Quality)",
+   "stmt": "\u2200 x, IndividualAttribution x \u2192 (\u2203 y1, includesAttribute x y1 \u2227 Quality y1)",
+   "ax": [
+    "sub",
+    "IndividualAttribution",
+    [
+     "some",
+     "includesAttribute",
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "IndividualAttribution_sub_some_includesEntity_Entity",
+   "owl": "SubClassOf(IndividualAttribution \u2203includesEntity.Entity)",
+   "stmt": "\u2200 x, IndividualAttribution x \u2192 (\u2203 y1, includesEntity x y1 \u2227 Entity y1)",
+   "ax": [
+    "sub",
+    "IndividualAttribution",
+    [
+     "some",
+     "includesEntity",
+     [
+      "name",
+      "Entity"
      ]
     ]
    ]
@@ -3220,6 +3370,19 @@
    ]
   },
   {
+   "name": "includesAttribute_domain",
+   "owl": "ObjectPropertyDomain(includesAttribute Situation)",
+   "stmt": "\u2200 x y, includesAttribute x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesAttribute",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
    "name": "includesEntity_domain",
    "owl": "ObjectPropertyDomain(includesEntity Situation)",
    "stmt": "\u2200 x y, includesEntity x y \u2192 Situation x",
@@ -4738,6 +4901,28 @@
    ]
   },
   {
+   "name": "includesAttribute_range",
+   "owl": "ObjectPropertyRange(includesAttribute (Quality \u2294 Region))",
+   "stmt": "\u2200 x y, includesAttribute x y \u2192 (Quality y \u2228 Region y)",
+   "ax": [
+    "rng",
+    "includesAttribute",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Quality"
+      ],
+      [
+       "name",
+       "Region"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
    "name": "includesEntity_range",
    "owl": "ObjectPropertyRange(includesEntity Entity)",
    "stmt": "\u2200 x y, includesEntity x y \u2192 Entity y",
@@ -6111,6 +6296,16 @@
     "subprop",
     "includesAgent",
     "includesObject"
+   ]
+  },
+  {
+   "name": "includesAttribute_sub_includesEntity",
+   "owl": "SubObjectPropertyOf(includesAttribute includesEntity)",
+   "stmt": "\u2200 x y, includesAttribute x y \u2192 includesEntity x y",
+   "ax": [
+    "subprop",
+    "includesAttribute",
+    "includesEntity"
    ]
   },
   {
@@ -7968,6 +8163,20 @@
  ],
  "Keys": [
   {
+   "name": "Attribution_key",
+   "owl": "HasKey(Attribution () (includesEntity includesAttribute includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, Attribution a \u2192 Attribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesAttribute a v1 \u2192 includesAttribute b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "Attribution",
+    [
+     "includesEntity",
+     "includesAttribute",
+     "includesTime"
+    ]
+   ]
+  },
+  {
    "name": "BeingAt_key",
    "owl": "HasKey(BeingAt () (includesEntity includesPlace includesTime))",
    "stmt": "\u2200 a b v0 v1 v2, BeingAt a \u2192 BeingAt b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesPlace a v1 \u2192 includesPlace b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
@@ -7977,6 +8186,34 @@
     [
      "includesEntity",
      "includesPlace",
+     "includesTime"
+    ]
+   ]
+  },
+  {
+   "name": "DimensionalAttribution_key",
+   "owl": "HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, DimensionalAttribution a \u2192 DimensionalAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesRegion a v1 \u2192 includesRegion b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "DimensionalAttribution",
+    [
+     "includesEntity",
+     "includesRegion",
+     "includesTime"
+    ]
+   ]
+  },
+  {
+   "name": "IndividualAttribution_key",
+   "owl": "HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, IndividualAttribution a \u2192 IndividualAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesQuality a v1 \u2192 includesQuality b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "IndividualAttribution",
+    [
+     "includesEntity",
+     "includesQuality",
      "includesTime"
     ]
    ]

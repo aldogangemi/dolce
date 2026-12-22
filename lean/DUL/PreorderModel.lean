@@ -22,6 +22,7 @@ def m_Abstract : Nat := 0x0
 def m_Action : Nat := 0x0
 def m_Agent : Nat := 0x0
 def m_Amount : Nat := 0x0
+def m_Attribution : Nat := 0x0
 def m_BeingAt : Nat := 0x0
 def m_BiologicalObject : Nat := 0x0
 def m_ChemicalObject : Nat := 0x0
@@ -38,6 +39,7 @@ def m_Design : Nat := 0x0
 def m_DesignedArtifact : Nat := 0x0
 def m_DesignedSubstance : Nat := 0x0
 def m_Diagnosis : Nat := 0x0
+def m_DimensionalAttribution : Nat := 0x0
 def m_Entity : Nat := 0x3
 def m_Event : Nat := 0x0
 def m_EventType : Nat := 0x0
@@ -45,6 +47,7 @@ def m_FormalEntity : Nat := 0x0
 def m_FunctionalSubstance : Nat := 0x0
 def m_Goal : Nat := 0x0
 def m_Group : Nat := 0x0
+def m_IndividualAttribution : Nat := 0x0
 def m_InformationEntity : Nat := 0x0
 def m_InformationObject : Nat := 0x0
 def m_InformationRealization : Nat := 0x0
@@ -142,11 +145,14 @@ def r_hasTask : Nat := 0x0
 def r_hasTimeInterval : Nat := 0x0
 def r_includesAction : Nat := 0x0
 def r_includesAgent : Nat := 0x0
+def r_includesAttribute : Nat := 0x0
 def r_includesEntity : Nat := 0x0
 def r_includesEvent : Nat := 0x0
 def r_includesObject : Nat := 0x0
 def r_includesPart : Nat := 0x0
 def r_includesPlace : Nat := 0x0
+def r_includesQuality : Nat := 0x0
+def r_includesRegion : Nat := 0x0
 def r_includesTime : Nat := 0x0
 def r_includesWhole : Nat := 0x0
 def r_introduces : Nat := 0x0
@@ -224,6 +230,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def Action (x : E) : Prop := m_Action.testBit x.val = true
 @[reducible] def Agent (x : E) : Prop := m_Agent.testBit x.val = true
 @[reducible] def Amount (x : E) : Prop := m_Amount.testBit x.val = true
+@[reducible] def Attribution (x : E) : Prop := m_Attribution.testBit x.val = true
 @[reducible] def BeingAt (x : E) : Prop := m_BeingAt.testBit x.val = true
 @[reducible] def BiologicalObject (x : E) : Prop := m_BiologicalObject.testBit x.val = true
 @[reducible] def ChemicalObject (x : E) : Prop := m_ChemicalObject.testBit x.val = true
@@ -240,6 +247,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def DesignedArtifact (x : E) : Prop := m_DesignedArtifact.testBit x.val = true
 @[reducible] def DesignedSubstance (x : E) : Prop := m_DesignedSubstance.testBit x.val = true
 @[reducible] def Diagnosis (x : E) : Prop := m_Diagnosis.testBit x.val = true
+@[reducible] def DimensionalAttribution (x : E) : Prop := m_DimensionalAttribution.testBit x.val = true
 @[reducible] def Entity (x : E) : Prop := m_Entity.testBit x.val = true
 @[reducible] def Event (x : E) : Prop := m_Event.testBit x.val = true
 @[reducible] def EventType (x : E) : Prop := m_EventType.testBit x.val = true
@@ -247,6 +255,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def FunctionalSubstance (x : E) : Prop := m_FunctionalSubstance.testBit x.val = true
 @[reducible] def Goal (x : E) : Prop := m_Goal.testBit x.val = true
 @[reducible] def Group (x : E) : Prop := m_Group.testBit x.val = true
+@[reducible] def IndividualAttribution (x : E) : Prop := m_IndividualAttribution.testBit x.val = true
 @[reducible] def InformationEntity (x : E) : Prop := m_InformationEntity.testBit x.val = true
 @[reducible] def InformationObject (x : E) : Prop := m_InformationObject.testBit x.val = true
 @[reducible] def InformationRealization (x : E) : Prop := m_InformationRealization.testBit x.val = true
@@ -342,11 +351,14 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def hasTimeInterval (x y : E) : Prop := r_hasTimeInterval.testBit (x.val * N + y.val) = true
 @[reducible] def includesAction (x y : E) : Prop := r_includesAction.testBit (x.val * N + y.val) = true
 @[reducible] def includesAgent (x y : E) : Prop := r_includesAgent.testBit (x.val * N + y.val) = true
+@[reducible] def includesAttribute (x y : E) : Prop := r_includesAttribute.testBit (x.val * N + y.val) = true
 @[reducible] def includesEntity (x y : E) : Prop := r_includesEntity.testBit (x.val * N + y.val) = true
 @[reducible] def includesEvent (x y : E) : Prop := r_includesEvent.testBit (x.val * N + y.val) = true
 @[reducible] def includesObject (x y : E) : Prop := r_includesObject.testBit (x.val * N + y.val) = true
 @[reducible] def includesPart (x y : E) : Prop := r_includesPart.testBit (x.val * N + y.val) = true
 @[reducible] def includesPlace (x y : E) : Prop := r_includesPlace.testBit (x.val * N + y.val) = true
+@[reducible] def includesQuality (x y : E) : Prop := r_includesQuality.testBit (x.val * N + y.val) = true
+@[reducible] def includesRegion (x y : E) : Prop := r_includesRegion.testBit (x.val * N + y.val) = true
 @[reducible] def includesTime (x y : E) : Prop := r_includesTime.testBit (x.val * N + y.val) = true
 @[reducible] def includesWhole (x y : E) : Prop := r_includesWhole.testBit (x.val * N + y.val) = true
 @[reducible] def introduces (x y : E) : Prop := r_introduces.testBit (x.val * N + y.val) = true
@@ -444,6 +456,15 @@ theorem ax_Agent_sub_Object : ∀ x, Agent x → Object x :=
 /-- `SubClassOf(Amount Region)` -/
 theorem ax_Amount_sub_Region : ∀ x, Amount x → Region x :=
   Kit.sub_named (n := N) (A := m_Amount) (B := m_Region) (by decide +kernel)
+/-- `SubClassOf(Attribution TimeIndexedRelation)` -/
+theorem ax_Attribution_sub_TimeIndexedRelation : ∀ x, Attribution x → TimeIndexedRelation x :=
+  Kit.sub_named (n := N) (A := m_Attribution) (B := m_TimeIndexedRelation) (by decide +kernel)
+/-- `SubClassOf(Attribution ∃includesAttribute.(Quality ⊔ Region))` -/
+theorem ax_Attribution_sub_some_includesAttribute_Quality_or_Region : ∀ x, Attribution x → (∃ y1, includesAttribute x y1 ∧ (Quality y1 ∨ Region y1)) :=
+  by decide +kernel
+/-- `SubClassOf(Attribution ∃includesEntity.Entity)` -/
+theorem ax_Attribution_sub_some_includesEntity_Entity : ∀ x, Attribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  by decide +kernel
 /-- `SubClassOf(BeingAt TimeIndexedRelation)` -/
 theorem ax_BeingAt_sub_TimeIndexedRelation : ∀ x, BeingAt x → TimeIndexedRelation x :=
   Kit.sub_named (n := N) (A := m_BeingAt) (B := m_TimeIndexedRelation) (by decide +kernel)
@@ -531,6 +552,15 @@ theorem ax_DesignedSubstance_sub_FunctionalSubstance : ∀ x, DesignedSubstance 
 /-- `SubClassOf(Diagnosis Description)` -/
 theorem ax_Diagnosis_sub_Description : ∀ x, Diagnosis x → Description x :=
   Kit.sub_named (n := N) (A := m_Diagnosis) (B := m_Description) (by decide +kernel)
+/-- `SubClassOf(DimensionalAttribution Attribution)` -/
+theorem ax_DimensionalAttribution_sub_Attribution : ∀ x, DimensionalAttribution x → Attribution x :=
+  Kit.sub_named (n := N) (A := m_DimensionalAttribution) (B := m_Attribution) (by decide +kernel)
+/-- `SubClassOf(DimensionalAttribution ∃includesAttribute.Region)` -/
+theorem ax_DimensionalAttribution_sub_some_includesAttribute_Region : ∀ x, DimensionalAttribution x → (∃ y1, includesAttribute x y1 ∧ Region y1) :=
+  by decide +kernel
+/-- `SubClassOf(DimensionalAttribution ∃includesEntity.Entity)` -/
+theorem ax_DimensionalAttribution_sub_some_includesEntity_Entity : ∀ x, DimensionalAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  by decide +kernel
 /-- `SubClassOf(Event ∀hasConstituent.Event)` -/
 theorem ax_Event_sub_only_hasConstituent_Event : ∀ x, Event x → (∀ y1, hasConstituent x y1 → Event y1) :=
   by decide +kernel
@@ -566,6 +596,15 @@ theorem ax_Group_sub_CollectiveAgent : ∀ x, Group x → CollectiveAgent x :=
   Kit.sub_named (n := N) (A := m_Group) (B := m_CollectiveAgent) (by decide +kernel)
 /-- `SubClassOf(Group ∃isDescribedBy.Plan)` -/
 theorem ax_Group_sub_some_isDescribedBy_Plan : ∀ x, Group x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
+  by decide +kernel
+/-- `SubClassOf(IndividualAttribution Attribution)` -/
+theorem ax_IndividualAttribution_sub_Attribution : ∀ x, IndividualAttribution x → Attribution x :=
+  Kit.sub_named (n := N) (A := m_IndividualAttribution) (B := m_Attribution) (by decide +kernel)
+/-- `SubClassOf(IndividualAttribution ∃includesAttribute.Quality)` -/
+theorem ax_IndividualAttribution_sub_some_includesAttribute_Quality : ∀ x, IndividualAttribution x → (∃ y1, includesAttribute x y1 ∧ Quality y1) :=
+  by decide +kernel
+/-- `SubClassOf(IndividualAttribution ∃includesEntity.Entity)` -/
+theorem ax_IndividualAttribution_sub_some_includesEntity_Entity : ∀ x, IndividualAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
   by decide +kernel
 /-- `SubClassOf(InformationEntity Entity)` -/
 theorem ax_InformationEntity_sub_Entity : ∀ x, InformationEntity x → Entity x :=
@@ -1092,6 +1131,9 @@ theorem ax_includesAction_domain : ∀ x y, includesAction x y → Situation x :
 /-- `ObjectPropertyDomain(includesAgent Situation)` -/
 theorem ax_includesAgent_domain : ∀ x y, includesAgent x y → Situation x :=
   Kit.domain (n := N) (R := r_includesAgent) (D := m_Situation) (by decide +kernel)
+/-- `ObjectPropertyDomain(includesAttribute Situation)` -/
+theorem ax_includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x :=
+  Kit.domain (n := N) (R := r_includesAttribute) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyDomain(includesEntity Situation)` -/
 theorem ax_includesEntity_domain : ∀ x y, includesEntity x y → Situation x :=
   Kit.domain (n := N) (R := r_includesEntity) (D := m_Situation) (by decide +kernel)
@@ -1434,6 +1476,9 @@ theorem ax_includesAction_range : ∀ x y, includesAction x y → Action y :=
 /-- `ObjectPropertyRange(includesAgent Agent)` -/
 theorem ax_includesAgent_range : ∀ x y, includesAgent x y → Agent y :=
   Kit.range (n := N) (R := r_includesAgent) (D := m_Agent) (by decide +kernel)
+/-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
+theorem ax_includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y) :=
+  Kit.range_or (n := N) (R := r_includesAttribute) (A := m_Quality) (B := m_Region) (by decide +kernel)
 /-- `ObjectPropertyRange(includesEntity Entity)` -/
 theorem ax_includesEntity_range : ∀ x y, includesEntity x y → Entity y :=
   Kit.range (n := N) (R := r_includesEntity) (D := m_Entity) (by decide +kernel)
@@ -1776,6 +1821,9 @@ theorem ax_includesAction_sub_includesEvent : ∀ x y, includesAction x y → in
 /-- `SubObjectPropertyOf(includesAgent includesObject)` -/
 theorem ax_includesAgent_sub_includesObject : ∀ x y, includesAgent x y → includesObject x y :=
   Kit.subprop (n := N) (R := r_includesAgent) (S := r_includesObject) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAttribute includesEntity)` -/
+theorem ax_includesAttribute_sub_includesEntity : ∀ x y, includesAttribute x y → includesEntity x y :=
+  Kit.subprop (n := N) (R := r_includesAttribute) (S := r_includesEntity) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   Kit.subprop (n := N) (R := r_includesEntity) (S := r_isSettingFor) (by decide +kernel)
@@ -2322,9 +2370,18 @@ theorem ax_hasParameterDataValue_sub_hasDataValue : ∀ x v, hasParameterDataVal
 /-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
 theorem ax_hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v :=
   fun _ _ h => h
+/-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_Attribution) (P := r_includesEntity) (Q := r_includesAttribute) (R := r_includesTime) (by decide +kernel)
 /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
 theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_BeingAt) (P := r_includesEntity) (Q := r_includesPlace) (R := r_includesTime) (by decide +kernel)
+/-- `HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))` -/
+theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesRegion a v1 → includesRegion b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_DimensionalAttribution) (P := r_includesEntity) (Q := r_includesRegion) (R := r_includesTime) (by decide +kernel)
+/-- `HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))` -/
+theorem ax_IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesQuality a v1 → includesQuality b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_IndividualAttribution) (P := r_includesEntity) (Q := r_includesQuality) (R := r_includesTime) (by decide +kernel)
 /-- `HasKey(Parthood () (includesPart includesWhole includesTime))` -/
 theorem ax_Parthood_key : ∀ a b v0 v1 v2, Parthood a → Parthood b → includesPart a v0 → includesPart b v0 → includesWhole a v1 → includesWhole b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_Parthood) (P := r_includesPart) (Q := r_includesWhole) (R := r_includesTime) (by decide +kernel)
@@ -2335,6 +2392,7 @@ instance model : DUL.TheoryWithKeys E L where
   Action := DUL.PreorderModel.Action
   Agent := DUL.PreorderModel.Agent
   Amount := DUL.PreorderModel.Amount
+  Attribution := DUL.PreorderModel.Attribution
   BeingAt := DUL.PreorderModel.BeingAt
   BiologicalObject := DUL.PreorderModel.BiologicalObject
   ChemicalObject := DUL.PreorderModel.ChemicalObject
@@ -2351,6 +2409,7 @@ instance model : DUL.TheoryWithKeys E L where
   DesignedArtifact := DUL.PreorderModel.DesignedArtifact
   DesignedSubstance := DUL.PreorderModel.DesignedSubstance
   Diagnosis := DUL.PreorderModel.Diagnosis
+  DimensionalAttribution := DUL.PreorderModel.DimensionalAttribution
   Entity := DUL.PreorderModel.Entity
   Event := DUL.PreorderModel.Event
   EventType := DUL.PreorderModel.EventType
@@ -2358,6 +2417,7 @@ instance model : DUL.TheoryWithKeys E L where
   FunctionalSubstance := DUL.PreorderModel.FunctionalSubstance
   Goal := DUL.PreorderModel.Goal
   Group := DUL.PreorderModel.Group
+  IndividualAttribution := DUL.PreorderModel.IndividualAttribution
   InformationEntity := DUL.PreorderModel.InformationEntity
   InformationObject := DUL.PreorderModel.InformationObject
   InformationRealization := DUL.PreorderModel.InformationRealization
@@ -2453,11 +2513,14 @@ instance model : DUL.TheoryWithKeys E L where
   hasTimeInterval := DUL.PreorderModel.hasTimeInterval
   includesAction := DUL.PreorderModel.includesAction
   includesAgent := DUL.PreorderModel.includesAgent
+  includesAttribute := DUL.PreorderModel.includesAttribute
   includesEntity := DUL.PreorderModel.includesEntity
   includesEvent := DUL.PreorderModel.includesEvent
   includesObject := DUL.PreorderModel.includesObject
   includesPart := DUL.PreorderModel.includesPart
   includesPlace := DUL.PreorderModel.includesPlace
+  includesQuality := DUL.PreorderModel.includesQuality
+  includesRegion := DUL.PreorderModel.includesRegion
   includesTime := DUL.PreorderModel.includesTime
   includesWhole := DUL.PreorderModel.includesWhole
   introduces := DUL.PreorderModel.introduces
@@ -2541,6 +2604,9 @@ instance model : DUL.TheoryWithKeys E L where
   Action_sub_some_hasParticipant_Agent := ax_Action_sub_some_hasParticipant_Agent
   Agent_sub_Object := ax_Agent_sub_Object
   Amount_sub_Region := ax_Amount_sub_Region
+  Attribution_sub_TimeIndexedRelation := ax_Attribution_sub_TimeIndexedRelation
+  Attribution_sub_some_includesAttribute_Quality_or_Region := ax_Attribution_sub_some_includesAttribute_Quality_or_Region
+  Attribution_sub_some_includesEntity_Entity := ax_Attribution_sub_some_includesEntity_Entity
   BeingAt_sub_TimeIndexedRelation := ax_BeingAt_sub_TimeIndexedRelation
   BeingAt_sub_some_includesEntity_Entity := ax_BeingAt_sub_some_includesEntity_Entity
   BeingAt_sub_some_includesPlace_Entity := ax_BeingAt_sub_some_includesPlace_Entity
@@ -2570,6 +2636,9 @@ instance model : DUL.TheoryWithKeys E L where
   DesignedSubstance_sub_DesignedArtifact := ax_DesignedSubstance_sub_DesignedArtifact
   DesignedSubstance_sub_FunctionalSubstance := ax_DesignedSubstance_sub_FunctionalSubstance
   Diagnosis_sub_Description := ax_Diagnosis_sub_Description
+  DimensionalAttribution_sub_Attribution := ax_DimensionalAttribution_sub_Attribution
+  DimensionalAttribution_sub_some_includesAttribute_Region := ax_DimensionalAttribution_sub_some_includesAttribute_Region
+  DimensionalAttribution_sub_some_includesEntity_Entity := ax_DimensionalAttribution_sub_some_includesEntity_Entity
   Event_sub_only_hasConstituent_Event := ax_Event_sub_only_hasConstituent_Event
   Event_sub_only_hasPart_Event := ax_Event_sub_only_hasPart_Event
   Event_sub_Entity := ax_Event_sub_Entity
@@ -2582,6 +2651,9 @@ instance model : DUL.TheoryWithKeys E L where
   Goal_sub_Description := ax_Goal_sub_Description
   Group_sub_CollectiveAgent := ax_Group_sub_CollectiveAgent
   Group_sub_some_isDescribedBy_Plan := ax_Group_sub_some_isDescribedBy_Plan
+  IndividualAttribution_sub_Attribution := ax_IndividualAttribution_sub_Attribution
+  IndividualAttribution_sub_some_includesAttribute_Quality := ax_IndividualAttribution_sub_some_includesAttribute_Quality
+  IndividualAttribution_sub_some_includesEntity_Entity := ax_IndividualAttribution_sub_some_includesEntity_Entity
   InformationEntity_sub_Entity := ax_InformationEntity_sub_Entity
   InformationObject_sub_InformationEntity := ax_InformationObject_sub_InformationEntity
   InformationObject_sub_SocialObject := ax_InformationObject_sub_SocialObject
@@ -2757,6 +2829,7 @@ instance model : DUL.TheoryWithKeys E L where
   hasTimeInterval_domain := ax_hasTimeInterval_domain
   includesAction_domain := ax_includesAction_domain
   includesAgent_domain := ax_includesAgent_domain
+  includesAttribute_domain := ax_includesAttribute_domain
   includesEntity_domain := ax_includesEntity_domain
   includesEvent_domain := ax_includesEvent_domain
   includesObject_domain := ax_includesObject_domain
@@ -2871,6 +2944,7 @@ instance model : DUL.TheoryWithKeys E L where
   hasTimeInterval_range := ax_hasTimeInterval_range
   includesAction_range := ax_includesAction_range
   includesAgent_range := ax_includesAgent_range
+  includesAttribute_range := ax_includesAttribute_range
   includesEntity_range := ax_includesEntity_range
   includesEvent_range := ax_includesEvent_range
   includesObject_range := ax_includesObject_range
@@ -2985,6 +3059,7 @@ instance model : DUL.TheoryWithKeys E L where
   hasTimeInterval_sub_hasRegion := ax_hasTimeInterval_sub_hasRegion
   includesAction_sub_includesEvent := ax_includesAction_sub_includesEvent
   includesAgent_sub_includesObject := ax_includesAgent_sub_includesObject
+  includesAttribute_sub_includesEntity := ax_includesAttribute_sub_includesEntity
   includesEntity_sub_isSettingFor := ax_includesEntity_sub_isSettingFor
   includesEvent_sub_includesEntity := ax_includesEvent_sub_includesEntity
   includesObject_sub_includesEntity := ax_includesObject_sub_includesEntity
@@ -3167,7 +3242,10 @@ instance model : DUL.TheoryWithKeys E L where
   hasIntervalDate_sub_hasRegionDataValue := ax_hasIntervalDate_sub_hasRegionDataValue
   hasParameterDataValue_sub_hasDataValue := ax_hasParameterDataValue_sub_hasDataValue
   hasRegionDataValue_sub_hasDataValue := ax_hasRegionDataValue_sub_hasDataValue
+  Attribution_key := ax_Attribution_key
   BeingAt_key := ax_BeingAt_key
+  DimensionalAttribution_key := ax_DimensionalAttribution_key
+  IndividualAttribution_key := ax_IndividualAttribution_key
   Parthood_key := ax_Parthood_key
 
 end DUL.PreorderModel

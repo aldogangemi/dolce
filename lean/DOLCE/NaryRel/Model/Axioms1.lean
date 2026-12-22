@@ -4,6 +4,9 @@ import DOLCE.NaryRel.Model.Defs
 namespace DOLCE.NaryRel.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
 /-- `db:Abstract ⊑ ∀db:overlaps.db:Abstract` -/
 theorem ax_db_Abstract_sub_only_db_overlaps_db_Abstract : ∀ x, db_Abstract x → (∀ y1, db_overlaps x y1 → db_Abstract y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_Abstract) (R := rl_db_overlaps) (D := m_db_Abstract) (by decide +kernel) x hx y hy

@@ -16,10 +16,10 @@ epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge
 
 | | DUL 4.4 | d0 1.7 |
 |---|---|---|
-| Classes | 79 | 10 (prefixed `d0_`) |
-| Object properties | 119 | 2 |
+| Classes | 82 | 10 (prefixed `d0_`) |
+| Object properties | 122 (2 undeclared, see below) | 2 |
 | Data properties | 5 | 0 |
-| Logical axioms | 634 | 23 |
+| Logical axioms | 649 | 23 |
 
 The translation uses the standard first-order reading of OWL 2 Direct Semantics. Each axiom is
 one named field, and its docstring gives the axiom in OWL functional syntax. Labels and comments
@@ -38,12 +38,17 @@ reading applies to all elements and is strictly stronger. These keys are therefo
 `TheoryWithKeys` and `TheoryWithKeysD0`. All models below satisfy the keyed theories, so every
 positive result also holds for the weaker OWL reading.
 
+**Attribution update (Dec 2026).** `../DUL.owl` now includes the Attribution pattern
+(`Attribution`, `IndividualAttribution`, `DimensionalAttribution`, `includesAttribute`). Its keys on
+`IndividualAttribution` and `DimensionalAttribution` use `includesQuality` and `includesRegion`,
+which the file never declares; the translation reads them as object properties without axioms.
+
 ## Results (all kernel-checked)
 
 | Result | Where |
 |---|---|
-| DUL 4.4 is consistent, and all 79 classes are satisfiable together in one 82-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
-| DUL 4.4 + d0 is consistent, and all 89 classes are satisfiable together in one 100-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
+| DUL 4.4 is consistent, and all 82 classes are satisfiable together in one 85-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
+| DUL 4.4 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
 | HermiT-inferred subsumptions not asserted in DUL: `Entity ≡ Thing`, `Transition ⊑ TimeIndexedRelation` (now via `includesTime ⊑ includesEntity ⊑ isSettingFor`), `WorkflowExecution ⊑ PlanExecution`, `ObjectAggregate ⊑ Object` | `DUL/Theorems.lean` |
 | Other DUL entailments: objects never overlap regions, every agent participates in an event, and more | `DUL/Theorems.lean` |
 | d0 entailments: `Task ⊑ d0:Event`, `Situation ⊑ d0:Eventuality`, `d0:System ⊑ d0:CollectiveEntity`, `d0:CollectiveEntity ⊑ Object` | `DUL/D0/Theorems.lean` |
@@ -59,7 +64,7 @@ positive result also holds for the weaker OWL reading.
 
 `../dolce-branches/` holds copies of `DOLCEbasic.owl` (3.5), `DOLCEnaryRel.owl` (4.5) and
 `DOLCEepistemic.owl` from appliedontolab/DOLCE. `../DUL-DOLCE-bridge.ttl` is a draft alignment
-ontology: 40 axioms (11 equivalences, 7 subclass axioms, 19 subproperty axioms, 3 property chains)
+ontology: 43 axioms (12 equivalences, 7 subclass axioms, 21 subproperty axioms, 3 property chains)
 that import DUL, d0 and DOLCE-epistemic and add no vocabulary.
 
 | | DOLCE-basic | n-ary relations | epistemic | bridge |
@@ -78,9 +83,11 @@ and `DOLCE.Epistemic.TheoryDe`), `Bridge.TheoryWithKeysBr` (with DUL's keys).
 | DOLCE-basic is consistent, all 39 classes satisfiable together (59 elements) | `DOLCE.Basic.consistent`, `DOLCE.Basic.satisfiable_*` |
 | + n-ary relations: 58 classes, 95 elements | `DOLCE.NaryRel.consistent`, `satisfiable_*` |
 | + epistemic: 72 classes, 120 elements | `DOLCE.Epistemic.consistent`, `satisfiable_*` |
-| DUL + d0 + the three DOLCE modules + the bridge (1208 axioms) is consistent, all 161 classes satisfiable together (317 elements) | `Bridge.consistent`, `Bridge.satisfiable_*` |
+| DUL + d0 + the three DOLCE modules + the bridge (1226 axioms) is consistent, all 164 classes satisfiable together (321 elements) | `Bridge.consistent`, `Bridge.satisfiable_*` |
 | Bridge entailments: DOLCE reified participation gives DUL participation; every concept that `de:constantClassification`-classifies something is a DUL `Role`; reified relationships satisfy a DUL `Description` and are never `Object`s; `dn:ReifiedTemporalisedRelationship ⊑ TimeIndexedRelation` | `Bridge/Theorems.lean` |
 | Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars; none of the five is entailed by the bridge | `Bridge/Frictions.lean`, `Bridge/Independence.lean` |
+| Attribution (DUL Dec 2026): `DimensionalAttribution` hosts DOLCE's time-indexed qualia (`dn:RRelTempQuale`); `de:Content ⊑ Abstract` and `db:temporallyLocatedAt ⊑ isObservableAt` are entailed | `Bridge/Theorems.lean` (T6–T8) |
+| The `Attribution` key collapses attributions of the same attribute at the same time, because `includesTime ⊑ includesEntity`; through the bridge, two qualities can never share a region at a time | `DUL/Attribution.lean`, `Bridge.Theorems.F6_same_quale_same_quality` |
 | DOLCE-epistemic: `BCNProperty ⊑ ¬∃bcnProperty.⊤` | `DOLCE/Theorems.lean` |
 
 **Reasoner cross-check.** HermiT 1.3.8 (the version bundled with owlready2 0.51) reports
@@ -91,7 +98,7 @@ together with transitivity, and the bug disappears when the inverse is replaced 
 property. HermiT 1.4.5.519 and Openllet 2.6.5 (`tools/reasoners/`, Maven) find DOLCE-basic and
 the three modules merged consistent with no unsatisfiable class, in agreement with Lean.
 
-**Checking larger models.** The bridge model has 317 elements, and in our measurements Lean's kernel
+**Checking larger models.** The bridge model has 321 elements, and in our measurements Lean's kernel
 spent about 0.2–0.3 ms per iteration of an inner loop that depends on the enclosing loop variable, so checks that
 range over all pairs (`n²` ≈ 100,000 steps) become slow. `DOLCE/Kit.lean` therefore stores each
 property as a list of rows, walks rows with literal indices from `List.range n`, and checks

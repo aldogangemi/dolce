@@ -4,6 +4,9 @@ import DOLCE.Epistemic.Model.Defs
 namespace DOLCE.Epistemic.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
 /-- `range(de:ccnConjunction) = de:Content` -/
 theorem ax_de_ccnConjunction_range : ∀ x y, de_ccnConjunction x y → de_Content y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_de_ccnConjunction) (D := m_de_Content) (by decide +kernel) x y h

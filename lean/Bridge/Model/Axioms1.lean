@@ -4,6 +4,9 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
 /-- `SubClassOf(Abstract Entity)` -/
 theorem ax_Abstract_sub_Entity : ∀ x, Abstract x → Entity x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Abstract) (B := m_Entity) (by decide +kernel) x h
@@ -22,6 +25,15 @@ theorem ax_Agent_sub_Object : ∀ x, Agent x → Object x :=
 /-- `SubClassOf(Amount Region)` -/
 theorem ax_Amount_sub_Region : ∀ x, Amount x → Region x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Amount) (B := m_Region) (by decide +kernel) x h
+/-- `SubClassOf(Attribution TimeIndexedRelation)` -/
+theorem ax_Attribution_sub_TimeIndexedRelation : ∀ x, Attribution x → TimeIndexedRelation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Attribution) (B := m_TimeIndexedRelation) (by decide +kernel) x h
+/-- `SubClassOf(Attribution ∃includesAttribute.(Quality ⊔ Region))` -/
+theorem ax_Attribution_sub_some_includesAttribute_Quality_or_Region : ∀ x, Attribution x → (∃ y1, includesAttribute x y1 ∧ (Quality y1 ∨ Region y1)) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Attribution) (R := rl_includesAttribute) (D := (m_Quality ||| m_Region)) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, (DOLCE.Kit.or2.1 (hy.2))⟩
+/-- `SubClassOf(Attribution ∃includesEntity.Entity)` -/
+theorem ax_Attribution_sub_some_includesEntity_Entity : ∀ x, Attribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Attribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `SubClassOf(BeingAt TimeIndexedRelation)` -/
 theorem ax_BeingAt_sub_TimeIndexedRelation : ∀ x, BeingAt x → TimeIndexedRelation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_BeingAt) (B := m_TimeIndexedRelation) (by decide +kernel) x h
@@ -109,6 +121,15 @@ theorem ax_DesignedSubstance_sub_FunctionalSubstance : ∀ x, DesignedSubstance 
 /-- `SubClassOf(Diagnosis Description)` -/
 theorem ax_Diagnosis_sub_Description : ∀ x, Diagnosis x → Description x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Diagnosis) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(DimensionalAttribution Attribution)` -/
+theorem ax_DimensionalAttribution_sub_Attribution : ∀ x, DimensionalAttribution x → Attribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_DimensionalAttribution) (B := m_Attribution) (by decide +kernel) x h
+/-- `SubClassOf(DimensionalAttribution ∃includesAttribute.Region)` -/
+theorem ax_DimensionalAttribution_sub_some_includesAttribute_Region : ∀ x, DimensionalAttribution x → (∃ y1, includesAttribute x y1 ∧ Region y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_DimensionalAttribution) (R := rl_includesAttribute) (D := m_Region) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(DimensionalAttribution ∃includesEntity.Entity)` -/
+theorem ax_DimensionalAttribution_sub_some_includesEntity_Entity : ∀ x, DimensionalAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_DimensionalAttribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `SubClassOf(Event ∀hasConstituent.Event)` -/
 theorem ax_Event_sub_only_hasConstituent_Event : ∀ x, Event x → (∀ y1, hasConstituent x y1 → Event y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Event) (R := rl_hasConstituent) (D := m_Event) (by decide +kernel) x hx y hy
@@ -145,6 +166,15 @@ theorem ax_Group_sub_CollectiveAgent : ∀ x, Group x → CollectiveAgent x :=
 /-- `SubClassOf(Group ∃isDescribedBy.Plan)` -/
 theorem ax_Group_sub_some_isDescribedBy_Plan : ∀ x, Group x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Group) (R := rl_isDescribedBy) (D := m_Plan) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(IndividualAttribution Attribution)` -/
+theorem ax_IndividualAttribution_sub_Attribution : ∀ x, IndividualAttribution x → Attribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_IndividualAttribution) (B := m_Attribution) (by decide +kernel) x h
+/-- `SubClassOf(IndividualAttribution ∃includesAttribute.Quality)` -/
+theorem ax_IndividualAttribution_sub_some_includesAttribute_Quality : ∀ x, IndividualAttribution x → (∃ y1, includesAttribute x y1 ∧ Quality y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_IndividualAttribution) (R := rl_includesAttribute) (D := m_Quality) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(IndividualAttribution ∃includesEntity.Entity)` -/
+theorem ax_IndividualAttribution_sub_some_includesEntity_Entity : ∀ x, IndividualAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_IndividualAttribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `SubClassOf(InformationEntity Entity)` -/
 theorem ax_InformationEntity_sub_Entity : ∀ x, InformationEntity x → Entity x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationEntity) (B := m_Entity) (by decide +kernel) x h
@@ -337,32 +367,5 @@ theorem ax_Right_sub_Description : ∀ x, Right x → Description x :=
 /-- `SubClassOf(Right ∃definesRole.Role)` -/
 theorem ax_Right_sub_some_definesRole_Role : ∀ x, Right x → (∃ y1, definesRole x y1 ∧ Role y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesRole) (D := m_Role) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(Right ∃definesTask.Task)` -/
-theorem ax_Right_sub_some_definesTask_Task : ∀ x, Right x → (∃ y1, definesTask x y1 ∧ Task y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(Role ∀classifies.Object)` -/
-theorem ax_Role_sub_only_classifies_Object : ∀ x, Role x → (∀ y1, classifies x y1 → Object y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_classifies) (D := m_Object) (by decide +kernel) x hx y hy
-/-- `SubClassOf(Role ∀hasPart.Role)` -/
-theorem ax_Role_sub_only_hasPart_Role : ∀ x, Role x → (∀ y1, hasPart x y1 → Role y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_hasPart) (D := m_Role) (by decide +kernel) x hx y hy
-/-- `SubClassOf(Role Concept)` -/
-theorem ax_Role_sub_Concept : ∀ x, Role x → Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_Role) (B := m_Concept) (by decide +kernel) x h
-/-- `SubClassOf(Set FormalEntity)` -/
-theorem ax_Set_sub_FormalEntity : ∀ x, Set x → FormalEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_Set) (B := m_FormalEntity) (by decide +kernel) x h
-/-- `SubClassOf(Situation Entity)` -/
-theorem ax_Situation_sub_Entity : ∀ x, Situation x → Entity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_Situation) (B := m_Entity) (by decide +kernel) x h
-/-- `SubClassOf(SocialAgent Agent)` -/
-theorem ax_SocialAgent_sub_Agent : ∀ x, SocialAgent x → Agent x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_SocialAgent) (B := m_Agent) (by decide +kernel) x h
-/-- `SubClassOf(SocialAgent SocialObject)` -/
-theorem ax_SocialAgent_sub_SocialObject : ∀ x, SocialAgent x → SocialObject x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_SocialAgent) (B := m_SocialObject) (by decide +kernel) x h
-/-- `SubClassOf(SocialAgent ∃actsThrough.PhysicalAgent)` -/
-theorem ax_SocialAgent_sub_some_actsThrough_PhysicalAgent : ∀ x, SocialAgent x → (∃ y1, actsThrough x y1 ∧ PhysicalAgent y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_SocialAgent) (R := rl_actsThrough) (D := m_PhysicalAgent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end Bridge.Model

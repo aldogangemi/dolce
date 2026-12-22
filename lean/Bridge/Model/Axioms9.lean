@@ -4,6 +4,54 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempPart)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempPart : ∀ x, dn_RRelTempConstitution x → dn_RRelTempPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempParticipation)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempConstitution x → dn_RRelTempParticipation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempParticipation) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempProperPart)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempConstitution x → dn_RRelTempProperPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempProperPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempQuale)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempConstitution x → dn_RRelTempQuale x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempQuale) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempSum)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempSum : ∀ x, dn_RRelTempConstitution x → dn_RRelTempSum x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempSum) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPD)` -/
+theorem ax_dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPD : ∀ x, dn_RRelTempConstitutionNPED x → dn_RRelTempConstitutionPD x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionNPED) (B := m_dn_RRelTempConstitutionPD) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPED)` -/
+theorem ax_dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPED : ∀ x, dn_RRelTempConstitutionNPED x → dn_RRelTempConstitutionPED x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionNPED) (B := m_dn_RRelTempConstitutionPED) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitutionPD, dn:RRelTempConstitutionPED)` -/
+theorem ax_dn_RRelTempConstitutionPD_disj_dn_RRelTempConstitutionPED : ∀ x, dn_RRelTempConstitutionPD x → dn_RRelTempConstitutionPED x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionPD) (B := m_dn_RRelTempConstitutionPED) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempPart)` -/
+theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempPart : ∀ x, dn_RRelTempOverlap x → dn_RRelTempPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempParticipation)` -/
+theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempOverlap x → dn_RRelTempParticipation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempParticipation) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempProperPart)` -/
+theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempOverlap x → dn_RRelTempProperPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempProperPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempQuale)` -/
+theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempOverlap x → dn_RRelTempQuale x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempQuale) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempSum)` -/
+theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempSum : ∀ x, dn_RRelTempOverlap x → dn_RRelTempSum x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempSum) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempPart, dn:RRelTempParticipation)` -/
+theorem ax_dn_RRelTempPart_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempPart x → dn_RRelTempParticipation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempPart) (B := m_dn_RRelTempParticipation) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempPart, dn:RRelTempProperPart)` -/
+theorem ax_dn_RRelTempPart_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempPart x → dn_RRelTempProperPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempPart) (B := m_dn_RRelTempProperPart) (by decide +kernel)
 /-- `Disjoint(dn:RRelTempPart, dn:RRelTempQuale)` -/
 theorem ax_dn_RRelTempPart_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempPart x → dn_RRelTempQuale x → False :=
   DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempPart) (B := m_dn_RRelTempQuale) (by decide +kernel)
@@ -319,50 +367,5 @@ theorem ax_dn_tempWhole_func : ∀ x y z, dn_tempWhole x y → dn_tempWhole x z 
 /-- `dn:sumAddend1⁻ ∘ dn:sumResult ⊑ db:partOf` -/
 theorem ax_db_partOf_chain1 : ∀ x y z, dn_sumAddend1 y x → dn_sumResult y z → db_partOf x z :=
   DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend1) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend1) (by decide +kernel)
-/-- `dn:sumAddend2⁻ ∘ dn:sumResult ⊑ db:partOf` -/
-theorem ax_db_partOf_chain2 : ∀ x y z, dn_sumAddend2 y x → dn_sumResult y z → db_partOf x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend2) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend2) (by decide +kernel)
-/-- `dn:tempAtomicPart⁻ ∘ dn:rRelTime ⊑ dn:atomAt` -/
-theorem ax_dn_atomAt_chain1 : ∀ x y z, dn_tempAtomicPart y x → dn_rRelTime y z → dn_atomAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempAtomicPart) (S := rl_dn_rRelTime) (T := rl_dn_atomAt) (ER := el_rl_dn_tempAtomicPart) (by decide +kernel)
-/-- `dn:tempConstitutionConstituent⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain11 : ∀ x y z, dn_tempConstitutionConstituent y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempConstitutionConstituent) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempConstitutionConstituent) (by decide +kernel)
-/-- `dn:tempConstitutionConstituted⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain12 : ∀ x y z, dn_tempConstitutionConstituted y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempConstitutionConstituted) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempConstitutionConstituted) (by decide +kernel)
-/-- `dn:tempOverlapArg1⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain13 : ∀ x y z, dn_tempOverlapArg1 y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempOverlapArg1) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempOverlapArg1) (by decide +kernel)
-/-- `dn:tempOverlapArg2⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain14 : ∀ x y z, dn_tempOverlapArg2 y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempOverlapArg2) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempOverlapArg2) (by decide +kernel)
-/-- `dn:tempPart⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain15 : ∀ x y z, dn_tempPart y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempPart) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempPart) (by decide +kernel)
-/-- `dn:tempParticipationParticipant⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain16 : ∀ x y z, dn_tempParticipationParticipant y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempParticipationParticipant) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempParticipationParticipant) (by decide +kernel)
-/-- `dn:tempParticipationPerdurant⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain17 : ∀ x y z, dn_tempParticipationPerdurant y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempParticipationPerdurant) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempParticipationPerdurant) (by decide +kernel)
-/-- `dn:tempQualeQuality⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain18 : ∀ x y z, dn_tempQualeQuality y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempQualeQuality) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempQualeQuality) (by decide +kernel)
-/-- `dn:tempWhole⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain19 : ∀ x y z, dn_tempWhole y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempWhole) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempWhole) (by decide +kernel)
-/-- `de:BCNConcept ⊑ de:BasicContent` -/
-theorem ax_de_BCNConcept_sub_de_BasicContent : ∀ x, de_BCNConcept x → de_BasicContent x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_BCNConcept) (B := m_de_BasicContent) (by decide +kernel) x h
-/-- `de:BCNConcept ⊑ ∃de:bcnEndurant.db:Endurant` -/
-theorem ax_de_BCNConcept_sub_some_de_bcnEndurant_db_Endurant : ∀ x, de_BCNConcept x → (∃ y1, de_bcnEndurant x y1 ∧ db_Endurant y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnEndurant) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `de:BCNConcept ⊑ ∃de:bcnProperty.de:Concept` -/
-theorem ax_de_BCNConcept_sub_some_de_bcnProperty_de_Concept : ∀ x, de_BCNConcept x → (∃ y1, de_bcnProperty x y1 ∧ de_Concept y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnProperty) (D := m_de_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `de:BCNConcept ⊑ ∃de:bcnTime.db:TimeInterval` -/
-theorem ax_de_BCNConcept_sub_some_de_bcnTime_db_TimeInterval : ∀ x, de_BCNConcept x → (∃ y1, de_bcnTime x y1 ∧ db_TimeInterval y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnTime) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end Bridge.Model

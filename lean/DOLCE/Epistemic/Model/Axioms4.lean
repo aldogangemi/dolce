@@ -4,6 +4,9 @@ import DOLCE.Epistemic.Model.Defs
 namespace DOLCE.Epistemic.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
 /-- `range(dn:tempSumAddend2) = db:Endurant` -/
 theorem ax_dn_tempSumAddend2_range : ∀ x y, dn_tempSumAddend2 x y → db_Endurant y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_dn_tempSumAddend2) (D := m_db_Endurant) (by decide +kernel) x y h

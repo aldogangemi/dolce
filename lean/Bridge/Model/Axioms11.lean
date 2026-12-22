@@ -4,6 +4,57 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `db:TimeInterval ≡ TimeInterval` -/
+theorem ax_db_TimeInterval_def : ∀ x, db_TimeInterval x ↔ TimeInterval x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_TimeInterval) (U := m_TimeInterval) (by decide +kernel)
+/-- `de:Concept ≡ Role` -/
+theorem ax_de_Concept_def : ∀ x, de_Concept x ↔ Role x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_de_Concept) (U := m_Role) (by decide +kernel)
+/-- `db:constantConstituentOf ⊑ isConstituentOf` -/
+theorem ax_db_constantConstituentOf_sub_isConstituentOf : ∀ x y, db_constantConstituentOf x y → isConstituentOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantConstituentOf) (S := rl_isConstituentOf) (by decide +kernel)
+/-- `db:constantPartOf ⊑ isPartOf` -/
+theorem ax_db_constantPartOf_sub_isPartOf : ∀ x y, db_constantPartOf x y → isPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantPartOf) (S := rl_isPartOf) (by decide +kernel)
+/-- `db:constantParticipantOf ⊑ isParticipantIn` -/
+theorem ax_db_constantParticipantOf_sub_isParticipantIn : ∀ x y, db_constantParticipantOf x y → isParticipantIn x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantParticipantOf) (S := rl_isParticipantIn) (by decide +kernel)
+/-- `db:constantQualeOf ⊑ isRegionFor` -/
+theorem ax_db_constantQualeOf_sub_isRegionFor : ∀ x y, db_constantQualeOf x y → isRegionFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantQualeOf) (S := rl_isRegionFor) (by decide +kernel)
+/-- `db:constantlyOverlaps ⊑ overlaps` -/
+theorem ax_db_constantlyOverlaps_sub_overlaps : ∀ x y, db_constantlyOverlaps x y → overlaps x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantlyOverlaps) (S := rl_overlaps) (by decide +kernel)
+/-- `db:directQualityOf ⊑ isQualityOf` -/
+theorem ax_db_directQualityOf_sub_isQualityOf : ∀ x y, db_directQualityOf x y → isQualityOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_directQualityOf) (S := rl_isQualityOf) (by decide +kernel)
+/-- `db:overlaps ⊑ overlaps` -/
+theorem ax_db_overlaps_sub_overlaps : ∀ x y, db_overlaps x y → overlaps x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_overlaps) (S := rl_overlaps) (by decide +kernel)
+/-- `db:partOf ⊑ isPartOf` -/
+theorem ax_db_partOf_sub_isPartOf : ∀ x y, db_partOf x y → isPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_partOf) (S := rl_isPartOf) (by decide +kernel)
+/-- `db:presentAt ⊑ isObservableAt` -/
+theorem ax_db_presentAt_sub_isObservableAt : ∀ x y, db_presentAt x y → isObservableAt x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_presentAt) (S := rl_isObservableAt) (by decide +kernel)
+/-- `db:properPartOf ⊑ isPropertPartOf` -/
+theorem ax_db_properPartOf_sub_isPropertPartOf : ∀ x y, db_properPartOf x y → isPropertPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_properPartOf) (S := rl_isPropertPartOf) (by decide +kernel)
+/-- `db:qualeOf ⊑ isRegionFor` -/
+theorem ax_db_qualeOf_sub_isRegionFor : ∀ x y, db_qualeOf x y → isRegionFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_qualeOf) (S := rl_isRegionFor) (by decide +kernel)
+/-- `db:specificallyDependsOn ⊑ associatedWith` -/
+theorem ax_db_specificallyDependsOn_sub_associatedWith : ∀ x y, db_specificallyDependsOn x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_specificallyDependsOn) (S := rl_associatedWith) (by decide +kernel)
+/-- `de:cnRelata ⊑ associatedWith` -/
+theorem ax_de_cnRelata_sub_associatedWith : ∀ x y, de_cnRelata x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_de_cnRelata) (S := rl_associatedWith) (by decide +kernel)
+/-- `de:constantClassification ⊑ classifies` -/
+theorem ax_de_constantClassification_sub_classifies : ∀ x y, de_constantClassification x y → classifies x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_de_constantClassification) (S := rl_classifies) (by decide +kernel)
 /-- `de:obsRelata ⊑ associatedWith` -/
 theorem ax_de_obsRelata_sub_associatedWith : ∀ x y, de_obsRelata x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_de_obsRelata) (S := rl_associatedWith) (by decide +kernel)
@@ -16,6 +67,12 @@ theorem ax_dn_rRelTime_sub_includesTime : ∀ x y, dn_rRelTime x y → includesT
 /-- `dn:tempPart ⊑ includesPart` -/
 theorem ax_dn_tempPart_sub_includesPart : ∀ x y, dn_tempPart x y → includesPart x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempPart) (S := rl_includesPart) (by decide +kernel)
+/-- `dn:tempQualeQuality ⊑ includesEntity` -/
+theorem ax_dn_tempQualeQuality_sub_includesEntity : ∀ x y, dn_tempQualeQuality x y → includesEntity x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempQualeQuality) (S := rl_includesEntity) (by decide +kernel)
+/-- `dn:tempQualeRegion ⊑ includesAttribute` -/
+theorem ax_dn_tempQualeRegion_sub_includesAttribute : ∀ x y, dn_tempQualeRegion x y → includesAttribute x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempQualeRegion) (S := rl_includesAttribute) (by decide +kernel)
 /-- `dn:tempWhole ⊑ includesWhole` -/
 theorem ax_dn_tempWhole_sub_includesWhole : ∀ x y, dn_tempWhole x y → includesWhole x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempWhole) (S := rl_includesWhole) (by decide +kernel)

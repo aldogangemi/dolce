@@ -4,6 +4,9 @@ import DOLCE.Epistemic.Model.Defs
 namespace DOLCE.Epistemic.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
 /-- `domain(db:constantPartOf) = db:Endurant` -/
 theorem ax_db_constantPartOf_domain : ∀ x y, db_constantPartOf x y → db_Endurant x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_db_constantPartOf) (D := m_db_Endurant) (by decide +kernel) x y h

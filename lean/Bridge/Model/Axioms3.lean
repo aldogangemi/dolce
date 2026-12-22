@@ -4,6 +4,39 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `ObjectPropertyDomain(isActionIncludedIn Action)` -/
+theorem ax_isActionIncludedIn_domain : ∀ x y, isActionIncludedIn x y → Action x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isActionIncludedIn) (D := m_Action) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isAgentIncludedIn Agent)` -/
+theorem ax_isAgentIncludedIn_domain : ∀ x y, isAgentIncludedIn x y → Agent x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAgentIncludedIn) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isAgentInvolvedIn Agent)` -/
+theorem ax_isAgentInvolvedIn_domain : ∀ x y, isAgentInvolvedIn x y → Agent x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAgentInvolvedIn) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isCharacterizedBy Collection)` -/
+theorem ax_isCharacterizedBy_domain : ∀ x y, isCharacterizedBy x y → Collection x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isCharacterizedBy) (D := m_Collection) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isClassifiedBy Entity)` -/
+theorem ax_isClassifiedBy_domain : ∀ x y, isClassifiedBy x y → Entity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isClassifiedBy) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isComponentOf Entity)` -/
+theorem ax_isComponentOf_domain : ∀ x y, isComponentOf x y → Entity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isComponentOf) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConceptExpressedBy Concept)` -/
+theorem ax_isConceptExpressedBy_domain : ∀ x y, isConceptExpressedBy x y → Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptExpressedBy) (D := m_Concept) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
+theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptUsedIn) (D := m_Concept) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConceptualizedBy SocialObject)` -/
+theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → SocialObject x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptualizedBy) (D := m_SocialObject) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConcretelyExpressedBy SocialObject)` -/
+theorem ax_isConcretelyExpressedBy_domain : ∀ x y, isConcretelyExpressedBy x y → SocialObject x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConcretelyExpressedBy) (D := m_SocialObject) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(isConstituentOf Entity)` -/
 theorem ax_isConstituentOf_domain : ∀ x y, isConstituentOf x y → Entity x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConstituentOf) (D := m_Entity) (by decide +kernel) x y h
@@ -292,6 +325,9 @@ theorem ax_includesAction_range : ∀ x y, includesAction x y → Action y :=
 /-- `ObjectPropertyRange(includesAgent Agent)` -/
 theorem ax_includesAgent_range : ∀ x y, includesAgent x y → Agent y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesAgent) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
+theorem ax_includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_includesAttribute) (D := (m_Quality ||| m_Region)) (by decide +kernel) x y h))
 /-- `ObjectPropertyRange(includesEntity Entity)` -/
 theorem ax_includesEntity_range : ∀ x y, includesEntity x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) x y h
@@ -331,38 +367,5 @@ theorem ax_isCharacterizedBy_range : ∀ x y, isCharacterizedBy x y → Concept 
 /-- `ObjectPropertyRange(isClassifiedBy Concept)` -/
 theorem ax_isClassifiedBy_range : ∀ x y, isClassifiedBy x y → Concept y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isClassifiedBy) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isComponentOf Entity)` -/
-theorem ax_isComponentOf_range : ∀ x y, isComponentOf x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isComponentOf) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConceptExpressedBy InformationObject)` -/
-theorem ax_isConceptExpressedBy_range : ∀ x y, isConceptExpressedBy x y → InformationObject y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptExpressedBy) (D := m_InformationObject) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConceptUsedIn Description)` -/
-theorem ax_isConceptUsedIn_range : ∀ x y, isConceptUsedIn x y → Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptUsedIn) (D := m_Description) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConceptualizedBy Agent)` -/
-theorem ax_isConceptualizedBy_range : ∀ x y, isConceptualizedBy x y → Agent y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptualizedBy) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConcretelyExpressedBy InformationRealization)` -/
-theorem ax_isConcretelyExpressedBy_range : ∀ x y, isConcretelyExpressedBy x y → InformationRealization y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConcretelyExpressedBy) (D := m_InformationRealization) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConstituentOf Entity)` -/
-theorem ax_isConstituentOf_range : ∀ x y, isConstituentOf x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConstituentOf) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isConstraintFor Entity)` -/
-theorem ax_isConstraintFor_range : ∀ x y, isConstraintFor x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConstraintFor) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isCoveredBy Concept)` -/
-theorem ax_isCoveredBy_range : ∀ x y, isCoveredBy x y → Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isCoveredBy) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isDefinedIn Description)` -/
-theorem ax_isDefinedIn_range : ∀ x y, isDefinedIn x y → Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isDefinedIn) (D := m_Description) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isDescribedBy Description)` -/
-theorem ax_isDescribedBy_range : ∀ x y, isDescribedBy x y → Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isDescribedBy) (D := m_Description) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isEntityIncludedIn Situation)` -/
-theorem ax_isEntityIncludedIn_range : ∀ x y, isEntityIncludedIn x y → Situation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isEntityIncludedIn) (D := m_Situation) (by decide +kernel) x y h
 
 end Bridge.Model

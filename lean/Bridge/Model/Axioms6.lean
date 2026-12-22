@@ -4,6 +4,45 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `InverseObjectProperties(nearTo nearTo)` -/
+theorem ax_nearTo_inv_nearTo : ∀ x y, nearTo x y ↔ nearTo y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_nearTo) (S := rl_nearTo) (ER := el_rl_nearTo) (ES := el_rl_nearTo) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(overlaps overlaps)` -/
+theorem ax_overlaps_inv_overlaps : ∀ x y, overlaps x y ↔ overlaps y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_overlaps) (S := rl_overlaps) (ER := el_rl_overlaps) (ES := el_rl_overlaps) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(sameSettingAs sameSettingAs)` -/
+theorem ax_sameSettingAs_inv_sameSettingAs : ∀ x y, sameSettingAs x y ↔ sameSettingAs y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_sameSettingAs) (S := rl_sameSettingAs) (ER := el_rl_sameSettingAs) (ES := el_rl_sameSettingAs) (by decide +kernel) (by decide +kernel)
+/-- `AsymmetricObjectProperty(hasComponent)` -/
+theorem ax_hasComponent_asymm : ∀ x y, hasComponent x y → ¬ hasComponent y x :=
+  DOLCE.Kit.asymmE (n := N) (R := rl_hasComponent) (ER := el_rl_hasComponent) (by decide +kernel)
+/-- `AsymmetricObjectProperty(isComponentOf)` -/
+theorem ax_isComponentOf_asymm : ∀ x y, isComponentOf x y → ¬ isComponentOf y x :=
+  DOLCE.Kit.asymmE (n := N) (R := rl_isComponentOf) (ER := el_rl_isComponentOf) (by decide +kernel)
+/-- `ReflexiveObjectProperty(hasPart)` -/
+theorem ax_hasPart_refl : ∀ x, hasPart x x :=
+  DOLCE.Kit.reflL (n := N) (R := rl_hasPart) (by decide +kernel)
+/-- `ReflexiveObjectProperty(isPartOf)` -/
+theorem ax_isPartOf_refl : ∀ x, isPartOf x x :=
+  DOLCE.Kit.reflL (n := N) (R := rl_isPartOf) (by decide +kernel)
+/-- `SymmetricObjectProperty(closeTo)` -/
+theorem ax_closeTo_symm : ∀ x y, closeTo x y → closeTo y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_closeTo) (S := rl_closeTo) (ER := el_rl_closeTo) (by decide +kernel)
+/-- `SymmetricObjectProperty(coparticipatesWith)` -/
+theorem ax_coparticipatesWith_symm : ∀ x y, coparticipatesWith x y → coparticipatesWith y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_coparticipatesWith) (S := rl_coparticipatesWith) (ER := el_rl_coparticipatesWith) (by decide +kernel)
+/-- `SymmetricObjectProperty(farFrom)` -/
+theorem ax_farFrom_symm : ∀ x y, farFrom x y → farFrom y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_farFrom) (S := rl_farFrom) (ER := el_rl_farFrom) (by decide +kernel)
+/-- `SymmetricObjectProperty(hasCommonBoundary)` -/
+theorem ax_hasCommonBoundary_symm : ∀ x y, hasCommonBoundary x y → hasCommonBoundary y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_hasCommonBoundary) (S := rl_hasCommonBoundary) (ER := el_rl_hasCommonBoundary) (by decide +kernel)
+/-- `SymmetricObjectProperty(isRelatedToConcept)` -/
+theorem ax_isRelatedToConcept_symm : ∀ x y, isRelatedToConcept x y → isRelatedToConcept y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_isRelatedToConcept) (S := rl_isRelatedToConcept) (ER := el_rl_isRelatedToConcept) (by decide +kernel)
 /-- `SymmetricObjectProperty(isRelatedToDescription)` -/
 theorem ax_isRelatedToDescription_symm : ∀ x y, isRelatedToDescription x y → isRelatedToDescription y x :=
   DOLCE.Kit.flipE (n := N) (R := rl_isRelatedToDescription) (S := rl_isRelatedToDescription) (ER := el_rl_isRelatedToDescription) (by decide +kernel)
@@ -100,9 +139,18 @@ theorem ax_hasParameterDataValue_sub_hasDataValue : ∀ x v, hasParameterDataVal
 /-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
 theorem ax_hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v :=
   fun _ _ h => h
+/-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_Attribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
 /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
 theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   DOLCE.Kit.key3L (n := N) (C := m_BeingAt) (P := rl_includesEntity) (Q := rl_includesPlace) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))` -/
+theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesRegion a v1 → includesRegion b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_DimensionalAttribution) (P := rl_includesEntity) (Q := rl_includesRegion) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))` -/
+theorem ax_IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesQuality a v1 → includesQuality b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_IndividualAttribution) (P := rl_includesEntity) (Q := rl_includesQuality) (R := rl_includesTime) (by decide +kernel)
 /-- `HasKey(Parthood () (includesPart includesWhole includesTime))` -/
 theorem ax_Parthood_key : ∀ a b v0 v1 v2, Parthood a → Parthood b → includesPart a v0 → includesPart b v0 → includesWhole a v1 → includesWhole b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   DOLCE.Kit.key3L (n := N) (C := m_Parthood) (P := rl_includesPart) (Q := rl_includesWhole) (R := rl_includesTime) (by decide +kernel)
@@ -319,50 +367,5 @@ theorem ax_db_Perdurant_sub_only_inv_db_partOf_db_Perdurant : ∀ x, db_Perduran
 /-- `db:Perdurant ⊑ db:Particular` -/
 theorem ax_db_Perdurant_sub_db_Particular : ∀ x, db_Perdurant x → db_Particular x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Perdurant) (B := m_db_Particular) (by decide +kernel) x h
-/-- `db:Perdurant ⊑ ∃db:temporallyLocatedAt.db:TimeInterval` -/
-theorem ax_db_Perdurant_sub_some_db_temporallyLocatedAt_db_TimeInterval : ∀ x, db_Perdurant x → (∃ y1, db_temporallyLocatedAt x y1 ∧ db_TimeInterval y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_db_Perdurant) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `db:Perdurant ⊑ ∃db:directQualityOf⁻.db:TemporalLocation` -/
-theorem ax_db_Perdurant_sub_some_inv_db_directQualityOf_db_TemporalLocation : ∀ x, db_Perdurant x → (∃ y1, db_directQualityOf y1 x ∧ db_TemporalLocation y1) :=
-  fun x hx => (DOLCE.Kit.someInvL (n := N) (A := m_db_Perdurant) (R := rl_db_directQualityOf) (D := m_db_TemporalLocation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `db:PhysicalEndurant ⊑ ∀db:constantConstituentOf.db:PhysicalEndurant` -/
-theorem ax_db_PhysicalEndurant_sub_only_db_constantConstituentOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantConstituentOf x y1 → db_PhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
-/-- `db:PhysicalEndurant ⊑ ∀db:constantConstituentOf⁻.db:PhysicalEndurant` -/
-theorem ax_db_PhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantConstituentOf y1 x → db_PhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
-/-- `db:PhysicalEndurant ⊑ ∀db:constantPartOf⁻.db:PhysicalEndurant` -/
-theorem ax_db_PhysicalEndurant_sub_only_inv_db_constantPartOf_db_PhysicalEndurant : ∀ x, db_PhysicalEndurant x → (∀ y1, db_constantPartOf y1 x → db_PhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_constantPartOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
-/-- `db:PhysicalEndurant ⊑ ∀db:directQualityOf⁻.db:PhysicalQuality` -/
-theorem ax_db_PhysicalEndurant_sub_only_inv_db_directQualityOf_db_PhysicalQuality : ∀ x, db_PhysicalEndurant x → (∀ y1, db_directQualityOf y1 x → db_PhysicalQuality y1) :=
-  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_directQualityOf) (D := m_db_PhysicalQuality) (by decide +kernel) x hx y hy
-/-- `db:PhysicalEndurant ⊑ db:Endurant` -/
-theorem ax_db_PhysicalEndurant_sub_db_Endurant : ∀ x, db_PhysicalEndurant x → db_Endurant x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalEndurant) (B := m_db_Endurant) (by decide +kernel) x h
-/-- `db:PhysicalEndurant ⊑ ∃db:directQualityOf⁻.db:SpatialLocation` -/
-theorem ax_db_PhysicalEndurant_sub_some_inv_db_directQualityOf_db_SpatialLocation : ∀ x, db_PhysicalEndurant x → (∃ y1, db_directQualityOf y1 x ∧ db_SpatialLocation y1) :=
-  fun x hx => (DOLCE.Kit.someInvL (n := N) (A := m_db_PhysicalEndurant) (R := rl_db_directQualityOf) (D := m_db_SpatialLocation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `db:PhysicalObject ⊑ db:PhysicalEndurant` -/
-theorem ax_db_PhysicalObject_sub_db_PhysicalEndurant : ∀ x, db_PhysicalObject x → db_PhysicalEndurant x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalObject) (B := m_db_PhysicalEndurant) (by decide +kernel) x h
-/-- `db:PhysicalQuality ⊑ ∀db:directQualityOf.db:PhysicalEndurant` -/
-theorem ax_db_PhysicalQuality_sub_only_db_directQualityOf_db_PhysicalEndurant : ∀ x, db_PhysicalQuality x → (∀ y1, db_directQualityOf x y1 → db_PhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalQuality) (R := rl_db_directQualityOf) (D := m_db_PhysicalEndurant) (by decide +kernel) x hx y hy
-/-- `db:PhysicalQuality ⊑ ∀db:constantQualeOf⁻.db:PhysicalRegion` -/
-theorem ax_db_PhysicalQuality_sub_only_inv_db_constantQualeOf_db_PhysicalRegion : ∀ x, db_PhysicalQuality x → (∀ y1, db_constantQualeOf y1 x → db_PhysicalRegion y1) :=
-  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_PhysicalQuality) (R := rl_db_constantQualeOf) (D := m_db_PhysicalRegion) (by decide +kernel) x hx y hy
-/-- `db:PhysicalQuality ⊑ db:Quality` -/
-theorem ax_db_PhysicalQuality_sub_db_Quality : ∀ x, db_PhysicalQuality x → db_Quality x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalQuality) (B := m_db_Quality) (by decide +kernel) x h
-/-- `db:PhysicalRegion ⊑ ∀db:constantQualeOf.db:PhysicalQuality` -/
-theorem ax_db_PhysicalRegion_sub_only_db_constantQualeOf_db_PhysicalQuality : ∀ x, db_PhysicalRegion x → (∀ y1, db_constantQualeOf x y1 → db_PhysicalQuality y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_PhysicalRegion) (R := rl_db_constantQualeOf) (D := m_db_PhysicalQuality) (by decide +kernel) x hx y hy
-/-- `db:PhysicalRegion ⊑ db:Region` -/
-theorem ax_db_PhysicalRegion_sub_db_Region : ∀ x, db_PhysicalRegion x → db_Region x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_PhysicalRegion) (B := m_db_Region) (by decide +kernel) x h
-/-- `db:Process ⊑ db:Stative` -/
-theorem ax_db_Process_sub_db_Stative : ∀ x, db_Process x → db_Stative x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Process) (B := m_db_Stative) (by decide +kernel) x h
 
 end Bridge.Model

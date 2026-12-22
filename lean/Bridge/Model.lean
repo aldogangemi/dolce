@@ -28,6 +28,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   Action := Bridge.Model.Action
   Agent := Bridge.Model.Agent
   Amount := Bridge.Model.Amount
+  Attribution := Bridge.Model.Attribution
   BeingAt := Bridge.Model.BeingAt
   BiologicalObject := Bridge.Model.BiologicalObject
   ChemicalObject := Bridge.Model.ChemicalObject
@@ -44,6 +45,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   DesignedArtifact := Bridge.Model.DesignedArtifact
   DesignedSubstance := Bridge.Model.DesignedSubstance
   Diagnosis := Bridge.Model.Diagnosis
+  DimensionalAttribution := Bridge.Model.DimensionalAttribution
   Entity := Bridge.Model.Entity
   Event := Bridge.Model.Event
   EventType := Bridge.Model.EventType
@@ -51,6 +53,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   FunctionalSubstance := Bridge.Model.FunctionalSubstance
   Goal := Bridge.Model.Goal
   Group := Bridge.Model.Group
+  IndividualAttribution := Bridge.Model.IndividualAttribution
   InformationEntity := Bridge.Model.InformationEntity
   InformationObject := Bridge.Model.InformationObject
   InformationRealization := Bridge.Model.InformationRealization
@@ -285,11 +288,14 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasTimeInterval := Bridge.Model.hasTimeInterval
   includesAction := Bridge.Model.includesAction
   includesAgent := Bridge.Model.includesAgent
+  includesAttribute := Bridge.Model.includesAttribute
   includesEntity := Bridge.Model.includesEntity
   includesEvent := Bridge.Model.includesEvent
   includesObject := Bridge.Model.includesObject
   includesPart := Bridge.Model.includesPart
   includesPlace := Bridge.Model.includesPlace
+  includesQuality := Bridge.Model.includesQuality
+  includesRegion := Bridge.Model.includesRegion
   includesTime := Bridge.Model.includesTime
   includesWhole := Bridge.Model.includesWhole
   introduces := Bridge.Model.introduces
@@ -373,6 +379,9 @@ instance model : Bridge.TheoryWithKeysBr E L where
   Action_sub_some_hasParticipant_Agent := ax_Action_sub_some_hasParticipant_Agent
   Agent_sub_Object := ax_Agent_sub_Object
   Amount_sub_Region := ax_Amount_sub_Region
+  Attribution_sub_TimeIndexedRelation := ax_Attribution_sub_TimeIndexedRelation
+  Attribution_sub_some_includesAttribute_Quality_or_Region := ax_Attribution_sub_some_includesAttribute_Quality_or_Region
+  Attribution_sub_some_includesEntity_Entity := ax_Attribution_sub_some_includesEntity_Entity
   BeingAt_sub_TimeIndexedRelation := ax_BeingAt_sub_TimeIndexedRelation
   BeingAt_sub_some_includesEntity_Entity := ax_BeingAt_sub_some_includesEntity_Entity
   BeingAt_sub_some_includesPlace_Entity := ax_BeingAt_sub_some_includesPlace_Entity
@@ -402,6 +411,9 @@ instance model : Bridge.TheoryWithKeysBr E L where
   DesignedSubstance_sub_DesignedArtifact := ax_DesignedSubstance_sub_DesignedArtifact
   DesignedSubstance_sub_FunctionalSubstance := ax_DesignedSubstance_sub_FunctionalSubstance
   Diagnosis_sub_Description := ax_Diagnosis_sub_Description
+  DimensionalAttribution_sub_Attribution := ax_DimensionalAttribution_sub_Attribution
+  DimensionalAttribution_sub_some_includesAttribute_Region := ax_DimensionalAttribution_sub_some_includesAttribute_Region
+  DimensionalAttribution_sub_some_includesEntity_Entity := ax_DimensionalAttribution_sub_some_includesEntity_Entity
   Event_sub_only_hasConstituent_Event := ax_Event_sub_only_hasConstituent_Event
   Event_sub_only_hasPart_Event := ax_Event_sub_only_hasPart_Event
   Event_sub_Entity := ax_Event_sub_Entity
@@ -414,6 +426,9 @@ instance model : Bridge.TheoryWithKeysBr E L where
   Goal_sub_Description := ax_Goal_sub_Description
   Group_sub_CollectiveAgent := ax_Group_sub_CollectiveAgent
   Group_sub_some_isDescribedBy_Plan := ax_Group_sub_some_isDescribedBy_Plan
+  IndividualAttribution_sub_Attribution := ax_IndividualAttribution_sub_Attribution
+  IndividualAttribution_sub_some_includesAttribute_Quality := ax_IndividualAttribution_sub_some_includesAttribute_Quality
+  IndividualAttribution_sub_some_includesEntity_Entity := ax_IndividualAttribution_sub_some_includesEntity_Entity
   InformationEntity_sub_Entity := ax_InformationEntity_sub_Entity
   InformationObject_sub_InformationEntity := ax_InformationObject_sub_InformationEntity
   InformationObject_sub_SocialObject := ax_InformationObject_sub_SocialObject
@@ -589,6 +604,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasTimeInterval_domain := ax_hasTimeInterval_domain
   includesAction_domain := ax_includesAction_domain
   includesAgent_domain := ax_includesAgent_domain
+  includesAttribute_domain := ax_includesAttribute_domain
   includesEntity_domain := ax_includesEntity_domain
   includesEvent_domain := ax_includesEvent_domain
   includesObject_domain := ax_includesObject_domain
@@ -703,6 +719,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasTimeInterval_range := ax_hasTimeInterval_range
   includesAction_range := ax_includesAction_range
   includesAgent_range := ax_includesAgent_range
+  includesAttribute_range := ax_includesAttribute_range
   includesEntity_range := ax_includesEntity_range
   includesEvent_range := ax_includesEvent_range
   includesObject_range := ax_includesObject_range
@@ -817,6 +834,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasTimeInterval_sub_hasRegion := ax_hasTimeInterval_sub_hasRegion
   includesAction_sub_includesEvent := ax_includesAction_sub_includesEvent
   includesAgent_sub_includesObject := ax_includesAgent_sub_includesObject
+  includesAttribute_sub_includesEntity := ax_includesAttribute_sub_includesEntity
   includesEntity_sub_isSettingFor := ax_includesEntity_sub_isSettingFor
   includesEvent_sub_includesEntity := ax_includesEvent_sub_includesEntity
   includesObject_sub_includesEntity := ax_includesObject_sub_includesEntity
@@ -999,7 +1017,10 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasIntervalDate_sub_hasRegionDataValue := ax_hasIntervalDate_sub_hasRegionDataValue
   hasParameterDataValue_sub_hasDataValue := ax_hasParameterDataValue_sub_hasDataValue
   hasRegionDataValue_sub_hasDataValue := ax_hasRegionDataValue_sub_hasDataValue
+  Attribution_key := ax_Attribution_key
   BeingAt_key := ax_BeingAt_key
+  DimensionalAttribution_key := ax_DimensionalAttribution_key
+  IndividualAttribution_key := ax_IndividualAttribution_key
   Parthood_key := ax_Parthood_key
   Action_sub_d0_Activity := ax_Action_sub_d0_Activity
   Parameter_sub_d0_Characteristic := ax_Parameter_sub_d0_Characteristic
@@ -1536,11 +1557,11 @@ instance model : Bridge.TheoryWithKeysBr E L where
   de_constantClassification_irrefl := ax_de_constantClassification_irrefl
   db_presentAt_chain20 := ax_db_presentAt_chain20
   db_Society_sub_CollectiveAgent := ax_db_Society_sub_CollectiveAgent
-  de_Concept_sub_Concept := ax_de_Concept_sub_Concept
   de_Observation_sub_Description := ax_de_Observation_sub_Description
   de_RRelTempClassification_sub_Classification := ax_de_RRelTempClassification_sub_Classification
   dn_RRelTempPart_sub_Parthood := ax_dn_RRelTempPart_sub_Parthood
   dn_RRelTempProperPart_sub_Parthood := ax_dn_RRelTempProperPart_sub_Parthood
+  dn_RRelTempQuale_sub_DimensionalAttribution := ax_dn_RRelTempQuale_sub_DimensionalAttribution
   dn_ReifiedRelationship_sub_Situation := ax_dn_ReifiedRelationship_sub_Situation
   db_Abstract_def := ax_db_Abstract_def
   db_AgentivePhysicalObject_def := ax_db_AgentivePhysicalObject_def
@@ -1553,6 +1574,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   db_SocialObject_def_2 := ax_db_SocialObject_def_2
   db_SpaceRegion_def := ax_db_SpaceRegion_def
   db_TimeInterval_def := ax_db_TimeInterval_def
+  de_Concept_def := ax_de_Concept_def
   db_constantConstituentOf_sub_isConstituentOf := ax_db_constantConstituentOf_sub_isConstituentOf
   db_constantPartOf_sub_isPartOf := ax_db_constantPartOf_sub_isPartOf
   db_constantParticipantOf_sub_isParticipantIn := ax_db_constantParticipantOf_sub_isParticipantIn
@@ -1571,6 +1593,8 @@ instance model : Bridge.TheoryWithKeysBr E L where
   dn_hasArgument_sub_isSettingFor := ax_dn_hasArgument_sub_isSettingFor
   dn_rRelTime_sub_includesTime := ax_dn_rRelTime_sub_includesTime
   dn_tempPart_sub_includesPart := ax_dn_tempPart_sub_includesPart
+  dn_tempQualeQuality_sub_includesEntity := ax_dn_tempQualeQuality_sub_includesEntity
+  dn_tempQualeRegion_sub_includesAttribute := ax_dn_tempQualeRegion_sub_includesAttribute
   dn_tempWhole_sub_includesWhole := ax_dn_tempWhole_sub_includesWhole
   classifies_chain1 := ax_classifies_chain1
   isParticipantIn_chain1 := ax_isParticipantIn_chain1
@@ -1581,6 +1605,7 @@ theorem inhabited_Abstract : ∃ x, Abstract x := by decide +kernel
 theorem inhabited_Action : ∃ x, Action x := by decide +kernel
 theorem inhabited_Agent : ∃ x, Agent x := by decide +kernel
 theorem inhabited_Amount : ∃ x, Amount x := by decide +kernel
+theorem inhabited_Attribution : ∃ x, Attribution x := by decide +kernel
 theorem inhabited_BeingAt : ∃ x, BeingAt x := by decide +kernel
 theorem inhabited_BiologicalObject : ∃ x, BiologicalObject x := by decide +kernel
 theorem inhabited_ChemicalObject : ∃ x, ChemicalObject x := by decide +kernel
@@ -1597,6 +1622,7 @@ theorem inhabited_Design : ∃ x, Design x := by decide +kernel
 theorem inhabited_DesignedArtifact : ∃ x, DesignedArtifact x := by decide +kernel
 theorem inhabited_DesignedSubstance : ∃ x, DesignedSubstance x := by decide +kernel
 theorem inhabited_Diagnosis : ∃ x, Diagnosis x := by decide +kernel
+theorem inhabited_DimensionalAttribution : ∃ x, DimensionalAttribution x := by decide +kernel
 theorem inhabited_Entity : ∃ x, Entity x := by decide +kernel
 theorem inhabited_Event : ∃ x, Event x := by decide +kernel
 theorem inhabited_EventType : ∃ x, EventType x := by decide +kernel
@@ -1604,6 +1630,7 @@ theorem inhabited_FormalEntity : ∃ x, FormalEntity x := by decide +kernel
 theorem inhabited_FunctionalSubstance : ∃ x, FunctionalSubstance x := by decide +kernel
 theorem inhabited_Goal : ∃ x, Goal x := by decide +kernel
 theorem inhabited_Group : ∃ x, Group x := by decide +kernel
+theorem inhabited_IndividualAttribution : ∃ x, IndividualAttribution x := by decide +kernel
 theorem inhabited_InformationEntity : ∃ x, InformationEntity x := by decide +kernel
 theorem inhabited_InformationObject : ∃ x, InformationObject x := by decide +kernel
 theorem inhabited_InformationRealization : ∃ x, InformationRealization x := by decide +kernel
@@ -1756,6 +1783,8 @@ theorem satisfiable_Agent : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeys
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Agent⟩
 theorem satisfiable_Amount : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Amount (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Amount⟩
+theorem satisfiable_Attribution : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Attribution (L := L) x :=
+  ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Attribution⟩
 theorem satisfiable_BeingAt : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.BeingAt (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_BeingAt⟩
 theorem satisfiable_BiologicalObject : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.BiologicalObject (L := L) x :=
@@ -1788,6 +1817,8 @@ theorem satisfiable_DesignedSubstance : ∃ (E : Type) (L : Type) (_ : Bridge.Th
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_DesignedSubstance⟩
 theorem satisfiable_Diagnosis : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Diagnosis (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Diagnosis⟩
+theorem satisfiable_DimensionalAttribution : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.DimensionalAttribution (L := L) x :=
+  ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_DimensionalAttribution⟩
 theorem satisfiable_Entity : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Entity (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Entity⟩
 theorem satisfiable_Event : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Event (L := L) x :=
@@ -1802,6 +1833,8 @@ theorem satisfiable_Goal : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysB
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Goal⟩
 theorem satisfiable_Group : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.Group (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_Group⟩
+theorem satisfiable_IndividualAttribution : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.IndividualAttribution (L := L) x :=
+  ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_IndividualAttribution⟩
 theorem satisfiable_InformationEntity : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.InformationEntity (L := L) x :=
   ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, Bridge.Model.inhabited_InformationEntity⟩
 theorem satisfiable_InformationObject : ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E), DUL.Signature.InformationObject (L := L) x :=

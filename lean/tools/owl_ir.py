@@ -68,6 +68,10 @@ class OWLIR:
         self.oprops = sorted(local(p) for p in g.subjects(RDF.type, OWL.ObjectProperty) if owned(p))
         self.dprops = sorted(local(p) for p in g.subjects(RDF.type, OWL.DatatypeProperty) if owned(p))
         self.datatypes = sorted(str(d).split('#')[-1] for d in g.subjects(RDF.type, RDFS.Datatype))
+        # properties used in a HasKey without a declaration: read as object properties
+        self.undeclared = sorted({local(y) for _, o in g.subject_objects(OWL.hasKey)
+                                  for y in Collection(g, o) if owned(y)} - set(self.oprops) - set(self.dprops))
+        self.oprops = sorted(self.oprops + self.undeclared)
         self.doc = {}
         for u in set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)) \
                 | set(g.subjects(RDF.type, OWL.DatatypeProperty)):

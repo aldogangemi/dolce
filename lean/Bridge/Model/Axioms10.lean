@@ -4,6 +4,54 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `dn:sumAddend2⁻ ∘ dn:sumResult ⊑ db:partOf` -/
+theorem ax_db_partOf_chain2 : ∀ x y z, dn_sumAddend2 y x → dn_sumResult y z → db_partOf x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend2) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend2) (by decide +kernel)
+/-- `dn:tempAtomicPart⁻ ∘ dn:rRelTime ⊑ dn:atomAt` -/
+theorem ax_dn_atomAt_chain1 : ∀ x y z, dn_tempAtomicPart y x → dn_rRelTime y z → dn_atomAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempAtomicPart) (S := rl_dn_rRelTime) (T := rl_dn_atomAt) (ER := el_rl_dn_tempAtomicPart) (by decide +kernel)
+/-- `dn:tempConstitutionConstituent⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain11 : ∀ x y z, dn_tempConstitutionConstituent y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempConstitutionConstituent) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempConstitutionConstituent) (by decide +kernel)
+/-- `dn:tempConstitutionConstituted⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain12 : ∀ x y z, dn_tempConstitutionConstituted y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempConstitutionConstituted) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempConstitutionConstituted) (by decide +kernel)
+/-- `dn:tempOverlapArg1⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain13 : ∀ x y z, dn_tempOverlapArg1 y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempOverlapArg1) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempOverlapArg1) (by decide +kernel)
+/-- `dn:tempOverlapArg2⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain14 : ∀ x y z, dn_tempOverlapArg2 y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempOverlapArg2) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempOverlapArg2) (by decide +kernel)
+/-- `dn:tempPart⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain15 : ∀ x y z, dn_tempPart y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempPart) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempPart) (by decide +kernel)
+/-- `dn:tempParticipationParticipant⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain16 : ∀ x y z, dn_tempParticipationParticipant y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempParticipationParticipant) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempParticipationParticipant) (by decide +kernel)
+/-- `dn:tempParticipationPerdurant⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain17 : ∀ x y z, dn_tempParticipationPerdurant y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempParticipationPerdurant) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempParticipationPerdurant) (by decide +kernel)
+/-- `dn:tempQualeQuality⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain18 : ∀ x y z, dn_tempQualeQuality y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempQualeQuality) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempQualeQuality) (by decide +kernel)
+/-- `dn:tempWhole⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain19 : ∀ x y z, dn_tempWhole y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_tempWhole) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_dn_tempWhole) (by decide +kernel)
+/-- `de:BCNConcept ⊑ de:BasicContent` -/
+theorem ax_de_BCNConcept_sub_de_BasicContent : ∀ x, de_BCNConcept x → de_BasicContent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_BCNConcept) (B := m_de_BasicContent) (by decide +kernel) x h
+/-- `de:BCNConcept ⊑ ∃de:bcnEndurant.db:Endurant` -/
+theorem ax_de_BCNConcept_sub_some_de_bcnEndurant_db_Endurant : ∀ x, de_BCNConcept x → (∃ y1, de_bcnEndurant x y1 ∧ db_Endurant y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnEndurant) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `de:BCNConcept ⊑ ∃de:bcnProperty.de:Concept` -/
+theorem ax_de_BCNConcept_sub_some_de_bcnProperty_de_Concept : ∀ x, de_BCNConcept x → (∃ y1, de_bcnProperty x y1 ∧ de_Concept y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnProperty) (D := m_de_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `de:BCNConcept ⊑ ∃de:bcnTime.db:TimeInterval` -/
+theorem ax_de_BCNConcept_sub_some_de_bcnTime_db_TimeInterval : ∀ x, de_BCNConcept x → (∃ y1, de_bcnTime x y1 ∧ db_TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_de_BCNConcept) (R := rl_de_bcnTime) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `de:BCNProperty ⊑ de:BasicContent` -/
 theorem ax_de_BCNProperty_sub_de_BasicContent : ∀ x, de_BCNProperty x → de_BasicContent x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_de_BCNProperty) (B := m_de_BasicContent) (by decide +kernel) x h
@@ -271,9 +319,6 @@ theorem ax_db_presentAt_chain20 : ∀ x y z, de_tempClassifiedParticular y x →
 /-- `db:Society ⊑ CollectiveAgent` -/
 theorem ax_db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAgent x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Society) (B := m_CollectiveAgent) (by decide +kernel) x h
-/-- `de:Concept ⊑ Concept` -/
-theorem ax_de_Concept_sub_Concept : ∀ x, de_Concept x → Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Concept) (B := m_Concept) (by decide +kernel) x h
 /-- `de:Observation ⊑ Description` -/
 theorem ax_de_Observation_sub_Description : ∀ x, de_Observation x → Description x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Observation) (B := m_Description) (by decide +kernel) x h
@@ -286,6 +331,9 @@ theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood 
 /-- `dn:RRelTempProperPart ⊑ Parthood` -/
 theorem ax_dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempProperPart) (B := m_Parthood) (by decide +kernel) x h
+/-- `dn:RRelTempQuale ⊑ DimensionalAttribution` -/
+theorem ax_dn_RRelTempQuale_sub_DimensionalAttribution : ∀ x, dn_RRelTempQuale x → DimensionalAttribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempQuale) (B := m_DimensionalAttribution) (by decide +kernel) x h
 /-- `dn:ReifiedRelationship ⊑ Situation` -/
 theorem ax_dn_ReifiedRelationship_sub_Situation : ∀ x, dn_ReifiedRelationship x → Situation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_ReifiedRelationship) (B := m_Situation) (by decide +kernel) x h
@@ -319,50 +367,5 @@ theorem ax_db_SocialObject_def_2 : ∀ x, db_SocialObject x ↔ SocialObject x :
 /-- `db:SpaceRegion ≡ SpaceRegion` -/
 theorem ax_db_SpaceRegion_def : ∀ x, db_SpaceRegion x ↔ SpaceRegion x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_db_SpaceRegion) (U := m_SpaceRegion) (by decide +kernel)
-/-- `db:TimeInterval ≡ TimeInterval` -/
-theorem ax_db_TimeInterval_def : ∀ x, db_TimeInterval x ↔ TimeInterval x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_TimeInterval) (U := m_TimeInterval) (by decide +kernel)
-/-- `db:constantConstituentOf ⊑ isConstituentOf` -/
-theorem ax_db_constantConstituentOf_sub_isConstituentOf : ∀ x y, db_constantConstituentOf x y → isConstituentOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantConstituentOf) (S := rl_isConstituentOf) (by decide +kernel)
-/-- `db:constantPartOf ⊑ isPartOf` -/
-theorem ax_db_constantPartOf_sub_isPartOf : ∀ x y, db_constantPartOf x y → isPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantPartOf) (S := rl_isPartOf) (by decide +kernel)
-/-- `db:constantParticipantOf ⊑ isParticipantIn` -/
-theorem ax_db_constantParticipantOf_sub_isParticipantIn : ∀ x y, db_constantParticipantOf x y → isParticipantIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantParticipantOf) (S := rl_isParticipantIn) (by decide +kernel)
-/-- `db:constantQualeOf ⊑ isRegionFor` -/
-theorem ax_db_constantQualeOf_sub_isRegionFor : ∀ x y, db_constantQualeOf x y → isRegionFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantQualeOf) (S := rl_isRegionFor) (by decide +kernel)
-/-- `db:constantlyOverlaps ⊑ overlaps` -/
-theorem ax_db_constantlyOverlaps_sub_overlaps : ∀ x y, db_constantlyOverlaps x y → overlaps x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantlyOverlaps) (S := rl_overlaps) (by decide +kernel)
-/-- `db:directQualityOf ⊑ isQualityOf` -/
-theorem ax_db_directQualityOf_sub_isQualityOf : ∀ x y, db_directQualityOf x y → isQualityOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_directQualityOf) (S := rl_isQualityOf) (by decide +kernel)
-/-- `db:overlaps ⊑ overlaps` -/
-theorem ax_db_overlaps_sub_overlaps : ∀ x y, db_overlaps x y → overlaps x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_overlaps) (S := rl_overlaps) (by decide +kernel)
-/-- `db:partOf ⊑ isPartOf` -/
-theorem ax_db_partOf_sub_isPartOf : ∀ x y, db_partOf x y → isPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_partOf) (S := rl_isPartOf) (by decide +kernel)
-/-- `db:presentAt ⊑ isObservableAt` -/
-theorem ax_db_presentAt_sub_isObservableAt : ∀ x y, db_presentAt x y → isObservableAt x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_presentAt) (S := rl_isObservableAt) (by decide +kernel)
-/-- `db:properPartOf ⊑ isPropertPartOf` -/
-theorem ax_db_properPartOf_sub_isPropertPartOf : ∀ x y, db_properPartOf x y → isPropertPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_properPartOf) (S := rl_isPropertPartOf) (by decide +kernel)
-/-- `db:qualeOf ⊑ isRegionFor` -/
-theorem ax_db_qualeOf_sub_isRegionFor : ∀ x y, db_qualeOf x y → isRegionFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_qualeOf) (S := rl_isRegionFor) (by decide +kernel)
-/-- `db:specificallyDependsOn ⊑ associatedWith` -/
-theorem ax_db_specificallyDependsOn_sub_associatedWith : ∀ x y, db_specificallyDependsOn x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_specificallyDependsOn) (S := rl_associatedWith) (by decide +kernel)
-/-- `de:cnRelata ⊑ associatedWith` -/
-theorem ax_de_cnRelata_sub_associatedWith : ∀ x y, de_cnRelata x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_de_cnRelata) (S := rl_associatedWith) (by decide +kernel)
-/-- `de:constantClassification ⊑ classifies` -/
-theorem ax_de_constantClassification_sub_classifies : ∀ x y, de_constantClassification x y → classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_de_constantClassification) (S := rl_classifies) (by decide +kernel)
 
 end Bridge.Model

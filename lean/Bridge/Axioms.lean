@@ -15,8 +15,6 @@ universe u v
 class TaxonomyBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.SignatureD0 E L, DOLCE.Epistemic.SignatureDe E where
   /-- `db:Society ⊑ CollectiveAgent` -/
   db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAgent x
-  /-- `de:Concept ⊑ Concept` -/
-  de_Concept_sub_Concept : ∀ x, de_Concept x → Concept x
   /-- `de:Observation ⊑ Description` -/
   de_Observation_sub_Description : ∀ x, de_Observation x → Description x
   /-- `de:RRelTempClassification ⊑ Classification` -/
@@ -25,10 +23,12 @@ class TaxonomyBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.SignatureD0
   dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x
   /-- `dn:RRelTempProperPart ⊑ Parthood` -/
   dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x
+  /-- `dn:RRelTempQuale ⊑ DimensionalAttribution` -/
+  dn_RRelTempQuale_sub_DimensionalAttribution : ∀ x, dn_RRelTempQuale x → DimensionalAttribution x
   /-- `dn:ReifiedRelationship ⊑ Situation` -/
   dn_ReifiedRelationship_sub_Situation : ∀ x, dn_ReifiedRelationship x → Situation x
 
-/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (11 axioms) -/
+/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (12 axioms) -/
 class DefinitionsBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.SignatureD0 E L, DOLCE.Epistemic.SignatureDe E where
   /-- `db:Abstract ≡ Abstract` -/
   db_Abstract_def : ∀ x, db_Abstract x ↔ Abstract x
@@ -52,8 +52,10 @@ class DefinitionsBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.Signatur
   db_SpaceRegion_def : ∀ x, db_SpaceRegion x ↔ SpaceRegion x
   /-- `db:TimeInterval ≡ TimeInterval` -/
   db_TimeInterval_def : ∀ x, db_TimeInterval x ↔ TimeInterval x
+  /-- `de:Concept ≡ Role` -/
+  de_Concept_def : ∀ x, de_Concept x ↔ Role x
 
-/-- SubObjectPropertyOf axioms, including sub-properties of inverses. (19 axioms) -/
+/-- SubObjectPropertyOf axioms, including sub-properties of inverses. (21 axioms) -/
 class PropertyHierarchyBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.SignatureD0 E L, DOLCE.Epistemic.SignatureDe E where
   /-- `db:constantConstituentOf ⊑ isConstituentOf` -/
   db_constantConstituentOf_sub_isConstituentOf : ∀ x y, db_constantConstituentOf x y → isConstituentOf x y
@@ -91,6 +93,10 @@ class PropertyHierarchyBr (E : Type u) (L : outParam (Type v)) extends DUL.D0.Si
   dn_rRelTime_sub_includesTime : ∀ x y, dn_rRelTime x y → includesTime x y
   /-- `dn:tempPart ⊑ includesPart` -/
   dn_tempPart_sub_includesPart : ∀ x y, dn_tempPart x y → includesPart x y
+  /-- `dn:tempQualeQuality ⊑ includesEntity` -/
+  dn_tempQualeQuality_sub_includesEntity : ∀ x y, dn_tempQualeQuality x y → includesEntity x y
+  /-- `dn:tempQualeRegion ⊑ includesAttribute` -/
+  dn_tempQualeRegion_sub_includesAttribute : ∀ x y, dn_tempQualeRegion x y → includesAttribute x y
   /-- `dn:tempWhole ⊑ includesWhole` -/
   dn_tempWhole_sub_includesWhole : ∀ x y, dn_tempWhole x y → includesWhole x y
 

@@ -3,6 +3,7 @@
 -/
 
 import Bridge.Axioms
+import DUL.Attribution
 
 namespace Bridge.Theorems
 
@@ -59,5 +60,60 @@ theorem T5_temporalised_is_time_indexed (x : E) (h : dn_ReifiedTemporalisedRelat
       (TaxonomyDn.dn_ReifiedTemporalisedRelationship_sub_dn_ReifiedRelationship x h)
   · exact PropertyHierarchy.includesEntity_sub_isSettingFor x t
       (PropertyHierarchy.includesTime_sub_includesEntity x t (PropertyHierarchyBr.dn_rRelTime_sub_includesTime x t hxt))
+
+/-- **T6.** DOLCE's temporal location needs no mapping of its own: `db:temporallyLocatedAt ⊑
+db:presentAt ⊑ isObservableAt`. -/
+theorem T6_temporallyLocatedAt_observable (x t : E) (h : db_temporallyLocatedAt x t) : isObservableAt x t :=
+  PropertyHierarchyBr.db_presentAt_sub_isObservableAt x t (PropertyHierarchyDb.db_temporallyLocatedAt_sub_db_presentAt x t h)
+
+/-- **T7.** DOLCE-epistemic contents are DUL abstracts, through `db:Abstract ≡ Abstract`; no
+mapping is needed (and none to `InformationEntity` is possible, see F3). -/
+theorem T7_content_abstract (x : E) (h : de_Content x) : Abstract x :=
+  (DefinitionsBr.db_Abstract_def x).mp (TaxonomyDe.de_Content_sub_db_Abstract x h)
+
+/-- **T8.** A DOLCE time-indexed quale is a DUL dimensional attribution of the region to the
+quality, at a time, and it is a time-indexed relation. -/
+theorem T8_quale_is_attribution (x : E) (h : dn_RRelTempQuale x) :
+    DimensionalAttribution x ∧ TimeIndexedRelation x ∧
+      ∃ q r, includesEntity x q ∧ includesAttribute x r ∧ hasRegion q r := by
+  obtain ⟨q, hq, _⟩ := TaxonomyDn.dn_RRelTempQuale_sub_some_dn_tempQualeQuality_db_AbstractQuality_or_db_PhysicalQuality x h
+  obtain ⟨r, hr, _⟩ := TaxonomyDn.dn_RRelTempQuale_sub_some_dn_tempQualeRegion_db_AbstractRegion_or_db_PhysicalRegion x h
+  exact ⟨TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution x h,
+    T5_temporalised_is_time_indexed x (TaxonomyDn.dn_RRelTempQuale_sub_dn_ReifiedTemporalisedRelationship x h),
+    q, r, PropertyHierarchyBr.dn_tempQualeQuality_sub_includesEntity x q hq,
+    PropertyHierarchyBr.dn_tempQualeRegion_sub_includesAttribute x r hr,
+    ChainsBr.hasRegion_chain1 q x r hq hr⟩
+
+end Bridge.Theorems
+
+namespace Bridge.Theorems
+
+section Keys
+universe u' v'
+variable {E : Type u'} {L : Type v'} [Bridge.TheoryWithKeysBr E L]
+open DUL DOLCE.Basic DOLCE.NaryRel DOLCE.Epistemic Bridge
+open DUL.Signature DUL.D0.SignatureD0 DOLCE.Basic.SignatureDb DOLCE.NaryRel.SignatureDn DOLCE.Epistemic.SignatureDe
+
+/-- **F6 (Attribution key).** With the keys read first-order, the bridge inherits the collapse of
+`DUL.Attribution.attribution_key_collapse`: two DOLCE quale reifications with the same region at
+the same time are the same reification, so two distinct qualities can never have the same region
+at the same time (two roses cannot be the same red at t). -/
+theorem F6_same_quale_same_quality (a b q₁ q₂ r t : E)
+    (ha : dn_RRelTempQuale a) (hb : dn_RRelTempQuale b)
+    (hq₁ : dn_tempQualeQuality a q₁) (hq₂ : dn_tempQualeQuality b q₂)
+    (hra : dn_tempQualeRegion a r) (hrb : dn_tempQualeRegion b r)
+    (hta : dn_rRelTime a t) (htb : dn_rRelTime b t) : q₁ = q₂ := by
+  have hab : a = b := DUL.Attribution.attribution_key_collapse (L := L) a b r t
+    (Taxonomy.DimensionalAttribution_sub_Attribution a (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution a ha))
+    (Taxonomy.DimensionalAttribution_sub_Attribution b (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution b hb))
+    (PropertyHierarchyBr.dn_tempQualeRegion_sub_includesAttribute a r hra)
+    (PropertyHierarchyBr.dn_tempQualeRegion_sub_includesAttribute b r hrb)
+    (PropertyHierarchyBr.dn_rRelTime_sub_includesTime a t hta)
+    (PropertyHierarchyBr.dn_rRelTime_sub_includesTime b t htb)
+    (fun x y h => PropertyHierarchy.includesTime_sub_includesEntity x y h)
+  subst hab
+  exact PropertyCharacteristicsDn.dn_tempQualeQuality_func a q₁ q₂ hq₁ hq₂
+
+end Keys
 
 end Bridge.Theorems

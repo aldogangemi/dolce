@@ -10,7 +10,7 @@ namespace DUL
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (156 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (165 axioms) -/
 class Taxonomy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `SubClassOf(Abstract Entity)` -/
   Abstract_sub_Entity : ∀ x, Abstract x → Entity x
@@ -24,6 +24,12 @@ class Taxonomy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   Agent_sub_Object : ∀ x, Agent x → Object x
   /-- `SubClassOf(Amount Region)` -/
   Amount_sub_Region : ∀ x, Amount x → Region x
+  /-- `SubClassOf(Attribution TimeIndexedRelation)` -/
+  Attribution_sub_TimeIndexedRelation : ∀ x, Attribution x → TimeIndexedRelation x
+  /-- `SubClassOf(Attribution ∃includesAttribute.(Quality ⊔ Region))` -/
+  Attribution_sub_some_includesAttribute_Quality_or_Region : ∀ x, Attribution x → (∃ y1, includesAttribute x y1 ∧ (Quality y1 ∨ Region y1))
+  /-- `SubClassOf(Attribution ∃includesEntity.Entity)` -/
+  Attribution_sub_some_includesEntity_Entity : ∀ x, Attribution x → (∃ y1, includesEntity x y1 ∧ Entity y1)
   /-- `SubClassOf(BeingAt TimeIndexedRelation)` -/
   BeingAt_sub_TimeIndexedRelation : ∀ x, BeingAt x → TimeIndexedRelation x
   /-- `SubClassOf(BeingAt ∃includesEntity.Entity)` -/
@@ -82,6 +88,12 @@ class Taxonomy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   DesignedSubstance_sub_FunctionalSubstance : ∀ x, DesignedSubstance x → FunctionalSubstance x
   /-- `SubClassOf(Diagnosis Description)` -/
   Diagnosis_sub_Description : ∀ x, Diagnosis x → Description x
+  /-- `SubClassOf(DimensionalAttribution Attribution)` -/
+  DimensionalAttribution_sub_Attribution : ∀ x, DimensionalAttribution x → Attribution x
+  /-- `SubClassOf(DimensionalAttribution ∃includesAttribute.Region)` -/
+  DimensionalAttribution_sub_some_includesAttribute_Region : ∀ x, DimensionalAttribution x → (∃ y1, includesAttribute x y1 ∧ Region y1)
+  /-- `SubClassOf(DimensionalAttribution ∃includesEntity.Entity)` -/
+  DimensionalAttribution_sub_some_includesEntity_Entity : ∀ x, DimensionalAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1)
   /-- `SubClassOf(Event ∀hasConstituent.Event)` -/
   Event_sub_only_hasConstituent_Event : ∀ x, Event x → (∀ y1, hasConstituent x y1 → Event y1)
   /-- `SubClassOf(Event ∀hasPart.Event)` -/
@@ -106,6 +118,12 @@ class Taxonomy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   Group_sub_CollectiveAgent : ∀ x, Group x → CollectiveAgent x
   /-- `SubClassOf(Group ∃isDescribedBy.Plan)` -/
   Group_sub_some_isDescribedBy_Plan : ∀ x, Group x → (∃ y1, isDescribedBy x y1 ∧ Plan y1)
+  /-- `SubClassOf(IndividualAttribution Attribution)` -/
+  IndividualAttribution_sub_Attribution : ∀ x, IndividualAttribution x → Attribution x
+  /-- `SubClassOf(IndividualAttribution ∃includesAttribute.Quality)` -/
+  IndividualAttribution_sub_some_includesAttribute_Quality : ∀ x, IndividualAttribution x → (∃ y1, includesAttribute x y1 ∧ Quality y1)
+  /-- `SubClassOf(IndividualAttribution ∃includesEntity.Entity)` -/
+  IndividualAttribution_sub_some_includesEntity_Entity : ∀ x, IndividualAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1)
   /-- `SubClassOf(InformationEntity Entity)` -/
   InformationEntity_sub_Entity : ∀ x, InformationEntity x → Entity x
   /-- `SubClassOf(InformationObject InformationEntity)` -/
@@ -379,7 +397,7 @@ class Disjointness (E : Type u) (L : outParam (Type v)) extends DUL.Signature E 
   /-- `DisjointClasses(SpaceRegion TimeInterval)` -/
   SpaceRegion_disj_TimeInterval : ∀ x, SpaceRegion x → TimeInterval x → False
 
-/-- ObjectPropertyDomain and ObjectPropertyRange axioms. (228 axioms) -/
+/-- ObjectPropertyDomain and ObjectPropertyRange axioms. (230 axioms) -/
 class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `ObjectPropertyDomain(actsFor Agent)` -/
   actsFor_domain : ∀ x y, actsFor x y → Agent x
@@ -465,6 +483,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   includesAction_domain : ∀ x y, includesAction x y → Situation x
   /-- `ObjectPropertyDomain(includesAgent Situation)` -/
   includesAgent_domain : ∀ x y, includesAgent x y → Situation x
+  /-- `ObjectPropertyDomain(includesAttribute Situation)` -/
+  includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x
   /-- `ObjectPropertyDomain(includesEntity Situation)` -/
   includesEntity_domain : ∀ x y, includesEntity x y → Situation x
   /-- `ObjectPropertyDomain(includesEvent Situation)` -/
@@ -693,6 +713,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   includesAction_range : ∀ x y, includesAction x y → Action y
   /-- `ObjectPropertyRange(includesAgent Agent)` -/
   includesAgent_range : ∀ x y, includesAgent x y → Agent y
+  /-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
+  includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y)
   /-- `ObjectPropertyRange(includesEntity Entity)` -/
   includesEntity_range : ∀ x y, includesEntity x y → Entity y
   /-- `ObjectPropertyRange(includesEvent Event)` -/
@@ -838,7 +860,7 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   /-- `ObjectPropertyRange(usesConcept Concept)` -/
   usesConcept_range : ∀ x y, usesConcept x y → Concept y
 
-/-- SubObjectPropertyOf axioms. (120 axioms) -/
+/-- SubObjectPropertyOf axioms. (121 axioms) -/
 class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `SubObjectPropertyOf(actsFor associatedWith)` -/
   actsFor_sub_associatedWith : ∀ x y, actsFor x y → associatedWith x y
@@ -924,6 +946,8 @@ class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signatu
   includesAction_sub_includesEvent : ∀ x y, includesAction x y → includesEvent x y
   /-- `SubObjectPropertyOf(includesAgent includesObject)` -/
   includesAgent_sub_includesObject : ∀ x y, includesAgent x y → includesObject x y
+  /-- `SubObjectPropertyOf(includesAttribute includesEntity)` -/
+  includesAttribute_sub_includesEntity : ∀ x y, includesAttribute x y → includesEntity x y
   /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
   includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y
   /-- `SubObjectPropertyOf(includesEvent includesEntity)` -/
@@ -1301,10 +1325,16 @@ class DataProperties (E : Type u) (L : outParam (Type v)) extends DUL.Signature 
   /-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
   hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v
 
-/-- HasKey axioms, read first-order (applied to all elements, not only named individuals as in OWL 2). This is strictly stronger than the OWL semantics, so it is kept out of `Theory` and only in `TheoryWithKeys`. (2 axioms) -/
+/-- HasKey axioms, read first-order (applied to all elements, not only named individuals as in OWL 2). This is strictly stronger than the OWL semantics, so it is kept out of `Theory` and only in `TheoryWithKeys`. (5 axioms) -/
 class Keys (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
+  /-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
+  Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b
   /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
   BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b
+  /-- `HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))` -/
+  DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesRegion a v1 → includesRegion b v1 → includesTime a v2 → includesTime b v2 → a = b
+  /-- `HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))` -/
+  IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesQuality a v1 → includesQuality b v1 → includesTime a v2 → includesTime b v2 → a = b
   /-- `HasKey(Parthood () (includesPart includesWhole includesTime))` -/
   Parthood_key : ∀ a b v0 v1 v2, Parthood a → Parthood b → includesPart a v0 → includesPart b v0 → includesWhole a v1 → includesWhole b v1 → includesTime a v2 → includesTime b v2 → a = b
 

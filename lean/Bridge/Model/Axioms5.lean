@@ -4,6 +4,45 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `SubObjectPropertyOf(isConceptualizedBy associatedWith)` -/
+theorem ax_isConceptualizedBy_sub_associatedWith : ∀ x y, isConceptualizedBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isConceptualizedBy) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isConcretelyExpressedBy associatedWith)` -/
+theorem ax_isConcretelyExpressedBy_sub_associatedWith : ∀ x y, isConcretelyExpressedBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isConcretelyExpressedBy) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isConstituentOf associatedWith)` -/
+theorem ax_isConstituentOf_sub_associatedWith : ∀ x y, isConstituentOf x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isConstituentOf) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isConstraintFor classifies)` -/
+theorem ax_isConstraintFor_sub_classifies : ∀ x y, isConstraintFor x y → classifies x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isConstraintFor) (S := rl_classifies) (by decide +kernel)
+/-- `SubObjectPropertyOf(isCoveredBy associatedWith)` -/
+theorem ax_isCoveredBy_sub_associatedWith : ∀ x y, isCoveredBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isCoveredBy) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isDefinedIn isConceptUsedIn)` -/
+theorem ax_isDefinedIn_sub_isConceptUsedIn : ∀ x y, isDefinedIn x y → isConceptUsedIn x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isDefinedIn) (S := rl_isConceptUsedIn) (by decide +kernel)
+/-- `SubObjectPropertyOf(isDescribedBy associatedWith)` -/
+theorem ax_isDescribedBy_sub_associatedWith : ∀ x y, isDescribedBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isDescribedBy) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isEntityIncludedIn isSettingFor)` -/
+theorem ax_isEntityIncludedIn_sub_isSettingFor : ∀ x y, isEntityIncludedIn x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isEntityIncludedIn) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(isEventIncludedIn hasSetting)` -/
+theorem ax_isEventIncludedIn_sub_hasSetting : ∀ x y, isEventIncludedIn x y → hasSetting x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isEventIncludedIn) (S := rl_hasSetting) (by decide +kernel)
+/-- `SubObjectPropertyOf(isExecutedIn classifies)` -/
+theorem ax_isExecutedIn_sub_classifies : ∀ x y, isExecutedIn x y → classifies x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isExecutedIn) (S := rl_classifies) (by decide +kernel)
+/-- `SubObjectPropertyOf(isExpandedIn isRelatedToDescription)` -/
+theorem ax_isExpandedIn_sub_isRelatedToDescription : ∀ x y, isExpandedIn x y → isRelatedToDescription x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isExpandedIn) (S := rl_isRelatedToDescription) (by decide +kernel)
+/-- `SubObjectPropertyOf(isExpressedBy associatedWith)` -/
+theorem ax_isExpressedBy_sub_associatedWith : ∀ x y, isExpressedBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isExpressedBy) (S := rl_associatedWith) (by decide +kernel)
 /-- `SubObjectPropertyOf(isInScopeOf associatedWith)` -/
 theorem ax_isInScopeOf_sub_associatedWith : ∀ x y, isInScopeOf x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isInScopeOf) (S := rl_associatedWith) (by decide +kernel)
@@ -328,41 +367,5 @@ theorem ax_isSubordinatedTo_inv_isSuperordinatedTo : ∀ x y, isSubordinatedTo x
 /-- `InverseObjectProperties(isUnifiedBy unifies)` -/
 theorem ax_isUnifiedBy_inv_unifies : ∀ x y, isUnifiedBy x y ↔ unifies y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_isUnifiedBy) (S := rl_unifies) (ER := el_rl_isUnifiedBy) (ES := el_rl_unifies) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(nearTo nearTo)` -/
-theorem ax_nearTo_inv_nearTo : ∀ x y, nearTo x y ↔ nearTo y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_nearTo) (S := rl_nearTo) (ER := el_rl_nearTo) (ES := el_rl_nearTo) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(overlaps overlaps)` -/
-theorem ax_overlaps_inv_overlaps : ∀ x y, overlaps x y ↔ overlaps y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_overlaps) (S := rl_overlaps) (ER := el_rl_overlaps) (ES := el_rl_overlaps) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(sameSettingAs sameSettingAs)` -/
-theorem ax_sameSettingAs_inv_sameSettingAs : ∀ x y, sameSettingAs x y ↔ sameSettingAs y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sameSettingAs) (S := rl_sameSettingAs) (ER := el_rl_sameSettingAs) (ES := el_rl_sameSettingAs) (by decide +kernel) (by decide +kernel)
-/-- `AsymmetricObjectProperty(hasComponent)` -/
-theorem ax_hasComponent_asymm : ∀ x y, hasComponent x y → ¬ hasComponent y x :=
-  DOLCE.Kit.asymmE (n := N) (R := rl_hasComponent) (ER := el_rl_hasComponent) (by decide +kernel)
-/-- `AsymmetricObjectProperty(isComponentOf)` -/
-theorem ax_isComponentOf_asymm : ∀ x y, isComponentOf x y → ¬ isComponentOf y x :=
-  DOLCE.Kit.asymmE (n := N) (R := rl_isComponentOf) (ER := el_rl_isComponentOf) (by decide +kernel)
-/-- `ReflexiveObjectProperty(hasPart)` -/
-theorem ax_hasPart_refl : ∀ x, hasPart x x :=
-  DOLCE.Kit.reflL (n := N) (R := rl_hasPart) (by decide +kernel)
-/-- `ReflexiveObjectProperty(isPartOf)` -/
-theorem ax_isPartOf_refl : ∀ x, isPartOf x x :=
-  DOLCE.Kit.reflL (n := N) (R := rl_isPartOf) (by decide +kernel)
-/-- `SymmetricObjectProperty(closeTo)` -/
-theorem ax_closeTo_symm : ∀ x y, closeTo x y → closeTo y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_closeTo) (S := rl_closeTo) (ER := el_rl_closeTo) (by decide +kernel)
-/-- `SymmetricObjectProperty(coparticipatesWith)` -/
-theorem ax_coparticipatesWith_symm : ∀ x y, coparticipatesWith x y → coparticipatesWith y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_coparticipatesWith) (S := rl_coparticipatesWith) (ER := el_rl_coparticipatesWith) (by decide +kernel)
-/-- `SymmetricObjectProperty(farFrom)` -/
-theorem ax_farFrom_symm : ∀ x y, farFrom x y → farFrom y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_farFrom) (S := rl_farFrom) (ER := el_rl_farFrom) (by decide +kernel)
-/-- `SymmetricObjectProperty(hasCommonBoundary)` -/
-theorem ax_hasCommonBoundary_symm : ∀ x y, hasCommonBoundary x y → hasCommonBoundary y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_hasCommonBoundary) (S := rl_hasCommonBoundary) (ER := el_rl_hasCommonBoundary) (by decide +kernel)
-/-- `SymmetricObjectProperty(isRelatedToConcept)` -/
-theorem ax_isRelatedToConcept_symm : ∀ x y, isRelatedToConcept x y → isRelatedToConcept y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_isRelatedToConcept) (S := rl_isRelatedToConcept) (ER := el_rl_isRelatedToConcept) (by decide +kernel)
 
 end Bridge.Model

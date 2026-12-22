@@ -4,6 +4,42 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `ObjectPropertyRange(isComponentOf Entity)` -/
+theorem ax_isComponentOf_range : ∀ x y, isComponentOf x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isComponentOf) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConceptExpressedBy InformationObject)` -/
+theorem ax_isConceptExpressedBy_range : ∀ x y, isConceptExpressedBy x y → InformationObject y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptExpressedBy) (D := m_InformationObject) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConceptUsedIn Description)` -/
+theorem ax_isConceptUsedIn_range : ∀ x y, isConceptUsedIn x y → Description y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptUsedIn) (D := m_Description) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConceptualizedBy Agent)` -/
+theorem ax_isConceptualizedBy_range : ∀ x y, isConceptualizedBy x y → Agent y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptualizedBy) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConcretelyExpressedBy InformationRealization)` -/
+theorem ax_isConcretelyExpressedBy_range : ∀ x y, isConcretelyExpressedBy x y → InformationRealization y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConcretelyExpressedBy) (D := m_InformationRealization) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConstituentOf Entity)` -/
+theorem ax_isConstituentOf_range : ∀ x y, isConstituentOf x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConstituentOf) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConstraintFor Entity)` -/
+theorem ax_isConstraintFor_range : ∀ x y, isConstraintFor x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConstraintFor) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isCoveredBy Concept)` -/
+theorem ax_isCoveredBy_range : ∀ x y, isCoveredBy x y → Concept y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isCoveredBy) (D := m_Concept) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isDefinedIn Description)` -/
+theorem ax_isDefinedIn_range : ∀ x y, isDefinedIn x y → Description y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isDefinedIn) (D := m_Description) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isDescribedBy Description)` -/
+theorem ax_isDescribedBy_range : ∀ x y, isDescribedBy x y → Description y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isDescribedBy) (D := m_Description) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isEntityIncludedIn Situation)` -/
+theorem ax_isEntityIncludedIn_range : ∀ x y, isEntityIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isEntityIncludedIn) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(isEventIncludedIn Situation)` -/
 theorem ax_isEventIncludedIn_range : ∀ x y, isEventIncludedIn x y → Situation y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isEventIncludedIn) (D := m_Situation) (by decide +kernel) x y h
@@ -274,6 +310,9 @@ theorem ax_includesAction_sub_includesEvent : ∀ x y, includesAction x y → in
 /-- `SubObjectPropertyOf(includesAgent includesObject)` -/
 theorem ax_includesAgent_sub_includesObject : ∀ x y, includesAgent x y → includesObject x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesAgent) (S := rl_includesObject) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAttribute includesEntity)` -/
+theorem ax_includesAttribute_sub_includesEntity : ∀ x y, includesAttribute x y → includesEntity x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesAttribute) (S := rl_includesEntity) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesEntity) (S := rl_isSettingFor) (by decide +kernel)
@@ -328,41 +367,5 @@ theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedB
 /-- `SubObjectPropertyOf(isConceptUsedIn associatedWith)` -/
 theorem ax_isConceptUsedIn_sub_associatedWith : ∀ x y, isConceptUsedIn x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isConceptUsedIn) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConceptualizedBy associatedWith)` -/
-theorem ax_isConceptualizedBy_sub_associatedWith : ∀ x y, isConceptualizedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConceptualizedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConcretelyExpressedBy associatedWith)` -/
-theorem ax_isConcretelyExpressedBy_sub_associatedWith : ∀ x y, isConcretelyExpressedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConcretelyExpressedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConstituentOf associatedWith)` -/
-theorem ax_isConstituentOf_sub_associatedWith : ∀ x y, isConstituentOf x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConstituentOf) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConstraintFor classifies)` -/
-theorem ax_isConstraintFor_sub_classifies : ∀ x y, isConstraintFor x y → classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConstraintFor) (S := rl_classifies) (by decide +kernel)
-/-- `SubObjectPropertyOf(isCoveredBy associatedWith)` -/
-theorem ax_isCoveredBy_sub_associatedWith : ∀ x y, isCoveredBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isCoveredBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isDefinedIn isConceptUsedIn)` -/
-theorem ax_isDefinedIn_sub_isConceptUsedIn : ∀ x y, isDefinedIn x y → isConceptUsedIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isDefinedIn) (S := rl_isConceptUsedIn) (by decide +kernel)
-/-- `SubObjectPropertyOf(isDescribedBy associatedWith)` -/
-theorem ax_isDescribedBy_sub_associatedWith : ∀ x y, isDescribedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isDescribedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isEntityIncludedIn isSettingFor)` -/
-theorem ax_isEntityIncludedIn_sub_isSettingFor : ∀ x y, isEntityIncludedIn x y → isSettingFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isEntityIncludedIn) (S := rl_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(isEventIncludedIn hasSetting)` -/
-theorem ax_isEventIncludedIn_sub_hasSetting : ∀ x y, isEventIncludedIn x y → hasSetting x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isEventIncludedIn) (S := rl_hasSetting) (by decide +kernel)
-/-- `SubObjectPropertyOf(isExecutedIn classifies)` -/
-theorem ax_isExecutedIn_sub_classifies : ∀ x y, isExecutedIn x y → classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isExecutedIn) (S := rl_classifies) (by decide +kernel)
-/-- `SubObjectPropertyOf(isExpandedIn isRelatedToDescription)` -/
-theorem ax_isExpandedIn_sub_isRelatedToDescription : ∀ x y, isExpandedIn x y → isRelatedToDescription x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isExpandedIn) (S := rl_isRelatedToDescription) (by decide +kernel)
-/-- `SubObjectPropertyOf(isExpressedBy associatedWith)` -/
-theorem ax_isExpressedBy_sub_associatedWith : ∀ x y, isExpressedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isExpressedBy) (S := rl_associatedWith) (by decide +kernel)
 
 end Bridge.Model

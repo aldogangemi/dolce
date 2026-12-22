@@ -23,22 +23,6 @@
     ]
    },
    {
-    "name": "de_Concept_sub_Concept",
-    "owl": "de:Concept \u2291 Concept",
-    "stmt": "\u2200 x, de_Concept x \u2192 Concept x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "de_Concept"
-     ],
-     [
-      "name",
-      "Concept"
-     ]
-    ]
-   },
-   {
     "name": "de_Observation_sub_Description",
     "owl": "de:Observation \u2291 Description",
     "stmt": "\u2200 x, de_Observation x \u2192 Description x",
@@ -99,6 +83,22 @@
      [
       "name",
       "Parthood"
+     ]
+    ]
+   },
+   {
+    "name": "dn_RRelTempQuale_sub_DimensionalAttribution",
+    "owl": "dn:RRelTempQuale \u2291 DimensionalAttribution",
+    "stmt": "\u2200 x, dn_RRelTempQuale x \u2192 DimensionalAttribution x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dn_RRelTempQuale"
+     ],
+     [
+      "name",
+      "DimensionalAttribution"
      ]
     ]
    },
@@ -295,6 +295,22 @@
       "TimeInterval"
      ]
     ]
+   },
+   {
+    "name": "de_Concept_def",
+    "owl": "de:Concept \u2261 Role",
+    "stmt": "\u2200 x, de_Concept x \u2194 Role x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "de_Concept"
+     ],
+     [
+      "name",
+      "Role"
+     ]
+    ]
    }
   ],
   "PropertyHierarchy": [
@@ -476,6 +492,26 @@
      "subprop",
      "dn_tempPart",
      "includesPart"
+    ]
+   },
+   {
+    "name": "dn_tempQualeQuality_sub_includesEntity",
+    "owl": "dn:tempQualeQuality \u2291 includesEntity",
+    "stmt": "\u2200 x y, dn_tempQualeQuality x y \u2192 includesEntity x y",
+    "ax": [
+     "subprop",
+     "dn_tempQualeQuality",
+     "includesEntity"
+    ]
+   },
+   {
+    "name": "dn_tempQualeRegion_sub_includesAttribute",
+    "owl": "dn:tempQualeRegion \u2291 includesAttribute",
+    "stmt": "\u2200 x y, dn_tempQualeRegion x y \u2192 includesAttribute x y",
+    "ax": [
+     "subprop",
+     "dn_tempQualeRegion",
+     "includesAttribute"
     ]
    },
    {

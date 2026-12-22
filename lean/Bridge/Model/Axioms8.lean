@@ -4,6 +4,54 @@ import Bridge.Model.Defs
 namespace Bridge.Model
 open DUL.Kit DOLCE.Kit
 
+-- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
+set_option maxHeartbeats 1000000
+
+/-- `Transitive(db:constantPartOf)` -/
+theorem ax_db_constantPartOf_trans : ∀ x y z, db_constantPartOf x y → db_constantPartOf y z → db_constantPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantPartOf) (T := rl_db_constantPartOf) (ER := el_rl_db_constantPartOf) (by decide +kernel)
+/-- `Transitive(db:constantProperPartOf)` -/
+theorem ax_db_constantProperPartOf_trans : ∀ x y z, db_constantProperPartOf x y → db_constantProperPartOf y z → db_constantProperPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantProperPartOf) (S := rl_db_constantProperPartOf) (T := rl_db_constantProperPartOf) (ER := el_rl_db_constantProperPartOf) (by decide +kernel)
+/-- `Transitive(db:partOf)` -/
+theorem ax_db_partOf_trans : ∀ x y z, db_partOf x y → db_partOf y z → db_partOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_partOf) (S := rl_db_partOf) (T := rl_db_partOf) (ER := el_rl_db_partOf) (by decide +kernel)
+/-- `Transitive(db:properPartOf)` -/
+theorem ax_db_properPartOf_trans : ∀ x y z, db_properPartOf x y → db_properPartOf y z → db_properPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_properPartOf) (S := rl_db_properPartOf) (T := rl_db_properPartOf) (ER := el_rl_db_properPartOf) (by decide +kernel)
+/-- `Transitive(db:specificallyDependsOn)` -/
+theorem ax_db_specificallyDependsOn_trans : ∀ x y z, db_specificallyDependsOn x y → db_specificallyDependsOn y z → db_specificallyDependsOn x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_specificallyDependsOn) (S := rl_db_specificallyDependsOn) (T := rl_db_specificallyDependsOn) (ER := el_rl_db_specificallyDependsOn) (by decide +kernel)
+/-- `Transitive(db:temporalPartOf)` -/
+theorem ax_db_temporalPartOf_trans : ∀ x y z, db_temporalPartOf x y → db_temporalPartOf y z → db_temporalPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_temporalPartOf) (S := rl_db_temporalPartOf) (T := rl_db_temporalPartOf) (ER := el_rl_db_temporalPartOf) (by decide +kernel)
+/-- `db:constantAtomicPartOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain1 : ∀ x y z, db_constantAtomicPartOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantAtomicPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantAtomicPartOf) (by decide +kernel)
+/-- `db:constantConstituentOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain2 : ∀ x y z, db_constantConstituentOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
+/-- `db:constantPartOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain3 : ∀ x y z, db_constantPartOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantPartOf) (by decide +kernel)
+/-- `db:constantParticipantOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain4 : ∀ x y z, db_constantParticipantOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantParticipantOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantParticipantOf) (by decide +kernel)
+/-- `db:constantProperPartOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain5 : ∀ x y z, db_constantProperPartOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_constantProperPartOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_constantProperPartOf) (by decide +kernel)
+/-- `db:directQualityOf ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain6 : ∀ x y z, db_directQualityOf x y → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_db_directQualityOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_directQualityOf) (by decide +kernel)
+/-- `db:presentAt ∘ db:partOf⁻ ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain7 : ∀ x y z, db_presentAt x y → db_partOf z y → db_presentAt x z :=
+  fun x y z h1 h2 => DOLCE.Kit.chainE (n := N) (R := rl_db_presentAt) (S := tl_db_partOf) (T := rl_db_presentAt) (ER := el_rl_db_presentAt) (by decide +kernel) x y z h1 ((tinv_db_partOf y z).mpr h2)
+/-- `db:constantPartOf⁻ ∘ db:constantPartOf ⊑ db:constantlyOverlaps` -/
+theorem ax_db_constantlyOverlaps_chain1 : ∀ x y z, db_constantPartOf y x → db_constantPartOf y z → db_constantlyOverlaps x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantPartOf) (T := rl_db_constantlyOverlaps) (ER := el_rl_db_constantPartOf) (by decide +kernel)
+/-- `db:directQualityOf⁻ ∘ db:presentAt ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain8 : ∀ x y z, db_directQualityOf y x → db_presentAt y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_db_directQualityOf) (S := rl_db_presentAt) (T := rl_db_presentAt) (ER := el_rl_db_directQualityOf) (by decide +kernel)
 /-- `db:partOf⁻ ∘ db:partOf ⊑ db:overlaps` -/
 theorem ax_db_overlaps_chain1 : ∀ x y z, db_partOf y x → db_partOf y z → db_overlaps x z :=
   DOLCE.Kit.chainInv1E (n := N) (R := rl_db_partOf) (S := rl_db_partOf) (T := rl_db_overlaps) (ER := el_rl_db_partOf) (by decide +kernel)
@@ -319,50 +367,5 @@ theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempSum : ∀ x, dn_RRelTempAtomicP
 /-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempOverlap)` -/
 theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempOverlap : ∀ x, dn_RRelTempConstitution x → dn_RRelTempOverlap x → False :=
   DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempOverlap) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempPart)` -/
-theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempPart : ∀ x, dn_RRelTempConstitution x → dn_RRelTempPart x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempPart) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempParticipation)` -/
-theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempConstitution x → dn_RRelTempParticipation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempParticipation) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempProperPart)` -/
-theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempConstitution x → dn_RRelTempProperPart x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempProperPart) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempQuale)` -/
-theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempConstitution x → dn_RRelTempQuale x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempQuale) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempSum)` -/
-theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempSum : ∀ x, dn_RRelTempConstitution x → dn_RRelTempSum x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempSum) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPD)` -/
-theorem ax_dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPD : ∀ x, dn_RRelTempConstitutionNPED x → dn_RRelTempConstitutionPD x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionNPED) (B := m_dn_RRelTempConstitutionPD) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitutionNPED, dn:RRelTempConstitutionPED)` -/
-theorem ax_dn_RRelTempConstitutionNPED_disj_dn_RRelTempConstitutionPED : ∀ x, dn_RRelTempConstitutionNPED x → dn_RRelTempConstitutionPED x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionNPED) (B := m_dn_RRelTempConstitutionPED) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempConstitutionPD, dn:RRelTempConstitutionPED)` -/
-theorem ax_dn_RRelTempConstitutionPD_disj_dn_RRelTempConstitutionPED : ∀ x, dn_RRelTempConstitutionPD x → dn_RRelTempConstitutionPED x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitutionPD) (B := m_dn_RRelTempConstitutionPED) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempPart)` -/
-theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempPart : ∀ x, dn_RRelTempOverlap x → dn_RRelTempPart x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempPart) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempParticipation)` -/
-theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempOverlap x → dn_RRelTempParticipation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempParticipation) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempProperPart)` -/
-theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempOverlap x → dn_RRelTempProperPart x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempProperPart) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempQuale)` -/
-theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempOverlap x → dn_RRelTempQuale x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempQuale) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempOverlap, dn:RRelTempSum)` -/
-theorem ax_dn_RRelTempOverlap_disj_dn_RRelTempSum : ∀ x, dn_RRelTempOverlap x → dn_RRelTempSum x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempOverlap) (B := m_dn_RRelTempSum) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempPart, dn:RRelTempParticipation)` -/
-theorem ax_dn_RRelTempPart_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempPart x → dn_RRelTempParticipation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempPart) (B := m_dn_RRelTempParticipation) (by decide +kernel)
-/-- `Disjoint(dn:RRelTempPart, dn:RRelTempProperPart)` -/
-theorem ax_dn_RRelTempPart_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempPart x → dn_RRelTempProperPart x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempPart) (B := m_dn_RRelTempProperPart) (by decide +kernel)
 
 end Bridge.Model

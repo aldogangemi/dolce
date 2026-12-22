@@ -89,6 +89,7 @@ In 4.3, some fixes for optimized reasoning.
 In 4.4, more fixes and verification.
 - More optimization by simplifying a few cardinality restrictions. 
 - The Place class has been generalized to avoid clashes between social and physical interpretations of dependent places.
+- Added more time-indexed situation classes for localization (BeingAt) and attribution.
 - The ontology has been translated and verified in Lean both in its current form, as well as by allowing some more expressive axioms (cf. https://github.com/aldogangemi/dolce).
 </owl:versionInfo>
     </owl:Ontology>
@@ -973,6 +974,27 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">include l&apos;luogo</rdfs:label>
         <rdfs:label xml:lang="en">includes place</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute -->
+
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:range>
+        	    <owl:Class>
+                	<owl:unionOf rdf:parseType="Collection">
+                    	<rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality"/>
+                    	<rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Region"/>
+                	</owl:unionOf>
+            	</owl:Class>
+        </rdfs:range>
+        <rdfs:comment>A relation between situations and either qualities or region.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+        <rdfs:label xml:lang="it">include l&apos;attributo</rdfs:label>
+        <rdfs:label xml:lang="en">includes attribute</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2248,6 +2270,108 @@ Ordering on subparameters can be created by using or specializing the object pro
         <rdfs:label xml:lang="it">Quantità</rdfs:label>
     </owl:Class>
     
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Attribution -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Attribution">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeIndexedRelation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute"/>
+                <owl:someValuesFrom>
+            		<owl:Class>
+                		<owl:unionOf rdf:parseType="Collection">
+                    		<rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality"/>
+                    		<rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Region"/>
+                		</owl:unionOf>
+            		</owl:Class>
+            	</owl:someValuesFrom>   
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:hasKey rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesTime"/>
+        </owl:hasKey>
+        <dc:creator>Aldo Gangemi</dc:creator>
+        <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-04-03T13:53:57Z</dc:date>
+        <rdfs:comment>A kind of time-indexed situation that allows situations of attributing a quality or a region to an entity. 
+For example, if a Situation s &apos;finally, my bike is two year old and has a personality&apos; isSettingFor the entity &apos;my bike&apos; and the TimeInterval &apos;now&apos;, or more specifically &apos;its personality&apos;, we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+A key is also added to ensure identification constraints of attribution. Two types of attribution include individual (for qualities) and dimensional (for regions).</rdfs:comment>
+        <rdfs:label xml:lang="en">attribution</rdfs:label>
+    </owl:Class>
+    
+
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#IndividualAttribution -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#IndividualAttribution">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Attribution"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute"/>
+                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality"/>
+                </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:hasKey rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesQuality"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesTime"/>
+        </owl:hasKey>
+        <dc:creator>Aldo Gangemi</dc:creator>
+        <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-04-03T13:53:57Z</dc:date>
+        <rdfs:comment>A kind of time-indexed situation that allows situations of attributing a quality to an entity. 
+For example, if a Situation s &apos;finally, my bike is two year old and has a personality&apos; isSettingFor the entity &apos;my bike&apos; and the TimeInterval &apos;now&apos;, or more specifically &apos;its personality&apos;, we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+A key is also added to ensure identification constraints of individual attribution.</rdfs:comment>
+        <rdfs:label xml:lang="en">individual attribution</rdfs:label>
+    </owl:Class>
+    
+
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#DimensionalAttribution -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#DimensionalAttribution">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Attribution"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesAttribute"/>
+                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Region"/>
+                </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:hasKey rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesRegion"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesTime"/>
+        </owl:hasKey>
+        <dc:creator>Aldo Gangemi</dc:creator>
+        <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-04-03T13:53:57Z</dc:date>
+        <rdfs:comment>A kind of time-indexed situation that allows situations of attributing a region to an entity. 
+For example, if a Situation s &apos;finally, my bike is two year old and has a personality&apos; isSettingFor the entity &apos;my bike&apos; and the TimeInterval &apos;now&apos;, or more specifically &apos;its personality&apos;, we need to have a time-indexed location relation. With Attribution, we use includesEntity and includesAttribute properties.
+A key is also added to ensure identification constraints of dimensional attribution.</rdfs:comment>
+        <rdfs:label xml:lang="en">dimensional attribution</rdfs:label>
+    </owl:Class>
+    
+
 
 
     <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#BeingAt -->
