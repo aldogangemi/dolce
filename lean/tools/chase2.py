@@ -324,12 +324,26 @@ def fulfil(m, x, ce):
     raise Clash(('cannot fulfil', x, ce))
 
 
-def build(th, order):
+def seed_scenario(m, sc):
+    """Add a named scenario first: {"elements": {name: [classes]}, "edges": [[prop, a, b]]}.
+    Distinct names become distinct elements, so the model witnesses that the pattern is consistent."""
+    ids = {}
+    def f():
+        for name, cs in sc['elements'].items():
+            ids[name] = m.new(f"scenario {name}")
+            for C in cs: m.addlab(ids[name], C)
+        for P, a, b in sc['edges']: m.addedge(P, ids[a], ids[b])
+    if not attempt(m, f): raise RuntimeError('scenario clashes')
+    return ids
+
+
+def build(th, order, scenario=None):
     m = Model(th)
     failed = []
     for C in order:
         if not attempt(m, lambda C=C: m.addlab(m.new(f"seed {C}"), C)):
             failed.append(C)
+    if scenario: m.scenario = seed_scenario(m, scenario)
     steps = 0
     while True:
         nd = m.needs()
@@ -361,16 +375,20 @@ if __name__ == '__main__':
     ap.add_argument('srcs'); ap.add_argument('out')
     ap.add_argument('--universal', default='')
     ap.add_argument('--bridge', default=None)
+    ap.add_argument('--scenario', default=None, help='JSON file of named elements and edges to seed first')
     a = ap.parse_args()
     import time
     t0 = time.time()
     ir, th = load(a.srcs.split(','), a.bridge, [u for u in a.universal.split(',') if u])
     order = [c for c in th.classes if c != 'Thing']
-    m, failed = build(th, order)
+    import json as _json
+    sc = _json.load(open(a.scenario)) if a.scenario else None
+    m, failed = build(th, order, sc)
     print('built in %.1fs' % (time.time() - t0), 'elements', m.n, 'seeds that clashed:', failed)
     rels = {p: sorted([x, y] for x in m.out[p] for y in m.out[p][x]) for p in th.oprops}
     model = {'n': m.n, 'classes': {c: sorted(x for x in range(m.n) if c in m.lab[x]) for c in order},
              'rels': rels, 'origin': m.origin}
+    if sc: model['scenario'] = m.scenario
     import check
     bad = check.check(th, model)
     print('violations', len(bad))

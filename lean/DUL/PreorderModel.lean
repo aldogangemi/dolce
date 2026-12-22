@@ -151,8 +151,6 @@ def r_includesEvent : Nat := 0x0
 def r_includesObject : Nat := 0x0
 def r_includesPart : Nat := 0x0
 def r_includesPlace : Nat := 0x0
-def r_includesQuality : Nat := 0x0
-def r_includesRegion : Nat := 0x0
 def r_includesTime : Nat := 0x0
 def r_includesWhole : Nat := 0x0
 def r_introduces : Nat := 0x0
@@ -161,6 +159,7 @@ def r_isAbout : Nat := 0x0
 def r_isActionIncludedIn : Nat := 0x0
 def r_isAgentIncludedIn : Nat := 0x0
 def r_isAgentInvolvedIn : Nat := 0x0
+def r_isAttributeIncludedIn : Nat := 0x0
 def r_isCharacterizedBy : Nat := 0x0
 def r_isClassifiedBy : Nat := 0x0
 def r_isComponentOf : Nat := 0x0
@@ -186,6 +185,7 @@ def r_isObjectIncludedIn : Nat := 0x0
 def r_isObservableAt : Nat := 0x0
 def r_isParameterFor : Nat := 0x0
 def r_isParametrizedBy : Nat := 0x0
+def r_isPartIncludedIn : Nat := 0x0
 def r_isPartOf : Nat := 0xf
 def r_isParticipantIn : Nat := 0x0
 def r_isPlaceIncludedIn : Nat := 0x0
@@ -212,6 +212,7 @@ def r_isTimeIncludedIn : Nat := 0x0
 def r_isTimeIntervalOf : Nat := 0x0
 def r_isTimeOfObservationOf : Nat := 0x0
 def r_isUnifiedBy : Nat := 0x0
+def r_isWholeIncludedIn : Nat := 0x0
 def r_nearTo : Nat := 0x0
 def r_overlaps : Nat := 0x0
 def r_parametrizes : Nat := 0x0
@@ -357,8 +358,6 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def includesObject (x y : E) : Prop := r_includesObject.testBit (x.val * N + y.val) = true
 @[reducible] def includesPart (x y : E) : Prop := r_includesPart.testBit (x.val * N + y.val) = true
 @[reducible] def includesPlace (x y : E) : Prop := r_includesPlace.testBit (x.val * N + y.val) = true
-@[reducible] def includesQuality (x y : E) : Prop := r_includesQuality.testBit (x.val * N + y.val) = true
-@[reducible] def includesRegion (x y : E) : Prop := r_includesRegion.testBit (x.val * N + y.val) = true
 @[reducible] def includesTime (x y : E) : Prop := r_includesTime.testBit (x.val * N + y.val) = true
 @[reducible] def includesWhole (x y : E) : Prop := r_includesWhole.testBit (x.val * N + y.val) = true
 @[reducible] def introduces (x y : E) : Prop := r_introduces.testBit (x.val * N + y.val) = true
@@ -367,6 +366,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def isActionIncludedIn (x y : E) : Prop := r_isActionIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isAgentIncludedIn (x y : E) : Prop := r_isAgentIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isAgentInvolvedIn (x y : E) : Prop := r_isAgentInvolvedIn.testBit (x.val * N + y.val) = true
+@[reducible] def isAttributeIncludedIn (x y : E) : Prop := r_isAttributeIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isCharacterizedBy (x y : E) : Prop := r_isCharacterizedBy.testBit (x.val * N + y.val) = true
 @[reducible] def isClassifiedBy (x y : E) : Prop := r_isClassifiedBy.testBit (x.val * N + y.val) = true
 @[reducible] def isComponentOf (x y : E) : Prop := r_isComponentOf.testBit (x.val * N + y.val) = true
@@ -392,6 +392,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def isObservableAt (x y : E) : Prop := r_isObservableAt.testBit (x.val * N + y.val) = true
 @[reducible] def isParameterFor (x y : E) : Prop := r_isParameterFor.testBit (x.val * N + y.val) = true
 @[reducible] def isParametrizedBy (x y : E) : Prop := r_isParametrizedBy.testBit (x.val * N + y.val) = true
+@[reducible] def isPartIncludedIn (x y : E) : Prop := r_isPartIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isPartOf (x y : E) : Prop := r_isPartOf.testBit (x.val * N + y.val) = true
 @[reducible] def isParticipantIn (x y : E) : Prop := r_isParticipantIn.testBit (x.val * N + y.val) = true
 @[reducible] def isPlaceIncludedIn (x y : E) : Prop := r_isPlaceIncludedIn.testBit (x.val * N + y.val) = true
@@ -418,6 +419,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def isTimeIntervalOf (x y : E) : Prop := r_isTimeIntervalOf.testBit (x.val * N + y.val) = true
 @[reducible] def isTimeOfObservationOf (x y : E) : Prop := r_isTimeOfObservationOf.testBit (x.val * N + y.val) = true
 @[reducible] def isUnifiedBy (x y : E) : Prop := r_isUnifiedBy.testBit (x.val * N + y.val) = true
+@[reducible] def isWholeIncludedIn (x y : E) : Prop := r_isWholeIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def nearTo (x y : E) : Prop := r_nearTo.testBit (x.val * N + y.val) = true
 @[reducible] def overlaps (x y : E) : Prop := r_overlaps.testBit (x.val * N + y.val) = true
 @[reducible] def parametrizes (x y : E) : Prop := r_parametrizes.testBit (x.val * N + y.val) = true
@@ -1143,12 +1145,18 @@ theorem ax_includesEvent_domain : ∀ x y, includesEvent x y → Situation x :=
 /-- `ObjectPropertyDomain(includesObject Situation)` -/
 theorem ax_includesObject_domain : ∀ x y, includesObject x y → Situation x :=
   Kit.domain (n := N) (R := r_includesObject) (D := m_Situation) (by decide +kernel)
+/-- `ObjectPropertyDomain(includesPart Situation)` -/
+theorem ax_includesPart_domain : ∀ x y, includesPart x y → Situation x :=
+  Kit.domain (n := N) (R := r_includesPart) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyDomain(includesPlace Situation)` -/
 theorem ax_includesPlace_domain : ∀ x y, includesPlace x y → Situation x :=
   Kit.domain (n := N) (R := r_includesPlace) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyDomain(includesTime Situation)` -/
 theorem ax_includesTime_domain : ∀ x y, includesTime x y → Situation x :=
   Kit.domain (n := N) (R := r_includesTime) (D := m_Situation) (by decide +kernel)
+/-- `ObjectPropertyDomain(includesWhole Situation)` -/
+theorem ax_includesWhole_domain : ∀ x y, includesWhole x y → Situation x :=
+  Kit.domain (n := N) (R := r_includesWhole) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyDomain(introduces Description)` -/
 theorem ax_introduces_domain : ∀ x y, introduces x y → Description x :=
   Kit.domain (n := N) (R := r_introduces) (D := m_Description) (by decide +kernel)
@@ -1167,6 +1175,9 @@ theorem ax_isAgentIncludedIn_domain : ∀ x y, isAgentIncludedIn x y → Agent x
 /-- `ObjectPropertyDomain(isAgentInvolvedIn Agent)` -/
 theorem ax_isAgentInvolvedIn_domain : ∀ x y, isAgentInvolvedIn x y → Agent x :=
   Kit.domain (n := N) (R := r_isAgentInvolvedIn) (D := m_Agent) (by decide +kernel)
+/-- `ObjectPropertyDomain(isAttributeIncludedIn (Quality ⊔ Region))` -/
+theorem ax_isAttributeIncludedIn_domain : ∀ x y, isAttributeIncludedIn x y → (Quality x ∨ Region x) :=
+  Kit.domain_or (n := N) (R := r_isAttributeIncludedIn) (A := m_Quality) (B := m_Region) (by decide +kernel)
 /-- `ObjectPropertyDomain(isCharacterizedBy Collection)` -/
 theorem ax_isCharacterizedBy_domain : ∀ x y, isCharacterizedBy x y → Collection x :=
   Kit.domain (n := N) (R := r_isCharacterizedBy) (D := m_Collection) (by decide +kernel)
@@ -1242,6 +1253,9 @@ theorem ax_isParameterFor_domain : ∀ x y, isParameterFor x y → Parameter x :
 /-- `ObjectPropertyDomain(isParametrizedBy Region)` -/
 theorem ax_isParametrizedBy_domain : ∀ x y, isParametrizedBy x y → Region x :=
   Kit.domain (n := N) (R := r_isParametrizedBy) (D := m_Region) (by decide +kernel)
+/-- `ObjectPropertyDomain(isPartIncludedIn Entity)` -/
+theorem ax_isPartIncludedIn_domain : ∀ x y, isPartIncludedIn x y → Entity x :=
+  Kit.domain (n := N) (R := r_isPartIncludedIn) (D := m_Entity) (by decide +kernel)
 /-- `ObjectPropertyDomain(isPartOf Entity)` -/
 theorem ax_isPartOf_domain : ∀ x y, isPartOf x y → Entity x :=
   Kit.domain (n := N) (R := r_isPartOf) (D := m_Entity) (by decide +kernel)
@@ -1317,6 +1331,9 @@ theorem ax_isTimeOfObservationOf_domain : ∀ x y, isTimeOfObservationOf x y →
 /-- `ObjectPropertyDomain(isUnifiedBy Collection)` -/
 theorem ax_isUnifiedBy_domain : ∀ x y, isUnifiedBy x y → Collection x :=
   Kit.domain (n := N) (R := r_isUnifiedBy) (D := m_Collection) (by decide +kernel)
+/-- `ObjectPropertyDomain(isWholeIncludedIn Entity)` -/
+theorem ax_isWholeIncludedIn_domain : ∀ x y, isWholeIncludedIn x y → Entity x :=
+  Kit.domain (n := N) (R := r_isWholeIncludedIn) (D := m_Entity) (by decide +kernel)
 /-- `ObjectPropertyDomain(nearTo Entity)` -/
 theorem ax_nearTo_domain : ∀ x y, nearTo x y → Entity x :=
   Kit.domain (n := N) (R := r_nearTo) (D := m_Entity) (by decide +kernel)
@@ -1488,12 +1505,18 @@ theorem ax_includesEvent_range : ∀ x y, includesEvent x y → Event y :=
 /-- `ObjectPropertyRange(includesObject Object)` -/
 theorem ax_includesObject_range : ∀ x y, includesObject x y → Object y :=
   Kit.range (n := N) (R := r_includesObject) (D := m_Object) (by decide +kernel)
+/-- `ObjectPropertyRange(includesPart Entity)` -/
+theorem ax_includesPart_range : ∀ x y, includesPart x y → Entity y :=
+  Kit.range (n := N) (R := r_includesPart) (D := m_Entity) (by decide +kernel)
 /-- `ObjectPropertyRange(includesPlace Place)` -/
 theorem ax_includesPlace_range : ∀ x y, includesPlace x y → Place y :=
   Kit.range (n := N) (R := r_includesPlace) (D := m_Place) (by decide +kernel)
 /-- `ObjectPropertyRange(includesTime TimeInterval)` -/
 theorem ax_includesTime_range : ∀ x y, includesTime x y → TimeInterval y :=
   Kit.range (n := N) (R := r_includesTime) (D := m_TimeInterval) (by decide +kernel)
+/-- `ObjectPropertyRange(includesWhole Entity)` -/
+theorem ax_includesWhole_range : ∀ x y, includesWhole x y → Entity y :=
+  Kit.range (n := N) (R := r_includesWhole) (D := m_Entity) (by decide +kernel)
 /-- `ObjectPropertyRange(introduces SocialAgent)` -/
 theorem ax_introduces_range : ∀ x y, introduces x y → SocialAgent y :=
   Kit.range (n := N) (R := r_introduces) (D := m_SocialAgent) (by decide +kernel)
@@ -1512,6 +1535,9 @@ theorem ax_isAgentIncludedIn_range : ∀ x y, isAgentIncludedIn x y → Situatio
 /-- `ObjectPropertyRange(isAgentInvolvedIn Event)` -/
 theorem ax_isAgentInvolvedIn_range : ∀ x y, isAgentInvolvedIn x y → Event y :=
   Kit.range (n := N) (R := r_isAgentInvolvedIn) (D := m_Event) (by decide +kernel)
+/-- `ObjectPropertyRange(isAttributeIncludedIn Situation)` -/
+theorem ax_isAttributeIncludedIn_range : ∀ x y, isAttributeIncludedIn x y → Situation y :=
+  Kit.range (n := N) (R := r_isAttributeIncludedIn) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyRange(isCharacterizedBy Concept)` -/
 theorem ax_isCharacterizedBy_range : ∀ x y, isCharacterizedBy x y → Concept y :=
   Kit.range (n := N) (R := r_isCharacterizedBy) (D := m_Concept) (by decide +kernel)
@@ -1587,6 +1613,9 @@ theorem ax_isParameterFor_range : ∀ x y, isParameterFor x y → Concept y :=
 /-- `ObjectPropertyRange(isParametrizedBy Parameter)` -/
 theorem ax_isParametrizedBy_range : ∀ x y, isParametrizedBy x y → Parameter y :=
   Kit.range (n := N) (R := r_isParametrizedBy) (D := m_Parameter) (by decide +kernel)
+/-- `ObjectPropertyRange(isPartIncludedIn Situation)` -/
+theorem ax_isPartIncludedIn_range : ∀ x y, isPartIncludedIn x y → Situation y :=
+  Kit.range (n := N) (R := r_isPartIncludedIn) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyRange(isPartOf Entity)` -/
 theorem ax_isPartOf_range : ∀ x y, isPartOf x y → Entity y :=
   Kit.range (n := N) (R := r_isPartOf) (D := m_Entity) (by decide +kernel)
@@ -1662,6 +1691,9 @@ theorem ax_isTimeOfObservationOf_range : ∀ x y, isTimeOfObservationOf x y → 
 /-- `ObjectPropertyRange(isUnifiedBy Description)` -/
 theorem ax_isUnifiedBy_range : ∀ x y, isUnifiedBy x y → Description y :=
   Kit.range (n := N) (R := r_isUnifiedBy) (D := m_Description) (by decide +kernel)
+/-- `ObjectPropertyRange(isWholeIncludedIn Situation)` -/
+theorem ax_isWholeIncludedIn_range : ∀ x y, isWholeIncludedIn x y → Situation y :=
+  Kit.range (n := N) (R := r_isWholeIncludedIn) (D := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyRange(nearTo Entity)` -/
 theorem ax_nearTo_range : ∀ x y, nearTo x y → Entity y :=
   Kit.range (n := N) (R := r_nearTo) (D := m_Entity) (by decide +kernel)
@@ -1815,33 +1847,33 @@ theorem ax_hasTask_sub_isRelatedToConcept : ∀ x y, hasTask x y → isRelatedTo
 /-- `SubObjectPropertyOf(hasTimeInterval hasRegion)` -/
 theorem ax_hasTimeInterval_sub_hasRegion : ∀ x y, hasTimeInterval x y → hasRegion x y :=
   Kit.subprop (n := N) (R := r_hasTimeInterval) (S := r_hasRegion) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAction includesEvent)` -/
-theorem ax_includesAction_sub_includesEvent : ∀ x y, includesAction x y → includesEvent x y :=
-  Kit.subprop (n := N) (R := r_includesAction) (S := r_includesEvent) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAgent includesObject)` -/
-theorem ax_includesAgent_sub_includesObject : ∀ x y, includesAgent x y → includesObject x y :=
-  Kit.subprop (n := N) (R := r_includesAgent) (S := r_includesObject) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAttribute includesEntity)` -/
-theorem ax_includesAttribute_sub_includesEntity : ∀ x y, includesAttribute x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesAttribute) (S := r_includesEntity) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAction isSettingFor)` -/
+theorem ax_includesAction_sub_isSettingFor : ∀ x y, includesAction x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesAction) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAgent isSettingFor)` -/
+theorem ax_includesAgent_sub_isSettingFor : ∀ x y, includesAgent x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesAgent) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAttribute isSettingFor)` -/
+theorem ax_includesAttribute_sub_isSettingFor : ∀ x y, includesAttribute x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesAttribute) (S := r_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   Kit.subprop (n := N) (R := r_includesEntity) (S := r_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesEvent includesEntity)` -/
-theorem ax_includesEvent_sub_includesEntity : ∀ x y, includesEvent x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesEvent) (S := r_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesObject includesEntity)` -/
-theorem ax_includesObject_sub_includesEntity : ∀ x y, includesObject x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesObject) (S := r_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesPart includesEntity)` -/
-theorem ax_includesPart_sub_includesEntity : ∀ x y, includesPart x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesPart) (S := r_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesPlace includesEntity)` -/
-theorem ax_includesPlace_sub_includesEntity : ∀ x y, includesPlace x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesPlace) (S := r_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesTime includesEntity)` -/
-theorem ax_includesTime_sub_includesEntity : ∀ x y, includesTime x y → includesEntity x y :=
-  Kit.subprop (n := N) (R := r_includesTime) (S := r_includesEntity) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesEvent isSettingFor)` -/
+theorem ax_includesEvent_sub_isSettingFor : ∀ x y, includesEvent x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesEvent) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesObject isSettingFor)` -/
+theorem ax_includesObject_sub_isSettingFor : ∀ x y, includesObject x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesObject) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesPart isSettingFor)` -/
+theorem ax_includesPart_sub_isSettingFor : ∀ x y, includesPart x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesPart) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesPlace isSettingFor)` -/
+theorem ax_includesPlace_sub_isSettingFor : ∀ x y, includesPlace x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesPlace) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesTime isSettingFor)` -/
+theorem ax_includesTime_sub_isSettingFor : ∀ x y, includesTime x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesTime) (S := r_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesWhole isSettingFor)` -/
 theorem ax_includesWhole_sub_isSettingFor : ∀ x y, includesWhole x y → isSettingFor x y :=
   Kit.subprop (n := N) (R := r_includesWhole) (S := r_isSettingFor) (by decide +kernel)
@@ -1854,15 +1886,18 @@ theorem ax_involvesAgent_sub_hasParticipant : ∀ x y, involvesAgent x y → has
 /-- `SubObjectPropertyOf(isAbout associatedWith)` -/
 theorem ax_isAbout_sub_associatedWith : ∀ x y, isAbout x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isAbout) (S := r_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isActionIncludedIn isEventIncludedIn)` -/
-theorem ax_isActionIncludedIn_sub_isEventIncludedIn : ∀ x y, isActionIncludedIn x y → isEventIncludedIn x y :=
-  Kit.subprop (n := N) (R := r_isActionIncludedIn) (S := r_isEventIncludedIn) (by decide +kernel)
-/-- `SubObjectPropertyOf(isAgentIncludedIn isObjectIncludedIn)` -/
-theorem ax_isAgentIncludedIn_sub_isObjectIncludedIn : ∀ x y, isAgentIncludedIn x y → isObjectIncludedIn x y :=
-  Kit.subprop (n := N) (R := r_isAgentIncludedIn) (S := r_isObjectIncludedIn) (by decide +kernel)
+/-- `SubObjectPropertyOf(isActionIncludedIn hasSetting)` -/
+theorem ax_isActionIncludedIn_sub_hasSetting : ∀ x y, isActionIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isActionIncludedIn) (S := r_hasSetting) (by decide +kernel)
+/-- `SubObjectPropertyOf(isAgentIncludedIn hasSetting)` -/
+theorem ax_isAgentIncludedIn_sub_hasSetting : ∀ x y, isAgentIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isAgentIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isAgentInvolvedIn isParticipantIn)` -/
 theorem ax_isAgentInvolvedIn_sub_isParticipantIn : ∀ x y, isAgentInvolvedIn x y → isParticipantIn x y :=
   Kit.subprop (n := N) (R := r_isAgentInvolvedIn) (S := r_isParticipantIn) (by decide +kernel)
+/-- `SubObjectPropertyOf(isAttributeIncludedIn hasSetting)` -/
+theorem ax_isAttributeIncludedIn_sub_hasSetting : ∀ x y, isAttributeIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isAttributeIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isCharacterizedBy associatedWith)` -/
 theorem ax_isCharacterizedBy_sub_associatedWith : ∀ x y, isCharacterizedBy x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isCharacterizedBy) (S := r_associatedWith) (by decide +kernel)
@@ -1899,9 +1934,9 @@ theorem ax_isDefinedIn_sub_isConceptUsedIn : ∀ x y, isDefinedIn x y → isConc
 /-- `SubObjectPropertyOf(isDescribedBy associatedWith)` -/
 theorem ax_isDescribedBy_sub_associatedWith : ∀ x y, isDescribedBy x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isDescribedBy) (S := r_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isEntityIncludedIn isSettingFor)` -/
-theorem ax_isEntityIncludedIn_sub_isSettingFor : ∀ x y, isEntityIncludedIn x y → isSettingFor x y :=
-  Kit.subprop (n := N) (R := r_isEntityIncludedIn) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(isEntityIncludedIn hasSetting)` -/
+theorem ax_isEntityIncludedIn_sub_hasSetting : ∀ x y, isEntityIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isEntityIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isEventIncludedIn hasSetting)` -/
 theorem ax_isEventIncludedIn_sub_hasSetting : ∀ x y, isEventIncludedIn x y → hasSetting x y :=
   Kit.subprop (n := N) (R := r_isEventIncludedIn) (S := r_hasSetting) (by decide +kernel)
@@ -1938,15 +1973,18 @@ theorem ax_isParameterFor_sub_isRelatedToConcept : ∀ x y, isParameterFor x y �
 /-- `SubObjectPropertyOf(isParametrizedBy isClassifiedBy)` -/
 theorem ax_isParametrizedBy_sub_isClassifiedBy : ∀ x y, isParametrizedBy x y → isClassifiedBy x y :=
   Kit.subprop (n := N) (R := r_isParametrizedBy) (S := r_isClassifiedBy) (by decide +kernel)
+/-- `SubObjectPropertyOf(isPartIncludedIn hasSetting)` -/
+theorem ax_isPartIncludedIn_sub_hasSetting : ∀ x y, isPartIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isPartIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isPartOf associatedWith)` -/
 theorem ax_isPartOf_sub_associatedWith : ∀ x y, isPartOf x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isPartOf) (S := r_associatedWith) (by decide +kernel)
 /-- `SubObjectPropertyOf(isParticipantIn associatedWith)` -/
 theorem ax_isParticipantIn_sub_associatedWith : ∀ x y, isParticipantIn x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isParticipantIn) (S := r_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isPlaceIncludedIn isEntityIncludedIn)` -/
-theorem ax_isPlaceIncludedIn_sub_isEntityIncludedIn : ∀ x y, isPlaceIncludedIn x y → isEntityIncludedIn x y :=
-  Kit.subprop (n := N) (R := r_isPlaceIncludedIn) (S := r_isEntityIncludedIn) (by decide +kernel)
+/-- `SubObjectPropertyOf(isPlaceIncludedIn hasSetting)` -/
+theorem ax_isPlaceIncludedIn_sub_hasSetting : ∀ x y, isPlaceIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isPlaceIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isPostconditionOf directlyFollows)` -/
 theorem ax_isPostconditionOf_sub_directlyFollows : ∀ x y, isPostconditionOf x y → directlyFollows x y :=
   Kit.subprop (n := N) (R := r_isPostconditionOf) (S := r_directlyFollows) (by decide +kernel)
@@ -2022,6 +2060,9 @@ theorem ax_isTimeOfObservationOf_sub_isRegionFor : ∀ x y, isTimeOfObservationO
 /-- `SubObjectPropertyOf(isUnifiedBy associatedWith)` -/
 theorem ax_isUnifiedBy_sub_associatedWith : ∀ x y, isUnifiedBy x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isUnifiedBy) (S := r_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(isWholeIncludedIn hasSetting)` -/
+theorem ax_isWholeIncludedIn_sub_hasSetting : ∀ x y, isWholeIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isWholeIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(nearTo associatedWith)` -/
 theorem ax_nearTo_sub_associatedWith : ∀ x y, nearTo x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_nearTo) (S := r_associatedWith) (by decide +kernel)
@@ -2187,12 +2228,18 @@ theorem ax_includesEvent_inv_isEventIncludedIn : ∀ x y, includesEvent x y ↔ 
 /-- `InverseObjectProperties(includesObject isObjectIncludedIn)` -/
 theorem ax_includesObject_inv_isObjectIncludedIn : ∀ x y, includesObject x y ↔ isObjectIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesObject) (S := r_isObjectIncludedIn) (by decide +kernel)
+/-- `InverseObjectProperties(includesPart isPartIncludedIn)` -/
+theorem ax_includesPart_inv_isPartIncludedIn : ∀ x y, includesPart x y ↔ isPartIncludedIn y x :=
+  Kit.inverse (n := N) (R := r_includesPart) (S := r_isPartIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(includesPlace isPlaceIncludedIn)` -/
 theorem ax_includesPlace_inv_isPlaceIncludedIn : ∀ x y, includesPlace x y ↔ isPlaceIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesPlace) (S := r_isPlaceIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(includesTime isTimeIncludedIn)` -/
 theorem ax_includesTime_inv_isTimeIncludedIn : ∀ x y, includesTime x y ↔ isTimeIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesTime) (S := r_isTimeIncludedIn) (by decide +kernel)
+/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
+theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
+  Kit.inverse (n := N) (R := r_includesWhole) (S := r_isWholeIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(introduces isIntroducedBy)` -/
 theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
   Kit.inverse (n := N) (R := r_introduces) (S := r_isIntroducedBy) (by decide +kernel)
@@ -2376,12 +2423,12 @@ theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b �
 /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
 theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_BeingAt) (P := r_includesEntity) (Q := r_includesPlace) (R := r_includesTime) (by decide +kernel)
-/-- `HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))` -/
-theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesRegion a v1 → includesRegion b v1 → includesTime a v2 → includesTime b v2 → a = b :=
-  Kit.key3 (n := N) (C := m_DimensionalAttribution) (P := r_includesEntity) (Q := r_includesRegion) (R := r_includesTime) (by decide +kernel)
-/-- `HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))` -/
-theorem ax_IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesQuality a v1 → includesQuality b v1 → includesTime a v2 → includesTime b v2 → a = b :=
-  Kit.key3 (n := N) (C := m_IndividualAttribution) (P := r_includesEntity) (Q := r_includesQuality) (R := r_includesTime) (by decide +kernel)
+/-- `HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_DimensionalAttribution) (P := r_includesEntity) (Q := r_includesAttribute) (R := r_includesTime) (by decide +kernel)
+/-- `HasKey(IndividualAttribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_IndividualAttribution) (P := r_includesEntity) (Q := r_includesAttribute) (R := r_includesTime) (by decide +kernel)
 /-- `HasKey(Parthood () (includesPart includesWhole includesTime))` -/
 theorem ax_Parthood_key : ∀ a b v0 v1 v2, Parthood a → Parthood b → includesPart a v0 → includesPart b v0 → includesWhole a v1 → includesWhole b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_Parthood) (P := r_includesPart) (Q := r_includesWhole) (R := r_includesTime) (by decide +kernel)
@@ -2519,8 +2566,6 @@ instance model : DUL.TheoryWithKeys E L where
   includesObject := DUL.PreorderModel.includesObject
   includesPart := DUL.PreorderModel.includesPart
   includesPlace := DUL.PreorderModel.includesPlace
-  includesQuality := DUL.PreorderModel.includesQuality
-  includesRegion := DUL.PreorderModel.includesRegion
   includesTime := DUL.PreorderModel.includesTime
   includesWhole := DUL.PreorderModel.includesWhole
   introduces := DUL.PreorderModel.introduces
@@ -2529,6 +2574,7 @@ instance model : DUL.TheoryWithKeys E L where
   isActionIncludedIn := DUL.PreorderModel.isActionIncludedIn
   isAgentIncludedIn := DUL.PreorderModel.isAgentIncludedIn
   isAgentInvolvedIn := DUL.PreorderModel.isAgentInvolvedIn
+  isAttributeIncludedIn := DUL.PreorderModel.isAttributeIncludedIn
   isCharacterizedBy := DUL.PreorderModel.isCharacterizedBy
   isClassifiedBy := DUL.PreorderModel.isClassifiedBy
   isComponentOf := DUL.PreorderModel.isComponentOf
@@ -2554,6 +2600,7 @@ instance model : DUL.TheoryWithKeys E L where
   isObservableAt := DUL.PreorderModel.isObservableAt
   isParameterFor := DUL.PreorderModel.isParameterFor
   isParametrizedBy := DUL.PreorderModel.isParametrizedBy
+  isPartIncludedIn := DUL.PreorderModel.isPartIncludedIn
   isPartOf := DUL.PreorderModel.isPartOf
   isParticipantIn := DUL.PreorderModel.isParticipantIn
   isPlaceIncludedIn := DUL.PreorderModel.isPlaceIncludedIn
@@ -2580,6 +2627,7 @@ instance model : DUL.TheoryWithKeys E L where
   isTimeIntervalOf := DUL.PreorderModel.isTimeIntervalOf
   isTimeOfObservationOf := DUL.PreorderModel.isTimeOfObservationOf
   isUnifiedBy := DUL.PreorderModel.isUnifiedBy
+  isWholeIncludedIn := DUL.PreorderModel.isWholeIncludedIn
   nearTo := DUL.PreorderModel.nearTo
   overlaps := DUL.PreorderModel.overlaps
   parametrizes := DUL.PreorderModel.parametrizes
@@ -2833,14 +2881,17 @@ instance model : DUL.TheoryWithKeys E L where
   includesEntity_domain := ax_includesEntity_domain
   includesEvent_domain := ax_includesEvent_domain
   includesObject_domain := ax_includesObject_domain
+  includesPart_domain := ax_includesPart_domain
   includesPlace_domain := ax_includesPlace_domain
   includesTime_domain := ax_includesTime_domain
+  includesWhole_domain := ax_includesWhole_domain
   introduces_domain := ax_introduces_domain
   involvesAgent_domain := ax_involvesAgent_domain
   isAbout_domain := ax_isAbout_domain
   isActionIncludedIn_domain := ax_isActionIncludedIn_domain
   isAgentIncludedIn_domain := ax_isAgentIncludedIn_domain
   isAgentInvolvedIn_domain := ax_isAgentInvolvedIn_domain
+  isAttributeIncludedIn_domain := ax_isAttributeIncludedIn_domain
   isCharacterizedBy_domain := ax_isCharacterizedBy_domain
   isClassifiedBy_domain := ax_isClassifiedBy_domain
   isComponentOf_domain := ax_isComponentOf_domain
@@ -2866,6 +2917,7 @@ instance model : DUL.TheoryWithKeys E L where
   isObservableAt_domain := ax_isObservableAt_domain
   isParameterFor_domain := ax_isParameterFor_domain
   isParametrizedBy_domain := ax_isParametrizedBy_domain
+  isPartIncludedIn_domain := ax_isPartIncludedIn_domain
   isPartOf_domain := ax_isPartOf_domain
   isParticipantIn_domain := ax_isParticipantIn_domain
   isPlaceIncludedIn_domain := ax_isPlaceIncludedIn_domain
@@ -2891,6 +2943,7 @@ instance model : DUL.TheoryWithKeys E L where
   isTimeIntervalOf_domain := ax_isTimeIntervalOf_domain
   isTimeOfObservationOf_domain := ax_isTimeOfObservationOf_domain
   isUnifiedBy_domain := ax_isUnifiedBy_domain
+  isWholeIncludedIn_domain := ax_isWholeIncludedIn_domain
   nearTo_domain := ax_nearTo_domain
   overlaps_domain := ax_overlaps_domain
   parametrizes_domain := ax_parametrizes_domain
@@ -2948,14 +3001,17 @@ instance model : DUL.TheoryWithKeys E L where
   includesEntity_range := ax_includesEntity_range
   includesEvent_range := ax_includesEvent_range
   includesObject_range := ax_includesObject_range
+  includesPart_range := ax_includesPart_range
   includesPlace_range := ax_includesPlace_range
   includesTime_range := ax_includesTime_range
+  includesWhole_range := ax_includesWhole_range
   introduces_range := ax_introduces_range
   involvesAgent_range := ax_involvesAgent_range
   isAbout_range := ax_isAbout_range
   isActionIncludedIn_range := ax_isActionIncludedIn_range
   isAgentIncludedIn_range := ax_isAgentIncludedIn_range
   isAgentInvolvedIn_range := ax_isAgentInvolvedIn_range
+  isAttributeIncludedIn_range := ax_isAttributeIncludedIn_range
   isCharacterizedBy_range := ax_isCharacterizedBy_range
   isClassifiedBy_range := ax_isClassifiedBy_range
   isComponentOf_range := ax_isComponentOf_range
@@ -2981,6 +3037,7 @@ instance model : DUL.TheoryWithKeys E L where
   isObservableAt_range := ax_isObservableAt_range
   isParameterFor_range := ax_isParameterFor_range
   isParametrizedBy_range := ax_isParametrizedBy_range
+  isPartIncludedIn_range := ax_isPartIncludedIn_range
   isPartOf_range := ax_isPartOf_range
   isParticipantIn_range := ax_isParticipantIn_range
   isPlaceIncludedIn_range := ax_isPlaceIncludedIn_range
@@ -3006,6 +3063,7 @@ instance model : DUL.TheoryWithKeys E L where
   isTimeIntervalOf_range := ax_isTimeIntervalOf_range
   isTimeOfObservationOf_range := ax_isTimeOfObservationOf_range
   isUnifiedBy_range := ax_isUnifiedBy_range
+  isWholeIncludedIn_range := ax_isWholeIncludedIn_range
   nearTo_range := ax_nearTo_range
   overlaps_range := ax_overlaps_range
   parametrizes_range := ax_parametrizes_range
@@ -3057,22 +3115,23 @@ instance model : DUL.TheoryWithKeys E L where
   hasSetting_sub_associatedWith := ax_hasSetting_sub_associatedWith
   hasTask_sub_isRelatedToConcept := ax_hasTask_sub_isRelatedToConcept
   hasTimeInterval_sub_hasRegion := ax_hasTimeInterval_sub_hasRegion
-  includesAction_sub_includesEvent := ax_includesAction_sub_includesEvent
-  includesAgent_sub_includesObject := ax_includesAgent_sub_includesObject
-  includesAttribute_sub_includesEntity := ax_includesAttribute_sub_includesEntity
+  includesAction_sub_isSettingFor := ax_includesAction_sub_isSettingFor
+  includesAgent_sub_isSettingFor := ax_includesAgent_sub_isSettingFor
+  includesAttribute_sub_isSettingFor := ax_includesAttribute_sub_isSettingFor
   includesEntity_sub_isSettingFor := ax_includesEntity_sub_isSettingFor
-  includesEvent_sub_includesEntity := ax_includesEvent_sub_includesEntity
-  includesObject_sub_includesEntity := ax_includesObject_sub_includesEntity
-  includesPart_sub_includesEntity := ax_includesPart_sub_includesEntity
-  includesPlace_sub_includesEntity := ax_includesPlace_sub_includesEntity
-  includesTime_sub_includesEntity := ax_includesTime_sub_includesEntity
+  includesEvent_sub_isSettingFor := ax_includesEvent_sub_isSettingFor
+  includesObject_sub_isSettingFor := ax_includesObject_sub_isSettingFor
+  includesPart_sub_isSettingFor := ax_includesPart_sub_isSettingFor
+  includesPlace_sub_isSettingFor := ax_includesPlace_sub_isSettingFor
+  includesTime_sub_isSettingFor := ax_includesTime_sub_isSettingFor
   includesWhole_sub_isSettingFor := ax_includesWhole_sub_isSettingFor
   introduces_sub_associatedWith := ax_introduces_sub_associatedWith
   involvesAgent_sub_hasParticipant := ax_involvesAgent_sub_hasParticipant
   isAbout_sub_associatedWith := ax_isAbout_sub_associatedWith
-  isActionIncludedIn_sub_isEventIncludedIn := ax_isActionIncludedIn_sub_isEventIncludedIn
-  isAgentIncludedIn_sub_isObjectIncludedIn := ax_isAgentIncludedIn_sub_isObjectIncludedIn
+  isActionIncludedIn_sub_hasSetting := ax_isActionIncludedIn_sub_hasSetting
+  isAgentIncludedIn_sub_hasSetting := ax_isAgentIncludedIn_sub_hasSetting
   isAgentInvolvedIn_sub_isParticipantIn := ax_isAgentInvolvedIn_sub_isParticipantIn
+  isAttributeIncludedIn_sub_hasSetting := ax_isAttributeIncludedIn_sub_hasSetting
   isCharacterizedBy_sub_associatedWith := ax_isCharacterizedBy_sub_associatedWith
   isClassifiedBy_sub_associatedWith := ax_isClassifiedBy_sub_associatedWith
   isComponentOf_sub_isPropertPartOf := ax_isComponentOf_sub_isPropertPartOf
@@ -3085,7 +3144,7 @@ instance model : DUL.TheoryWithKeys E L where
   isCoveredBy_sub_associatedWith := ax_isCoveredBy_sub_associatedWith
   isDefinedIn_sub_isConceptUsedIn := ax_isDefinedIn_sub_isConceptUsedIn
   isDescribedBy_sub_associatedWith := ax_isDescribedBy_sub_associatedWith
-  isEntityIncludedIn_sub_isSettingFor := ax_isEntityIncludedIn_sub_isSettingFor
+  isEntityIncludedIn_sub_hasSetting := ax_isEntityIncludedIn_sub_hasSetting
   isEventIncludedIn_sub_hasSetting := ax_isEventIncludedIn_sub_hasSetting
   isExecutedIn_sub_classifies := ax_isExecutedIn_sub_classifies
   isExpandedIn_sub_isRelatedToDescription := ax_isExpandedIn_sub_isRelatedToDescription
@@ -3098,9 +3157,10 @@ instance model : DUL.TheoryWithKeys E L where
   isObservableAt_sub_hasRegion := ax_isObservableAt_sub_hasRegion
   isParameterFor_sub_isRelatedToConcept := ax_isParameterFor_sub_isRelatedToConcept
   isParametrizedBy_sub_isClassifiedBy := ax_isParametrizedBy_sub_isClassifiedBy
+  isPartIncludedIn_sub_hasSetting := ax_isPartIncludedIn_sub_hasSetting
   isPartOf_sub_associatedWith := ax_isPartOf_sub_associatedWith
   isParticipantIn_sub_associatedWith := ax_isParticipantIn_sub_associatedWith
-  isPlaceIncludedIn_sub_isEntityIncludedIn := ax_isPlaceIncludedIn_sub_isEntityIncludedIn
+  isPlaceIncludedIn_sub_hasSetting := ax_isPlaceIncludedIn_sub_hasSetting
   isPostconditionOf_sub_directlyFollows := ax_isPostconditionOf_sub_directlyFollows
   isPreconditionOf_sub_directlyPrecedes := ax_isPreconditionOf_sub_directlyPrecedes
   isPropertPartOf_sub_isPartOf := ax_isPropertPartOf_sub_isPartOf
@@ -3126,6 +3186,7 @@ instance model : DUL.TheoryWithKeys E L where
   isTimeIntervalOf_sub_isRegionFor := ax_isTimeIntervalOf_sub_isRegionFor
   isTimeOfObservationOf_sub_isRegionFor := ax_isTimeOfObservationOf_sub_isRegionFor
   isUnifiedBy_sub_associatedWith := ax_isUnifiedBy_sub_associatedWith
+  isWholeIncludedIn_sub_hasSetting := ax_isWholeIncludedIn_sub_hasSetting
   nearTo_sub_associatedWith := ax_nearTo_sub_associatedWith
   overlaps_sub_associatedWith := ax_overlaps_sub_associatedWith
   parametrizes_sub_classifies := ax_parametrizes_sub_classifies
@@ -3181,8 +3242,10 @@ instance model : DUL.TheoryWithKeys E L where
   includesEntity_inv_isEntityIncludedIn := ax_includesEntity_inv_isEntityIncludedIn
   includesEvent_inv_isEventIncludedIn := ax_includesEvent_inv_isEventIncludedIn
   includesObject_inv_isObjectIncludedIn := ax_includesObject_inv_isObjectIncludedIn
+  includesPart_inv_isPartIncludedIn := ax_includesPart_inv_isPartIncludedIn
   includesPlace_inv_isPlaceIncludedIn := ax_includesPlace_inv_isPlaceIncludedIn
   includesTime_inv_isTimeIncludedIn := ax_includesTime_inv_isTimeIncludedIn
+  includesWhole_inv_isWholeIncludedIn := ax_includesWhole_inv_isWholeIncludedIn
   introduces_inv_isIntroducedBy := ax_introduces_inv_isIntroducedBy
   involvesAgent_inv_isAgentInvolvedIn := ax_involvesAgent_inv_isAgentInvolvedIn
   isAbout_inv_isReferenceOf := ax_isAbout_inv_isReferenceOf

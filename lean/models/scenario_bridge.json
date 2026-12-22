@@ -1,0 +1,6 @@
+{"elements": {"a": ["dn_RRelTempQualePRPQ"], "b": ["dn_RRelTempQualePRPQ"],
+              "q1": ["db_PhysicalQuality"], "q2": ["db_PhysicalQuality"],
+              "r": ["db_PhysicalRegion"], "t": ["db_TimeInterval"]},
+ "edges": [["dn_tempQualeQuality", "a", "q1"], ["dn_tempQualeQuality", "b", "q2"],
+           ["dn_tempQualeRegion", "a", "r"], ["dn_tempQualeRegion", "b", "r"],
+           ["dn_rRelTime", "a", "t"], ["dn_rRelTime", "b", "t"]]}

@@ -7,6 +7,51 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `dn:RRelTempConstitution ≡ (dn:RRelTempConstitutionNPED ⊔ dn:RRelTempConstitutionPD ⊔ dn:RRelTempConstitutionPED)` -/
+theorem ax_dn_RRelTempConstitution_def : ∀ x, dn_RRelTempConstitution x ↔ (dn_RRelTempConstitutionNPED x ∨ dn_RRelTempConstitutionPD x ∨ dn_RRelTempConstitutionPED x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempConstitution) (U := (m_dn_RRelTempConstitutionNPED ||| (m_dn_RRelTempConstitutionPD ||| m_dn_RRelTempConstitutionPED))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `dn:RRelTempQuale ≡ (dn:RRelTempQualeARAQ ⊔ dn:RRelTempQualePRPQ)` -/
+theorem ax_dn_RRelTempQuale_def : ∀ x, dn_RRelTempQuale x ↔ (dn_RRelTempQualeARAQ x ∨ dn_RRelTempQualePRPQ x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempQuale) (U := (m_dn_RRelTempQualeARAQ ||| m_dn_RRelTempQualePRPQ)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `Disjoint(db:Particular, dn:ReifiedRelationship)` -/
+theorem ax_db_Particular_disj_dn_ReifiedRelationship : ∀ x, db_Particular x → dn_ReifiedRelationship x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_db_Particular) (B := m_dn_ReifiedRelationship) (by decide +kernel)
+/-- `Disjoint(dn:RRelConstantSum, dn:RRelSum)` -/
+theorem ax_dn_RRelConstantSum_disj_dn_RRelSum : ∀ x, dn_RRelConstantSum x → dn_RRelSum x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelConstantSum) (B := m_dn_RRelSum) (by decide +kernel)
+/-- `Disjoint(dn:RRelConstantSum, dn:ReifiedTemporalisedRelationship)` -/
+theorem ax_dn_RRelConstantSum_disj_dn_ReifiedTemporalisedRelationship : ∀ x, dn_RRelConstantSum x → dn_ReifiedTemporalisedRelationship x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelConstantSum) (B := m_dn_ReifiedTemporalisedRelationship) (by decide +kernel)
+/-- `Disjoint(dn:RRelSum, dn:ReifiedTemporalisedRelationship)` -/
+theorem ax_dn_RRelSum_disj_dn_ReifiedTemporalisedRelationship : ∀ x, dn_RRelSum x → dn_ReifiedTemporalisedRelationship x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelSum) (B := m_dn_ReifiedTemporalisedRelationship) (by decide +kernel)
+/-- `Disjoint(dn:RRelSumAB, dn:RRelSumPD)` -/
+theorem ax_dn_RRelSumAB_disj_dn_RRelSumPD : ∀ x, dn_RRelSumAB x → dn_RRelSumPD x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelSumAB) (B := m_dn_RRelSumPD) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempConstitution)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempConstitution : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempConstitution x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempConstitution) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempOverlap)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempOverlap : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempOverlap x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempOverlap) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempPart)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempPart : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempParticipation)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempParticipation : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempParticipation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempParticipation) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempProperPart)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempProperPart : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempProperPart x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempProperPart) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempQuale)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempQuale : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempQuale x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempQuale) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempAtomicPart, dn:RRelTempSum)` -/
+theorem ax_dn_RRelTempAtomicPart_disj_dn_RRelTempSum : ∀ x, dn_RRelTempAtomicPart x → dn_RRelTempSum x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempAtomicPart) (B := m_dn_RRelTempSum) (by decide +kernel)
+/-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempOverlap)` -/
+theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempOverlap : ∀ x, dn_RRelTempConstitution x → dn_RRelTempOverlap x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempOverlap) (by decide +kernel)
 /-- `Disjoint(dn:RRelTempConstitution, dn:RRelTempPart)` -/
 theorem ax_dn_RRelTempConstitution_disj_dn_RRelTempPart : ∀ x, dn_RRelTempConstitution x → dn_RRelTempPart x → False :=
   DUL.Kit.disj_named (n := N) (A := m_dn_RRelTempConstitution) (B := m_dn_RRelTempPart) (by decide +kernel)
@@ -322,50 +367,5 @@ theorem ax_dn_sumResult_func : ∀ x y z, dn_sumResult x y → dn_sumResult x z 
 /-- `Functional(dn:tempAtomicPart)` -/
 theorem ax_dn_tempAtomicPart_func : ∀ x y z, dn_tempAtomicPart x y → dn_tempAtomicPart x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicPart) (by decide +kernel)
-/-- `Functional(dn:tempAtomicWhole)` -/
-theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
-/-- `Functional(dn:tempConstitutionConstituent)` -/
-theorem ax_dn_tempConstitutionConstituent_func : ∀ x y z, dn_tempConstitutionConstituent x y → dn_tempConstitutionConstituent x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituent) (by decide +kernel)
-/-- `Functional(dn:tempConstitutionConstituted)` -/
-theorem ax_dn_tempConstitutionConstituted_func : ∀ x y z, dn_tempConstitutionConstituted x y → dn_tempConstitutionConstituted x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituted) (by decide +kernel)
-/-- `Functional(dn:tempOverlapArg1)` -/
-theorem ax_dn_tempOverlapArg1_func : ∀ x y z, dn_tempOverlapArg1 x y → dn_tempOverlapArg1 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempOverlapArg1) (by decide +kernel)
-/-- `Functional(dn:tempOverlapArg2)` -/
-theorem ax_dn_tempOverlapArg2_func : ∀ x y z, dn_tempOverlapArg2 x y → dn_tempOverlapArg2 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempOverlapArg2) (by decide +kernel)
-/-- `Functional(dn:tempPart)` -/
-theorem ax_dn_tempPart_func : ∀ x y z, dn_tempPart x y → dn_tempPart x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempPart) (by decide +kernel)
-/-- `Functional(dn:tempParticipationParticipant)` -/
-theorem ax_dn_tempParticipationParticipant_func : ∀ x y z, dn_tempParticipationParticipant x y → dn_tempParticipationParticipant x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempParticipationParticipant) (by decide +kernel)
-/-- `Functional(dn:tempParticipationPerdurant)` -/
-theorem ax_dn_tempParticipationPerdurant_func : ∀ x y z, dn_tempParticipationPerdurant x y → dn_tempParticipationPerdurant x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempParticipationPerdurant) (by decide +kernel)
-/-- `Functional(dn:tempQualeQuality)` -/
-theorem ax_dn_tempQualeQuality_func : ∀ x y z, dn_tempQualeQuality x y → dn_tempQualeQuality x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempQualeQuality) (by decide +kernel)
-/-- `Functional(dn:tempQualeRegion)` -/
-theorem ax_dn_tempQualeRegion_func : ∀ x y z, dn_tempQualeRegion x y → dn_tempQualeRegion x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempQualeRegion) (by decide +kernel)
-/-- `Functional(dn:tempSumAddend1)` -/
-theorem ax_dn_tempSumAddend1_func : ∀ x y z, dn_tempSumAddend1 x y → dn_tempSumAddend1 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumAddend1) (by decide +kernel)
-/-- `Functional(dn:tempSumAddend2)` -/
-theorem ax_dn_tempSumAddend2_func : ∀ x y z, dn_tempSumAddend2 x y → dn_tempSumAddend2 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumAddend2) (by decide +kernel)
-/-- `Functional(dn:tempSumResult)` -/
-theorem ax_dn_tempSumResult_func : ∀ x y z, dn_tempSumResult x y → dn_tempSumResult x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumResult) (by decide +kernel)
-/-- `Functional(dn:tempWhole)` -/
-theorem ax_dn_tempWhole_func : ∀ x y z, dn_tempWhole x y → dn_tempWhole x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempWhole) (by decide +kernel)
-/-- `dn:sumAddend1⁻ ∘ dn:sumResult ⊑ db:partOf` -/
-theorem ax_db_partOf_chain1 : ∀ x y z, dn_sumAddend1 y x → dn_sumResult y z → db_partOf x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend1) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend1) (by decide +kernel)
 
 end Bridge.Model

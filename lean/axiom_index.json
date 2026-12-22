@@ -3422,6 +3422,19 @@
    ]
   },
   {
+   "name": "includesPart_domain",
+   "owl": "ObjectPropertyDomain(includesPart Situation)",
+   "stmt": "\u2200 x y, includesPart x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesPart",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
    "name": "includesPlace_domain",
    "owl": "ObjectPropertyDomain(includesPlace Situation)",
    "stmt": "\u2200 x y, includesPlace x y \u2192 Situation x",
@@ -3441,6 +3454,19 @@
    "ax": [
     "dom",
     "includesTime",
+    [
+     "name",
+     "Situation"
+    ]
+   ]
+  },
+  {
+   "name": "includesWhole_domain",
+   "owl": "ObjectPropertyDomain(includesWhole Situation)",
+   "stmt": "\u2200 x y, includesWhole x y \u2192 Situation x",
+   "ax": [
+    "dom",
+    "includesWhole",
     [
      "name",
      "Situation"
@@ -3522,6 +3548,28 @@
     [
      "name",
      "Agent"
+    ]
+   ]
+  },
+  {
+   "name": "isAttributeIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isAttributeIncludedIn (Quality \u2294 Region))",
+   "stmt": "\u2200 x y, isAttributeIncludedIn x y \u2192 (Quality x \u2228 Region x)",
+   "ax": [
+    "dom",
+    "isAttributeIncludedIn",
+    [
+     "or",
+     [
+      [
+       "name",
+       "Quality"
+      ],
+      [
+       "name",
+       "Region"
+      ]
+     ]
     ]
    ]
   },
@@ -3847,6 +3895,19 @@
     [
      "name",
      "Region"
+    ]
+   ]
+  },
+  {
+   "name": "isPartIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isPartIncludedIn Entity)",
+   "stmt": "\u2200 x y, isPartIncludedIn x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isPartIncludedIn",
+    [
+     "name",
+     "Entity"
     ]
    ]
   },
@@ -4190,6 +4251,19 @@
     [
      "name",
      "Collection"
+    ]
+   ]
+  },
+  {
+   "name": "isWholeIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isWholeIncludedIn Entity)",
+   "stmt": "\u2200 x y, isWholeIncludedIn x y \u2192 Entity x",
+   "ax": [
+    "dom",
+    "isWholeIncludedIn",
+    [
+     "name",
+     "Entity"
     ]
    ]
   },
@@ -4962,6 +5036,19 @@
    ]
   },
   {
+   "name": "includesPart_range",
+   "owl": "ObjectPropertyRange(includesPart Entity)",
+   "stmt": "\u2200 x y, includesPart x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "includesPart",
+    [
+     "name",
+     "Entity"
+    ]
+   ]
+  },
+  {
    "name": "includesPlace_range",
    "owl": "ObjectPropertyRange(includesPlace Place)",
    "stmt": "\u2200 x y, includesPlace x y \u2192 Place y",
@@ -4984,6 +5071,19 @@
     [
      "name",
      "TimeInterval"
+    ]
+   ]
+  },
+  {
+   "name": "includesWhole_range",
+   "owl": "ObjectPropertyRange(includesWhole Entity)",
+   "stmt": "\u2200 x y, includesWhole x y \u2192 Entity y",
+   "ax": [
+    "rng",
+    "includesWhole",
+    [
+     "name",
+     "Entity"
     ]
    ]
   },
@@ -5062,6 +5162,19 @@
     [
      "name",
      "Event"
+    ]
+   ]
+  },
+  {
+   "name": "isAttributeIncludedIn_range",
+   "owl": "ObjectPropertyRange(isAttributeIncludedIn Situation)",
+   "stmt": "\u2200 x y, isAttributeIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isAttributeIncludedIn",
+    [
+     "name",
+     "Situation"
     ]
    ]
   },
@@ -5387,6 +5500,19 @@
     [
      "name",
      "Parameter"
+    ]
+   ]
+  },
+  {
+   "name": "isPartIncludedIn_range",
+   "owl": "ObjectPropertyRange(isPartIncludedIn Situation)",
+   "stmt": "\u2200 x y, isPartIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isPartIncludedIn",
+    [
+     "name",
+     "Situation"
     ]
    ]
   },
@@ -5730,6 +5856,19 @@
     [
      "name",
      "Description"
+    ]
+   ]
+  },
+  {
+   "name": "isWholeIncludedIn_range",
+   "owl": "ObjectPropertyRange(isWholeIncludedIn Situation)",
+   "stmt": "\u2200 x y, isWholeIncludedIn x y \u2192 Situation y",
+   "ax": [
+    "rng",
+    "isWholeIncludedIn",
+    [
+     "name",
+     "Situation"
     ]
    ]
   },
@@ -6279,33 +6418,33 @@
    ]
   },
   {
-   "name": "includesAction_sub_includesEvent",
-   "owl": "SubObjectPropertyOf(includesAction includesEvent)",
-   "stmt": "\u2200 x y, includesAction x y \u2192 includesEvent x y",
+   "name": "includesAction_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesAction isSettingFor)",
+   "stmt": "\u2200 x y, includesAction x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesAction",
-    "includesEvent"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesAgent_sub_includesObject",
-   "owl": "SubObjectPropertyOf(includesAgent includesObject)",
-   "stmt": "\u2200 x y, includesAgent x y \u2192 includesObject x y",
+   "name": "includesAgent_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesAgent isSettingFor)",
+   "stmt": "\u2200 x y, includesAgent x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesAgent",
-    "includesObject"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesAttribute_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesAttribute includesEntity)",
-   "stmt": "\u2200 x y, includesAttribute x y \u2192 includesEntity x y",
+   "name": "includesAttribute_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesAttribute isSettingFor)",
+   "stmt": "\u2200 x y, includesAttribute x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesAttribute",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
@@ -6319,53 +6458,53 @@
    ]
   },
   {
-   "name": "includesEvent_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesEvent includesEntity)",
-   "stmt": "\u2200 x y, includesEvent x y \u2192 includesEntity x y",
+   "name": "includesEvent_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesEvent isSettingFor)",
+   "stmt": "\u2200 x y, includesEvent x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesEvent",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesObject_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesObject includesEntity)",
-   "stmt": "\u2200 x y, includesObject x y \u2192 includesEntity x y",
+   "name": "includesObject_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesObject isSettingFor)",
+   "stmt": "\u2200 x y, includesObject x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesObject",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesPart_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesPart includesEntity)",
-   "stmt": "\u2200 x y, includesPart x y \u2192 includesEntity x y",
+   "name": "includesPart_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesPart isSettingFor)",
+   "stmt": "\u2200 x y, includesPart x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesPart",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesPlace_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesPlace includesEntity)",
-   "stmt": "\u2200 x y, includesPlace x y \u2192 includesEntity x y",
+   "name": "includesPlace_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesPlace isSettingFor)",
+   "stmt": "\u2200 x y, includesPlace x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesPlace",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
-   "name": "includesTime_sub_includesEntity",
-   "owl": "SubObjectPropertyOf(includesTime includesEntity)",
-   "stmt": "\u2200 x y, includesTime x y \u2192 includesEntity x y",
+   "name": "includesTime_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesTime isSettingFor)",
+   "stmt": "\u2200 x y, includesTime x y \u2192 isSettingFor x y",
    "ax": [
     "subprop",
     "includesTime",
-    "includesEntity"
+    "isSettingFor"
    ]
   },
   {
@@ -6409,23 +6548,23 @@
    ]
   },
   {
-   "name": "isActionIncludedIn_sub_isEventIncludedIn",
-   "owl": "SubObjectPropertyOf(isActionIncludedIn isEventIncludedIn)",
-   "stmt": "\u2200 x y, isActionIncludedIn x y \u2192 isEventIncludedIn x y",
+   "name": "isActionIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isActionIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isActionIncludedIn x y \u2192 hasSetting x y",
    "ax": [
     "subprop",
     "isActionIncludedIn",
-    "isEventIncludedIn"
+    "hasSetting"
    ]
   },
   {
-   "name": "isAgentIncludedIn_sub_isObjectIncludedIn",
-   "owl": "SubObjectPropertyOf(isAgentIncludedIn isObjectIncludedIn)",
-   "stmt": "\u2200 x y, isAgentIncludedIn x y \u2192 isObjectIncludedIn x y",
+   "name": "isAgentIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isAgentIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isAgentIncludedIn x y \u2192 hasSetting x y",
    "ax": [
     "subprop",
     "isAgentIncludedIn",
-    "isObjectIncludedIn"
+    "hasSetting"
    ]
   },
   {
@@ -6436,6 +6575,16 @@
     "subprop",
     "isAgentInvolvedIn",
     "isParticipantIn"
+   ]
+  },
+  {
+   "name": "isAttributeIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isAttributeIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isAttributeIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isAttributeIncludedIn",
+    "hasSetting"
    ]
   },
   {
@@ -6559,13 +6708,13 @@
    ]
   },
   {
-   "name": "isEntityIncludedIn_sub_isSettingFor",
-   "owl": "SubObjectPropertyOf(isEntityIncludedIn isSettingFor)",
-   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2192 isSettingFor x y",
+   "name": "isEntityIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isEntityIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2192 hasSetting x y",
    "ax": [
     "subprop",
     "isEntityIncludedIn",
-    "isSettingFor"
+    "hasSetting"
    ]
   },
   {
@@ -6689,6 +6838,16 @@
    ]
   },
   {
+   "name": "isPartIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isPartIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isPartIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isPartIncludedIn",
+    "hasSetting"
+   ]
+  },
+  {
    "name": "isPartOf_sub_associatedWith",
    "owl": "SubObjectPropertyOf(isPartOf associatedWith)",
    "stmt": "\u2200 x y, isPartOf x y \u2192 associatedWith x y",
@@ -6709,13 +6868,13 @@
    ]
   },
   {
-   "name": "isPlaceIncludedIn_sub_isEntityIncludedIn",
-   "owl": "SubObjectPropertyOf(isPlaceIncludedIn isEntityIncludedIn)",
-   "stmt": "\u2200 x y, isPlaceIncludedIn x y \u2192 isEntityIncludedIn x y",
+   "name": "isPlaceIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isPlaceIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isPlaceIncludedIn x y \u2192 hasSetting x y",
    "ax": [
     "subprop",
     "isPlaceIncludedIn",
-    "isEntityIncludedIn"
+    "hasSetting"
    ]
   },
   {
@@ -6966,6 +7125,16 @@
     "subprop",
     "isUnifiedBy",
     "associatedWith"
+   ]
+  },
+  {
+   "name": "isWholeIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isWholeIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isWholeIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isWholeIncludedIn",
+    "hasSetting"
    ]
   },
   {
@@ -7521,6 +7690,16 @@
    ]
   },
   {
+   "name": "includesPart_inv_isPartIncludedIn",
+   "owl": "InverseObjectProperties(includesPart isPartIncludedIn)",
+   "stmt": "\u2200 x y, includesPart x y \u2194 isPartIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesPart",
+    "isPartIncludedIn"
+   ]
+  },
+  {
    "name": "includesPlace_inv_isPlaceIncludedIn",
    "owl": "InverseObjectProperties(includesPlace isPlaceIncludedIn)",
    "stmt": "\u2200 x y, includesPlace x y \u2194 isPlaceIncludedIn y x",
@@ -7538,6 +7717,16 @@
     "inv",
     "includesTime",
     "isTimeIncludedIn"
+   ]
+  },
+  {
+   "name": "includesWhole_inv_isWholeIncludedIn",
+   "owl": "InverseObjectProperties(includesWhole isWholeIncludedIn)",
+   "stmt": "\u2200 x y, includesWhole x y \u2194 isWholeIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesWhole",
+    "isWholeIncludedIn"
    ]
   },
   {
@@ -8192,28 +8381,28 @@
   },
   {
    "name": "DimensionalAttribution_key",
-   "owl": "HasKey(DimensionalAttribution () (includesEntity includesRegion includesTime))",
-   "stmt": "\u2200 a b v0 v1 v2, DimensionalAttribution a \u2192 DimensionalAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesRegion a v1 \u2192 includesRegion b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "owl": "HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, DimensionalAttribution a \u2192 DimensionalAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesAttribute a v1 \u2192 includesAttribute b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
    "ax": [
     "key",
     "DimensionalAttribution",
     [
      "includesEntity",
-     "includesRegion",
+     "includesAttribute",
      "includesTime"
     ]
    ]
   },
   {
    "name": "IndividualAttribution_key",
-   "owl": "HasKey(IndividualAttribution () (includesEntity includesQuality includesTime))",
-   "stmt": "\u2200 a b v0 v1 v2, IndividualAttribution a \u2192 IndividualAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesQuality a v1 \u2192 includesQuality b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "owl": "HasKey(IndividualAttribution () (includesEntity includesAttribute includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, IndividualAttribution a \u2192 IndividualAttribution b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesAttribute a v1 \u2192 includesAttribute b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
    "ax": [
     "key",
     "IndividualAttribution",
     [
      "includesEntity",
-     "includesQuality",
+     "includesAttribute",
      "includesTime"
     ]
    ]

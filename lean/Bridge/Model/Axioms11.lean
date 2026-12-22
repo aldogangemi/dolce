@@ -7,6 +7,51 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `de:RRelTempClassification ⊑ Classification` -/
+theorem ax_de_RRelTempClassification_sub_Classification : ∀ x, de_RRelTempClassification x → Classification x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_RRelTempClassification) (B := m_Classification) (by decide +kernel) x h
+/-- `dn:RRelTempPart ⊑ Parthood` -/
+theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempPart) (B := m_Parthood) (by decide +kernel) x h
+/-- `dn:RRelTempProperPart ⊑ Parthood` -/
+theorem ax_dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempProperPart) (B := m_Parthood) (by decide +kernel) x h
+/-- `dn:RRelTempQuale ⊑ DimensionalAttribution` -/
+theorem ax_dn_RRelTempQuale_sub_DimensionalAttribution : ∀ x, dn_RRelTempQuale x → DimensionalAttribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempQuale) (B := m_DimensionalAttribution) (by decide +kernel) x h
+/-- `dn:ReifiedRelationship ⊑ Situation` -/
+theorem ax_dn_ReifiedRelationship_sub_Situation : ∀ x, dn_ReifiedRelationship x → Situation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_ReifiedRelationship) (B := m_Situation) (by decide +kernel) x h
+/-- `db:Abstract ≡ Abstract` -/
+theorem ax_db_Abstract_def : ∀ x, db_Abstract x ↔ Abstract x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_Abstract) (U := m_Abstract) (by decide +kernel)
+/-- `db:AgentivePhysicalObject ≡ PhysicalAgent` -/
+theorem ax_db_AgentivePhysicalObject_def : ∀ x, db_AgentivePhysicalObject x ↔ PhysicalAgent x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_AgentivePhysicalObject) (U := m_PhysicalAgent) (by decide +kernel)
+/-- `db:AgentiveSocialObject ≡ SocialAgent` -/
+theorem ax_db_AgentiveSocialObject_def : ∀ x, db_AgentiveSocialObject x ↔ SocialAgent x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_AgentiveSocialObject) (U := m_SocialAgent) (by decide +kernel)
+/-- `db:Endurant ≡ Object` -/
+theorem ax_db_Endurant_def_2 : ∀ x, db_Endurant x ↔ Object x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_Endurant) (U := m_Object) (by decide +kernel)
+/-- `db:Perdurant ≡ Event` -/
+theorem ax_db_Perdurant_def : ∀ x, db_Perdurant x ↔ Event x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_Perdurant) (U := m_Event) (by decide +kernel)
+/-- `db:PhysicalEndurant ≡ PhysicalObject` -/
+theorem ax_db_PhysicalEndurant_def : ∀ x, db_PhysicalEndurant x ↔ PhysicalObject x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_PhysicalEndurant) (U := m_PhysicalObject) (by decide +kernel)
+/-- `db:Quality ≡ Quality` -/
+theorem ax_db_Quality_def_2 : ∀ x, db_Quality x ↔ Quality x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_Quality) (U := m_Quality) (by decide +kernel)
+/-- `db:Region ≡ Region` -/
+theorem ax_db_Region_def_2 : ∀ x, db_Region x ↔ Region x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_Region) (U := m_Region) (by decide +kernel)
+/-- `db:SocialObject ≡ SocialObject` -/
+theorem ax_db_SocialObject_def_2 : ∀ x, db_SocialObject x ↔ SocialObject x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_SocialObject) (U := m_SocialObject) (by decide +kernel)
+/-- `db:SpaceRegion ≡ SpaceRegion` -/
+theorem ax_db_SpaceRegion_def : ∀ x, db_SpaceRegion x ↔ SpaceRegion x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_db_SpaceRegion) (U := m_SpaceRegion) (by decide +kernel)
 /-- `db:TimeInterval ≡ TimeInterval` -/
 theorem ax_db_TimeInterval_def : ∀ x, db_TimeInterval x ↔ TimeInterval x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_db_TimeInterval) (U := m_TimeInterval) (by decide +kernel)

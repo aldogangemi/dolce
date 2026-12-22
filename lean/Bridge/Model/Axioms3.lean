@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `ObjectPropertyDomain(involvesAgent Event)` -/
+theorem ax_involvesAgent_domain : ∀ x y, involvesAgent x y → Event x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_involvesAgent) (D := m_Event) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isAbout InformationObject)` -/
+theorem ax_isAbout_domain : ∀ x y, isAbout x y → InformationObject x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAbout) (D := m_InformationObject) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(isActionIncludedIn Action)` -/
 theorem ax_isActionIncludedIn_domain : ∀ x y, isActionIncludedIn x y → Action x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isActionIncludedIn) (D := m_Action) (by decide +kernel) x y h
@@ -16,6 +22,9 @@ theorem ax_isAgentIncludedIn_domain : ∀ x y, isAgentIncludedIn x y → Agent x
 /-- `ObjectPropertyDomain(isAgentInvolvedIn Agent)` -/
 theorem ax_isAgentInvolvedIn_domain : ∀ x y, isAgentInvolvedIn x y → Agent x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAgentInvolvedIn) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isAttributeIncludedIn (Quality ⊔ Region))` -/
+theorem ax_isAttributeIncludedIn_domain : ∀ x y, isAttributeIncludedIn x y → (Quality x ∨ Region x) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_isAttributeIncludedIn) (D := (m_Quality ||| m_Region)) (by decide +kernel) x y h))
 /-- `ObjectPropertyDomain(isCharacterizedBy Collection)` -/
 theorem ax_isCharacterizedBy_domain : ∀ x y, isCharacterizedBy x y → Collection x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isCharacterizedBy) (D := m_Collection) (by decide +kernel) x y h
@@ -91,6 +100,9 @@ theorem ax_isParameterFor_domain : ∀ x y, isParameterFor x y → Parameter x :
 /-- `ObjectPropertyDomain(isParametrizedBy Region)` -/
 theorem ax_isParametrizedBy_domain : ∀ x y, isParametrizedBy x y → Region x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isParametrizedBy) (D := m_Region) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isPartIncludedIn Entity)` -/
+theorem ax_isPartIncludedIn_domain : ∀ x y, isPartIncludedIn x y → Entity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isPartIncludedIn) (D := m_Entity) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(isPartOf Entity)` -/
 theorem ax_isPartOf_domain : ∀ x y, isPartOf x y → Entity x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isPartOf) (D := m_Entity) (by decide +kernel) x y h
@@ -166,6 +178,9 @@ theorem ax_isTimeOfObservationOf_domain : ∀ x y, isTimeOfObservationOf x y →
 /-- `ObjectPropertyDomain(isUnifiedBy Collection)` -/
 theorem ax_isUnifiedBy_domain : ∀ x y, isUnifiedBy x y → Collection x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isUnifiedBy) (D := m_Collection) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isWholeIncludedIn Entity)` -/
+theorem ax_isWholeIncludedIn_domain : ∀ x y, isWholeIncludedIn x y → Entity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isWholeIncludedIn) (D := m_Entity) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(nearTo Entity)` -/
 theorem ax_nearTo_domain : ∀ x y, nearTo x y → Entity x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_nearTo) (D := m_Entity) (by decide +kernel) x y h
@@ -337,35 +352,20 @@ theorem ax_includesEvent_range : ∀ x y, includesEvent x y → Event y :=
 /-- `ObjectPropertyRange(includesObject Object)` -/
 theorem ax_includesObject_range : ∀ x y, includesObject x y → Object y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesObject) (D := m_Object) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(includesPart Entity)` -/
+theorem ax_includesPart_range : ∀ x y, includesPart x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesPart) (D := m_Entity) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(includesPlace Place)` -/
 theorem ax_includesPlace_range : ∀ x y, includesPlace x y → Place y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesPlace) (D := m_Place) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(includesTime TimeInterval)` -/
 theorem ax_includesTime_range : ∀ x y, includesTime x y → TimeInterval y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesTime) (D := m_TimeInterval) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(includesWhole Entity)` -/
+theorem ax_includesWhole_range : ∀ x y, includesWhole x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesWhole) (D := m_Entity) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(introduces SocialAgent)` -/
 theorem ax_introduces_range : ∀ x y, introduces x y → SocialAgent y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_introduces) (D := m_SocialAgent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(involvesAgent Agent)` -/
-theorem ax_involvesAgent_range : ∀ x y, involvesAgent x y → Agent y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_involvesAgent) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isAbout Entity)` -/
-theorem ax_isAbout_range : ∀ x y, isAbout x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAbout) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isActionIncludedIn Situation)` -/
-theorem ax_isActionIncludedIn_range : ∀ x y, isActionIncludedIn x y → Situation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isActionIncludedIn) (D := m_Situation) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isAgentIncludedIn Situation)` -/
-theorem ax_isAgentIncludedIn_range : ∀ x y, isAgentIncludedIn x y → Situation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAgentIncludedIn) (D := m_Situation) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isAgentInvolvedIn Event)` -/
-theorem ax_isAgentInvolvedIn_range : ∀ x y, isAgentInvolvedIn x y → Event y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAgentInvolvedIn) (D := m_Event) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isCharacterizedBy Concept)` -/
-theorem ax_isCharacterizedBy_range : ∀ x y, isCharacterizedBy x y → Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isCharacterizedBy) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isClassifiedBy Concept)` -/
-theorem ax_isClassifiedBy_range : ∀ x y, isClassifiedBy x y → Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isClassifiedBy) (D := m_Concept) (by decide +kernel) x y h
 
 end Bridge.Model

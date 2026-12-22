@@ -11,4 +11,3 @@ import DUL.D0.Model
 import DUL.D0.Theorems
 import DUL.Extensions
 import DUL.ExtensionsSat
-import DUL.Attribution

@@ -352,20 +352,20 @@ theorem ax_includesEvent_domain : ∀ x y, includesEvent x y → Situation x :=
 /-- `ObjectPropertyDomain(includesObject Situation)` -/
 theorem ax_includesObject_domain : ∀ x y, includesObject x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesObject) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(includesPart Situation)` -/
+theorem ax_includesPart_domain : ∀ x y, includesPart x y → Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesPart) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(includesPlace Situation)` -/
 theorem ax_includesPlace_domain : ∀ x y, includesPlace x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesPlace) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(includesTime Situation)` -/
 theorem ax_includesTime_domain : ∀ x y, includesTime x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesTime) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(includesWhole Situation)` -/
+theorem ax_includesWhole_domain : ∀ x y, includesWhole x y → Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesWhole) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(introduces Description)` -/
 theorem ax_introduces_domain : ∀ x y, introduces x y → Description x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_introduces) (D := m_Description) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(involvesAgent Event)` -/
-theorem ax_involvesAgent_domain : ∀ x y, involvesAgent x y → Event x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_involvesAgent) (D := m_Event) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isAbout InformationObject)` -/
-theorem ax_isAbout_domain : ∀ x y, isAbout x y → InformationObject x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAbout) (D := m_InformationObject) (by decide +kernel) x y h
 
 end Bridge.Model

@@ -7,6 +7,51 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Functional(dn:tempAtomicWhole)` -/
+theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
+/-- `Functional(dn:tempConstitutionConstituent)` -/
+theorem ax_dn_tempConstitutionConstituent_func : ∀ x y z, dn_tempConstitutionConstituent x y → dn_tempConstitutionConstituent x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituent) (by decide +kernel)
+/-- `Functional(dn:tempConstitutionConstituted)` -/
+theorem ax_dn_tempConstitutionConstituted_func : ∀ x y z, dn_tempConstitutionConstituted x y → dn_tempConstitutionConstituted x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituted) (by decide +kernel)
+/-- `Functional(dn:tempOverlapArg1)` -/
+theorem ax_dn_tempOverlapArg1_func : ∀ x y z, dn_tempOverlapArg1 x y → dn_tempOverlapArg1 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempOverlapArg1) (by decide +kernel)
+/-- `Functional(dn:tempOverlapArg2)` -/
+theorem ax_dn_tempOverlapArg2_func : ∀ x y z, dn_tempOverlapArg2 x y → dn_tempOverlapArg2 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempOverlapArg2) (by decide +kernel)
+/-- `Functional(dn:tempPart)` -/
+theorem ax_dn_tempPart_func : ∀ x y z, dn_tempPart x y → dn_tempPart x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempPart) (by decide +kernel)
+/-- `Functional(dn:tempParticipationParticipant)` -/
+theorem ax_dn_tempParticipationParticipant_func : ∀ x y z, dn_tempParticipationParticipant x y → dn_tempParticipationParticipant x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempParticipationParticipant) (by decide +kernel)
+/-- `Functional(dn:tempParticipationPerdurant)` -/
+theorem ax_dn_tempParticipationPerdurant_func : ∀ x y z, dn_tempParticipationPerdurant x y → dn_tempParticipationPerdurant x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempParticipationPerdurant) (by decide +kernel)
+/-- `Functional(dn:tempQualeQuality)` -/
+theorem ax_dn_tempQualeQuality_func : ∀ x y z, dn_tempQualeQuality x y → dn_tempQualeQuality x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempQualeQuality) (by decide +kernel)
+/-- `Functional(dn:tempQualeRegion)` -/
+theorem ax_dn_tempQualeRegion_func : ∀ x y z, dn_tempQualeRegion x y → dn_tempQualeRegion x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempQualeRegion) (by decide +kernel)
+/-- `Functional(dn:tempSumAddend1)` -/
+theorem ax_dn_tempSumAddend1_func : ∀ x y z, dn_tempSumAddend1 x y → dn_tempSumAddend1 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumAddend1) (by decide +kernel)
+/-- `Functional(dn:tempSumAddend2)` -/
+theorem ax_dn_tempSumAddend2_func : ∀ x y z, dn_tempSumAddend2 x y → dn_tempSumAddend2 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumAddend2) (by decide +kernel)
+/-- `Functional(dn:tempSumResult)` -/
+theorem ax_dn_tempSumResult_func : ∀ x y z, dn_tempSumResult x y → dn_tempSumResult x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempSumResult) (by decide +kernel)
+/-- `Functional(dn:tempWhole)` -/
+theorem ax_dn_tempWhole_func : ∀ x y z, dn_tempWhole x y → dn_tempWhole x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempWhole) (by decide +kernel)
+/-- `dn:sumAddend1⁻ ∘ dn:sumResult ⊑ db:partOf` -/
+theorem ax_db_partOf_chain1 : ∀ x y z, dn_sumAddend1 y x → dn_sumResult y z → db_partOf x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend1) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend1) (by decide +kernel)
 /-- `dn:sumAddend2⁻ ∘ dn:sumResult ⊑ db:partOf` -/
 theorem ax_db_partOf_chain2 : ∀ x y z, dn_sumAddend2 y x → dn_sumResult y z → db_partOf x z :=
   DOLCE.Kit.chainInv1E (n := N) (R := rl_dn_sumAddend2) (S := rl_dn_sumResult) (T := rl_db_partOf) (ER := el_rl_dn_sumAddend2) (by decide +kernel)
@@ -322,50 +367,5 @@ theorem ax_db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAg
 /-- `de:Observation ⊑ Description` -/
 theorem ax_de_Observation_sub_Description : ∀ x, de_Observation x → Description x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Observation) (B := m_Description) (by decide +kernel) x h
-/-- `de:RRelTempClassification ⊑ Classification` -/
-theorem ax_de_RRelTempClassification_sub_Classification : ∀ x, de_RRelTempClassification x → Classification x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_RRelTempClassification) (B := m_Classification) (by decide +kernel) x h
-/-- `dn:RRelTempPart ⊑ Parthood` -/
-theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempPart) (B := m_Parthood) (by decide +kernel) x h
-/-- `dn:RRelTempProperPart ⊑ Parthood` -/
-theorem ax_dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempProperPart) (B := m_Parthood) (by decide +kernel) x h
-/-- `dn:RRelTempQuale ⊑ DimensionalAttribution` -/
-theorem ax_dn_RRelTempQuale_sub_DimensionalAttribution : ∀ x, dn_RRelTempQuale x → DimensionalAttribution x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempQuale) (B := m_DimensionalAttribution) (by decide +kernel) x h
-/-- `dn:ReifiedRelationship ⊑ Situation` -/
-theorem ax_dn_ReifiedRelationship_sub_Situation : ∀ x, dn_ReifiedRelationship x → Situation x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_ReifiedRelationship) (B := m_Situation) (by decide +kernel) x h
-/-- `db:Abstract ≡ Abstract` -/
-theorem ax_db_Abstract_def : ∀ x, db_Abstract x ↔ Abstract x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_Abstract) (U := m_Abstract) (by decide +kernel)
-/-- `db:AgentivePhysicalObject ≡ PhysicalAgent` -/
-theorem ax_db_AgentivePhysicalObject_def : ∀ x, db_AgentivePhysicalObject x ↔ PhysicalAgent x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_AgentivePhysicalObject) (U := m_PhysicalAgent) (by decide +kernel)
-/-- `db:AgentiveSocialObject ≡ SocialAgent` -/
-theorem ax_db_AgentiveSocialObject_def : ∀ x, db_AgentiveSocialObject x ↔ SocialAgent x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_AgentiveSocialObject) (U := m_SocialAgent) (by decide +kernel)
-/-- `db:Endurant ≡ Object` -/
-theorem ax_db_Endurant_def_2 : ∀ x, db_Endurant x ↔ Object x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_Endurant) (U := m_Object) (by decide +kernel)
-/-- `db:Perdurant ≡ Event` -/
-theorem ax_db_Perdurant_def : ∀ x, db_Perdurant x ↔ Event x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_Perdurant) (U := m_Event) (by decide +kernel)
-/-- `db:PhysicalEndurant ≡ PhysicalObject` -/
-theorem ax_db_PhysicalEndurant_def : ∀ x, db_PhysicalEndurant x ↔ PhysicalObject x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_PhysicalEndurant) (U := m_PhysicalObject) (by decide +kernel)
-/-- `db:Quality ≡ Quality` -/
-theorem ax_db_Quality_def_2 : ∀ x, db_Quality x ↔ Quality x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_Quality) (U := m_Quality) (by decide +kernel)
-/-- `db:Region ≡ Region` -/
-theorem ax_db_Region_def_2 : ∀ x, db_Region x ↔ Region x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_Region) (U := m_Region) (by decide +kernel)
-/-- `db:SocialObject ≡ SocialObject` -/
-theorem ax_db_SocialObject_def_2 : ∀ x, db_SocialObject x ↔ SocialObject x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_SocialObject) (U := m_SocialObject) (by decide +kernel)
-/-- `db:SpaceRegion ≡ SpaceRegion` -/
-theorem ax_db_SpaceRegion_def : ∀ x, db_SpaceRegion x ↔ SpaceRegion x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_db_SpaceRegion) (U := m_SpaceRegion) (by decide +kernel)
 
 end Bridge.Model

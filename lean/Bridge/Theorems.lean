@@ -3,7 +3,6 @@
 -/
 
 import Bridge.Axioms
-import DUL.Attribution
 
 namespace Bridge.Theorems
 
@@ -58,8 +57,7 @@ theorem T5_temporalised_is_time_indexed (x : E) (h : dn_ReifiedTemporalisedRelat
   refine (Definitions.TimeIndexedRelation_def x).mpr ⟨?_, t, ?_, (DefinitionsBr.db_TimeInterval_def t).mp ht⟩
   · exact TaxonomyBr.dn_ReifiedRelationship_sub_Situation x
       (TaxonomyDn.dn_ReifiedTemporalisedRelationship_sub_dn_ReifiedRelationship x h)
-  · exact PropertyHierarchy.includesEntity_sub_isSettingFor x t
-      (PropertyHierarchy.includesTime_sub_includesEntity x t (PropertyHierarchyBr.dn_rRelTime_sub_includesTime x t hxt))
+  · exact PropertyHierarchy.includesTime_sub_isSettingFor x t (PropertyHierarchyBr.dn_rRelTime_sub_includesTime x t hxt)
 
 /-- **T6.** DOLCE's temporal location needs no mapping of its own: `db:temporallyLocatedAt ⊑
 db:presentAt ⊑ isObservableAt`. -/
@@ -94,25 +92,24 @@ variable {E : Type u'} {L : Type v'} [Bridge.TheoryWithKeysBr E L]
 open DUL DOLCE.Basic DOLCE.NaryRel DOLCE.Epistemic Bridge
 open DUL.Signature DUL.D0.SignatureD0 DOLCE.Basic.SignatureDb DOLCE.NaryRel.SignatureDn DOLCE.Epistemic.SignatureDe
 
-/-- **F6 (Attribution key).** With the keys read first-order, the bridge inherits the collapse of
-`DUL.Attribution.attribution_key_collapse`: two DOLCE quale reifications with the same region at
-the same time are the same reification, so two distinct qualities can never have the same region
-at the same time (two roses cannot be the same red at t). -/
-theorem F6_same_quale_same_quality (a b q₁ q₂ r t : E)
+/-- **T9 (Attribution key, DUL 4.5).** Two DOLCE quale reifications of the same quality, with the
+same region at the same time, are the same reification: the key that DUL 4.5 puts on
+`DimensionalAttribution` (`includesEntity includesAttribute includesTime`) gives DOLCE an
+identity criterion for time-indexed qualia that DOLCE itself does not state. -/
+theorem T9_quale_identity (a b q r t : E)
     (ha : dn_RRelTempQuale a) (hb : dn_RRelTempQuale b)
-    (hq₁ : dn_tempQualeQuality a q₁) (hq₂ : dn_tempQualeQuality b q₂)
+    (hqa : dn_tempQualeQuality a q) (hqb : dn_tempQualeQuality b q)
     (hra : dn_tempQualeRegion a r) (hrb : dn_tempQualeRegion b r)
-    (hta : dn_rRelTime a t) (htb : dn_rRelTime b t) : q₁ = q₂ := by
-  have hab : a = b := DUL.Attribution.attribution_key_collapse (L := L) a b r t
-    (Taxonomy.DimensionalAttribution_sub_Attribution a (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution a ha))
-    (Taxonomy.DimensionalAttribution_sub_Attribution b (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution b hb))
+    (hta : dn_rRelTime a t) (htb : dn_rRelTime b t) : a = b :=
+  Keys.DimensionalAttribution_key a b q r t
+    (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution a ha)
+    (TaxonomyBr.dn_RRelTempQuale_sub_DimensionalAttribution b hb)
+    (PropertyHierarchyBr.dn_tempQualeQuality_sub_includesEntity a q hqa)
+    (PropertyHierarchyBr.dn_tempQualeQuality_sub_includesEntity b q hqb)
     (PropertyHierarchyBr.dn_tempQualeRegion_sub_includesAttribute a r hra)
     (PropertyHierarchyBr.dn_tempQualeRegion_sub_includesAttribute b r hrb)
     (PropertyHierarchyBr.dn_rRelTime_sub_includesTime a t hta)
     (PropertyHierarchyBr.dn_rRelTime_sub_includesTime b t htb)
-    (fun x y h => PropertyHierarchy.includesTime_sub_includesEntity x y h)
-  subst hab
-  exact PropertyCharacteristicsDn.dn_tempQualeQuality_func a q₁ q₂ hq₁ hq₂
 
 end Keys
 

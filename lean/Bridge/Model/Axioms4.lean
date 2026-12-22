@@ -7,6 +7,30 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `ObjectPropertyRange(involvesAgent Agent)` -/
+theorem ax_involvesAgent_range : ∀ x y, involvesAgent x y → Agent y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_involvesAgent) (D := m_Agent) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isAbout Entity)` -/
+theorem ax_isAbout_range : ∀ x y, isAbout x y → Entity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAbout) (D := m_Entity) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isActionIncludedIn Situation)` -/
+theorem ax_isActionIncludedIn_range : ∀ x y, isActionIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isActionIncludedIn) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isAgentIncludedIn Situation)` -/
+theorem ax_isAgentIncludedIn_range : ∀ x y, isAgentIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAgentIncludedIn) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isAgentInvolvedIn Event)` -/
+theorem ax_isAgentInvolvedIn_range : ∀ x y, isAgentInvolvedIn x y → Event y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAgentInvolvedIn) (D := m_Event) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isAttributeIncludedIn Situation)` -/
+theorem ax_isAttributeIncludedIn_range : ∀ x y, isAttributeIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAttributeIncludedIn) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isCharacterizedBy Concept)` -/
+theorem ax_isCharacterizedBy_range : ∀ x y, isCharacterizedBy x y → Concept y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isCharacterizedBy) (D := m_Concept) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isClassifiedBy Concept)` -/
+theorem ax_isClassifiedBy_range : ∀ x y, isClassifiedBy x y → Concept y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isClassifiedBy) (D := m_Concept) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(isComponentOf Entity)` -/
 theorem ax_isComponentOf_range : ∀ x y, isComponentOf x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isComponentOf) (D := m_Entity) (by decide +kernel) x y h
@@ -76,6 +100,9 @@ theorem ax_isParameterFor_range : ∀ x y, isParameterFor x y → Concept y :=
 /-- `ObjectPropertyRange(isParametrizedBy Parameter)` -/
 theorem ax_isParametrizedBy_range : ∀ x y, isParametrizedBy x y → Parameter y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isParametrizedBy) (D := m_Parameter) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isPartIncludedIn Situation)` -/
+theorem ax_isPartIncludedIn_range : ∀ x y, isPartIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isPartIncludedIn) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(isPartOf Entity)` -/
 theorem ax_isPartOf_range : ∀ x y, isPartOf x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isPartOf) (D := m_Entity) (by decide +kernel) x y h
@@ -151,6 +178,9 @@ theorem ax_isTimeOfObservationOf_range : ∀ x y, isTimeOfObservationOf x y → 
 /-- `ObjectPropertyRange(isUnifiedBy Description)` -/
 theorem ax_isUnifiedBy_range : ∀ x y, isUnifiedBy x y → Description y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isUnifiedBy) (D := m_Description) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isWholeIncludedIn Situation)` -/
+theorem ax_isWholeIncludedIn_range : ∀ x y, isWholeIncludedIn x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isWholeIncludedIn) (D := m_Situation) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(nearTo Entity)` -/
 theorem ax_nearTo_range : ∀ x y, nearTo x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_nearTo) (D := m_Entity) (by decide +kernel) x y h
@@ -304,68 +334,38 @@ theorem ax_hasTask_sub_isRelatedToConcept : ∀ x y, hasTask x y → isRelatedTo
 /-- `SubObjectPropertyOf(hasTimeInterval hasRegion)` -/
 theorem ax_hasTimeInterval_sub_hasRegion : ∀ x y, hasTimeInterval x y → hasRegion x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_hasTimeInterval) (S := rl_hasRegion) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAction includesEvent)` -/
-theorem ax_includesAction_sub_includesEvent : ∀ x y, includesAction x y → includesEvent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesAction) (S := rl_includesEvent) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAgent includesObject)` -/
-theorem ax_includesAgent_sub_includesObject : ∀ x y, includesAgent x y → includesObject x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesAgent) (S := rl_includesObject) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesAttribute includesEntity)` -/
-theorem ax_includesAttribute_sub_includesEntity : ∀ x y, includesAttribute x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesAttribute) (S := rl_includesEntity) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAction isSettingFor)` -/
+theorem ax_includesAction_sub_isSettingFor : ∀ x y, includesAction x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesAction) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAgent isSettingFor)` -/
+theorem ax_includesAgent_sub_isSettingFor : ∀ x y, includesAgent x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesAgent) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesAttribute isSettingFor)` -/
+theorem ax_includesAttribute_sub_isSettingFor : ∀ x y, includesAttribute x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesAttribute) (S := rl_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesEntity) (S := rl_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesEvent includesEntity)` -/
-theorem ax_includesEvent_sub_includesEntity : ∀ x y, includesEvent x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesEvent) (S := rl_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesObject includesEntity)` -/
-theorem ax_includesObject_sub_includesEntity : ∀ x y, includesObject x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesObject) (S := rl_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesPart includesEntity)` -/
-theorem ax_includesPart_sub_includesEntity : ∀ x y, includesPart x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesPart) (S := rl_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesPlace includesEntity)` -/
-theorem ax_includesPlace_sub_includesEntity : ∀ x y, includesPlace x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesPlace) (S := rl_includesEntity) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesTime includesEntity)` -/
-theorem ax_includesTime_sub_includesEntity : ∀ x y, includesTime x y → includesEntity x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesTime) (S := rl_includesEntity) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesEvent isSettingFor)` -/
+theorem ax_includesEvent_sub_isSettingFor : ∀ x y, includesEvent x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesEvent) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesObject isSettingFor)` -/
+theorem ax_includesObject_sub_isSettingFor : ∀ x y, includesObject x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesObject) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesPart isSettingFor)` -/
+theorem ax_includesPart_sub_isSettingFor : ∀ x y, includesPart x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesPart) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesPlace isSettingFor)` -/
+theorem ax_includesPlace_sub_isSettingFor : ∀ x y, includesPlace x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesPlace) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesTime isSettingFor)` -/
+theorem ax_includesTime_sub_isSettingFor : ∀ x y, includesTime x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesTime) (S := rl_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesWhole isSettingFor)` -/
 theorem ax_includesWhole_sub_isSettingFor : ∀ x y, includesWhole x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesWhole) (S := rl_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(introduces associatedWith)` -/
 theorem ax_introduces_sub_associatedWith : ∀ x y, introduces x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_introduces) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(involvesAgent hasParticipant)` -/
-theorem ax_involvesAgent_sub_hasParticipant : ∀ x y, involvesAgent x y → hasParticipant x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_involvesAgent) (S := rl_hasParticipant) (by decide +kernel)
-/-- `SubObjectPropertyOf(isAbout associatedWith)` -/
-theorem ax_isAbout_sub_associatedWith : ∀ x y, isAbout x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isAbout) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isActionIncludedIn isEventIncludedIn)` -/
-theorem ax_isActionIncludedIn_sub_isEventIncludedIn : ∀ x y, isActionIncludedIn x y → isEventIncludedIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isActionIncludedIn) (S := rl_isEventIncludedIn) (by decide +kernel)
-/-- `SubObjectPropertyOf(isAgentIncludedIn isObjectIncludedIn)` -/
-theorem ax_isAgentIncludedIn_sub_isObjectIncludedIn : ∀ x y, isAgentIncludedIn x y → isObjectIncludedIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isAgentIncludedIn) (S := rl_isObjectIncludedIn) (by decide +kernel)
-/-- `SubObjectPropertyOf(isAgentInvolvedIn isParticipantIn)` -/
-theorem ax_isAgentInvolvedIn_sub_isParticipantIn : ∀ x y, isAgentInvolvedIn x y → isParticipantIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isAgentInvolvedIn) (S := rl_isParticipantIn) (by decide +kernel)
-/-- `SubObjectPropertyOf(isCharacterizedBy associatedWith)` -/
-theorem ax_isCharacterizedBy_sub_associatedWith : ∀ x y, isCharacterizedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isCharacterizedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isClassifiedBy associatedWith)` -/
-theorem ax_isClassifiedBy_sub_associatedWith : ∀ x y, isClassifiedBy x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isClassifiedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isComponentOf isPropertPartOf)` -/
-theorem ax_isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → isPropertPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isComponentOf) (S := rl_isPropertPartOf) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
-theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConceptExpressedBy) (S := rl_isExpressedBy) (by decide +kernel)
-/-- `SubObjectPropertyOf(isConceptUsedIn associatedWith)` -/
-theorem ax_isConceptUsedIn_sub_associatedWith : ∀ x y, isConceptUsedIn x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isConceptUsedIn) (S := rl_associatedWith) (by decide +kernel)
 
 end Bridge.Model
