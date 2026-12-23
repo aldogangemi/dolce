@@ -2219,6 +2219,9 @@ theorem ax_includesAction_inv_isActionIncludedIn : ∀ x y, includesAction x y �
 /-- `InverseObjectProperties(includesAgent isAgentIncludedIn)` -/
 theorem ax_includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ isAgentIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesAgent) (S := r_isAgentIncludedIn) (by decide +kernel)
+/-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
+theorem ax_includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x :=
+  Kit.inverse (n := N) (R := r_includesAttribute) (S := r_isAttributeIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
 theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesEntity) (S := r_isEntityIncludedIn) (by decide +kernel)
@@ -2252,9 +2255,6 @@ theorem ax_isAbout_inv_isReferenceOf : ∀ x y, isAbout x y ↔ isReferenceOf y 
 /-- `InverseObjectProperties(isConceptUsedIn usesConcept)` -/
 theorem ax_isConceptUsedIn_inv_usesConcept : ∀ x y, isConceptUsedIn x y ↔ usesConcept y x :=
   Kit.inverse (n := N) (R := r_isConceptUsedIn) (S := r_usesConcept) (by decide +kernel)
-/-- `InverseObjectProperties(isEntityIncludedIn isEntityIncludedIn)` -/
-theorem ax_isEntityIncludedIn_inv_isEntityIncludedIn : ∀ x y, isEntityIncludedIn x y ↔ isEntityIncludedIn y x :=
-  Kit.inverse (n := N) (R := r_isEntityIncludedIn) (S := r_isEntityIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(isObservableAt isTimeOfObservationOf)` -/
 theorem ax_isObservableAt_inv_isTimeOfObservationOf : ∀ x y, isObservableAt x y ↔ isTimeOfObservationOf y x :=
   Kit.inverse (n := N) (R := r_isObservableAt) (S := r_isTimeOfObservationOf) (by decide +kernel)
@@ -3239,6 +3239,7 @@ instance model : DUL.TheoryWithKeys E L where
   hasTimeInterval_inv_isTimeIntervalOf := ax_hasTimeInterval_inv_isTimeIntervalOf
   includesAction_inv_isActionIncludedIn := ax_includesAction_inv_isActionIncludedIn
   includesAgent_inv_isAgentIncludedIn := ax_includesAgent_inv_isAgentIncludedIn
+  includesAttribute_inv_isAttributeIncludedIn := ax_includesAttribute_inv_isAttributeIncludedIn
   includesEntity_inv_isEntityIncludedIn := ax_includesEntity_inv_isEntityIncludedIn
   includesEvent_inv_isEventIncludedIn := ax_includesEvent_inv_isEventIncludedIn
   includesObject_inv_isObjectIncludedIn := ax_includesObject_inv_isObjectIncludedIn
@@ -3250,7 +3251,6 @@ instance model : DUL.TheoryWithKeys E L where
   involvesAgent_inv_isAgentInvolvedIn := ax_involvesAgent_inv_isAgentInvolvedIn
   isAbout_inv_isReferenceOf := ax_isAbout_inv_isReferenceOf
   isConceptUsedIn_inv_usesConcept := ax_isConceptUsedIn_inv_usesConcept
-  isEntityIncludedIn_inv_isEntityIncludedIn := ax_isEntityIncludedIn_inv_isEntityIncludedIn
   isObservableAt_inv_isTimeOfObservationOf := ax_isObservableAt_inv_isTimeOfObservationOf
   isParametrizedBy_inv_parametrizes := ax_isParametrizedBy_inv_parametrizes
   isRealizedBy_inv_realizes := ax_isRealizedBy_inv_realizes

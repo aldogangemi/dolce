@@ -12,13 +12,13 @@ open DUL.Signature DOLCE.Basic.SignatureDb DOLCE.NaryRel.SignatureDn
 /-- F1–F4 force some class to be empty; in the joint model these classes are inhabited
 (`Bridge.satisfiable_Object`, `satisfiable_db_Endurant`, `satisfiable_de_Content`,
 `satisfiable_db_Society`). F5 forces situations out of `db:Particular`; the joint model has
-situations that are DOLCE particulars (several of its situations, e.g. element 30). -/
+a situation that is a DOLCE particular (element 170, seeded by `models/scenario_bridge.json`). -/
 theorem situation_particular_consistent :
     ∃ (E : Type) (L : Type) (_ : Bridge.TheoryWithKeysBr E L) (x : E),
       Situation (L := L) x ∧ db_Particular x :=
-  ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, ⟨30, by decide⟩,
-    (by decide +kernel : Bridge.Model.Situation ⟨30, by decide⟩),
-    (by decide +kernel : Bridge.Model.db_Particular ⟨30, by decide⟩)⟩
+  ⟨Bridge.Model.E, Bridge.Model.L, Bridge.Model.model, ⟨170, by decide⟩,
+    (by decide +kernel : Bridge.Model.Situation ⟨170, by decide⟩),
+    (by decide +kernel : Bridge.Model.db_Particular ⟨170, by decide⟩)⟩
 
 /-- **F6 resolved (DUL 4.5).** With `includesTime` and `includesAttribute` no longer under
 `includesEntity`, the Attribution keys no longer collapse: the joint model has two distinct DOLCE

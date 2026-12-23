@@ -250,7 +250,7 @@ def build(order):
         nd = m.needs()
         if not nd: break
         # card first, then minq, then the rest by element
-        nd.sort(key=lambda t: ({'card': 3, 'minq': 0, 'some': 1, 'or': 2}[t[1][0]], t[0], repr(t[1])))
+        nd.sort(key=lambda t: ({'or': 0, 'minq': 1, 'some': 2, 'card': 3}[t[1][0]], t[0], repr(t[1])))
         x, ce = nd[0]
         fulfil(m, x, ce)
         steps += 1
