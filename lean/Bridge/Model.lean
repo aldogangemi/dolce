@@ -967,6 +967,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasTimeInterval_inv_isTimeIntervalOf := ax_hasTimeInterval_inv_isTimeIntervalOf
   includesAction_inv_isActionIncludedIn := ax_includesAction_inv_isActionIncludedIn
   includesAgent_inv_isAgentIncludedIn := ax_includesAgent_inv_isAgentIncludedIn
+  includesAttribute_inv_isAttributeIncludedIn := ax_includesAttribute_inv_isAttributeIncludedIn
   includesEntity_inv_isEntityIncludedIn := ax_includesEntity_inv_isEntityIncludedIn
   includesEvent_inv_isEventIncludedIn := ax_includesEvent_inv_isEventIncludedIn
   includesObject_inv_isObjectIncludedIn := ax_includesObject_inv_isObjectIncludedIn
@@ -978,7 +979,6 @@ instance model : Bridge.TheoryWithKeysBr E L where
   involvesAgent_inv_isAgentInvolvedIn := ax_involvesAgent_inv_isAgentInvolvedIn
   isAbout_inv_isReferenceOf := ax_isAbout_inv_isReferenceOf
   isConceptUsedIn_inv_usesConcept := ax_isConceptUsedIn_inv_usesConcept
-  isEntityIncludedIn_inv_isEntityIncludedIn := ax_isEntityIncludedIn_inv_isEntityIncludedIn
   isObservableAt_inv_isTimeOfObservationOf := ax_isObservableAt_inv_isTimeOfObservationOf
   isParametrizedBy_inv_parametrizes := ax_isParametrizedBy_inv_parametrizes
   isRealizedBy_inv_realizes := ax_isRealizedBy_inv_realizes

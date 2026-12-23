@@ -2,7 +2,7 @@
 # Regenerate every generated Lean file from ../DUL.owl and ../d0.owl. Run from lean/.
 set -e
 T=tools
-python3 $T/gen_theory.py ../DUL.owl . dul "" 4.4
+python3 $T/gen_theory.py ../DUL.owl . dul "" 4.5
 python3 $T/gen_theory.py ../d0.owl . d0 axiom_index.json 1.7
 python3 $T/chase.py ../DUL.owl models/model_DUL.json
 python3 $T/chase.py ../DUL.owl,../d0.owl models/model_DUL_d0.json
@@ -16,7 +16,7 @@ python3 $T/gen_lean.py basic naryrel epistemic bridge
 python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl models/model_dolce_basic.json
 python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl models/model_dolce_naryrel.json
 python3 $T/chase2.py ../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl,../dolce-branches/DOLCEepistemic.owl models/model_dolce_epistemic.json
-python3 $T/chase2.py ../DUL.owl,../d0.owl,../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl,../dolce-branches/DOLCEepistemic.owl,../DUL-DOLCE-bridge.ttl models/model_bridge.json --universal Entity
+python3 $T/chase2.py ../DUL.owl,../d0.owl,../dolce-branches/DOLCEbasic.owl,../dolce-branches/DOLCEnaryRel.owl,../dolce-branches/DOLCEepistemic.owl,../DUL-DOLCE-bridge.ttl models/model_bridge.json --universal Entity --scenario models/scenario_bridge.json
 I=axiom_index_basic.json
 python3 $T/gen_model2.py models/model_dolce_basic.json DOLCE/Basic/Model.lean DOLCE.Basic.Model DOLCE.Basic.TheoryDb $I
 I=$I,axiom_index_naryrel.json

@@ -646,11 +646,11 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   includesObject : E → E → Prop
   /-- **includes part**
 
-  A relation between situations and parts of a whole ay a time. -/
+  A relation between situations and parts of a whole at a time. -/
   includesPart : E → E → Prop
   /-- **includes place**
 
-  A relation between situations and persons, e.g. 'this morning I've prepared my coffee and had my fingers burnt' (i.e.: the preparation of my coffee this morning included the courtyard.). -/
+  A relation between situations and places, e.g. 'this morning I've prepared my coffee in the courtyard' (i.e.: the preparation of my coffee this morning included the courtyard). -/
   includesPlace : E → E → Prop
   /-- **includes time**
 
@@ -658,7 +658,7 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   includesTime : E → E → Prop
   /-- **includes whole**
 
-  A relation between situations and the whole considered a time. -/
+  A relation between situations and the whole considered at a time. -/
   includesWhole : E → E → Prop
   /-- **introduces**
 
@@ -806,7 +806,7 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   isParticipantIn : E → E → Prop
   /-- **is place included in**
 
-  A relation between situations and persons, e.g. 'this morning I've prepared my coffee and had my fingers burnt' (i.e.: the preparation of my coffee this morning included the courtyard.). -/
+  A relation between situations and places, e.g. 'this morning I've prepared my coffee in the courtyard' (i.e.: the preparation of my coffee this morning included the courtyard). -/
   isPlaceIncludedIn : E → E → Prop
   /-- **is postcondition of**
 

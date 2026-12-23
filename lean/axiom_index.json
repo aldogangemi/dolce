@@ -7660,6 +7660,16 @@
    ]
   },
   {
+   "name": "includesAttribute_inv_isAttributeIncludedIn",
+   "owl": "InverseObjectProperties(includesAttribute isAttributeIncludedIn)",
+   "stmt": "\u2200 x y, includesAttribute x y \u2194 isAttributeIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesAttribute",
+    "isAttributeIncludedIn"
+   ]
+  },
+  {
    "name": "includesEntity_inv_isEntityIncludedIn",
    "owl": "InverseObjectProperties(includesEntity isEntityIncludedIn)",
    "stmt": "\u2200 x y, includesEntity x y \u2194 isEntityIncludedIn y x",
@@ -7767,16 +7777,6 @@
     "inv",
     "isConceptUsedIn",
     "usesConcept"
-   ]
-  },
-  {
-   "name": "isEntityIncludedIn_inv_isEntityIncludedIn",
-   "owl": "InverseObjectProperties(isEntityIncludedIn isEntityIncludedIn)",
-   "stmt": "\u2200 x y, isEntityIncludedIn x y \u2194 isEntityIncludedIn y x",
-   "ax": [
-    "inv",
-    "isEntityIncludedIn",
-    "isEntityIncludedIn"
    ]
   },
   {

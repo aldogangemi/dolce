@@ -1213,6 +1213,8 @@ class Inverses (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   includesAction_inv_isActionIncludedIn : ∀ x y, includesAction x y ↔ isActionIncludedIn y x
   /-- `InverseObjectProperties(includesAgent isAgentIncludedIn)` -/
   includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ isAgentIncludedIn y x
+  /-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
+  includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x
   /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
   includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x
   /-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
@@ -1235,8 +1237,6 @@ class Inverses (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   isAbout_inv_isReferenceOf : ∀ x y, isAbout x y ↔ isReferenceOf y x
   /-- `InverseObjectProperties(isConceptUsedIn usesConcept)` -/
   isConceptUsedIn_inv_usesConcept : ∀ x y, isConceptUsedIn x y ↔ usesConcept y x
-  /-- `InverseObjectProperties(isEntityIncludedIn isEntityIncludedIn)` -/
-  isEntityIncludedIn_inv_isEntityIncludedIn : ∀ x y, isEntityIncludedIn x y ↔ isEntityIncludedIn y x
   /-- `InverseObjectProperties(isObservableAt isTimeOfObservationOf)` -/
   isObservableAt_inv_isTimeOfObservationOf : ∀ x y, isObservableAt x y ↔ isTimeOfObservationOf y x
   /-- `InverseObjectProperties(isParametrizedBy parametrizes)` -/

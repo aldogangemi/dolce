@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
+theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(introduces isIntroducedBy)` -/
 theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
@@ -19,9 +22,6 @@ theorem ax_isAbout_inv_isReferenceOf : ∀ x y, isAbout x y ↔ isReferenceOf y 
 /-- `InverseObjectProperties(isConceptUsedIn usesConcept)` -/
 theorem ax_isConceptUsedIn_inv_usesConcept : ∀ x y, isConceptUsedIn x y ↔ usesConcept y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_isConceptUsedIn) (S := rl_usesConcept) (ER := el_rl_isConceptUsedIn) (ES := el_rl_usesConcept) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(isEntityIncludedIn isEntityIncludedIn)` -/
-theorem ax_isEntityIncludedIn_inv_isEntityIncludedIn : ∀ x y, isEntityIncludedIn x y ↔ isEntityIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_isEntityIncludedIn) (S := rl_isEntityIncludedIn) (ER := el_rl_isEntityIncludedIn) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(isObservableAt isTimeOfObservationOf)` -/
 theorem ax_isObservableAt_inv_isTimeOfObservationOf : ∀ x y, isObservableAt x y ↔ isTimeOfObservationOf y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_isObservableAt) (S := rl_isTimeOfObservationOf) (ER := el_rl_isObservableAt) (ES := el_rl_isTimeOfObservationOf) (by decide +kernel) (by decide +kernel)

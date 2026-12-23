@@ -346,6 +346,9 @@ theorem ax_includesAction_inv_isActionIncludedIn : ∀ x y, includesAction x y �
 /-- `InverseObjectProperties(includesAgent isAgentIncludedIn)` -/
 theorem ax_includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ isAgentIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesAgent) (S := rl_isAgentIncludedIn) (ER := el_rl_includesAgent) (ES := el_rl_isAgentIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
+theorem ax_includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesAttribute) (S := rl_isAttributeIncludedIn) (ER := el_rl_includesAttribute) (ES := el_rl_isAttributeIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
 theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesEntity) (S := rl_isEntityIncludedIn) (ER := el_rl_includesEntity) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_includesPlace_inv_isPlaceIncludedIn : ∀ x y, includesPlace x y ↔ 
 /-- `InverseObjectProperties(includesTime isTimeIncludedIn)` -/
 theorem ax_includesTime_inv_isTimeIncludedIn : ∀ x y, includesTime x y ↔ isTimeIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesTime) (S := rl_isTimeIncludedIn) (ER := el_rl_includesTime) (ES := el_rl_isTimeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
-theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
 
 end Bridge.Model
