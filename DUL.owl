@@ -1256,7 +1256,6 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is characterized by</rdfs:label>
         <rdfs:label xml:lang="it">è caratterizzato da</rdfs:label>
-        <rdfs:label xml:lang="en">is characterized by</rdfs:label>
     </owl:ObjectProperty>
     
 
