@@ -1,4 +1,4 @@
-# DUL 4.5 and DOLCE-Zero 1.7 in Lean 4
+# DUL 4.5, DOLCE-Zero 1.7 and Framester 1.9.3 in Lean 4
 
 A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.5) and `../d0.owl` (DOLCE-Zero 1.7,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
@@ -7,10 +7,11 @@ non-entailments, and two Lean-only mereology axioms.
 The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. A clean `lake build`
 takes about 20 minutes, almost all of it spent checking the models. On a machine with 16 GB of
 memory or less, build the large models one at a time: `DUL.Model`, `DUL.D0.Model`, then
-`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`.
+`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`. To build only Framester, run `lake build Framester`.
 
 The same pipeline also translates three DOLCE branch modules (DOLCE-basic, n-ary relations,
 epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge](#dolce-branches-and-the-dul-dolce-bridge).
+It also translates the [Framester schema](#framester-schema-193) with its lexical vocabularies.
 
 ## What is translated
 
@@ -110,6 +111,53 @@ inverses, symmetry, asymmetry, chains and `range ⊑ ∃` over the edges only, u
 row as a witness (`row = orAll edges`). Generated model files are split into a `Defs` module and
 chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
+## Framester schema 1.9.3
+
+`../framester/` holds the schema and the 11 of its 13 imports that can still be downloaded (see its
+README for the two that cannot, `babelnet.org/rdf/` and `metanetschema.ttl`, and for three that are
+nearly empty or use old IRIs). `Framester.Core.TheoryFs E` is the whole import closure:
+
+| Module | Suffix, prefixes | Classes | Object / data properties | Axioms |
+|---|---|---|---|---|
+| `Framester.Patterns` (situation, classification, description, D&S, participation, coparticipation, specialization, semiotics) | `Cp`: `sit_ cla_ des_ das_ par_ cop_ spe_ sem_ agr_` | 13 | 30 / 0 | 117 |
+| `Framester.Skos` | `Sk`: `skos_` | 5 | 17 / 1 | 42 |
+| `Framester.WordNet` | `Wn`: `wn_` | 15 | 41 / 8 | 188 |
+| `Framester.FrameNet` | `Fn`: `fn_` | 17 | 69 / 49 | 497 |
+| `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL) | `Lx`: `vnOld_ poOld_ o2d_` | 14 | 16 / 9 | 43 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon, BabelNet and PropBank terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ pb_ trope_ vn_ po_` | 55 | 64 / 2 | 408 |
+| Total | | 119 | 237 / 69 | 1295 |
+
+`...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
+Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
+spaces. The 91 `subPropertyOf owl:topObjectProperty` axioms say nothing and are skipped.
+`rdf:type` and `owl:Class`, which the schema uses as an ordinary property and class, become the
+ordinary predicates `rdf_type` and `owl_Class`; this use is outside OWL 2 DL. The 415 preposition
+types and topics are data over the theory (`Framester.PrepData.TheoryPrep`).
+
+`Framester.Aligned.TheoryFa E` joins this to DUL 4.5 through the draft
+`../framester/framester-DUL-alignment.ttl` (6 class and 17 property equivalences).
+
+| Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
+|---|---|
+| The schema with its available imports is consistent, all 119 classes satisfiable together (145 elements), including a Commerce_buy-style scenario | `Framester.Core.consistent`, `satisfiable_*`, `Independence.scenario_consistent` |
+| It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
+| Framester + DUL 4.5 with keys + draft alignment is consistent, all 201 classes satisfiable together (215 elements) | `Framester.Aligned.consistent`, `satisfiable_*` |
+| Every subsumption HermiT infers and the schema does not assert | `Framester/Theorems.lean` |
+| **F1** Every `SemanticRole` is a `Description`, so none is a `Concept` (`unarySelection ⊑ unaryProjection ⊑ usesConcept`) | `F1_role_not_concept` |
+| **F2** Nothing can have a `Frame` as its `rdf:type` (`rdf:type ⊑ hasUnaryType`, range `UnaryProjection ⊑ Concept`) | `F2_no_instance_of_frame` |
+| **F3** The `dul:sameSettingAs` chain is reversed: it relates situations that share an entity, not entities in one situation | `F3_situations_sharing_entity`, `F3_intended_not_entailed` |
+| **F4** A synset's `own2dul:d0` and `own2dul:dul` classes must be identical (both under the functional `ontolex:reference`) | `F4_d0_eq_dul` |
+| **F5** FrameNet's `excludes`, `requires` and `hasSubFE` make the two frame elements subsume each other | `F5_excludes_mutual`, `F5_subFE_mutual` |
+| **F6** Frames and lexical units with a semantic type become binary projections, with at most two semantic types | `F6_semType_binaryProjection`, `F6_at_most_two_semTypes` |
+| **F7** A role whose selectional type classifies anything becomes a `Frame` | `F7_role_becomes_frame` |
+| **F8** Two words attached to one preposition sense by `oprep` are the same word | `F8_one_preposition` |
+| **F9** The preposition data's `parent` links are not subsumptions: the old IRI is not equated with `po:parent` | `F9_parent_not_subsumption` |
+| With the alignment: no semantic role is a DUL `Role`; every DUL event has two distinct participants; every DUL object takes part in an event; `sameSettingAs` gets both readings | `Framester/AlignedTheorems.lean` A1–A4 |
+
+HermiT 1.4.5 also finds the closure, and its plain merge with DUL 4.5, consistent with no
+unsatisfiable class. With the alignment it reported consistency but did not finish the
+class check in 90 seconds; Openllet did not finish on either in 100 seconds.
+
 ## How the models are checked
 
 `DUL/Kit.lean` represents a class as a bit mask over `Fin n` and a property as an `n × n` bit
@@ -151,6 +199,7 @@ DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-chec
 Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
 Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
   Bridge/Independence.lean                   and their non-entailment
+Framester/                                 generated, except Literal, Theorems, Independence, AlignedTheorems
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
 tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
   gen_model2.py, check.py

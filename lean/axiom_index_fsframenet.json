@@ -1,0 +1,6590 @@
+{
+ "module": "fsframenet",
+ "ns": "Framester.FrameNet",
+ "sfx": "Fn",
+ "classes": [
+  "fn_AnnotationSet",
+  "fn_CorpDoc",
+  "fn_Document",
+  "fn_FECoreSet",
+  "fn_FramalLexUnit",
+  "fn_Frame",
+  "fn_FrameElement",
+  "fn_FullTextAnnotation",
+  "fn_GenericFE",
+  "fn_Header",
+  "fn_Label",
+  "fn_Layer",
+  "fn_LexUnit",
+  "fn_Lexeme",
+  "fn_SemType",
+  "fn_Sentence",
+  "fn_SentenceCount"
+ ],
+ "oprops": [
+  "fn_FELabel",
+  "fn_LUOfAnnotationSet",
+  "fn_annoForSentence",
+  "fn_annotationSetFrame",
+  "fn_annotationSetLU",
+  "fn_containsSentence",
+  "fn_corpDocHeader",
+  "fn_corpDocOfSentence",
+  "fn_excludes",
+  "fn_framalLexUnitOf",
+  "fn_frameElementOf",
+  "fn_frameHeader",
+  "fn_frameOfAnnotationSet",
+  "fn_fromCorpDoc",
+  "fn_genericLexUnit",
+  "fn_hasAnnotationSet",
+  "fn_hasCausative",
+  "fn_hasCorpDoc",
+  "fn_hasDocument",
+  "fn_hasFERelation",
+  "fn_hasFEcoreSet",
+  "fn_hasFrame",
+  "fn_hasFrameElement",
+  "fn_hasFrameRelation",
+  "fn_hasHeader",
+  "fn_hasInchoative",
+  "fn_hasLabel",
+  "fn_hasLayer",
+  "fn_hasLexUnit",
+  "fn_hasLexeme",
+  "fn_hasMember",
+  "fn_hasSemType",
+  "fn_hasSentence",
+  "fn_hasSentenceCount",
+  "fn_hasSubFE",
+  "fn_hasSubType",
+  "fn_hasSubframe",
+  "fn_hasSuperFE",
+  "fn_hasSuperType",
+  "fn_headerFullTextAnno",
+  "fn_inCoreSet",
+  "fn_incorporatedFE",
+  "fn_incorporatedInLU",
+  "fn_inheritsFrom",
+  "fn_isCausativeOf",
+  "fn_isExcludedBy",
+  "fn_isFECoreSetOf",
+  "fn_isInchoativeOf",
+  "fn_isInheritedBy",
+  "fn_isPerspectivizedIn",
+  "fn_isPrecededBy",
+  "fn_isRequiredBy",
+  "fn_isSemTypeOf",
+  "fn_isUsedBy",
+  "fn_labelLayer",
+  "fn_label_FE",
+  "fn_layerAnnoSet",
+  "fn_lexUnitFrame",
+  "fn_lexemeLU",
+  "fn_perspectiveOn",
+  "fn_precedes",
+  "fn_requires",
+  "fn_seeAlso",
+  "fn_sentenceCountLU",
+  "fn_sentenceFullTextAnno",
+  "fn_sentenceInCorpDoc",
+  "fn_sentenceInDocument",
+  "fn_subframeOf",
+  "fn_uses"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "fn_AnnotationSet_sub_exactly1_fn_annotationSet_ID_int",
+    "owl": "fn:AnnotationSet \u2291 (= 1 fn:annotationSet_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 ((\u2203 y1, fn_annotationSet_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_annotationSet_ID x y2 \u2227 xsd_int y2) \u2192 (fn_annotationSet_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "dexact",
+      "fn_annotationSet_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_exactly1_fn_annotationSet_cDate_string",
+    "owl": "fn:AnnotationSet \u2291 (= 1 fn:annotationSet_cDate.xsd:string)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 ((\u2203 y1, fn_annotationSet_cDate x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_annotationSet_cDate x y2 \u2227 xsd_string y2) \u2192 (fn_annotationSet_cDate x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "dexact",
+      "fn_annotationSet_cDate",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_annotationSet_cxnID_int",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:annotationSet_cxnID.xsd:int",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_annotationSet_cxnID x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "dsome",
+      "fn_annotationSet_cxnID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_annotationSet_cxnName_string",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:annotationSet_cxnName.xsd:string",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_annotationSet_cxnName x y1 \u2227 xsd_string y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "dsome",
+      "fn_annotationSet_cxnName",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_annotationSet_status_string",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:annotationSet_status.xsd:string",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_annotationSet_status x y1 \u2227 xsd_string y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "dsome",
+      "fn_annotationSet_status",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_annotationSetFrame_fn_Frame",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:annotationSetFrame.fn:Frame",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_annotationSetFrame x y1 \u2227 fn_Frame y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "some",
+      "fn_annotationSetFrame",
+      [
+       "name",
+       "fn_Frame"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_annotationSetLU_fn_LexUnit",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:annotationSetLU.fn:LexUnit",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_annotationSetLU x y1 \u2227 fn_LexUnit y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "some",
+      "fn_annotationSetLU",
+      [
+       "name",
+       "fn_LexUnit"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_sub_some_fn_hasLayer_fn_Layer",
+    "owl": "fn:AnnotationSet \u2291 \u2203fn:hasLayer.fn:Layer",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 (\u2203 y1, fn_hasLayer x y1 \u2227 fn_Layer y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ],
+     [
+      "some",
+      "fn_hasLayer",
+      [
+       "name",
+       "fn_Layer"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_sub_exactly1_fn_corpDoc_ID_int",
+    "owl": "fn:CorpDoc \u2291 (= 1 fn:corpDoc_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 ((\u2203 y1, fn_corpDoc_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_corpDoc_ID x y2 \u2227 xsd_int y2) \u2192 (fn_corpDoc_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_CorpDoc"
+     ],
+     [
+      "dexact",
+      "fn_corpDoc_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_sub_exactly1_fn_corpDoc_name_string",
+    "owl": "fn:CorpDoc \u2291 (= 1 fn:corpDoc_name.xsd:string)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 ((\u2203 y1, fn_corpDoc_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_corpDoc_name x y2 \u2227 xsd_string y2) \u2192 (fn_corpDoc_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_CorpDoc"
+     ],
+     [
+      "dexact",
+      "fn_corpDoc_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_sub_some_fn_hasDocument_fn_Document",
+    "owl": "fn:CorpDoc \u2291 \u2203fn:hasDocument.fn:Document",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 (\u2203 y1, fn_hasDocument x y1 \u2227 fn_Document y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_CorpDoc"
+     ],
+     [
+      "some",
+      "fn_hasDocument",
+      [
+       "name",
+       "fn_Document"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_sub_exactly1_fn_document_ID_int",
+    "owl": "fn:Document \u2291 (= 1 fn:document_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_Document x \u2192 ((\u2203 y1, fn_document_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_document_ID x y2 \u2227 xsd_int y2) \u2192 (fn_document_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Document"
+     ],
+     [
+      "dexact",
+      "fn_document_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_sub_exactly1_fn_document_description_string",
+    "owl": "fn:Document \u2291 (= 1 fn:document_description.xsd:string)",
+    "stmt": "\u2200 x, fn_Document x \u2192 ((\u2203 y1, fn_document_description x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_document_description x y2 \u2227 xsd_string y2) \u2192 (fn_document_description x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Document"
+     ],
+     [
+      "dexact",
+      "fn_document_description",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_sub_exactly1_fn_isFECoreSetOf_fn_Frame",
+    "owl": "fn:FECoreSet \u2291 (= 1 fn:isFECoreSetOf.fn:Frame)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 ((\u2203 y1, (fn_isFECoreSetOf x y1 \u2227 fn_Frame y1)) \u2227 (\u2200 y2 y3, (fn_isFECoreSetOf x y2 \u2227 fn_Frame y2) \u2192 (fn_isFECoreSetOf x y3 \u2227 fn_Frame y3) \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FECoreSet"
+     ],
+     [
+      "exact",
+      1,
+      "fn_isFECoreSetOf",
+      [
+       "name",
+       "fn_Frame"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_sub_some_fn_hasMember_fn_FrameElement",
+    "owl": "fn:FECoreSet \u2291 \u2203fn:hasMember.fn:FrameElement",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 (\u2203 y1, fn_hasMember x y1 \u2227 fn_FrameElement y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FECoreSet"
+     ],
+     [
+      "some",
+      "fn_hasMember",
+      [
+       "name",
+       "fn_FrameElement"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_exactly1_fn_frame_ID_int",
+    "owl": "fn:Frame \u2291 (= 1 fn:frame_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 ((\u2203 y1, fn_frame_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_frame_ID x y2 \u2227 xsd_int y2) \u2192 (fn_frame_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "dexact",
+      "fn_frame_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_exactly1_fn_frame_cBy_string",
+    "owl": "fn:Frame \u2291 (= 1 fn:frame_cBy.xsd:string)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 ((\u2203 y1, fn_frame_cBy x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_frame_cBy x y2 \u2227 xsd_string y2) \u2192 (fn_frame_cBy x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "dexact",
+      "fn_frame_cBy",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_exactly1_fn_frame_cDate_string",
+    "owl": "fn:Frame \u2291 (= 1 fn:frame_cDate.xsd:string)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 ((\u2203 y1, fn_frame_cDate x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_frame_cDate x y2 \u2227 xsd_string y2) \u2192 (fn_frame_cDate x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "dexact",
+      "fn_frame_cDate",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_exactly1_fn_frame_name_string",
+    "owl": "fn:Frame \u2291 (= 1 fn:frame_name.xsd:string)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 ((\u2203 y1, fn_frame_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_frame_name x y2 \u2227 xsd_string y2) \u2192 (fn_frame_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "dexact",
+      "fn_frame_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_some_fn_hasFrameElement_fn_FrameElement",
+    "owl": "fn:Frame \u2291 \u2203fn:hasFrameElement.fn:FrameElement",
+    "stmt": "\u2200 x, fn_Frame x \u2192 (\u2203 y1, fn_hasFrameElement x y1 \u2227 fn_FrameElement y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "some",
+      "fn_hasFrameElement",
+      [
+       "name",
+       "fn_FrameElement"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_sub_some_fn_hasLexUnit_fn_LexUnit",
+    "owl": "fn:Frame \u2291 \u2203fn:hasLexUnit.fn:LexUnit",
+    "stmt": "\u2200 x, fn_Frame x \u2192 (\u2203 y1, fn_hasLexUnit x y1 \u2227 fn_LexUnit y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "some",
+      "fn_hasLexUnit",
+      [
+       "name",
+       "fn_LexUnit"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_ID_int",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_FE_ID x y2 \u2227 xsd_int y2) \u2192 (fn_FE_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_abbrev_string",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_abbrev.xsd:string)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_abbrev x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_FE_abbrev x y2 \u2227 xsd_string y2) \u2192 (fn_FE_abbrev x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_abbrev",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_cBy_string",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_cBy.xsd:string)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_cBy x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_FE_cBy x y2 \u2227 xsd_string y2) \u2192 (fn_FE_cBy x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_cBy",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_cDate_string",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_cDate.xsd:string)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_cDate x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_FE_cDate x y2 \u2227 xsd_string y2) \u2192 (fn_FE_cDate x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_cDate",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_coreType_string",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_coreType.xsd:string)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_coreType x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_FE_coreType x y2 \u2227 xsd_string y2) \u2192 (fn_FE_coreType x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_coreType",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_coreType_enum",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_coreType.{\"Core\", \"Core-Unexpressed\", \"Extra-Thematic\", \"Peripheral\"})",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_coreType x y1 \u2227 (y1 = .str \"Core\" \u2228 y1 = .str \"Core-Unexpressed\" \u2228 y1 = .str \"Extra-Thematic\" \u2228 y1 = .str \"Peripheral\")) \u2227 (\u2200 y2 y3, (fn_FE_coreType x y2 \u2227 (y2 = .str \"Core\" \u2228 y2 = .str \"Core-Unexpressed\" \u2228 y2 = .str \"Extra-Thematic\" \u2228 y2 = .str \"Peripheral\")) \u2192 (fn_FE_coreType x y3 \u2227 (y3 = .str \"Core\" \u2228 y3 = .str \"Core-Unexpressed\" \u2228 y3 = .str \"Extra-Thematic\" \u2228 y3 = .str \"Peripheral\")) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_coreType",
+      [
+       "lits",
+       [
+        "Core",
+        "Core-Unexpressed",
+        "Extra-Thematic",
+        "Peripheral"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_sub_exactly1_fn_FE_name_string",
+    "owl": "fn:FrameElement \u2291 (= 1 fn:FE_name.xsd:string)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 ((\u2203 y1, fn_FE_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_FE_name x y2 \u2227 xsd_string y2) \u2192 (fn_FE_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FrameElement"
+     ],
+     [
+      "dexact",
+      "fn_FE_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_sub_some_fn_hasHeader_fn_Header",
+    "owl": "fn:FullTextAnnotation \u2291 \u2203fn:hasHeader.fn:Header",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 (\u2203 y1, fn_hasHeader x y1 \u2227 fn_Header y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ],
+     [
+      "some",
+      "fn_hasHeader",
+      [
+       "name",
+       "fn_Header"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_sub_some_fn_hasSentence_fn_Sentence",
+    "owl": "fn:FullTextAnnotation \u2291 \u2203fn:hasSentence.fn:Sentence",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 (\u2203 y1, fn_hasSentence x y1 \u2227 fn_Sentence y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ],
+     [
+      "some",
+      "fn_hasSentence",
+      [
+       "name",
+       "fn_Sentence"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_sub_some_fn_hasCorpDoc_fn_CorpDoc",
+    "owl": "fn:Header \u2291 \u2203fn:hasCorpDoc.fn:CorpDoc",
+    "stmt": "\u2200 x, fn_Header x \u2192 (\u2203 y1, fn_hasCorpDoc x y1 \u2227 fn_CorpDoc y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Header"
+     ],
+     [
+      "some",
+      "fn_hasCorpDoc",
+      [
+       "name",
+       "fn_CorpDoc"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_sub_some_fn_hasFrame_fn_Frame",
+    "owl": "fn:Header \u2291 \u2203fn:hasFrame.fn:Frame",
+    "stmt": "\u2200 x, fn_Header x \u2192 (\u2203 y1, fn_hasFrame x y1 \u2227 fn_Frame y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Header"
+     ],
+     [
+      "some",
+      "fn_hasFrame",
+      [
+       "name",
+       "fn_Frame"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_exactly1_fn_label_cBy_string",
+    "owl": "fn:Label \u2291 (= 1 fn:label_cBy.xsd:string)",
+    "stmt": "\u2200 x, fn_Label x \u2192 ((\u2203 y1, fn_label_cBy x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_label_cBy x y2 \u2227 xsd_string y2) \u2192 (fn_label_cBy x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "dexact",
+      "fn_label_cBy",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_exactly1_fn_label_itype_string",
+    "owl": "fn:Label \u2291 (= 1 fn:label_itype.xsd:string)",
+    "stmt": "\u2200 x, fn_Label x \u2192 ((\u2203 y1, fn_label_itype x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_label_itype x y2 \u2227 xsd_string y2) \u2192 (fn_label_itype x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "dexact",
+      "fn_label_itype",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_exactly1_fn_label_name_string",
+    "owl": "fn:Label \u2291 (= 1 fn:label_name.xsd:string)",
+    "stmt": "\u2200 x, fn_Label x \u2192 ((\u2203 y1, fn_label_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_label_name x y2 \u2227 xsd_string y2) \u2192 (fn_label_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "dexact",
+      "fn_label_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_exactly1_fn_label_start_int",
+    "owl": "fn:Label \u2291 (= 1 fn:label_start.xsd:int)",
+    "stmt": "\u2200 x, fn_Label x \u2192 ((\u2203 y1, fn_label_start x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_label_start x y2 \u2227 xsd_int y2) \u2192 (fn_label_start x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "dexact",
+      "fn_label_start",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_some_fn_label_end_int",
+    "owl": "fn:Label \u2291 \u2203fn:label_end.xsd:int",
+    "stmt": "\u2200 x, fn_Label x \u2192 (\u2203 y1, fn_label_end x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "dsome",
+      "fn_label_end",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_sub_some_fn_label_FE_fn_FrameElement",
+    "owl": "fn:Label \u2291 \u2203fn:label_FE.fn:FrameElement",
+    "stmt": "\u2200 x, fn_Label x \u2192 (\u2203 y1, fn_label_FE x y1 \u2227 fn_FrameElement y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Label"
+     ],
+     [
+      "some",
+      "fn_label_FE",
+      [
+       "name",
+       "fn_FrameElement"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_sub_exactly1_fn_layer_name_string",
+    "owl": "fn:Layer \u2291 (= 1 fn:layer_name.xsd:string)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 ((\u2203 y1, fn_layer_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_layer_name x y2 \u2227 xsd_string y2) \u2192 (fn_layer_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Layer"
+     ],
+     [
+      "dexact",
+      "fn_layer_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_sub_exactly1_fn_layer_rank_int",
+    "owl": "fn:Layer \u2291 (= 1 fn:layer_rank.xsd:int)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 ((\u2203 y1, fn_layer_rank x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_layer_rank x y2 \u2227 xsd_int y2) \u2192 (fn_layer_rank x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Layer"
+     ],
+     [
+      "dexact",
+      "fn_layer_rank",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_sub_some_fn_hasLabel_fn_Label",
+    "owl": "fn:Layer \u2291 \u2203fn:hasLabel.fn:Label",
+    "stmt": "\u2200 x, fn_Layer x \u2192 (\u2203 y1, fn_hasLabel x y1 \u2227 fn_Label y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Layer"
+     ],
+     [
+      "some",
+      "fn_hasLabel",
+      [
+       "name",
+       "fn_Label"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_ID_int",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_LU_ID x y2 \u2227 xsd_int y2) \u2192 (fn_LU_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_POS_string",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_POS.xsd:string)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_POS x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_LU_POS x y2 \u2227 xsd_string y2) \u2192 (fn_LU_POS x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_POS",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_cBy_string",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_cBy.xsd:string)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_cBy x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_LU_cBy x y2 \u2227 xsd_string y2) \u2192 (fn_LU_cBy x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_cBy",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_cDate_string",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_cDate.xsd:string)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_cDate x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_LU_cDate x y2 \u2227 xsd_string y2) \u2192 (fn_LU_cDate x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_cDate",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_lemmaID_int",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_lemmaID.xsd:int)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_lemmaID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_LU_lemmaID x y2 \u2227 xsd_int y2) \u2192 (fn_LU_lemmaID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_lemmaID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_exactly1_fn_LU_name_string",
+    "owl": "fn:LexUnit \u2291 (= 1 fn:LU_name.xsd:string)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 ((\u2203 y1, fn_LU_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_LU_name x y2 \u2227 xsd_string y2) \u2192 (fn_LU_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dexact",
+      "fn_LU_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_some_fn_LU_status_string",
+    "owl": "fn:LexUnit \u2291 \u2203fn:LU_status.xsd:string",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 (\u2203 y1, fn_LU_status x y1 \u2227 xsd_string y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "dsome",
+      "fn_LU_status",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_some_fn_hasLexeme_fn_Lexeme",
+    "owl": "fn:LexUnit \u2291 \u2203fn:hasLexeme.fn:Lexeme",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 (\u2203 y1, fn_hasLexeme x y1 \u2227 fn_Lexeme y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "some",
+      "fn_hasLexeme",
+      [
+       "name",
+       "fn_Lexeme"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_sub_some_fn_hasSentenceCount_fn_SentenceCount",
+    "owl": "fn:LexUnit \u2291 \u2203fn:hasSentenceCount.fn:SentenceCount",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 (\u2203 y1, fn_hasSentenceCount x y1 \u2227 fn_SentenceCount y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_LexUnit"
+     ],
+     [
+      "some",
+      "fn_hasSentenceCount",
+      [
+       "name",
+       "fn_SentenceCount"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_sub_exactly1_fn_lexeme_POS_string",
+    "owl": "fn:Lexeme \u2291 (= 1 fn:lexeme_POS.xsd:string)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 ((\u2203 y1, fn_lexeme_POS x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_lexeme_POS x y2 \u2227 xsd_string y2) \u2192 (fn_lexeme_POS x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Lexeme"
+     ],
+     [
+      "dexact",
+      "fn_lexeme_POS",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_sub_exactly1_fn_lexeme_breakBefore_boolean",
+    "owl": "fn:Lexeme \u2291 (= 1 fn:lexeme_breakBefore.xsd:boolean)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 ((\u2203 y1, fn_lexeme_breakBefore x y1 \u2227 xsd_boolean y1) \u2227 (\u2200 y2 y3, (fn_lexeme_breakBefore x y2 \u2227 xsd_boolean y2) \u2192 (fn_lexeme_breakBefore x y3 \u2227 xsd_boolean y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Lexeme"
+     ],
+     [
+      "dexact",
+      "fn_lexeme_breakBefore",
+      [
+       "dt",
+       "boolean"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_sub_exactly1_fn_lexeme_headword_boolean",
+    "owl": "fn:Lexeme \u2291 (= 1 fn:lexeme_headword.xsd:boolean)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 ((\u2203 y1, fn_lexeme_headword x y1 \u2227 xsd_boolean y1) \u2227 (\u2200 y2 y3, (fn_lexeme_headword x y2 \u2227 xsd_boolean y2) \u2192 (fn_lexeme_headword x y3 \u2227 xsd_boolean y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Lexeme"
+     ],
+     [
+      "dexact",
+      "fn_lexeme_headword",
+      [
+       "dt",
+       "boolean"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_sub_exactly1_fn_lexeme_name_string",
+    "owl": "fn:Lexeme \u2291 (= 1 fn:lexeme_name.xsd:string)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 ((\u2203 y1, fn_lexeme_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_lexeme_name x y2 \u2227 xsd_string y2) \u2192 (fn_lexeme_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Lexeme"
+     ],
+     [
+      "dexact",
+      "fn_lexeme_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_sub_exactly1_fn_lexeme_order_int",
+    "owl": "fn:Lexeme \u2291 (= 1 fn:lexeme_order.xsd:int)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 ((\u2203 y1, fn_lexeme_order x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_lexeme_order x y2 \u2227 xsd_int y2) \u2192 (fn_lexeme_order x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Lexeme"
+     ],
+     [
+      "dexact",
+      "fn_lexeme_order",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_SemType_sub_exactly1_fn_semType_ID_int",
+    "owl": "fn:SemType \u2291 (= 1 fn:semType_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_SemType x \u2192 ((\u2203 y1, fn_semType_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_semType_ID x y2 \u2227 xsd_int y2) \u2192 (fn_semType_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_SemType"
+     ],
+     [
+      "dexact",
+      "fn_semType_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_SemType_sub_exactly1_fn_semType_abbrev_string",
+    "owl": "fn:SemType \u2291 (= 1 fn:semType_abbrev.xsd:string)",
+    "stmt": "\u2200 x, fn_SemType x \u2192 ((\u2203 y1, fn_semType_abbrev x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_semType_abbrev x y2 \u2227 xsd_string y2) \u2192 (fn_semType_abbrev x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_SemType"
+     ],
+     [
+      "dexact",
+      "fn_semType_abbrev",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_SemType_sub_exactly1_fn_semType_name_string",
+    "owl": "fn:SemType \u2291 (= 1 fn:semType_name.xsd:string)",
+    "stmt": "\u2200 x, fn_SemType x \u2192 ((\u2203 y1, fn_semType_name x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_semType_name x y2 \u2227 xsd_string y2) \u2192 (fn_semType_name x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_SemType"
+     ],
+     [
+      "dexact",
+      "fn_semType_name",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_exactly1_fn_sentence_ID_int",
+    "owl": "fn:Sentence \u2291 (= 1 fn:sentence_ID.xsd:int)",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 ((\u2203 y1, fn_sentence_ID x y1 \u2227 xsd_int y1) \u2227 (\u2200 y2 y3, (fn_sentence_ID x y2 \u2227 xsd_int y2) \u2192 (fn_sentence_ID x y3 \u2227 xsd_int y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "dexact",
+      "fn_sentence_ID",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_exactly1_fn_sentence_aPos_string",
+    "owl": "fn:Sentence \u2291 (= 1 fn:sentence_aPos.xsd:string)",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 ((\u2203 y1, fn_sentence_aPos x y1 \u2227 xsd_string y1) \u2227 (\u2200 y2 y3, (fn_sentence_aPos x y2 \u2227 xsd_string y2) \u2192 (fn_sentence_aPos x y3 \u2227 xsd_string y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "dexact",
+      "fn_sentence_aPos",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_some_fn_sentence_paragNo_int",
+    "owl": "fn:Sentence \u2291 \u2203fn:sentence_paragNo.xsd:int",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 (\u2203 y1, fn_sentence_paragNo x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "dsome",
+      "fn_sentence_paragNo",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_some_fn_sentence_sentNo_int",
+    "owl": "fn:Sentence \u2291 \u2203fn:sentence_sentNo.xsd:int",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 (\u2203 y1, fn_sentence_sentNo x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "dsome",
+      "fn_sentence_sentNo",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_some_fn_text_string",
+    "owl": "fn:Sentence \u2291 \u2203fn:text.xsd:string",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 (\u2203 y1, fn_text x y1 \u2227 xsd_string y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "dsome",
+      "fn_text",
+      [
+       "dt",
+       "string"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_some_fn_sentenceInCorpDoc_fn_CorpDoc",
+    "owl": "fn:Sentence \u2291 \u2203fn:sentenceInCorpDoc.fn:CorpDoc",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 (\u2203 y1, fn_sentenceInCorpDoc x y1 \u2227 fn_CorpDoc y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "some",
+      "fn_sentenceInCorpDoc",
+      [
+       "name",
+       "fn_CorpDoc"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_sub_some_fn_sentenceInDocument_fn_Document",
+    "owl": "fn:Sentence \u2291 \u2203fn:sentenceInDocument.fn:Document",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 (\u2203 y1, fn_sentenceInDocument x y1 \u2227 fn_Document y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_Sentence"
+     ],
+     [
+      "some",
+      "fn_sentenceInDocument",
+      [
+       "name",
+       "fn_Document"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_SentenceCount_sub_some_fn_sentenceCount_annotated_int",
+    "owl": "fn:SentenceCount \u2291 \u2203fn:sentenceCount_annotated.xsd:int",
+    "stmt": "\u2200 x, fn_SentenceCount x \u2192 (\u2203 y1, fn_sentenceCount_annotated x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_SentenceCount"
+     ],
+     [
+      "dsome",
+      "fn_sentenceCount_annotated",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_SentenceCount_sub_some_fn_sentenceCount_total_int",
+    "owl": "fn:SentenceCount \u2291 \u2203fn:sentenceCount_total.xsd:int",
+    "stmt": "\u2200 x, fn_SentenceCount x \u2192 (\u2203 y1, fn_sentenceCount_total x y1 \u2227 xsd_int y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fn_SentenceCount"
+     ],
+     [
+      "dsome",
+      "fn_sentenceCount_total",
+      [
+       "dt",
+       "int"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "fn_AnnotationSet_disj_fn_CorpDoc",
+    "owl": "Disjoint(fn:AnnotationSet, fn:CorpDoc)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_CorpDoc x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Document",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Document)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Document x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_FECoreSet",
+    "owl": "Disjoint(fn:AnnotationSet, fn:FECoreSet)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_FECoreSet x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Frame",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Frame)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Frame x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_FrameElement",
+    "owl": "Disjoint(fn:AnnotationSet, fn:FrameElement)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_FrameElement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:AnnotationSet, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Header",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Header)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Label",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Label)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Layer",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Layer)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:AnnotationSet, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_SemType",
+    "owl": "Disjoint(fn:AnnotationSet, fn:SemType)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_Sentence",
+    "owl": "Disjoint(fn:AnnotationSet, fn:Sentence)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_AnnotationSet_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:AnnotationSet, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_AnnotationSet x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_AnnotationSet",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Document",
+    "owl": "Disjoint(fn:CorpDoc, fn:Document)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Document x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_FECoreSet",
+    "owl": "Disjoint(fn:CorpDoc, fn:FECoreSet)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_FECoreSet x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Frame",
+    "owl": "Disjoint(fn:CorpDoc, fn:Frame)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Frame x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_FrameElement",
+    "owl": "Disjoint(fn:CorpDoc, fn:FrameElement)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_FrameElement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:CorpDoc, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Header",
+    "owl": "Disjoint(fn:CorpDoc, fn:Header)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Label",
+    "owl": "Disjoint(fn:CorpDoc, fn:Label)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Layer",
+    "owl": "Disjoint(fn:CorpDoc, fn:Layer)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:CorpDoc, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:CorpDoc, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_SemType",
+    "owl": "Disjoint(fn:CorpDoc, fn:SemType)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_Sentence",
+    "owl": "Disjoint(fn:CorpDoc, fn:Sentence)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_CorpDoc_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:CorpDoc, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_CorpDoc x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_CorpDoc",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_FECoreSet",
+    "owl": "Disjoint(fn:Document, fn:FECoreSet)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_FECoreSet x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Frame",
+    "owl": "Disjoint(fn:Document, fn:Frame)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Frame x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_FrameElement",
+    "owl": "Disjoint(fn:Document, fn:FrameElement)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_FrameElement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:Document, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Header",
+    "owl": "Disjoint(fn:Document, fn:Header)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Label",
+    "owl": "Disjoint(fn:Document, fn:Label)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Layer",
+    "owl": "Disjoint(fn:Document, fn:Layer)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:Document, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:Document, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_SemType",
+    "owl": "Disjoint(fn:Document, fn:SemType)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Document, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Document_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Document, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Document x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Document",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Frame",
+    "owl": "Disjoint(fn:FECoreSet, fn:Frame)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Frame x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_FrameElement",
+    "owl": "Disjoint(fn:FECoreSet, fn:FrameElement)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_FrameElement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:FECoreSet, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Header",
+    "owl": "Disjoint(fn:FECoreSet, fn:Header)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Label",
+    "owl": "Disjoint(fn:FECoreSet, fn:Label)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Layer",
+    "owl": "Disjoint(fn:FECoreSet, fn:Layer)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:FECoreSet, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:FECoreSet, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_SemType",
+    "owl": "Disjoint(fn:FECoreSet, fn:SemType)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_Sentence",
+    "owl": "Disjoint(fn:FECoreSet, fn:Sentence)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FECoreSet_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:FECoreSet, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_FECoreSet x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FECoreSet",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_FrameElement",
+    "owl": "Disjoint(fn:Frame, fn:FrameElement)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_FrameElement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:Frame, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_Header",
+    "owl": "Disjoint(fn:Frame, fn:Header)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_Label",
+    "owl": "Disjoint(fn:Frame, fn:Label)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_Layer",
+    "owl": "Disjoint(fn:Frame, fn:Layer)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:Frame, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:Frame, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_SemType",
+    "owl": "Disjoint(fn:Frame, fn:SemType)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Frame, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Frame_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Frame, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Frame x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Frame",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_FullTextAnnotation",
+    "owl": "Disjoint(fn:FrameElement, fn:FullTextAnnotation)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_FullTextAnnotation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_Header",
+    "owl": "Disjoint(fn:FrameElement, fn:Header)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_Label",
+    "owl": "Disjoint(fn:FrameElement, fn:Label)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_Layer",
+    "owl": "Disjoint(fn:FrameElement, fn:Layer)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:FrameElement, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:FrameElement, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_SemType",
+    "owl": "Disjoint(fn:FrameElement, fn:SemType)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_Sentence",
+    "owl": "Disjoint(fn:FrameElement, fn:Sentence)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FrameElement_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:FrameElement, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_FrameElement x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FrameElement",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_Header",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:Header)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_Header x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_Label",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:Label)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_Layer",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:Layer)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_SemType",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:SemType)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_Sentence",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:Sentence)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FullTextAnnotation_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:FullTextAnnotation, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_FullTextAnnotation x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_FullTextAnnotation",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_Label",
+    "owl": "Disjoint(fn:Header, fn:Label)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_Label x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_Layer",
+    "owl": "Disjoint(fn:Header, fn:Layer)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:Header, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:Header, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_SemType",
+    "owl": "Disjoint(fn:Header, fn:SemType)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Header, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Header_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Header, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Header x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Header",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_Layer",
+    "owl": "Disjoint(fn:Label, fn:Layer)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_Layer x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:Label, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:Label, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_SemType",
+    "owl": "Disjoint(fn:Label, fn:SemType)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Label, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Label_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Label, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Label x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Label",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_disj_fn_LexUnit",
+    "owl": "Disjoint(fn:Layer, fn:LexUnit)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 fn_LexUnit x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Layer",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:Layer, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Layer",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_disj_fn_SemType",
+    "owl": "Disjoint(fn:Layer, fn:SemType)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Layer",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Layer, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Layer",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Layer_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Layer, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Layer x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Layer",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_disj_fn_Lexeme",
+    "owl": "Disjoint(fn:LexUnit, fn:Lexeme)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 fn_Lexeme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_LexUnit",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_disj_fn_SemType",
+    "owl": "Disjoint(fn:LexUnit, fn:SemType)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_LexUnit",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_disj_fn_Sentence",
+    "owl": "Disjoint(fn:LexUnit, fn:Sentence)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_LexUnit",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LexUnit_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:LexUnit, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_LexUnit x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_LexUnit",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_disj_fn_SemType",
+    "owl": "Disjoint(fn:Lexeme, fn:SemType)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 fn_SemType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Lexeme",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_disj_fn_Sentence",
+    "owl": "Disjoint(fn:Lexeme, fn:Sentence)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Lexeme",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Lexeme_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Lexeme, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Lexeme x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Lexeme",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_SemType_disj_fn_Sentence",
+    "owl": "Disjoint(fn:SemType, fn:Sentence)",
+    "stmt": "\u2200 x, fn_SemType x \u2192 fn_Sentence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_SemType",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_SemType_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:SemType, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_SemType x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_SemType",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_Sentence_disj_fn_SentenceCount",
+    "owl": "Disjoint(fn:Sentence, fn:SentenceCount)",
+    "stmt": "\u2200 x, fn_Sentence x \u2192 fn_SentenceCount x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "fn_Sentence",
+      "fn_SentenceCount"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "fn_FELabel_domain",
+    "owl": "domain(fn:FELabel) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_FELabel x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_FELabel",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LUOfAnnotationSet_domain",
+    "owl": "domain(fn:LUOfAnnotationSet) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_LUOfAnnotationSet x y \u2192 fn_LexUnit x",
+    "ax": [
+     "dom",
+     "fn_LUOfAnnotationSet",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annoForSentence_domain",
+    "owl": "domain(fn:annoForSentence) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_annoForSentence x y \u2192 fn_AnnotationSet x",
+    "ax": [
+     "dom",
+     "fn_annoForSentence",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSetFrame_domain",
+    "owl": "domain(fn:annotationSetFrame) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_annotationSetFrame x y \u2192 fn_AnnotationSet x",
+    "ax": [
+     "dom",
+     "fn_annotationSetFrame",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSetLU_domain",
+    "owl": "domain(fn:annotationSetLU) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_annotationSetLU x y \u2192 fn_AnnotationSet x",
+    "ax": [
+     "dom",
+     "fn_annotationSetLU",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_containsSentence_domain",
+    "owl": "domain(fn:containsSentence) = fn:Document",
+    "stmt": "\u2200 x y, fn_containsSentence x y \u2192 fn_Document x",
+    "ax": [
+     "dom",
+     "fn_containsSentence",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDocHeader_domain",
+    "owl": "domain(fn:corpDocHeader) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_corpDocHeader x y \u2192 fn_CorpDoc x",
+    "ax": [
+     "dom",
+     "fn_corpDocHeader",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDocOfSentence_domain",
+    "owl": "domain(fn:corpDocOfSentence) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_corpDocOfSentence x y \u2192 fn_CorpDoc x",
+    "ax": [
+     "dom",
+     "fn_corpDocOfSentence",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_excludes_domain",
+    "owl": "domain(fn:excludes) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_excludes x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_excludes",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_framalLexUnitOf_domain",
+    "owl": "domain(fn:framalLexUnitOf) = fn:FramalLexUnit",
+    "stmt": "\u2200 x y, fn_framalLexUnitOf x y \u2192 fn_FramalLexUnit x",
+    "ax": [
+     "dom",
+     "fn_framalLexUnitOf",
+     [
+      "name",
+      "fn_FramalLexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameElementOf_domain",
+    "owl": "domain(fn:frameElementOf) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_frameElementOf x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_frameElementOf",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameHeader_domain",
+    "owl": "domain(fn:frameHeader) = fn:Frame",
+    "stmt": "\u2200 x y, fn_frameHeader x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_frameHeader",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameOfAnnotationSet_domain",
+    "owl": "domain(fn:frameOfAnnotationSet) = fn:Frame",
+    "stmt": "\u2200 x y, fn_frameOfAnnotationSet x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_frameOfAnnotationSet",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_fromCorpDoc_domain",
+    "owl": "domain(fn:fromCorpDoc) = fn:Document",
+    "stmt": "\u2200 x y, fn_fromCorpDoc x y \u2192 fn_Document x",
+    "ax": [
+     "dom",
+     "fn_fromCorpDoc",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_genericLexUnit_domain",
+    "owl": "domain(fn:genericLexUnit) = fn:FramalLexUnit",
+    "stmt": "\u2200 x y, fn_genericLexUnit x y \u2192 fn_FramalLexUnit x",
+    "ax": [
+     "dom",
+     "fn_genericLexUnit",
+     [
+      "name",
+      "fn_FramalLexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasAnnotationSet_domain",
+    "owl": "domain(fn:hasAnnotationSet) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_hasAnnotationSet x y \u2192 fn_Sentence x",
+    "ax": [
+     "dom",
+     "fn_hasAnnotationSet",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasCausative_domain",
+    "owl": "domain(fn:hasCausative) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasCausative x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasCausative",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasCorpDoc_domain",
+    "owl": "domain(fn:hasCorpDoc) = fn:Header",
+    "stmt": "\u2200 x y, fn_hasCorpDoc x y \u2192 fn_Header x",
+    "ax": [
+     "dom",
+     "fn_hasCorpDoc",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasDocument_domain",
+    "owl": "domain(fn:hasDocument) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_hasDocument x y \u2192 fn_CorpDoc x",
+    "ax": [
+     "dom",
+     "fn_hasDocument",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFERelation_domain",
+    "owl": "domain(fn:hasFERelation) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasFERelation x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_hasFERelation",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFEcoreSet_domain",
+    "owl": "domain(fn:hasFEcoreSet) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasFEcoreSet x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasFEcoreSet",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrame_domain",
+    "owl": "domain(fn:hasFrame) = fn:Header",
+    "stmt": "\u2200 x y, fn_hasFrame x y \u2192 fn_Header x",
+    "ax": [
+     "dom",
+     "fn_hasFrame",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrameElement_domain",
+    "owl": "domain(fn:hasFrameElement) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasFrameElement x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasFrameElement",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrameRelation_domain",
+    "owl": "domain(fn:hasFrameRelation) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasFrameRelation x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasFrameRelation",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasHeader_domain",
+    "owl": "domain(fn:hasHeader) = fn:FullTextAnnotation",
+    "stmt": "\u2200 x y, fn_hasHeader x y \u2192 fn_FullTextAnnotation x",
+    "ax": [
+     "dom",
+     "fn_hasHeader",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasInchoative_domain",
+    "owl": "domain(fn:hasInchoative) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasInchoative x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasInchoative",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLabel_domain",
+    "owl": "domain(fn:hasLabel) = fn:Layer",
+    "stmt": "\u2200 x y, fn_hasLabel x y \u2192 fn_Layer x",
+    "ax": [
+     "dom",
+     "fn_hasLabel",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLayer_domain",
+    "owl": "domain(fn:hasLayer) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_hasLayer x y \u2192 fn_AnnotationSet x",
+    "ax": [
+     "dom",
+     "fn_hasLayer",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLexUnit_domain",
+    "owl": "domain(fn:hasLexUnit) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasLexUnit x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasLexUnit",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLexeme_domain",
+    "owl": "domain(fn:hasLexeme) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_hasLexeme x y \u2192 fn_LexUnit x",
+    "ax": [
+     "dom",
+     "fn_hasLexeme",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasMember_domain",
+    "owl": "domain(fn:hasMember) = fn:FECoreSet",
+    "stmt": "\u2200 x y, fn_hasMember x y \u2192 fn_FECoreSet x",
+    "ax": [
+     "dom",
+     "fn_hasMember",
+     [
+      "name",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSemType_domain",
+    "owl": "domain(fn:hasSemType) = (fn:Frame \u2294 fn:FrameElement \u2294 fn:LexUnit)",
+    "stmt": "\u2200 x y, fn_hasSemType x y \u2192 (fn_Frame x \u2228 fn_FrameElement x \u2228 fn_LexUnit x)",
+    "ax": [
+     "dom",
+     "fn_hasSemType",
+     [
+      "or",
+      [
+       [
+        "name",
+        "fn_Frame"
+       ],
+       [
+        "name",
+        "fn_FrameElement"
+       ],
+       [
+        "name",
+        "fn_LexUnit"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSentence_domain",
+    "owl": "domain(fn:hasSentence) = fn:FullTextAnnotation",
+    "stmt": "\u2200 x y, fn_hasSentence x y \u2192 fn_FullTextAnnotation x",
+    "ax": [
+     "dom",
+     "fn_hasSentence",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSentenceCount_domain",
+    "owl": "domain(fn:hasSentenceCount) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_hasSentenceCount x y \u2192 fn_LexUnit x",
+    "ax": [
+     "dom",
+     "fn_hasSentenceCount",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubFE_domain",
+    "owl": "domain(fn:hasSubFE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasSubFE x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_hasSubFE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubType_domain",
+    "owl": "domain(fn:hasSubType) = fn:SemType",
+    "stmt": "\u2200 x y, fn_hasSubType x y \u2192 fn_SemType x",
+    "ax": [
+     "dom",
+     "fn_hasSubType",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubframe_domain",
+    "owl": "domain(fn:hasSubframe) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasSubframe x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_hasSubframe",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSuperFE_domain",
+    "owl": "domain(fn:hasSuperFE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasSuperFE x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_hasSuperFE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSuperType_domain",
+    "owl": "domain(fn:hasSuperType) = fn:SemType",
+    "stmt": "\u2200 x y, fn_hasSuperType x y \u2192 fn_SemType x",
+    "ax": [
+     "dom",
+     "fn_hasSuperType",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_headerFullTextAnno_domain",
+    "owl": "domain(fn:headerFullTextAnno) = fn:Header",
+    "stmt": "\u2200 x y, fn_headerFullTextAnno x y \u2192 fn_Header x",
+    "ax": [
+     "dom",
+     "fn_headerFullTextAnno",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_inCoreSet_domain",
+    "owl": "domain(fn:inCoreSet) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_inCoreSet x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_inCoreSet",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_incorporatedFE_domain",
+    "owl": "domain(fn:incorporatedFE) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_incorporatedFE x y \u2192 fn_LexUnit x",
+    "ax": [
+     "dom",
+     "fn_incorporatedFE",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_incorporatedInLU_domain",
+    "owl": "domain(fn:incorporatedInLU) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_incorporatedInLU x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_incorporatedInLU",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_inheritsFrom_domain",
+    "owl": "domain(fn:inheritsFrom) = fn:Frame",
+    "stmt": "\u2200 x y, fn_inheritsFrom x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_inheritsFrom",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isCausativeOf_domain",
+    "owl": "domain(fn:isCausativeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isCausativeOf x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isCausativeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isExcludedBy_domain",
+    "owl": "domain(fn:isExcludedBy) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_isExcludedBy x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_isExcludedBy",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isFECoreSetOf_domain",
+    "owl": "domain(fn:isFECoreSetOf) = fn:FECoreSet",
+    "stmt": "\u2200 x y, fn_isFECoreSetOf x y \u2192 fn_FECoreSet x",
+    "ax": [
+     "dom",
+     "fn_isFECoreSetOf",
+     [
+      "name",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isInchoativeOf_domain",
+    "owl": "domain(fn:isInchoativeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isInchoativeOf x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isInchoativeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isInheritedBy_domain",
+    "owl": "domain(fn:isInheritedBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isInheritedBy x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isInheritedBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isPerspectivizedIn_domain",
+    "owl": "domain(fn:isPerspectivizedIn) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isPerspectivizedIn x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isPerspectivizedIn",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isPrecededBy_domain",
+    "owl": "domain(fn:isPrecededBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isPrecededBy x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isPrecededBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isRequiredBy_domain",
+    "owl": "domain(fn:isRequiredBy) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_isRequiredBy x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_isRequiredBy",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isSemTypeOf_domain",
+    "owl": "domain(fn:isSemTypeOf) = fn:SemType",
+    "stmt": "\u2200 x y, fn_isSemTypeOf x y \u2192 fn_SemType x",
+    "ax": [
+     "dom",
+     "fn_isSemTypeOf",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isUsedBy_domain",
+    "owl": "domain(fn:isUsedBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isUsedBy x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_isUsedBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_labelLayer_domain",
+    "owl": "domain(fn:labelLayer) = fn:Label",
+    "stmt": "\u2200 x y, fn_labelLayer x y \u2192 fn_Label x",
+    "ax": [
+     "dom",
+     "fn_labelLayer",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_FE_domain",
+    "owl": "domain(fn:label_FE) = fn:Label",
+    "stmt": "\u2200 x y, fn_label_FE x y \u2192 fn_Label x",
+    "ax": [
+     "dom",
+     "fn_label_FE",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_layerAnnoSet_domain",
+    "owl": "domain(fn:layerAnnoSet) = fn:Layer",
+    "stmt": "\u2200 x y, fn_layerAnnoSet x y \u2192 fn_Layer x",
+    "ax": [
+     "dom",
+     "fn_layerAnnoSet",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexUnitFrame_domain",
+    "owl": "domain(fn:lexUnitFrame) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_lexUnitFrame x y \u2192 fn_LexUnit x",
+    "ax": [
+     "dom",
+     "fn_lexUnitFrame",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexemeLU_domain",
+    "owl": "domain(fn:lexemeLU) = fn:Lexeme",
+    "stmt": "\u2200 x y, fn_lexemeLU x y \u2192 fn_Lexeme x",
+    "ax": [
+     "dom",
+     "fn_lexemeLU",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_perspectiveOn_domain",
+    "owl": "domain(fn:perspectiveOn) = fn:Frame",
+    "stmt": "\u2200 x y, fn_perspectiveOn x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_perspectiveOn",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_precedes_domain",
+    "owl": "domain(fn:precedes) = fn:Frame",
+    "stmt": "\u2200 x y, fn_precedes x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_precedes",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_requires_domain",
+    "owl": "domain(fn:requires) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_requires x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fn_requires",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_seeAlso_domain",
+    "owl": "domain(fn:seeAlso) = fn:Frame",
+    "stmt": "\u2200 x y, fn_seeAlso x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_seeAlso",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceCountLU_domain",
+    "owl": "domain(fn:sentenceCountLU) = fn:SentenceCount",
+    "stmt": "\u2200 x y, fn_sentenceCountLU x y \u2192 fn_SentenceCount x",
+    "ax": [
+     "dom",
+     "fn_sentenceCountLU",
+     [
+      "name",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceFullTextAnno_domain",
+    "owl": "domain(fn:sentenceFullTextAnno) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_sentenceFullTextAnno x y \u2192 fn_Sentence x",
+    "ax": [
+     "dom",
+     "fn_sentenceFullTextAnno",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceInCorpDoc_domain",
+    "owl": "domain(fn:sentenceInCorpDoc) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_sentenceInCorpDoc x y \u2192 fn_Sentence x",
+    "ax": [
+     "dom",
+     "fn_sentenceInCorpDoc",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceInDocument_domain",
+    "owl": "domain(fn:sentenceInDocument) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_sentenceInDocument x y \u2192 fn_Sentence x",
+    "ax": [
+     "dom",
+     "fn_sentenceInDocument",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_subframeOf_domain",
+    "owl": "domain(fn:subframeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_subframeOf x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_subframeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_uses_domain",
+    "owl": "domain(fn:uses) = fn:Frame",
+    "stmt": "\u2200 x y, fn_uses x y \u2192 fn_Frame x",
+    "ax": [
+     "dom",
+     "fn_uses",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FELabel_range",
+    "owl": "range(fn:FELabel) = fn:Label",
+    "stmt": "\u2200 x y, fn_FELabel x y \u2192 fn_Label y",
+    "ax": [
+     "rng",
+     "fn_FELabel",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LUOfAnnotationSet_range",
+    "owl": "range(fn:LUOfAnnotationSet) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_LUOfAnnotationSet x y \u2192 fn_AnnotationSet y",
+    "ax": [
+     "rng",
+     "fn_LUOfAnnotationSet",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annoForSentence_range",
+    "owl": "range(fn:annoForSentence) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_annoForSentence x y \u2192 fn_Sentence y",
+    "ax": [
+     "rng",
+     "fn_annoForSentence",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSetFrame_range",
+    "owl": "range(fn:annotationSetFrame) = fn:Frame",
+    "stmt": "\u2200 x y, fn_annotationSetFrame x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_annotationSetFrame",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSetLU_range",
+    "owl": "range(fn:annotationSetLU) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_annotationSetLU x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_annotationSetLU",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_containsSentence_range",
+    "owl": "range(fn:containsSentence) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_containsSentence x y \u2192 fn_Sentence y",
+    "ax": [
+     "rng",
+     "fn_containsSentence",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDocHeader_range",
+    "owl": "range(fn:corpDocHeader) = fn:Header",
+    "stmt": "\u2200 x y, fn_corpDocHeader x y \u2192 fn_Header y",
+    "ax": [
+     "rng",
+     "fn_corpDocHeader",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDocOfSentence_range",
+    "owl": "range(fn:corpDocOfSentence) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_corpDocOfSentence x y \u2192 fn_Sentence y",
+    "ax": [
+     "rng",
+     "fn_corpDocOfSentence",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_excludes_range",
+    "owl": "range(fn:excludes) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_excludes x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_excludes",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_framalLexUnitOf_range",
+    "owl": "range(fn:framalLexUnitOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_framalLexUnitOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_framalLexUnitOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameElementOf_range",
+    "owl": "range(fn:frameElementOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_frameElementOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_frameElementOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameHeader_range",
+    "owl": "range(fn:frameHeader) = fn:Header",
+    "stmt": "\u2200 x y, fn_frameHeader x y \u2192 fn_Header y",
+    "ax": [
+     "rng",
+     "fn_frameHeader",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frameOfAnnotationSet_range",
+    "owl": "range(fn:frameOfAnnotationSet) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_frameOfAnnotationSet x y \u2192 fn_AnnotationSet y",
+    "ax": [
+     "rng",
+     "fn_frameOfAnnotationSet",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_fromCorpDoc_range",
+    "owl": "range(fn:fromCorpDoc) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_fromCorpDoc x y \u2192 fn_CorpDoc y",
+    "ax": [
+     "rng",
+     "fn_fromCorpDoc",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_genericLexUnit_range",
+    "owl": "range(fn:genericLexUnit) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_genericLexUnit x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_genericLexUnit",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasAnnotationSet_range",
+    "owl": "range(fn:hasAnnotationSet) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_hasAnnotationSet x y \u2192 fn_AnnotationSet y",
+    "ax": [
+     "rng",
+     "fn_hasAnnotationSet",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasCausative_range",
+    "owl": "range(fn:hasCausative) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasCausative x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_hasCausative",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasCorpDoc_range",
+    "owl": "range(fn:hasCorpDoc) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_hasCorpDoc x y \u2192 fn_CorpDoc y",
+    "ax": [
+     "rng",
+     "fn_hasCorpDoc",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasDocument_range",
+    "owl": "range(fn:hasDocument) = fn:Document",
+    "stmt": "\u2200 x y, fn_hasDocument x y \u2192 fn_Document y",
+    "ax": [
+     "rng",
+     "fn_hasDocument",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFERelation_range",
+    "owl": "range(fn:hasFERelation) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasFERelation x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_hasFERelation",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFEcoreSet_range",
+    "owl": "range(fn:hasFEcoreSet) = fn:FECoreSet",
+    "stmt": "\u2200 x y, fn_hasFEcoreSet x y \u2192 fn_FECoreSet y",
+    "ax": [
+     "rng",
+     "fn_hasFEcoreSet",
+     [
+      "name",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrame_range",
+    "owl": "range(fn:hasFrame) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasFrame x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_hasFrame",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrameElement_range",
+    "owl": "range(fn:hasFrameElement) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasFrameElement x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_hasFrameElement",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasFrameRelation_range",
+    "owl": "range(fn:hasFrameRelation) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasFrameRelation x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_hasFrameRelation",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasHeader_range",
+    "owl": "range(fn:hasHeader) = fn:Header",
+    "stmt": "\u2200 x y, fn_hasHeader x y \u2192 fn_Header y",
+    "ax": [
+     "rng",
+     "fn_hasHeader",
+     [
+      "name",
+      "fn_Header"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasInchoative_range",
+    "owl": "range(fn:hasInchoative) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasInchoative x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_hasInchoative",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLabel_range",
+    "owl": "range(fn:hasLabel) = fn:Label",
+    "stmt": "\u2200 x y, fn_hasLabel x y \u2192 fn_Label y",
+    "ax": [
+     "rng",
+     "fn_hasLabel",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLayer_range",
+    "owl": "range(fn:hasLayer) = fn:Layer",
+    "stmt": "\u2200 x y, fn_hasLayer x y \u2192 fn_Layer y",
+    "ax": [
+     "rng",
+     "fn_hasLayer",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLexUnit_range",
+    "owl": "range(fn:hasLexUnit) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_hasLexUnit x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_hasLexUnit",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasLexeme_range",
+    "owl": "range(fn:hasLexeme) = fn:Lexeme",
+    "stmt": "\u2200 x y, fn_hasLexeme x y \u2192 fn_Lexeme y",
+    "ax": [
+     "rng",
+     "fn_hasLexeme",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasMember_range",
+    "owl": "range(fn:hasMember) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasMember x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_hasMember",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSemType_range",
+    "owl": "range(fn:hasSemType) = fn:SemType",
+    "stmt": "\u2200 x y, fn_hasSemType x y \u2192 fn_SemType y",
+    "ax": [
+     "rng",
+     "fn_hasSemType",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSentence_range",
+    "owl": "range(fn:hasSentence) = fn:Sentence",
+    "stmt": "\u2200 x y, fn_hasSentence x y \u2192 fn_Sentence y",
+    "ax": [
+     "rng",
+     "fn_hasSentence",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSentenceCount_range",
+    "owl": "range(fn:hasSentenceCount) = fn:SentenceCount",
+    "stmt": "\u2200 x y, fn_hasSentenceCount x y \u2192 fn_SentenceCount y",
+    "ax": [
+     "rng",
+     "fn_hasSentenceCount",
+     [
+      "name",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubFE_range",
+    "owl": "range(fn:hasSubFE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasSubFE x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_hasSubFE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubType_range",
+    "owl": "range(fn:hasSubType) = fn:SemType",
+    "stmt": "\u2200 x y, fn_hasSubType x y \u2192 fn_SemType y",
+    "ax": [
+     "rng",
+     "fn_hasSubType",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSubframe_range",
+    "owl": "range(fn:hasSubframe) = fn:Frame",
+    "stmt": "\u2200 x y, fn_hasSubframe x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_hasSubframe",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSuperFE_range",
+    "owl": "range(fn:hasSuperFE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_hasSuperFE x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_hasSuperFE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_hasSuperType_range",
+    "owl": "range(fn:hasSuperType) = fn:SemType",
+    "stmt": "\u2200 x y, fn_hasSuperType x y \u2192 fn_SemType y",
+    "ax": [
+     "rng",
+     "fn_hasSuperType",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_headerFullTextAnno_range",
+    "owl": "range(fn:headerFullTextAnno) = fn:FullTextAnnotation",
+    "stmt": "\u2200 x y, fn_headerFullTextAnno x y \u2192 fn_FullTextAnnotation y",
+    "ax": [
+     "rng",
+     "fn_headerFullTextAnno",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_inCoreSet_range",
+    "owl": "range(fn:inCoreSet) = fn:FECoreSet",
+    "stmt": "\u2200 x y, fn_inCoreSet x y \u2192 fn_FECoreSet y",
+    "ax": [
+     "rng",
+     "fn_inCoreSet",
+     [
+      "name",
+      "fn_FECoreSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_incorporatedFE_range",
+    "owl": "range(fn:incorporatedFE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_incorporatedFE x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_incorporatedFE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_incorporatedInLU_range",
+    "owl": "range(fn:incorporatedInLU) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_incorporatedInLU x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_incorporatedInLU",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_inheritsFrom_range",
+    "owl": "range(fn:inheritsFrom) = fn:Frame",
+    "stmt": "\u2200 x y, fn_inheritsFrom x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_inheritsFrom",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isCausativeOf_range",
+    "owl": "range(fn:isCausativeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isCausativeOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isCausativeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isExcludedBy_range",
+    "owl": "range(fn:isExcludedBy) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_isExcludedBy x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_isExcludedBy",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isFECoreSetOf_range",
+    "owl": "range(fn:isFECoreSetOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isFECoreSetOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isFECoreSetOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isInchoativeOf_range",
+    "owl": "range(fn:isInchoativeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isInchoativeOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isInchoativeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isInheritedBy_range",
+    "owl": "range(fn:isInheritedBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isInheritedBy x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isInheritedBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isPerspectivizedIn_range",
+    "owl": "range(fn:isPerspectivizedIn) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isPerspectivizedIn x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isPerspectivizedIn",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isPrecededBy_range",
+    "owl": "range(fn:isPrecededBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isPrecededBy x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isPrecededBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isRequiredBy_range",
+    "owl": "range(fn:isRequiredBy) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_isRequiredBy x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_isRequiredBy",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_isSemTypeOf_range",
+    "owl": "range(fn:isSemTypeOf) = (fn:Frame \u2294 fn:FrameElement \u2294 fn:LexUnit)",
+    "stmt": "\u2200 x y, fn_isSemTypeOf x y \u2192 (fn_Frame y \u2228 fn_FrameElement y \u2228 fn_LexUnit y)",
+    "ax": [
+     "rng",
+     "fn_isSemTypeOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "fn_Frame"
+       ],
+       [
+        "name",
+        "fn_FrameElement"
+       ],
+       [
+        "name",
+        "fn_LexUnit"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_isUsedBy_range",
+    "owl": "range(fn:isUsedBy) = fn:Frame",
+    "stmt": "\u2200 x y, fn_isUsedBy x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_isUsedBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_labelLayer_range",
+    "owl": "range(fn:labelLayer) = fn:Layer",
+    "stmt": "\u2200 x y, fn_labelLayer x y \u2192 fn_Layer y",
+    "ax": [
+     "rng",
+     "fn_labelLayer",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_FE_range",
+    "owl": "range(fn:label_FE) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_label_FE x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_label_FE",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_layerAnnoSet_range",
+    "owl": "range(fn:layerAnnoSet) = fn:AnnotationSet",
+    "stmt": "\u2200 x y, fn_layerAnnoSet x y \u2192 fn_AnnotationSet y",
+    "ax": [
+     "rng",
+     "fn_layerAnnoSet",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexUnitFrame_range",
+    "owl": "range(fn:lexUnitFrame) = fn:Frame",
+    "stmt": "\u2200 x y, fn_lexUnitFrame x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_lexUnitFrame",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexemeLU_range",
+    "owl": "range(fn:lexemeLU) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_lexemeLU x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_lexemeLU",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_perspectiveOn_range",
+    "owl": "range(fn:perspectiveOn) = fn:Frame",
+    "stmt": "\u2200 x y, fn_perspectiveOn x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_perspectiveOn",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_precedes_range",
+    "owl": "range(fn:precedes) = fn:Frame",
+    "stmt": "\u2200 x y, fn_precedes x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_precedes",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_requires_range",
+    "owl": "range(fn:requires) = fn:FrameElement",
+    "stmt": "\u2200 x y, fn_requires x y \u2192 fn_FrameElement y",
+    "ax": [
+     "rng",
+     "fn_requires",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_seeAlso_range",
+    "owl": "range(fn:seeAlso) = fn:Frame",
+    "stmt": "\u2200 x y, fn_seeAlso x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_seeAlso",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceCountLU_range",
+    "owl": "range(fn:sentenceCountLU) = fn:LexUnit",
+    "stmt": "\u2200 x y, fn_sentenceCountLU x y \u2192 fn_LexUnit y",
+    "ax": [
+     "rng",
+     "fn_sentenceCountLU",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceFullTextAnno_range",
+    "owl": "range(fn:sentenceFullTextAnno) = fn:FullTextAnnotation",
+    "stmt": "\u2200 x y, fn_sentenceFullTextAnno x y \u2192 fn_FullTextAnnotation y",
+    "ax": [
+     "rng",
+     "fn_sentenceFullTextAnno",
+     [
+      "name",
+      "fn_FullTextAnnotation"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceInCorpDoc_range",
+    "owl": "range(fn:sentenceInCorpDoc) = fn:CorpDoc",
+    "stmt": "\u2200 x y, fn_sentenceInCorpDoc x y \u2192 fn_CorpDoc y",
+    "ax": [
+     "rng",
+     "fn_sentenceInCorpDoc",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceInDocument_range",
+    "owl": "range(fn:sentenceInDocument) = fn:Document",
+    "stmt": "\u2200 x y, fn_sentenceInDocument x y \u2192 fn_Document y",
+    "ax": [
+     "rng",
+     "fn_sentenceInDocument",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_subframeOf_range",
+    "owl": "range(fn:subframeOf) = fn:Frame",
+    "stmt": "\u2200 x y, fn_subframeOf x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_subframeOf",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_uses_range",
+    "owl": "range(fn:uses) = fn:Frame",
+    "stmt": "\u2200 x y, fn_uses x y \u2192 fn_Frame y",
+    "ax": [
+     "rng",
+     "fn_uses",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "fn_excludes_sub_fn_hasFERelation",
+    "owl": "fn:excludes \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_excludes x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_excludes",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_hasCausative_sub_fn_hasFrameRelation",
+    "owl": "fn:hasCausative \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_hasCausative x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_hasCausative",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_hasInchoative_sub_fn_hasFrameRelation",
+    "owl": "fn:hasInchoative \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_hasInchoative x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_hasInchoative",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_hasSubFE_sub_fn_hasFERelation",
+    "owl": "fn:hasSubFE \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_hasSubFE x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_hasSubFE",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_hasSubframe_sub_fn_hasFrameRelation",
+    "owl": "fn:hasSubframe \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_hasSubframe x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_hasSubframe",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_hasSuperFE_sub_fn_hasFERelation",
+    "owl": "fn:hasSuperFE \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_hasSuperFE x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_hasSuperFE",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_inheritsFrom_sub_fn_hasFrameRelation",
+    "owl": "fn:inheritsFrom \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_inheritsFrom x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_inheritsFrom",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isCausativeOf_sub_fn_hasFrameRelation",
+    "owl": "fn:isCausativeOf \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isCausativeOf x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isCausativeOf",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isExcludedBy_sub_fn_hasFERelation",
+    "owl": "fn:isExcludedBy \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_isExcludedBy x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_isExcludedBy",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_isInchoativeOf_sub_fn_hasFrameRelation",
+    "owl": "fn:isInchoativeOf \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isInchoativeOf x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isInchoativeOf",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isInheritedBy_sub_fn_hasFrameRelation",
+    "owl": "fn:isInheritedBy \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isInheritedBy x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isInheritedBy",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isPerspectivizedIn_sub_fn_hasFrameRelation",
+    "owl": "fn:isPerspectivizedIn \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isPerspectivizedIn x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isPerspectivizedIn",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isPrecededBy_sub_fn_hasFrameRelation",
+    "owl": "fn:isPrecededBy \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isPrecededBy x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isPrecededBy",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_isRequiredBy_sub_fn_hasFERelation",
+    "owl": "fn:isRequiredBy \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_isRequiredBy x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_isRequiredBy",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_isUsedBy_sub_fn_hasFrameRelation",
+    "owl": "fn:isUsedBy \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_isUsedBy x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_isUsedBy",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_perspectiveOn_sub_fn_hasFrameRelation",
+    "owl": "fn:perspectiveOn \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_perspectiveOn x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_perspectiveOn",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_precedes_sub_fn_hasFrameRelation",
+    "owl": "fn:precedes \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_precedes x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_precedes",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_requires_sub_fn_hasFERelation",
+    "owl": "fn:requires \u2291 fn:hasFERelation",
+    "stmt": "\u2200 x y, fn_requires x y \u2192 fn_hasFERelation x y",
+    "ax": [
+     "subprop",
+     "fn_requires",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_seeAlso_sub_fn_hasFrameRelation",
+    "owl": "fn:seeAlso \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_seeAlso x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_seeAlso",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_subframeOf_sub_fn_hasFrameRelation",
+    "owl": "fn:subframeOf \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_subframeOf x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_subframeOf",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_uses_sub_fn_hasFrameRelation",
+    "owl": "fn:uses \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, fn_uses x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "fn_uses",
+     "fn_hasFrameRelation"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "fn_FELabel_inv_fn_label_FE",
+    "owl": "fn:FELabel \u2261 fn:label_FE\u207b",
+    "stmt": "\u2200 x y, fn_FELabel x y \u2194 fn_label_FE y x",
+    "ax": [
+     "inv",
+     "fn_FELabel",
+     "fn_label_FE"
+    ]
+   },
+   {
+    "name": "fn_LUOfAnnotationSet_inv_fn_annotationSetLU",
+    "owl": "fn:LUOfAnnotationSet \u2261 fn:annotationSetLU\u207b",
+    "stmt": "\u2200 x y, fn_LUOfAnnotationSet x y \u2194 fn_annotationSetLU y x",
+    "ax": [
+     "inv",
+     "fn_LUOfAnnotationSet",
+     "fn_annotationSetLU"
+    ]
+   },
+   {
+    "name": "fn_annoForSentence_inv_fn_hasAnnotationSet",
+    "owl": "fn:annoForSentence \u2261 fn:hasAnnotationSet\u207b",
+    "stmt": "\u2200 x y, fn_annoForSentence x y \u2194 fn_hasAnnotationSet y x",
+    "ax": [
+     "inv",
+     "fn_annoForSentence",
+     "fn_hasAnnotationSet"
+    ]
+   },
+   {
+    "name": "fn_annotationSetFrame_inv_fn_frameOfAnnotationSet",
+    "owl": "fn:annotationSetFrame \u2261 fn:frameOfAnnotationSet\u207b",
+    "stmt": "\u2200 x y, fn_annotationSetFrame x y \u2194 fn_frameOfAnnotationSet y x",
+    "ax": [
+     "inv",
+     "fn_annotationSetFrame",
+     "fn_frameOfAnnotationSet"
+    ]
+   },
+   {
+    "name": "fn_containsSentence_inv_fn_sentenceInDocument",
+    "owl": "fn:containsSentence \u2261 fn:sentenceInDocument\u207b",
+    "stmt": "\u2200 x y, fn_containsSentence x y \u2194 fn_sentenceInDocument y x",
+    "ax": [
+     "inv",
+     "fn_containsSentence",
+     "fn_sentenceInDocument"
+    ]
+   },
+   {
+    "name": "fn_corpDocHeader_inv_fn_hasCorpDoc",
+    "owl": "fn:corpDocHeader \u2261 fn:hasCorpDoc\u207b",
+    "stmt": "\u2200 x y, fn_corpDocHeader x y \u2194 fn_hasCorpDoc y x",
+    "ax": [
+     "inv",
+     "fn_corpDocHeader",
+     "fn_hasCorpDoc"
+    ]
+   },
+   {
+    "name": "fn_corpDocOfSentence_inv_fn_sentenceInCorpDoc",
+    "owl": "fn:corpDocOfSentence \u2261 fn:sentenceInCorpDoc\u207b",
+    "stmt": "\u2200 x y, fn_corpDocOfSentence x y \u2194 fn_sentenceInCorpDoc y x",
+    "ax": [
+     "inv",
+     "fn_corpDocOfSentence",
+     "fn_sentenceInCorpDoc"
+    ]
+   },
+   {
+    "name": "fn_excludes_inv_fn_isExcludedBy",
+    "owl": "fn:excludes \u2261 fn:isExcludedBy\u207b",
+    "stmt": "\u2200 x y, fn_excludes x y \u2194 fn_isExcludedBy y x",
+    "ax": [
+     "inv",
+     "fn_excludes",
+     "fn_isExcludedBy"
+    ]
+   },
+   {
+    "name": "fn_frameElementOf_inv_fn_hasFrameElement",
+    "owl": "fn:frameElementOf \u2261 fn:hasFrameElement\u207b",
+    "stmt": "\u2200 x y, fn_frameElementOf x y \u2194 fn_hasFrameElement y x",
+    "ax": [
+     "inv",
+     "fn_frameElementOf",
+     "fn_hasFrameElement"
+    ]
+   },
+   {
+    "name": "fn_frameHeader_inv_fn_hasFrame",
+    "owl": "fn:frameHeader \u2261 fn:hasFrame\u207b",
+    "stmt": "\u2200 x y, fn_frameHeader x y \u2194 fn_hasFrame y x",
+    "ax": [
+     "inv",
+     "fn_frameHeader",
+     "fn_hasFrame"
+    ]
+   },
+   {
+    "name": "fn_fromCorpDoc_inv_fn_hasDocument",
+    "owl": "fn:fromCorpDoc \u2261 fn:hasDocument\u207b",
+    "stmt": "\u2200 x y, fn_fromCorpDoc x y \u2194 fn_hasDocument y x",
+    "ax": [
+     "inv",
+     "fn_fromCorpDoc",
+     "fn_hasDocument"
+    ]
+   },
+   {
+    "name": "fn_hasCausative_inv_fn_isCausativeOf",
+    "owl": "fn:hasCausative \u2261 fn:isCausativeOf\u207b",
+    "stmt": "\u2200 x y, fn_hasCausative x y \u2194 fn_isCausativeOf y x",
+    "ax": [
+     "inv",
+     "fn_hasCausative",
+     "fn_isCausativeOf"
+    ]
+   },
+   {
+    "name": "fn_hasFERelation_inv_fn_hasFERelation",
+    "owl": "fn:hasFERelation \u2261 fn:hasFERelation\u207b",
+    "stmt": "\u2200 x y, fn_hasFERelation x y \u2194 fn_hasFERelation y x",
+    "ax": [
+     "inv",
+     "fn_hasFERelation",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_hasFEcoreSet_inv_fn_isFECoreSetOf",
+    "owl": "fn:hasFEcoreSet \u2261 fn:isFECoreSetOf\u207b",
+    "stmt": "\u2200 x y, fn_hasFEcoreSet x y \u2194 fn_isFECoreSetOf y x",
+    "ax": [
+     "inv",
+     "fn_hasFEcoreSet",
+     "fn_isFECoreSetOf"
+    ]
+   },
+   {
+    "name": "fn_hasFrameRelation_inv_fn_hasFrameRelation",
+    "owl": "fn:hasFrameRelation \u2261 fn:hasFrameRelation\u207b",
+    "stmt": "\u2200 x y, fn_hasFrameRelation x y \u2194 fn_hasFrameRelation y x",
+    "ax": [
+     "inv",
+     "fn_hasFrameRelation",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "fn_hasHeader_inv_fn_headerFullTextAnno",
+    "owl": "fn:hasHeader \u2261 fn:headerFullTextAnno\u207b",
+    "stmt": "\u2200 x y, fn_hasHeader x y \u2194 fn_headerFullTextAnno y x",
+    "ax": [
+     "inv",
+     "fn_hasHeader",
+     "fn_headerFullTextAnno"
+    ]
+   },
+   {
+    "name": "fn_hasInchoative_inv_fn_isInchoativeOf",
+    "owl": "fn:hasInchoative \u2261 fn:isInchoativeOf\u207b",
+    "stmt": "\u2200 x y, fn_hasInchoative x y \u2194 fn_isInchoativeOf y x",
+    "ax": [
+     "inv",
+     "fn_hasInchoative",
+     "fn_isInchoativeOf"
+    ]
+   },
+   {
+    "name": "fn_hasLabel_inv_fn_labelLayer",
+    "owl": "fn:hasLabel \u2261 fn:labelLayer\u207b",
+    "stmt": "\u2200 x y, fn_hasLabel x y \u2194 fn_labelLayer y x",
+    "ax": [
+     "inv",
+     "fn_hasLabel",
+     "fn_labelLayer"
+    ]
+   },
+   {
+    "name": "fn_hasLayer_inv_fn_layerAnnoSet",
+    "owl": "fn:hasLayer \u2261 fn:layerAnnoSet\u207b",
+    "stmt": "\u2200 x y, fn_hasLayer x y \u2194 fn_layerAnnoSet y x",
+    "ax": [
+     "inv",
+     "fn_hasLayer",
+     "fn_layerAnnoSet"
+    ]
+   },
+   {
+    "name": "fn_hasLexUnit_inv_fn_lexUnitFrame",
+    "owl": "fn:hasLexUnit \u2261 fn:lexUnitFrame\u207b",
+    "stmt": "\u2200 x y, fn_hasLexUnit x y \u2194 fn_lexUnitFrame y x",
+    "ax": [
+     "inv",
+     "fn_hasLexUnit",
+     "fn_lexUnitFrame"
+    ]
+   },
+   {
+    "name": "fn_hasLexeme_inv_fn_lexemeLU",
+    "owl": "fn:hasLexeme \u2261 fn:lexemeLU\u207b",
+    "stmt": "\u2200 x y, fn_hasLexeme x y \u2194 fn_lexemeLU y x",
+    "ax": [
+     "inv",
+     "fn_hasLexeme",
+     "fn_lexemeLU"
+    ]
+   },
+   {
+    "name": "fn_hasMember_inv_fn_inCoreSet",
+    "owl": "fn:hasMember \u2261 fn:inCoreSet\u207b",
+    "stmt": "\u2200 x y, fn_hasMember x y \u2194 fn_inCoreSet y x",
+    "ax": [
+     "inv",
+     "fn_hasMember",
+     "fn_inCoreSet"
+    ]
+   },
+   {
+    "name": "fn_hasSemType_inv_fn_isSemTypeOf",
+    "owl": "fn:hasSemType \u2261 fn:isSemTypeOf\u207b",
+    "stmt": "\u2200 x y, fn_hasSemType x y \u2194 fn_isSemTypeOf y x",
+    "ax": [
+     "inv",
+     "fn_hasSemType",
+     "fn_isSemTypeOf"
+    ]
+   },
+   {
+    "name": "fn_hasSentence_inv_fn_sentenceFullTextAnno",
+    "owl": "fn:hasSentence \u2261 fn:sentenceFullTextAnno\u207b",
+    "stmt": "\u2200 x y, fn_hasSentence x y \u2194 fn_sentenceFullTextAnno y x",
+    "ax": [
+     "inv",
+     "fn_hasSentence",
+     "fn_sentenceFullTextAnno"
+    ]
+   },
+   {
+    "name": "fn_hasSentenceCount_inv_fn_sentenceCountLU",
+    "owl": "fn:hasSentenceCount \u2261 fn:sentenceCountLU\u207b",
+    "stmt": "\u2200 x y, fn_hasSentenceCount x y \u2194 fn_sentenceCountLU y x",
+    "ax": [
+     "inv",
+     "fn_hasSentenceCount",
+     "fn_sentenceCountLU"
+    ]
+   },
+   {
+    "name": "fn_hasSubFE_inv_fn_hasSuperFE",
+    "owl": "fn:hasSubFE \u2261 fn:hasSuperFE\u207b",
+    "stmt": "\u2200 x y, fn_hasSubFE x y \u2194 fn_hasSuperFE y x",
+    "ax": [
+     "inv",
+     "fn_hasSubFE",
+     "fn_hasSuperFE"
+    ]
+   },
+   {
+    "name": "fn_hasSubType_inv_fn_hasSuperType",
+    "owl": "fn:hasSubType \u2261 fn:hasSuperType\u207b",
+    "stmt": "\u2200 x y, fn_hasSubType x y \u2194 fn_hasSuperType y x",
+    "ax": [
+     "inv",
+     "fn_hasSubType",
+     "fn_hasSuperType"
+    ]
+   },
+   {
+    "name": "fn_hasSubframe_inv_fn_subframeOf",
+    "owl": "fn:hasSubframe \u2261 fn:subframeOf\u207b",
+    "stmt": "\u2200 x y, fn_hasSubframe x y \u2194 fn_subframeOf y x",
+    "ax": [
+     "inv",
+     "fn_hasSubframe",
+     "fn_subframeOf"
+    ]
+   },
+   {
+    "name": "fn_incorporatedFE_inv_fn_incorporatedInLU",
+    "owl": "fn:incorporatedFE \u2261 fn:incorporatedInLU\u207b",
+    "stmt": "\u2200 x y, fn_incorporatedFE x y \u2194 fn_incorporatedInLU y x",
+    "ax": [
+     "inv",
+     "fn_incorporatedFE",
+     "fn_incorporatedInLU"
+    ]
+   },
+   {
+    "name": "fn_inheritsFrom_inv_fn_isInheritedBy",
+    "owl": "fn:inheritsFrom \u2261 fn:isInheritedBy\u207b",
+    "stmt": "\u2200 x y, fn_inheritsFrom x y \u2194 fn_isInheritedBy y x",
+    "ax": [
+     "inv",
+     "fn_inheritsFrom",
+     "fn_isInheritedBy"
+    ]
+   },
+   {
+    "name": "fn_isPerspectivizedIn_inv_fn_perspectiveOn",
+    "owl": "fn:isPerspectivizedIn \u2261 fn:perspectiveOn\u207b",
+    "stmt": "\u2200 x y, fn_isPerspectivizedIn x y \u2194 fn_perspectiveOn y x",
+    "ax": [
+     "inv",
+     "fn_isPerspectivizedIn",
+     "fn_perspectiveOn"
+    ]
+   },
+   {
+    "name": "fn_isPrecededBy_inv_fn_precedes",
+    "owl": "fn:isPrecededBy \u2261 fn:precedes\u207b",
+    "stmt": "\u2200 x y, fn_isPrecededBy x y \u2194 fn_precedes y x",
+    "ax": [
+     "inv",
+     "fn_isPrecededBy",
+     "fn_precedes"
+    ]
+   },
+   {
+    "name": "fn_isRequiredBy_inv_fn_requires",
+    "owl": "fn:isRequiredBy \u2261 fn:requires\u207b",
+    "stmt": "\u2200 x y, fn_isRequiredBy x y \u2194 fn_requires y x",
+    "ax": [
+     "inv",
+     "fn_isRequiredBy",
+     "fn_requires"
+    ]
+   },
+   {
+    "name": "fn_isUsedBy_inv_fn_uses",
+    "owl": "fn:isUsedBy \u2261 fn:uses\u207b",
+    "stmt": "\u2200 x y, fn_isUsedBy x y \u2194 fn_uses y x",
+    "ax": [
+     "inv",
+     "fn_isUsedBy",
+     "fn_uses"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "fn_isFECoreSetOf_func",
+    "owl": "Functional(fn:isFECoreSetOf)",
+    "stmt": "\u2200 x y z, fn_isFECoreSetOf x y \u2192 fn_isFECoreSetOf x z \u2192 y = z",
+    "ax": [
+     "func",
+     "fn_isFECoreSetOf"
+    ]
+   },
+   {
+    "name": "fn_hasFEcoreSet_ifunc",
+    "owl": "InverseFunctional(fn:hasFEcoreSet)",
+    "stmt": "\u2200 x y z, fn_hasFEcoreSet x z \u2192 fn_hasFEcoreSet y z \u2192 x = y",
+    "ax": [
+     "ifunc",
+     "fn_hasFEcoreSet"
+    ]
+   },
+   {
+    "name": "fn_hasFERelation_symm",
+    "owl": "Symmetric(fn:hasFERelation)",
+    "stmt": "\u2200 x y, fn_hasFERelation x y \u2192 fn_hasFERelation y x",
+    "ax": [
+     "sym",
+     "fn_hasFERelation"
+    ]
+   },
+   {
+    "name": "fn_hasFrameRelation_symm",
+    "owl": "Symmetric(fn:hasFrameRelation)",
+    "stmt": "\u2200 x y, fn_hasFrameRelation x y \u2192 fn_hasFrameRelation y x",
+    "ax": [
+     "sym",
+     "fn_hasFrameRelation"
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "fn_FE_ID_domain",
+    "owl": "domain(fn:FE_ID) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_ID x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_ID",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_abbrev_domain",
+    "owl": "domain(fn:FE_abbrev) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_abbrev x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_abbrev",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_cBy_domain",
+    "owl": "domain(fn:FE_cBy) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_cBy x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_cBy",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_cDate_domain",
+    "owl": "domain(fn:FE_cDate) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_cDate x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_cDate",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_coreType_domain",
+    "owl": "domain(fn:FE_coreType) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_coreType x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_coreType",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_name_domain",
+    "owl": "domain(fn:FE_name) = fn:FrameElement",
+    "stmt": "\u2200 x v, fn_FE_name x v \u2192 fn_FrameElement x",
+    "ax": [
+     "ddom",
+     "fn_FE_name",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_ID_domain",
+    "owl": "domain(fn:LU_ID) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_ID x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_ID",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_POS_domain",
+    "owl": "domain(fn:LU_POS) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_POS x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_POS",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_cBy_domain",
+    "owl": "domain(fn:LU_cBy) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_cBy x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_cBy",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_cDate_domain",
+    "owl": "domain(fn:LU_cDate) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_cDate x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_cDate",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_lemmaID_domain",
+    "owl": "domain(fn:LU_lemmaID) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_lemmaID x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_lemmaID",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_name_domain",
+    "owl": "domain(fn:LU_name) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_name x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_name",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_LU_status_domain",
+    "owl": "domain(fn:LU_status) = fn:LexUnit",
+    "stmt": "\u2200 x v, fn_LU_status x v \u2192 fn_LexUnit x",
+    "ax": [
+     "ddom",
+     "fn_LU_status",
+     [
+      "name",
+      "fn_LexUnit"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSet_ID_domain",
+    "owl": "domain(fn:annotationSet_ID) = fn:AnnotationSet",
+    "stmt": "\u2200 x v, fn_annotationSet_ID x v \u2192 fn_AnnotationSet x",
+    "ax": [
+     "ddom",
+     "fn_annotationSet_ID",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cDate_domain",
+    "owl": "domain(fn:annotationSet_cDate) = fn:AnnotationSet",
+    "stmt": "\u2200 x v, fn_annotationSet_cDate x v \u2192 fn_AnnotationSet x",
+    "ax": [
+     "ddom",
+     "fn_annotationSet_cDate",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnID_domain",
+    "owl": "domain(fn:annotationSet_cxnID) = fn:AnnotationSet",
+    "stmt": "\u2200 x v, fn_annotationSet_cxnID x v \u2192 fn_AnnotationSet x",
+    "ax": [
+     "ddom",
+     "fn_annotationSet_cxnID",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnName_domain",
+    "owl": "domain(fn:annotationSet_cxnName) = fn:AnnotationSet",
+    "stmt": "\u2200 x v, fn_annotationSet_cxnName x v \u2192 fn_AnnotationSet x",
+    "ax": [
+     "ddom",
+     "fn_annotationSet_cxnName",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_annotationSet_status_domain",
+    "owl": "domain(fn:annotationSet_status) = fn:AnnotationSet",
+    "stmt": "\u2200 x v, fn_annotationSet_status x v \u2192 fn_AnnotationSet x",
+    "ax": [
+     "ddom",
+     "fn_annotationSet_status",
+     [
+      "name",
+      "fn_AnnotationSet"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDoc_ID_domain",
+    "owl": "domain(fn:corpDoc_ID) = fn:CorpDoc",
+    "stmt": "\u2200 x v, fn_corpDoc_ID x v \u2192 fn_CorpDoc x",
+    "ax": [
+     "ddom",
+     "fn_corpDoc_ID",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_corpDoc_name_domain",
+    "owl": "domain(fn:corpDoc_name) = fn:CorpDoc",
+    "stmt": "\u2200 x v, fn_corpDoc_name x v \u2192 fn_CorpDoc x",
+    "ax": [
+     "ddom",
+     "fn_corpDoc_name",
+     [
+      "name",
+      "fn_CorpDoc"
+     ]
+    ]
+   },
+   {
+    "name": "fn_definition_domain",
+    "owl": "domain(fn:definition) = (fn:Frame \u2294 fn:FrameElement \u2294 fn:LexUnit \u2294 fn:SemType)",
+    "stmt": "\u2200 x v, fn_definition x v \u2192 (fn_Frame x \u2228 fn_FrameElement x \u2228 fn_LexUnit x \u2228 fn_SemType x)",
+    "ax": [
+     "ddom",
+     "fn_definition",
+     [
+      "or",
+      [
+       [
+        "name",
+        "fn_Frame"
+       ],
+       [
+        "name",
+        "fn_FrameElement"
+       ],
+       [
+        "name",
+        "fn_LexUnit"
+       ],
+       [
+        "name",
+        "fn_SemType"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "fn_document_ID_domain",
+    "owl": "domain(fn:document_ID) = fn:Document",
+    "stmt": "\u2200 x v, fn_document_ID x v \u2192 fn_Document x",
+    "ax": [
+     "ddom",
+     "fn_document_ID",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_document_description_domain",
+    "owl": "domain(fn:document_description) = fn:Document",
+    "stmt": "\u2200 x v, fn_document_description x v \u2192 fn_Document x",
+    "ax": [
+     "ddom",
+     "fn_document_description",
+     [
+      "name",
+      "fn_Document"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frame_ID_domain",
+    "owl": "domain(fn:frame_ID) = fn:Frame",
+    "stmt": "\u2200 x v, fn_frame_ID x v \u2192 fn_Frame x",
+    "ax": [
+     "ddom",
+     "fn_frame_ID",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frame_cBy_domain",
+    "owl": "domain(fn:frame_cBy) = fn:Frame",
+    "stmt": "\u2200 x v, fn_frame_cBy x v \u2192 fn_Frame x",
+    "ax": [
+     "ddom",
+     "fn_frame_cBy",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frame_cDate_domain",
+    "owl": "domain(fn:frame_cDate) = fn:Frame",
+    "stmt": "\u2200 x v, fn_frame_cDate x v \u2192 fn_Frame x",
+    "ax": [
+     "ddom",
+     "fn_frame_cDate",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_frame_name_domain",
+    "owl": "domain(fn:frame_name) = fn:Frame",
+    "stmt": "\u2200 x v, fn_frame_name x v \u2192 fn_Frame x",
+    "ax": [
+     "ddom",
+     "fn_frame_name",
+     [
+      "name",
+      "fn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_cBy_domain",
+    "owl": "domain(fn:label_cBy) = fn:Label",
+    "stmt": "\u2200 x v, fn_label_cBy x v \u2192 fn_Label x",
+    "ax": [
+     "ddom",
+     "fn_label_cBy",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_end_domain",
+    "owl": "domain(fn:label_end) = fn:Label",
+    "stmt": "\u2200 x v, fn_label_end x v \u2192 fn_Label x",
+    "ax": [
+     "ddom",
+     "fn_label_end",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_itype_domain",
+    "owl": "domain(fn:label_itype) = fn:Label",
+    "stmt": "\u2200 x v, fn_label_itype x v \u2192 fn_Label x",
+    "ax": [
+     "ddom",
+     "fn_label_itype",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_name_domain",
+    "owl": "domain(fn:label_name) = fn:Label",
+    "stmt": "\u2200 x v, fn_label_name x v \u2192 fn_Label x",
+    "ax": [
+     "ddom",
+     "fn_label_name",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_label_start_domain",
+    "owl": "domain(fn:label_start) = fn:Label",
+    "stmt": "\u2200 x v, fn_label_start x v \u2192 fn_Label x",
+    "ax": [
+     "ddom",
+     "fn_label_start",
+     [
+      "name",
+      "fn_Label"
+     ]
+    ]
+   },
+   {
+    "name": "fn_layer_name_domain",
+    "owl": "domain(fn:layer_name) = fn:Layer",
+    "stmt": "\u2200 x v, fn_layer_name x v \u2192 fn_Layer x",
+    "ax": [
+     "ddom",
+     "fn_layer_name",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_layer_rank_domain",
+    "owl": "domain(fn:layer_rank) = fn:Layer",
+    "stmt": "\u2200 x v, fn_layer_rank x v \u2192 fn_Layer x",
+    "ax": [
+     "ddom",
+     "fn_layer_rank",
+     [
+      "name",
+      "fn_Layer"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexeme_POS_domain",
+    "owl": "domain(fn:lexeme_POS) = fn:Lexeme",
+    "stmt": "\u2200 x v, fn_lexeme_POS x v \u2192 fn_Lexeme x",
+    "ax": [
+     "ddom",
+     "fn_lexeme_POS",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexeme_breakBefore_domain",
+    "owl": "domain(fn:lexeme_breakBefore) = fn:Lexeme",
+    "stmt": "\u2200 x v, fn_lexeme_breakBefore x v \u2192 fn_Lexeme x",
+    "ax": [
+     "ddom",
+     "fn_lexeme_breakBefore",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexeme_headword_domain",
+    "owl": "domain(fn:lexeme_headword) = fn:Lexeme",
+    "stmt": "\u2200 x v, fn_lexeme_headword x v \u2192 fn_Lexeme x",
+    "ax": [
+     "ddom",
+     "fn_lexeme_headword",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexeme_name_domain",
+    "owl": "domain(fn:lexeme_name) = fn:Lexeme",
+    "stmt": "\u2200 x v, fn_lexeme_name x v \u2192 fn_Lexeme x",
+    "ax": [
+     "ddom",
+     "fn_lexeme_name",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_lexeme_order_domain",
+    "owl": "domain(fn:lexeme_order) = fn:Lexeme",
+    "stmt": "\u2200 x v, fn_lexeme_order x v \u2192 fn_Lexeme x",
+    "ax": [
+     "ddom",
+     "fn_lexeme_order",
+     [
+      "name",
+      "fn_Lexeme"
+     ]
+    ]
+   },
+   {
+    "name": "fn_semType_ID_domain",
+    "owl": "domain(fn:semType_ID) = fn:SemType",
+    "stmt": "\u2200 x v, fn_semType_ID x v \u2192 fn_SemType x",
+    "ax": [
+     "ddom",
+     "fn_semType_ID",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_semType_abbrev_domain",
+    "owl": "domain(fn:semType_abbrev) = fn:SemType",
+    "stmt": "\u2200 x v, fn_semType_abbrev x v \u2192 fn_SemType x",
+    "ax": [
+     "ddom",
+     "fn_semType_abbrev",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_semType_name_domain",
+    "owl": "domain(fn:semType_name) = fn:SemType",
+    "stmt": "\u2200 x v, fn_semType_name x v \u2192 fn_SemType x",
+    "ax": [
+     "ddom",
+     "fn_semType_name",
+     [
+      "name",
+      "fn_SemType"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceCount_annotated_domain",
+    "owl": "domain(fn:sentenceCount_annotated) = fn:SentenceCount",
+    "stmt": "\u2200 x v, fn_sentenceCount_annotated x v \u2192 fn_SentenceCount x",
+    "ax": [
+     "ddom",
+     "fn_sentenceCount_annotated",
+     [
+      "name",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentenceCount_total_domain",
+    "owl": "domain(fn:sentenceCount_total) = fn:SentenceCount",
+    "stmt": "\u2200 x v, fn_sentenceCount_total x v \u2192 fn_SentenceCount x",
+    "ax": [
+     "ddom",
+     "fn_sentenceCount_total",
+     [
+      "name",
+      "fn_SentenceCount"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentence_ID_domain",
+    "owl": "domain(fn:sentence_ID) = fn:Sentence",
+    "stmt": "\u2200 x v, fn_sentence_ID x v \u2192 fn_Sentence x",
+    "ax": [
+     "ddom",
+     "fn_sentence_ID",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentence_aPos_domain",
+    "owl": "domain(fn:sentence_aPos) = fn:Sentence",
+    "stmt": "\u2200 x v, fn_sentence_aPos x v \u2192 fn_Sentence x",
+    "ax": [
+     "ddom",
+     "fn_sentence_aPos",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentence_paragNo_domain",
+    "owl": "domain(fn:sentence_paragNo) = fn:Sentence",
+    "stmt": "\u2200 x v, fn_sentence_paragNo x v \u2192 fn_Sentence x",
+    "ax": [
+     "ddom",
+     "fn_sentence_paragNo",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_sentence_sentNo_domain",
+    "owl": "domain(fn:sentence_sentNo) = fn:Sentence",
+    "stmt": "\u2200 x v, fn_sentence_sentNo x v \u2192 fn_Sentence x",
+    "ax": [
+     "ddom",
+     "fn_sentence_sentNo",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_text_domain",
+    "owl": "domain(fn:text) = fn:Sentence",
+    "stmt": "\u2200 x v, fn_text x v \u2192 fn_Sentence x",
+    "ax": [
+     "ddom",
+     "fn_text",
+     [
+      "name",
+      "fn_Sentence"
+     ]
+    ]
+   },
+   {
+    "name": "fn_FE_ID_func",
+    "owl": "Functional(fn:FE_ID)",
+    "stmt": "\u2200 x v w, fn_FE_ID x v \u2192 fn_FE_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_ID"
+    ]
+   },
+   {
+    "name": "fn_FE_abbrev_func",
+    "owl": "Functional(fn:FE_abbrev)",
+    "stmt": "\u2200 x v w, fn_FE_abbrev x v \u2192 fn_FE_abbrev x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_abbrev"
+    ]
+   },
+   {
+    "name": "fn_FE_cBy_func",
+    "owl": "Functional(fn:FE_cBy)",
+    "stmt": "\u2200 x v w, fn_FE_cBy x v \u2192 fn_FE_cBy x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_cBy"
+    ]
+   },
+   {
+    "name": "fn_FE_cDate_func",
+    "owl": "Functional(fn:FE_cDate)",
+    "stmt": "\u2200 x v w, fn_FE_cDate x v \u2192 fn_FE_cDate x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_cDate"
+    ]
+   },
+   {
+    "name": "fn_FE_coreType_func",
+    "owl": "Functional(fn:FE_coreType)",
+    "stmt": "\u2200 x v w, fn_FE_coreType x v \u2192 fn_FE_coreType x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_coreType"
+    ]
+   },
+   {
+    "name": "fn_FE_name_func",
+    "owl": "Functional(fn:FE_name)",
+    "stmt": "\u2200 x v w, fn_FE_name x v \u2192 fn_FE_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_FE_name"
+    ]
+   },
+   {
+    "name": "fn_LU_ID_func",
+    "owl": "Functional(fn:LU_ID)",
+    "stmt": "\u2200 x v w, fn_LU_ID x v \u2192 fn_LU_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_LU_ID"
+    ]
+   },
+   {
+    "name": "fn_LU_cBy_func",
+    "owl": "Functional(fn:LU_cBy)",
+    "stmt": "\u2200 x v w, fn_LU_cBy x v \u2192 fn_LU_cBy x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_LU_cBy"
+    ]
+   },
+   {
+    "name": "fn_LU_cDate_func",
+    "owl": "Functional(fn:LU_cDate)",
+    "stmt": "\u2200 x v w, fn_LU_cDate x v \u2192 fn_LU_cDate x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_LU_cDate"
+    ]
+   },
+   {
+    "name": "fn_LU_lemmaID_func",
+    "owl": "Functional(fn:LU_lemmaID)",
+    "stmt": "\u2200 x v w, fn_LU_lemmaID x v \u2192 fn_LU_lemmaID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_LU_lemmaID"
+    ]
+   },
+   {
+    "name": "fn_LU_name_func",
+    "owl": "Functional(fn:LU_name)",
+    "stmt": "\u2200 x v w, fn_LU_name x v \u2192 fn_LU_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_LU_name"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_ID_func",
+    "owl": "Functional(fn:annotationSet_ID)",
+    "stmt": "\u2200 x v w, fn_annotationSet_ID x v \u2192 fn_annotationSet_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_annotationSet_ID"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cDate_func",
+    "owl": "Functional(fn:annotationSet_cDate)",
+    "stmt": "\u2200 x v w, fn_annotationSet_cDate x v \u2192 fn_annotationSet_cDate x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_annotationSet_cDate"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnID_func",
+    "owl": "Functional(fn:annotationSet_cxnID)",
+    "stmt": "\u2200 x v w, fn_annotationSet_cxnID x v \u2192 fn_annotationSet_cxnID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_annotationSet_cxnID"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnName_func",
+    "owl": "Functional(fn:annotationSet_cxnName)",
+    "stmt": "\u2200 x v w, fn_annotationSet_cxnName x v \u2192 fn_annotationSet_cxnName x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_annotationSet_cxnName"
+    ]
+   },
+   {
+    "name": "fn_corpDoc_ID_func",
+    "owl": "Functional(fn:corpDoc_ID)",
+    "stmt": "\u2200 x v w, fn_corpDoc_ID x v \u2192 fn_corpDoc_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_corpDoc_ID"
+    ]
+   },
+   {
+    "name": "fn_corpDoc_name_func",
+    "owl": "Functional(fn:corpDoc_name)",
+    "stmt": "\u2200 x v w, fn_corpDoc_name x v \u2192 fn_corpDoc_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_corpDoc_name"
+    ]
+   },
+   {
+    "name": "fn_document_ID_func",
+    "owl": "Functional(fn:document_ID)",
+    "stmt": "\u2200 x v w, fn_document_ID x v \u2192 fn_document_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_document_ID"
+    ]
+   },
+   {
+    "name": "fn_frame_ID_func",
+    "owl": "Functional(fn:frame_ID)",
+    "stmt": "\u2200 x v w, fn_frame_ID x v \u2192 fn_frame_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_frame_ID"
+    ]
+   },
+   {
+    "name": "fn_frame_cBy_func",
+    "owl": "Functional(fn:frame_cBy)",
+    "stmt": "\u2200 x v w, fn_frame_cBy x v \u2192 fn_frame_cBy x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_frame_cBy"
+    ]
+   },
+   {
+    "name": "fn_frame_cDate_func",
+    "owl": "Functional(fn:frame_cDate)",
+    "stmt": "\u2200 x v w, fn_frame_cDate x v \u2192 fn_frame_cDate x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_frame_cDate"
+    ]
+   },
+   {
+    "name": "fn_frame_name_func",
+    "owl": "Functional(fn:frame_name)",
+    "stmt": "\u2200 x v w, fn_frame_name x v \u2192 fn_frame_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_frame_name"
+    ]
+   },
+   {
+    "name": "fn_label_cBy_func",
+    "owl": "Functional(fn:label_cBy)",
+    "stmt": "\u2200 x v w, fn_label_cBy x v \u2192 fn_label_cBy x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_label_cBy"
+    ]
+   },
+   {
+    "name": "fn_label_name_func",
+    "owl": "Functional(fn:label_name)",
+    "stmt": "\u2200 x v w, fn_label_name x v \u2192 fn_label_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_label_name"
+    ]
+   },
+   {
+    "name": "fn_layer_name_func",
+    "owl": "Functional(fn:layer_name)",
+    "stmt": "\u2200 x v w, fn_layer_name x v \u2192 fn_layer_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_layer_name"
+    ]
+   },
+   {
+    "name": "fn_lexeme_name_func",
+    "owl": "Functional(fn:lexeme_name)",
+    "stmt": "\u2200 x v w, fn_lexeme_name x v \u2192 fn_lexeme_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_lexeme_name"
+    ]
+   },
+   {
+    "name": "fn_semType_ID_func",
+    "owl": "Functional(fn:semType_ID)",
+    "stmt": "\u2200 x v w, fn_semType_ID x v \u2192 fn_semType_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_semType_ID"
+    ]
+   },
+   {
+    "name": "fn_semType_abbrev_func",
+    "owl": "Functional(fn:semType_abbrev)",
+    "stmt": "\u2200 x v w, fn_semType_abbrev x v \u2192 fn_semType_abbrev x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_semType_abbrev"
+    ]
+   },
+   {
+    "name": "fn_semType_name_func",
+    "owl": "Functional(fn:semType_name)",
+    "stmt": "\u2200 x v w, fn_semType_name x v \u2192 fn_semType_name x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_semType_name"
+    ]
+   },
+   {
+    "name": "fn_sentence_ID_func",
+    "owl": "Functional(fn:sentence_ID)",
+    "stmt": "\u2200 x v w, fn_sentence_ID x v \u2192 fn_sentence_ID x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "fn_sentence_ID"
+    ]
+   },
+   {
+    "name": "fn_FE_ID_range",
+    "owl": "range(fn:FE_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_FE_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_FE_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_FE_abbrev_range",
+    "owl": "range(fn:FE_abbrev) = xsd:string",
+    "stmt": "\u2200 x v, fn_FE_abbrev x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_FE_abbrev",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_FE_cBy_range",
+    "owl": "range(fn:FE_cBy) = xsd:string",
+    "stmt": "\u2200 x v, fn_FE_cBy x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_FE_cBy",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_FE_cDate_range",
+    "owl": "range(fn:FE_cDate) = xsd:string",
+    "stmt": "\u2200 x v, fn_FE_cDate x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_FE_cDate",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_FE_coreType_range",
+    "owl": "range(fn:FE_coreType) = xsd:string",
+    "stmt": "\u2200 x v, fn_FE_coreType x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_FE_coreType",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_FE_name_range",
+    "owl": "range(fn:FE_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_FE_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_FE_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_LU_ID_range",
+    "owl": "range(fn:LU_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_LU_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_LU_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_LU_POS_range",
+    "owl": "range(fn:LU_POS) = xsd:string",
+    "stmt": "\u2200 x v, fn_LU_POS x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_LU_POS",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_LU_cBy_range",
+    "owl": "range(fn:LU_cBy) = xsd:string",
+    "stmt": "\u2200 x v, fn_LU_cBy x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_LU_cBy",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_LU_cDate_range",
+    "owl": "range(fn:LU_cDate) = xsd:string",
+    "stmt": "\u2200 x v, fn_LU_cDate x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_LU_cDate",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_LU_lemmaID_range",
+    "owl": "range(fn:LU_lemmaID) = xsd:int",
+    "stmt": "\u2200 x v, fn_LU_lemmaID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_LU_lemmaID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_LU_name_range",
+    "owl": "range(fn:LU_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_LU_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_LU_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_LU_status_range",
+    "owl": "range(fn:LU_status) = xsd:string",
+    "stmt": "\u2200 x v, fn_LU_status x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_LU_status",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_ID_range",
+    "owl": "range(fn:annotationSet_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_annotationSet_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_annotationSet_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cDate_range",
+    "owl": "range(fn:annotationSet_cDate) = xsd:string",
+    "stmt": "\u2200 x v, fn_annotationSet_cDate x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_annotationSet_cDate",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnID_range",
+    "owl": "range(fn:annotationSet_cxnID) = xsd:int",
+    "stmt": "\u2200 x v, fn_annotationSet_cxnID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_annotationSet_cxnID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_cxnName_range",
+    "owl": "range(fn:annotationSet_cxnName) = xsd:string",
+    "stmt": "\u2200 x v, fn_annotationSet_cxnName x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_annotationSet_cxnName",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_annotationSet_status_range",
+    "owl": "range(fn:annotationSet_status) = xsd:string",
+    "stmt": "\u2200 x v, fn_annotationSet_status x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_annotationSet_status",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_corpDoc_ID_range",
+    "owl": "range(fn:corpDoc_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_corpDoc_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_corpDoc_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_corpDoc_name_range",
+    "owl": "range(fn:corpDoc_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_corpDoc_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_corpDoc_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_definition_range",
+    "owl": "range(fn:definition) = xsd:string",
+    "stmt": "\u2200 x v, fn_definition x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_definition",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_document_ID_range",
+    "owl": "range(fn:document_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_document_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_document_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_document_description_range",
+    "owl": "range(fn:document_description) = xsd:string",
+    "stmt": "\u2200 x v, fn_document_description x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_document_description",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_frame_ID_range",
+    "owl": "range(fn:frame_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_frame_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_frame_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_frame_cBy_range",
+    "owl": "range(fn:frame_cBy) = xsd:string",
+    "stmt": "\u2200 x v, fn_frame_cBy x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_frame_cBy",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_frame_cDate_range",
+    "owl": "range(fn:frame_cDate) = xsd:string",
+    "stmt": "\u2200 x v, fn_frame_cDate x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_frame_cDate",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_frame_name_range",
+    "owl": "range(fn:frame_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_frame_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_frame_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_label_cBy_range",
+    "owl": "range(fn:label_cBy) = xsd:string",
+    "stmt": "\u2200 x v, fn_label_cBy x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_label_cBy",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_label_end_range",
+    "owl": "range(fn:label_end) = xsd:int",
+    "stmt": "\u2200 x v, fn_label_end x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_label_end",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_label_itype_range",
+    "owl": "range(fn:label_itype) = xsd:string",
+    "stmt": "\u2200 x v, fn_label_itype x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_label_itype",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_label_name_range",
+    "owl": "range(fn:label_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_label_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_label_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_label_start_range",
+    "owl": "range(fn:label_start) = xsd:int",
+    "stmt": "\u2200 x v, fn_label_start x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_label_start",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_layer_name_range",
+    "owl": "range(fn:layer_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_layer_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_layer_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_layer_rank_range",
+    "owl": "range(fn:layer_rank) = xsd:int",
+    "stmt": "\u2200 x v, fn_layer_rank x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_layer_rank",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_lexeme_POS_range",
+    "owl": "range(fn:lexeme_POS) = xsd:string",
+    "stmt": "\u2200 x v, fn_lexeme_POS x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_lexeme_POS",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_lexeme_breakBefore_range",
+    "owl": "range(fn:lexeme_breakBefore) = xsd:boolean",
+    "stmt": "\u2200 x v, fn_lexeme_breakBefore x v \u2192 xsd_boolean v",
+    "ax": [
+     "drng",
+     "fn_lexeme_breakBefore",
+     "boolean"
+    ]
+   },
+   {
+    "name": "fn_lexeme_headword_range",
+    "owl": "range(fn:lexeme_headword) = xsd:boolean",
+    "stmt": "\u2200 x v, fn_lexeme_headword x v \u2192 xsd_boolean v",
+    "ax": [
+     "drng",
+     "fn_lexeme_headword",
+     "boolean"
+    ]
+   },
+   {
+    "name": "fn_lexeme_name_range",
+    "owl": "range(fn:lexeme_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_lexeme_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_lexeme_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_lexeme_order_range",
+    "owl": "range(fn:lexeme_order) = xsd:int",
+    "stmt": "\u2200 x v, fn_lexeme_order x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_lexeme_order",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_semType_ID_range",
+    "owl": "range(fn:semType_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_semType_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_semType_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_semType_abbrev_range",
+    "owl": "range(fn:semType_abbrev) = xsd:string",
+    "stmt": "\u2200 x v, fn_semType_abbrev x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_semType_abbrev",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_semType_name_range",
+    "owl": "range(fn:semType_name) = xsd:string",
+    "stmt": "\u2200 x v, fn_semType_name x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_semType_name",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_sentenceCount_annotated_range",
+    "owl": "range(fn:sentenceCount_annotated) = xsd:int",
+    "stmt": "\u2200 x v, fn_sentenceCount_annotated x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_sentenceCount_annotated",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_sentenceCount_total_range",
+    "owl": "range(fn:sentenceCount_total) = xsd:int",
+    "stmt": "\u2200 x v, fn_sentenceCount_total x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_sentenceCount_total",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_sentence_ID_range",
+    "owl": "range(fn:sentence_ID) = xsd:int",
+    "stmt": "\u2200 x v, fn_sentence_ID x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_sentence_ID",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_sentence_aPos_range",
+    "owl": "range(fn:sentence_aPos) = xsd:string",
+    "stmt": "\u2200 x v, fn_sentence_aPos x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_sentence_aPos",
+     "string"
+    ]
+   },
+   {
+    "name": "fn_sentence_paragNo_range",
+    "owl": "range(fn:sentence_paragNo) = xsd:int",
+    "stmt": "\u2200 x v, fn_sentence_paragNo x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_sentence_paragNo",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_sentence_sentNo_range",
+    "owl": "range(fn:sentence_sentNo) = xsd:int",
+    "stmt": "\u2200 x v, fn_sentence_sentNo x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "fn_sentence_sentNo",
+     "int"
+    ]
+   },
+   {
+    "name": "fn_text_range",
+    "owl": "range(fn:text) = xsd:string",
+    "stmt": "\u2200 x v, fn_text x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "fn_text",
+     "string"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "fn_FE_ID",
+  "fn_FE_abbrev",
+  "fn_FE_cBy",
+  "fn_FE_cDate",
+  "fn_FE_coreType",
+  "fn_FE_name",
+  "fn_LU_ID",
+  "fn_LU_POS",
+  "fn_LU_cBy",
+  "fn_LU_cDate",
+  "fn_LU_lemmaID",
+  "fn_LU_name",
+  "fn_LU_status",
+  "fn_annotationSet_ID",
+  "fn_annotationSet_cDate",
+  "fn_annotationSet_cxnID",
+  "fn_annotationSet_cxnName",
+  "fn_annotationSet_status",
+  "fn_corpDoc_ID",
+  "fn_corpDoc_name",
+  "fn_definition",
+  "fn_document_ID",
+  "fn_document_description",
+  "fn_frame_ID",
+  "fn_frame_cBy",
+  "fn_frame_cDate",
+  "fn_frame_name",
+  "fn_label_cBy",
+  "fn_label_end",
+  "fn_label_itype",
+  "fn_label_name",
+  "fn_label_start",
+  "fn_layer_name",
+  "fn_layer_rank",
+  "fn_lexeme_POS",
+  "fn_lexeme_breakBefore",
+  "fn_lexeme_headword",
+  "fn_lexeme_name",
+  "fn_lexeme_order",
+  "fn_semType_ID",
+  "fn_semType_abbrev",
+  "fn_semType_name",
+  "fn_sentenceCount_annotated",
+  "fn_sentenceCount_total",
+  "fn_sentence_ID",
+  "fn_sentence_aPos",
+  "fn_sentence_paragNo",
+  "fn_sentence_sentNo",
+  "fn_text"
+ ],
+ "untyped": [],
+ "trivial_top": 0
+}

@@ -1,0 +1,41 @@
+@prefix : <https://w3id.org/framester/schema/dul-alignment/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix sit: <http://www.ontologydesignpatterns.org/cp/owl/situation.owl#> .
+@prefix cla: <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#> .
+@prefix des: <http://www.ontologydesignpatterns.org/cp/owl/description.owl#> .
+@prefix das: <http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl#> .
+@prefix par: <http://www.ontologydesignpatterns.org/cp/owl/participation.owl#> .
+@prefix cop: <http://www.ontologydesignpatterns.org/cp/owl/coparticipation.owl#> .
+@prefix spe: <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#> .
+@prefix agr: <http://www.ontologydesignpatterns.org/cp/owl/agentrole.owl#> .
+
+<https://w3id.org/framester/schema/dul-alignment> a owl:Ontology ;
+    owl:imports <https://w3id.org/framester/schema/>, <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
+    rdfs:comment "DRAFT, proposed by the AutoLean project. Identifies the classes and properties of the content patterns imported by Framester (situation, classification, description, descriptionandsituation, participation, coparticipation, specialization, agentrole) with the DUL 4.5 entities they were cloned from. The published patterns only record that origin in an annotation (cpannotationschema:extractedFrom)."@en .
+
+sit:Situation owl:equivalentClass dul:Situation .
+cla:Concept owl:equivalentClass dul:Concept .
+des:Description owl:equivalentClass dul:Description .
+par:Event owl:equivalentClass dul:Event .
+par:Object owl:equivalentClass dul:Object .
+agr:Agent owl:equivalentClass dul:Agent .
+
+sit:isSettingFor owl:equivalentProperty dul:isSettingFor .
+sit:hasSetting owl:equivalentProperty dul:hasSetting .
+cla:classifies owl:equivalentProperty dul:classifies .
+cla:isClassifiedBy owl:equivalentProperty dul:isClassifiedBy .
+des:defines owl:equivalentProperty dul:defines .
+des:isDefinedIn owl:equivalentProperty dul:isDefinedIn .
+des:usesConcept owl:equivalentProperty dul:usesConcept .
+des:isConceptUsedIn owl:equivalentProperty dul:isConceptUsedIn .
+das:satisfies owl:equivalentProperty dul:satisfies .
+das:isSatisfiedBy owl:equivalentProperty dul:isSatisfiedBy .
+das:describes owl:equivalentProperty dul:describes .
+das:isDescribedBy owl:equivalentProperty dul:isDescribedBy .
+par:hasParticipant owl:equivalentProperty dul:hasParticipant .
+par:isParticipantIn owl:equivalentProperty dul:isParticipantIn .
+cop:coparticipatesWith owl:equivalentProperty dul:coparticipatesWith .
+spe:specializes owl:equivalentProperty dul:specializes .
+spe:isSpecializedBy owl:equivalentProperty dul:isSpecializedBy .

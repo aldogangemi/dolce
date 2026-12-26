@@ -1,0 +1,2665 @@
+{
+ "module": "fswordnet",
+ "ns": "Framester.WordNet",
+ "sfx": "Wn",
+ "classes": [
+  "wn_AdjectiveSatelliteSynset",
+  "wn_AdjectiveSatelliteWordSense",
+  "wn_AdjectiveSynset",
+  "wn_AdjectiveWordSense",
+  "wn_AdverbSynset",
+  "wn_AdverbWordSense",
+  "wn_Collocation",
+  "wn_NounSynset",
+  "wn_NounWordSense",
+  "wn_SuperSense",
+  "wn_Synset",
+  "wn_VerbSynset",
+  "wn_VerbWordSense",
+  "wn_Word",
+  "wn_WordSense"
+ ],
+ "oprops": [
+  "wn_adjectivePertainsTo",
+  "wn_adverbPertainsTo",
+  "wn_antonymOf",
+  "wn_attribute",
+  "wn_attributeOf",
+  "wn_causedBy",
+  "wn_causes",
+  "wn_classifiedBy",
+  "wn_classifiedByRegion",
+  "wn_classifiedByTopic",
+  "wn_classifiedByUsage",
+  "wn_classifies",
+  "wn_classifiesByRegion",
+  "wn_classifiesByTopic",
+  "wn_classifiesByUsage",
+  "wn_containsWordSense",
+  "wn_derivationallyRelated",
+  "wn_entailedBy",
+  "wn_entails",
+  "wn_hasInstance",
+  "wn_holonymOf",
+  "wn_hypernymOf",
+  "wn_hyponymOf",
+  "wn_inSynset",
+  "wn_instanceOf",
+  "wn_lexname",
+  "wn_lexnameOf",
+  "wn_memberHolonymOf",
+  "wn_memberMeronymOf",
+  "wn_meronymOf",
+  "wn_partHolonymOf",
+  "wn_partMeronymOf",
+  "wn_participle",
+  "wn_participleOf",
+  "wn_sameVerbGroupAs",
+  "wn_seeAlso",
+  "wn_sense",
+  "wn_similarTo",
+  "wn_substanceHolonymOf",
+  "wn_substanceMeronymOf",
+  "wn_word"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "wn_AdjectiveSatelliteSynset_sub_only_wn_containsWordSense_wn_AdjectiveSatelliteWordSense",
+    "owl": "wn:AdjectiveSatelliteSynset \u2291 \u2200wn:containsWordSense.wn:AdjectiveSatelliteWordSense",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteSynset x \u2192 (\u2200 y1, wn_containsWordSense x y1 \u2192 wn_AdjectiveSatelliteWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteSynset"
+     ],
+     [
+      "all",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdjectiveSatelliteWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteSynset_sub_wn_AdjectiveSynset",
+    "owl": "wn:AdjectiveSatelliteSynset \u2291 wn:AdjectiveSynset",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteSynset x \u2192 wn_AdjectiveSynset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteSynset"
+     ],
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteSynset_sub_some_wn_containsWordSense_wn_AdjectiveSatelliteWordSense",
+    "owl": "wn:AdjectiveSatelliteSynset \u2291 \u2203wn:containsWordSense.wn:AdjectiveSatelliteWordSense",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteSynset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_AdjectiveSatelliteWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteSynset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdjectiveSatelliteWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteWordSense_sub_only_wn_inSynset_wn_AdjectiveSatelliteSynset",
+    "owl": "wn:AdjectiveSatelliteWordSense \u2291 \u2200wn:inSynset.wn:AdjectiveSatelliteSynset",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteWordSense x \u2192 (\u2200 y1, wn_inSynset x y1 \u2192 wn_AdjectiveSatelliteSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteWordSense"
+     ],
+     [
+      "all",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdjectiveSatelliteSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteWordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:AdjectiveSatelliteWordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteWordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteWordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteWordSense_sub_wn_AdjectiveWordSense",
+    "owl": "wn:AdjectiveSatelliteWordSense \u2291 wn:AdjectiveWordSense",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteWordSense x \u2192 wn_AdjectiveWordSense x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteWordSense"
+     ],
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSatelliteWordSense_sub_some_wn_inSynset_wn_AdjectiveSatelliteSynset",
+    "owl": "wn:AdjectiveSatelliteWordSense \u2291 \u2203wn:inSynset.wn:AdjectiveSatelliteSynset",
+    "stmt": "\u2200 x, wn_AdjectiveSatelliteWordSense x \u2192 (\u2203 y1, wn_inSynset x y1 \u2227 wn_AdjectiveSatelliteSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSatelliteWordSense"
+     ],
+     [
+      "some",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdjectiveSatelliteSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSynset_sub_only_wn_containsWordSense_wn_AdjectiveWordSense",
+    "owl": "wn:AdjectiveSynset \u2291 \u2200wn:containsWordSense.wn:AdjectiveWordSense",
+    "stmt": "\u2200 x, wn_AdjectiveSynset x \u2192 (\u2200 y1, wn_containsWordSense x y1 \u2192 wn_AdjectiveWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ],
+     [
+      "all",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdjectiveWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSynset_sub_wn_Synset",
+    "owl": "wn:AdjectiveSynset \u2291 wn:Synset",
+    "stmt": "\u2200 x, wn_AdjectiveSynset x \u2192 wn_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ],
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveSynset_sub_some_wn_containsWordSense_wn_AdjectiveWordSense",
+    "owl": "wn:AdjectiveSynset \u2291 \u2203wn:containsWordSense.wn:AdjectiveWordSense",
+    "stmt": "\u2200 x, wn_AdjectiveSynset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_AdjectiveWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdjectiveWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveWordSense_sub_only_wn_inSynset_wn_AdjectiveSynset",
+    "owl": "wn:AdjectiveWordSense \u2291 \u2200wn:inSynset.wn:AdjectiveSynset",
+    "stmt": "\u2200 x, wn_AdjectiveWordSense x \u2192 (\u2200 y1, wn_inSynset x y1 \u2192 wn_AdjectiveSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ],
+     [
+      "all",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdjectiveSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveWordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:AdjectiveWordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_AdjectiveWordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveWordSense_sub_wn_WordSense",
+    "owl": "wn:AdjectiveWordSense \u2291 wn:WordSense",
+    "stmt": "\u2200 x, wn_AdjectiveWordSense x \u2192 wn_WordSense x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ],
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdjectiveWordSense_sub_some_wn_inSynset_wn_AdjectiveSynset",
+    "owl": "wn:AdjectiveWordSense \u2291 \u2203wn:inSynset.wn:AdjectiveSynset",
+    "stmt": "\u2200 x, wn_AdjectiveWordSense x \u2192 (\u2203 y1, wn_inSynset x y1 \u2227 wn_AdjectiveSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ],
+     [
+      "some",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdjectiveSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbSynset_sub_only_wn_containsWordSense_wn_AdverbWordSense",
+    "owl": "wn:AdverbSynset \u2291 \u2200wn:containsWordSense.wn:AdverbWordSense",
+    "stmt": "\u2200 x, wn_AdverbSynset x \u2192 (\u2200 y1, wn_containsWordSense x y1 \u2192 wn_AdverbWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbSynset"
+     ],
+     [
+      "all",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdverbWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbSynset_sub_wn_Synset",
+    "owl": "wn:AdverbSynset \u2291 wn:Synset",
+    "stmt": "\u2200 x, wn_AdverbSynset x \u2192 wn_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbSynset"
+     ],
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbSynset_sub_some_wn_containsWordSense_wn_AdverbWordSense",
+    "owl": "wn:AdverbSynset \u2291 \u2203wn:containsWordSense.wn:AdverbWordSense",
+    "stmt": "\u2200 x, wn_AdverbSynset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_AdverbWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbSynset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_AdverbWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbWordSense_sub_only_wn_inSynset_wn_AdverbSynset",
+    "owl": "wn:AdverbWordSense \u2291 \u2200wn:inSynset.wn:AdverbSynset",
+    "stmt": "\u2200 x, wn_AdverbWordSense x \u2192 (\u2200 y1, wn_inSynset x y1 \u2192 wn_AdverbSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbWordSense"
+     ],
+     [
+      "all",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdverbSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbWordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:AdverbWordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_AdverbWordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbWordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbWordSense_sub_wn_WordSense",
+    "owl": "wn:AdverbWordSense \u2291 wn:WordSense",
+    "stmt": "\u2200 x, wn_AdverbWordSense x \u2192 wn_WordSense x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbWordSense"
+     ],
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_AdverbWordSense_sub_some_wn_inSynset_wn_AdverbSynset",
+    "owl": "wn:AdverbWordSense \u2291 \u2203wn:inSynset.wn:AdverbSynset",
+    "stmt": "\u2200 x, wn_AdverbWordSense x \u2192 (\u2203 y1, wn_inSynset x y1 \u2227 wn_AdverbSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_AdverbWordSense"
+     ],
+     [
+      "some",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_AdverbSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_Collocation_sub_wn_Word",
+    "owl": "wn:Collocation \u2291 wn:Word",
+    "stmt": "\u2200 x, wn_Collocation x \u2192 wn_Word x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_Collocation"
+     ],
+     [
+      "name",
+      "wn_Word"
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounSynset_sub_only_wn_containsWordSense_wn_NounWordSense",
+    "owl": "wn:NounSynset \u2291 \u2200wn:containsWordSense.wn:NounWordSense",
+    "stmt": "\u2200 x, wn_NounSynset x \u2192 (\u2200 y1, wn_containsWordSense x y1 \u2192 wn_NounWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounSynset"
+     ],
+     [
+      "all",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_NounWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounSynset_sub_wn_Synset",
+    "owl": "wn:NounSynset \u2291 wn:Synset",
+    "stmt": "\u2200 x, wn_NounSynset x \u2192 wn_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounSynset"
+     ],
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounSynset_sub_some_wn_containsWordSense_wn_NounWordSense",
+    "owl": "wn:NounSynset \u2291 \u2203wn:containsWordSense.wn:NounWordSense",
+    "stmt": "\u2200 x, wn_NounSynset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_NounWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounSynset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_NounWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounWordSense_sub_only_wn_inSynset_wn_NounSynset",
+    "owl": "wn:NounWordSense \u2291 \u2200wn:inSynset.wn:NounSynset",
+    "stmt": "\u2200 x, wn_NounWordSense x \u2192 (\u2200 y1, wn_inSynset x y1 \u2192 wn_NounSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounWordSense"
+     ],
+     [
+      "all",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_NounSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounWordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:NounWordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_NounWordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounWordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounWordSense_sub_wn_WordSense",
+    "owl": "wn:NounWordSense \u2291 wn:WordSense",
+    "stmt": "\u2200 x, wn_NounWordSense x \u2192 wn_WordSense x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounWordSense"
+     ],
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_NounWordSense_sub_some_wn_inSynset_wn_NounSynset",
+    "owl": "wn:NounWordSense \u2291 \u2203wn:inSynset.wn:NounSynset",
+    "stmt": "\u2200 x, wn_NounWordSense x \u2192 (\u2203 y1, wn_inSynset x y1 \u2227 wn_NounSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_NounWordSense"
+     ],
+     [
+      "some",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_NounSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_Synset_sub_exactly1_wn_synsetId_Literal",
+    "owl": "wn:Synset \u2291 (= 1 wn:synsetId.rdfs:Literal)",
+    "stmt": "\u2200 x, wn_Synset x \u2192 ((\u2203 y1, wn_synsetId x y1 \u2227 rdfs_Literal y1) \u2227 (\u2200 y2 y3, (wn_synsetId x y2 \u2227 rdfs_Literal y2) \u2192 (wn_synsetId x y3 \u2227 rdfs_Literal y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_Synset"
+     ],
+     [
+      "dexact",
+      "wn_synsetId",
+      [
+       "dt",
+       "Literal"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_Synset_sub_some_wn_containsWordSense_wn_WordSense",
+    "owl": "wn:Synset \u2291 \u2203wn:containsWordSense.wn:WordSense",
+    "stmt": "\u2200 x, wn_Synset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_WordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_Synset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_WordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_Synset_sub_some_wn_lexname_wn_SuperSense",
+    "owl": "wn:Synset \u2291 \u2203wn:lexname.wn:SuperSense",
+    "stmt": "\u2200 x, wn_Synset x \u2192 (\u2203 y1, wn_lexname x y1 \u2227 wn_SuperSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_Synset"
+     ],
+     [
+      "some",
+      "wn_lexname",
+      [
+       "name",
+       "wn_SuperSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbSynset_sub_only_wn_containsWordSense_wn_VerbWordSense",
+    "owl": "wn:VerbSynset \u2291 \u2200wn:containsWordSense.wn:VerbWordSense",
+    "stmt": "\u2200 x, wn_VerbSynset x \u2192 (\u2200 y1, wn_containsWordSense x y1 \u2192 wn_VerbWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbSynset"
+     ],
+     [
+      "all",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_VerbWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbSynset_sub_wn_Synset",
+    "owl": "wn:VerbSynset \u2291 wn:Synset",
+    "stmt": "\u2200 x, wn_VerbSynset x \u2192 wn_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbSynset"
+     ],
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbSynset_sub_some_wn_containsWordSense_wn_VerbWordSense",
+    "owl": "wn:VerbSynset \u2291 \u2203wn:containsWordSense.wn:VerbWordSense",
+    "stmt": "\u2200 x, wn_VerbSynset x \u2192 (\u2203 y1, wn_containsWordSense x y1 \u2227 wn_VerbWordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbSynset"
+     ],
+     [
+      "some",
+      "wn_containsWordSense",
+      [
+       "name",
+       "wn_VerbWordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbWordSense_sub_only_wn_inSynset_wn_VerbSynset",
+    "owl": "wn:VerbWordSense \u2291 \u2200wn:inSynset.wn:VerbSynset",
+    "stmt": "\u2200 x, wn_VerbWordSense x \u2192 (\u2200 y1, wn_inSynset x y1 \u2192 wn_VerbSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ],
+     [
+      "all",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_VerbSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbWordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:VerbWordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_VerbWordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbWordSense_sub_wn_WordSense",
+    "owl": "wn:VerbWordSense \u2291 wn:WordSense",
+    "stmt": "\u2200 x, wn_VerbWordSense x \u2192 wn_WordSense x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ],
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_VerbWordSense_sub_some_wn_inSynset_wn_VerbSynset",
+    "owl": "wn:VerbWordSense \u2291 \u2203wn:inSynset.wn:VerbSynset",
+    "stmt": "\u2200 x, wn_VerbWordSense x \u2192 (\u2203 y1, wn_inSynset x y1 \u2227 wn_VerbSynset y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ],
+     [
+      "some",
+      "wn_inSynset",
+      [
+       "name",
+       "wn_VerbSynset"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_Word_sub_some_wn_sense_wn_WordSense",
+    "owl": "wn:Word \u2291 \u2203wn:sense.wn:WordSense",
+    "stmt": "\u2200 x, wn_Word x \u2192 (\u2203 y1, wn_sense x y1 \u2227 wn_WordSense y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_Word"
+     ],
+     [
+      "some",
+      "wn_sense",
+      [
+       "name",
+       "wn_WordSense"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_WordSense_sub_only_wn_word_wn_Word",
+    "owl": "wn:WordSense \u2291 \u2200wn:word.wn:Word",
+    "stmt": "\u2200 x, wn_WordSense x \u2192 (\u2200 y1, wn_word x y1 \u2192 wn_Word y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_WordSense"
+     ],
+     [
+      "all",
+      "wn_word",
+      [
+       "name",
+       "wn_Word"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_WordSense_sub_exactly1_wn_inSynset",
+    "owl": "wn:WordSense \u2291 (= 1 wn:inSynset)",
+    "stmt": "\u2200 x, wn_WordSense x \u2192 ((\u2203 y1, wn_inSynset x y1) \u2227 (\u2200 y2 y3, wn_inSynset x y2 \u2192 wn_inSynset x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_WordSense"
+     ],
+     [
+      "exact",
+      1,
+      "wn_inSynset",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_WordSense_sub_some_wn_word_wn_Word",
+    "owl": "wn:WordSense \u2291 \u2203wn:word.wn:Word",
+    "stmt": "\u2200 x, wn_WordSense x \u2192 (\u2203 y1, wn_word x y1 \u2227 wn_Word y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "wn_WordSense"
+     ],
+     [
+      "some",
+      "wn_word",
+      [
+       "name",
+       "wn_Word"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "wn_SuperSense_disj_wn_Synset",
+    "owl": "Disjoint(wn:SuperSense, wn:Synset)",
+    "stmt": "\u2200 x, wn_SuperSense x \u2192 wn_Synset x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_SuperSense",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_SuperSense_disj_wn_Word",
+    "owl": "Disjoint(wn:SuperSense, wn:Word)",
+    "stmt": "\u2200 x, wn_SuperSense x \u2192 wn_Word x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_SuperSense",
+      "wn_Word"
+     ]
+    ]
+   },
+   {
+    "name": "wn_SuperSense_disj_wn_WordSense",
+    "owl": "Disjoint(wn:SuperSense, wn:WordSense)",
+    "stmt": "\u2200 x, wn_SuperSense x \u2192 wn_WordSense x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_SuperSense",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_Synset_disj_wn_Word",
+    "owl": "Disjoint(wn:Synset, wn:Word)",
+    "stmt": "\u2200 x, wn_Synset x \u2192 wn_Word x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_Synset",
+      "wn_Word"
+     ]
+    ]
+   },
+   {
+    "name": "wn_Synset_disj_wn_WordSense",
+    "owl": "Disjoint(wn:Synset, wn:WordSense)",
+    "stmt": "\u2200 x, wn_Synset x \u2192 wn_WordSense x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_Synset",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_Word_disj_wn_WordSense",
+    "owl": "Disjoint(wn:Word, wn:WordSense)",
+    "stmt": "\u2200 x, wn_Word x \u2192 wn_WordSense x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "wn_Word",
+      "wn_WordSense"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "wn_adjectivePertainsTo_domain",
+    "owl": "domain(wn:adjectivePertainsTo) = wn:AdjectiveWordSense",
+    "stmt": "\u2200 x y, wn_adjectivePertainsTo x y \u2192 wn_AdjectiveWordSense x",
+    "ax": [
+     "dom",
+     "wn_adjectivePertainsTo",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_adverbPertainsTo_domain",
+    "owl": "domain(wn:adverbPertainsTo) = wn:AdverbWordSense",
+    "stmt": "\u2200 x y, wn_adverbPertainsTo x y \u2192 wn_AdverbWordSense x",
+    "ax": [
+     "dom",
+     "wn_adverbPertainsTo",
+     [
+      "name",
+      "wn_AdverbWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_antonymOf_domain",
+    "owl": "domain(wn:antonymOf) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_antonymOf x y \u2192 wn_WordSense x",
+    "ax": [
+     "dom",
+     "wn_antonymOf",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_attribute_domain",
+    "owl": "domain(wn:attribute) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_attribute x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_attribute",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_attributeOf_domain",
+    "owl": "domain(wn:attributeOf) = wn:AdjectiveSynset",
+    "stmt": "\u2200 x y, wn_attributeOf x y \u2192 wn_AdjectiveSynset x",
+    "ax": [
+     "dom",
+     "wn_attributeOf",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_causedBy_domain",
+    "owl": "domain(wn:causedBy) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_causedBy x y \u2192 wn_VerbSynset x",
+    "ax": [
+     "dom",
+     "wn_causedBy",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_causes_domain",
+    "owl": "domain(wn:causes) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_causes x y \u2192 wn_VerbSynset x",
+    "ax": [
+     "dom",
+     "wn_causes",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedBy_domain",
+    "owl": "domain(wn:classifiedBy) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiedBy x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_classifiedBy",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByRegion_domain",
+    "owl": "domain(wn:classifiedByRegion) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiedByRegion x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_classifiedByRegion",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByTopic_domain",
+    "owl": "domain(wn:classifiedByTopic) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiedByTopic x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_classifiedByTopic",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByUsage_domain",
+    "owl": "domain(wn:classifiedByUsage) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiedByUsage x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_classifiedByUsage",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifies_domain",
+    "owl": "domain(wn:classifies) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifies x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_classifies",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByRegion_domain",
+    "owl": "domain(wn:classifiesByRegion) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiesByRegion x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_classifiesByRegion",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByTopic_domain",
+    "owl": "domain(wn:classifiesByTopic) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiesByTopic x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_classifiesByTopic",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByUsage_domain",
+    "owl": "domain(wn:classifiesByUsage) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiesByUsage x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_classifiesByUsage",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_containsWordSense_domain",
+    "owl": "domain(wn:containsWordSense) = wn:Synset",
+    "stmt": "\u2200 x y, wn_containsWordSense x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_containsWordSense",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_derivationallyRelated_domain",
+    "owl": "domain(wn:derivationallyRelated) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_derivationallyRelated x y \u2192 wn_WordSense x",
+    "ax": [
+     "dom",
+     "wn_derivationallyRelated",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_entailedBy_domain",
+    "owl": "domain(wn:entailedBy) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_entailedBy x y \u2192 wn_VerbSynset x",
+    "ax": [
+     "dom",
+     "wn_entailedBy",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_entails_domain",
+    "owl": "domain(wn:entails) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_entails x y \u2192 wn_VerbSynset x",
+    "ax": [
+     "dom",
+     "wn_entails",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hasInstance_domain",
+    "owl": "domain(wn:hasInstance) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hasInstance x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_hasInstance",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_holonymOf_domain",
+    "owl": "domain(wn:holonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_holonymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_holonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hypernymOf_domain",
+    "owl": "domain(wn:hypernymOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hypernymOf x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_hypernymOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hyponymOf_domain",
+    "owl": "domain(wn:hyponymOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hyponymOf x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_hyponymOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_inSynset_domain",
+    "owl": "domain(wn:inSynset) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_inSynset x y \u2192 wn_WordSense x",
+    "ax": [
+     "dom",
+     "wn_inSynset",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_instanceOf_domain",
+    "owl": "domain(wn:instanceOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_instanceOf x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_instanceOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_lexname_domain",
+    "owl": "domain(wn:lexname) = wn:Synset",
+    "stmt": "\u2200 x y, wn_lexname x y \u2192 wn_Synset x",
+    "ax": [
+     "dom",
+     "wn_lexname",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_lexnameOf_domain",
+    "owl": "domain(wn:lexnameOf) = wn:SuperSense",
+    "stmt": "\u2200 x y, wn_lexnameOf x y \u2192 wn_SuperSense x",
+    "ax": [
+     "dom",
+     "wn_lexnameOf",
+     [
+      "name",
+      "wn_SuperSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_memberHolonymOf_domain",
+    "owl": "domain(wn:memberHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_memberHolonymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_memberHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_memberMeronymOf_domain",
+    "owl": "domain(wn:memberMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_memberMeronymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_memberMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_meronymOf_domain",
+    "owl": "domain(wn:meronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_meronymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_meronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_partHolonymOf_domain",
+    "owl": "domain(wn:partHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_partHolonymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_partHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_partMeronymOf_domain",
+    "owl": "domain(wn:partMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_partMeronymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_partMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_participle_domain",
+    "owl": "domain(wn:participle) = wn:VerbWordSense",
+    "stmt": "\u2200 x y, wn_participle x y \u2192 wn_VerbWordSense x",
+    "ax": [
+     "dom",
+     "wn_participle",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_participleOf_domain",
+    "owl": "domain(wn:participleOf) = wn:AdjectiveWordSense",
+    "stmt": "\u2200 x y, wn_participleOf x y \u2192 wn_AdjectiveWordSense x",
+    "ax": [
+     "dom",
+     "wn_participleOf",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_sameVerbGroupAs_domain",
+    "owl": "domain(wn:sameVerbGroupAs) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_sameVerbGroupAs x y \u2192 wn_VerbSynset x",
+    "ax": [
+     "dom",
+     "wn_sameVerbGroupAs",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_seeAlso_domain",
+    "owl": "domain(wn:seeAlso) = (wn:AdjectiveWordSense \u2294 wn:VerbWordSense)",
+    "stmt": "\u2200 x y, wn_seeAlso x y \u2192 (wn_AdjectiveWordSense x \u2228 wn_VerbWordSense x)",
+    "ax": [
+     "dom",
+     "wn_seeAlso",
+     [
+      "or",
+      [
+       [
+        "name",
+        "wn_AdjectiveWordSense"
+       ],
+       [
+        "name",
+        "wn_VerbWordSense"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_sense_domain",
+    "owl": "domain(wn:sense) = wn:Word",
+    "stmt": "\u2200 x y, wn_sense x y \u2192 wn_Word x",
+    "ax": [
+     "dom",
+     "wn_sense",
+     [
+      "name",
+      "wn_Word"
+     ]
+    ]
+   },
+   {
+    "name": "wn_similarTo_domain",
+    "owl": "domain(wn:similarTo) = wn:AdjectiveSynset",
+    "stmt": "\u2200 x y, wn_similarTo x y \u2192 wn_AdjectiveSynset x",
+    "ax": [
+     "dom",
+     "wn_similarTo",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_substanceHolonymOf_domain",
+    "owl": "domain(wn:substanceHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_substanceHolonymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_substanceHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_substanceMeronymOf_domain",
+    "owl": "domain(wn:substanceMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_substanceMeronymOf x y \u2192 wn_NounSynset x",
+    "ax": [
+     "dom",
+     "wn_substanceMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_word_domain",
+    "owl": "domain(wn:word) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_word x y \u2192 wn_WordSense x",
+    "ax": [
+     "dom",
+     "wn_word",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_adjectivePertainsTo_range",
+    "owl": "range(wn:adjectivePertainsTo) = (wn:AdjectiveWordSense \u2294 wn:NounWordSense)",
+    "stmt": "\u2200 x y, wn_adjectivePertainsTo x y \u2192 (wn_AdjectiveWordSense y \u2228 wn_NounWordSense y)",
+    "ax": [
+     "rng",
+     "wn_adjectivePertainsTo",
+     [
+      "or",
+      [
+       [
+        "name",
+        "wn_AdjectiveWordSense"
+       ],
+       [
+        "name",
+        "wn_NounWordSense"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_adverbPertainsTo_range",
+    "owl": "range(wn:adverbPertainsTo) = wn:AdjectiveWordSense",
+    "stmt": "\u2200 x y, wn_adverbPertainsTo x y \u2192 wn_AdjectiveWordSense y",
+    "ax": [
+     "rng",
+     "wn_adverbPertainsTo",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_antonymOf_range",
+    "owl": "range(wn:antonymOf) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_antonymOf x y \u2192 wn_WordSense y",
+    "ax": [
+     "rng",
+     "wn_antonymOf",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_attribute_range",
+    "owl": "range(wn:attribute) = wn:AdjectiveSynset",
+    "stmt": "\u2200 x y, wn_attribute x y \u2192 wn_AdjectiveSynset y",
+    "ax": [
+     "rng",
+     "wn_attribute",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_attributeOf_range",
+    "owl": "range(wn:attributeOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_attributeOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_attributeOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_causedBy_range",
+    "owl": "range(wn:causedBy) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_causedBy x y \u2192 wn_VerbSynset y",
+    "ax": [
+     "rng",
+     "wn_causedBy",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_causes_range",
+    "owl": "range(wn:causes) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_causes x y \u2192 wn_VerbSynset y",
+    "ax": [
+     "rng",
+     "wn_causes",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedBy_range",
+    "owl": "range(wn:classifiedBy) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiedBy x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_classifiedBy",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByRegion_range",
+    "owl": "range(wn:classifiedByRegion) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiedByRegion x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_classifiedByRegion",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByTopic_range",
+    "owl": "range(wn:classifiedByTopic) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiedByTopic x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_classifiedByTopic",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiedByUsage_range",
+    "owl": "range(wn:classifiedByUsage) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_classifiedByUsage x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_classifiedByUsage",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifies_range",
+    "owl": "range(wn:classifies) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifies x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_classifies",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByRegion_range",
+    "owl": "range(wn:classifiesByRegion) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiesByRegion x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_classifiesByRegion",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByTopic_range",
+    "owl": "range(wn:classifiesByTopic) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiesByTopic x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_classifiesByTopic",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_classifiesByUsage_range",
+    "owl": "range(wn:classifiesByUsage) = wn:Synset",
+    "stmt": "\u2200 x y, wn_classifiesByUsage x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_classifiesByUsage",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_containsWordSense_range",
+    "owl": "range(wn:containsWordSense) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_containsWordSense x y \u2192 wn_WordSense y",
+    "ax": [
+     "rng",
+     "wn_containsWordSense",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_derivationallyRelated_range",
+    "owl": "range(wn:derivationallyRelated) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_derivationallyRelated x y \u2192 wn_WordSense y",
+    "ax": [
+     "rng",
+     "wn_derivationallyRelated",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_entailedBy_range",
+    "owl": "range(wn:entailedBy) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_entailedBy x y \u2192 wn_VerbSynset y",
+    "ax": [
+     "rng",
+     "wn_entailedBy",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_entails_range",
+    "owl": "range(wn:entails) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_entails x y \u2192 wn_VerbSynset y",
+    "ax": [
+     "rng",
+     "wn_entails",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hasInstance_range",
+    "owl": "range(wn:hasInstance) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hasInstance x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_hasInstance",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_holonymOf_range",
+    "owl": "range(wn:holonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_holonymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_holonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hypernymOf_range",
+    "owl": "range(wn:hypernymOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hypernymOf x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_hypernymOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_hyponymOf_range",
+    "owl": "range(wn:hyponymOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_hyponymOf x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_hyponymOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_inSynset_range",
+    "owl": "range(wn:inSynset) = wn:Synset",
+    "stmt": "\u2200 x y, wn_inSynset x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_inSynset",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_instanceOf_range",
+    "owl": "range(wn:instanceOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_instanceOf x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_instanceOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_lexname_range",
+    "owl": "range(wn:lexname) = wn:SuperSense",
+    "stmt": "\u2200 x y, wn_lexname x y \u2192 wn_SuperSense y",
+    "ax": [
+     "rng",
+     "wn_lexname",
+     [
+      "name",
+      "wn_SuperSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_lexnameOf_range",
+    "owl": "range(wn:lexnameOf) = wn:Synset",
+    "stmt": "\u2200 x y, wn_lexnameOf x y \u2192 wn_Synset y",
+    "ax": [
+     "rng",
+     "wn_lexnameOf",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_memberHolonymOf_range",
+    "owl": "range(wn:memberHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_memberHolonymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_memberHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_memberMeronymOf_range",
+    "owl": "range(wn:memberMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_memberMeronymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_memberMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_meronymOf_range",
+    "owl": "range(wn:meronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_meronymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_meronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_partHolonymOf_range",
+    "owl": "range(wn:partHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_partHolonymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_partHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_partMeronymOf_range",
+    "owl": "range(wn:partMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_partMeronymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_partMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_participle_range",
+    "owl": "range(wn:participle) = wn:AdjectiveWordSense",
+    "stmt": "\u2200 x y, wn_participle x y \u2192 wn_AdjectiveWordSense y",
+    "ax": [
+     "rng",
+     "wn_participle",
+     [
+      "name",
+      "wn_AdjectiveWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_participleOf_range",
+    "owl": "range(wn:participleOf) = wn:VerbWordSense",
+    "stmt": "\u2200 x y, wn_participleOf x y \u2192 wn_VerbWordSense y",
+    "ax": [
+     "rng",
+     "wn_participleOf",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_sameVerbGroupAs_range",
+    "owl": "range(wn:sameVerbGroupAs) = wn:VerbSynset",
+    "stmt": "\u2200 x y, wn_sameVerbGroupAs x y \u2192 wn_VerbSynset y",
+    "ax": [
+     "rng",
+     "wn_sameVerbGroupAs",
+     [
+      "name",
+      "wn_VerbSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_seeAlso_range",
+    "owl": "range(wn:seeAlso) = (wn:AdjectiveWordSense \u2294 wn:VerbWordSense)",
+    "stmt": "\u2200 x y, wn_seeAlso x y \u2192 (wn_AdjectiveWordSense y \u2228 wn_VerbWordSense y)",
+    "ax": [
+     "rng",
+     "wn_seeAlso",
+     [
+      "or",
+      [
+       [
+        "name",
+        "wn_AdjectiveWordSense"
+       ],
+       [
+        "name",
+        "wn_VerbWordSense"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "wn_sense_range",
+    "owl": "range(wn:sense) = wn:WordSense",
+    "stmt": "\u2200 x y, wn_sense x y \u2192 wn_WordSense y",
+    "ax": [
+     "rng",
+     "wn_sense",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_similarTo_range",
+    "owl": "range(wn:similarTo) = wn:AdjectiveSynset",
+    "stmt": "\u2200 x y, wn_similarTo x y \u2192 wn_AdjectiveSynset y",
+    "ax": [
+     "rng",
+     "wn_similarTo",
+     [
+      "name",
+      "wn_AdjectiveSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_substanceHolonymOf_range",
+    "owl": "range(wn:substanceHolonymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_substanceHolonymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_substanceHolonymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_substanceMeronymOf_range",
+    "owl": "range(wn:substanceMeronymOf) = wn:NounSynset",
+    "stmt": "\u2200 x y, wn_substanceMeronymOf x y \u2192 wn_NounSynset y",
+    "ax": [
+     "rng",
+     "wn_substanceMeronymOf",
+     [
+      "name",
+      "wn_NounSynset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_word_range",
+    "owl": "range(wn:word) = wn:Word",
+    "stmt": "\u2200 x y, wn_word x y \u2192 wn_Word y",
+    "ax": [
+     "rng",
+     "wn_word",
+     [
+      "name",
+      "wn_Word"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "wn_classifiedByRegion_sub_wn_classifiedBy",
+    "owl": "wn:classifiedByRegion \u2291 wn:classifiedBy",
+    "stmt": "\u2200 x y, wn_classifiedByRegion x y \u2192 wn_classifiedBy x y",
+    "ax": [
+     "subprop",
+     "wn_classifiedByRegion",
+     "wn_classifiedBy"
+    ]
+   },
+   {
+    "name": "wn_classifiedByTopic_sub_wn_classifiedBy",
+    "owl": "wn:classifiedByTopic \u2291 wn:classifiedBy",
+    "stmt": "\u2200 x y, wn_classifiedByTopic x y \u2192 wn_classifiedBy x y",
+    "ax": [
+     "subprop",
+     "wn_classifiedByTopic",
+     "wn_classifiedBy"
+    ]
+   },
+   {
+    "name": "wn_classifiedByUsage_sub_wn_classifiedBy",
+    "owl": "wn:classifiedByUsage \u2291 wn:classifiedBy",
+    "stmt": "\u2200 x y, wn_classifiedByUsage x y \u2192 wn_classifiedBy x y",
+    "ax": [
+     "subprop",
+     "wn_classifiedByUsage",
+     "wn_classifiedBy"
+    ]
+   },
+   {
+    "name": "wn_classifiesByRegion_sub_wn_classifies",
+    "owl": "wn:classifiesByRegion \u2291 wn:classifies",
+    "stmt": "\u2200 x y, wn_classifiesByRegion x y \u2192 wn_classifies x y",
+    "ax": [
+     "subprop",
+     "wn_classifiesByRegion",
+     "wn_classifies"
+    ]
+   },
+   {
+    "name": "wn_classifiesByTopic_sub_wn_classifies",
+    "owl": "wn:classifiesByTopic \u2291 wn:classifies",
+    "stmt": "\u2200 x y, wn_classifiesByTopic x y \u2192 wn_classifies x y",
+    "ax": [
+     "subprop",
+     "wn_classifiesByTopic",
+     "wn_classifies"
+    ]
+   },
+   {
+    "name": "wn_classifiesByUsage_sub_wn_classifies",
+    "owl": "wn:classifiesByUsage \u2291 wn:classifies",
+    "stmt": "\u2200 x y, wn_classifiesByUsage x y \u2192 wn_classifies x y",
+    "ax": [
+     "subprop",
+     "wn_classifiesByUsage",
+     "wn_classifies"
+    ]
+   },
+   {
+    "name": "wn_memberHolonymOf_sub_wn_holonymOf",
+    "owl": "wn:memberHolonymOf \u2291 wn:holonymOf",
+    "stmt": "\u2200 x y, wn_memberHolonymOf x y \u2192 wn_holonymOf x y",
+    "ax": [
+     "subprop",
+     "wn_memberHolonymOf",
+     "wn_holonymOf"
+    ]
+   },
+   {
+    "name": "wn_memberMeronymOf_sub_wn_meronymOf",
+    "owl": "wn:memberMeronymOf \u2291 wn:meronymOf",
+    "stmt": "\u2200 x y, wn_memberMeronymOf x y \u2192 wn_meronymOf x y",
+    "ax": [
+     "subprop",
+     "wn_memberMeronymOf",
+     "wn_meronymOf"
+    ]
+   },
+   {
+    "name": "wn_partHolonymOf_sub_wn_holonymOf",
+    "owl": "wn:partHolonymOf \u2291 wn:holonymOf",
+    "stmt": "\u2200 x y, wn_partHolonymOf x y \u2192 wn_holonymOf x y",
+    "ax": [
+     "subprop",
+     "wn_partHolonymOf",
+     "wn_holonymOf"
+    ]
+   },
+   {
+    "name": "wn_partMeronymOf_sub_wn_meronymOf",
+    "owl": "wn:partMeronymOf \u2291 wn:meronymOf",
+    "stmt": "\u2200 x y, wn_partMeronymOf x y \u2192 wn_meronymOf x y",
+    "ax": [
+     "subprop",
+     "wn_partMeronymOf",
+     "wn_meronymOf"
+    ]
+   },
+   {
+    "name": "wn_substanceHolonymOf_sub_wn_holonymOf",
+    "owl": "wn:substanceHolonymOf \u2291 wn:holonymOf",
+    "stmt": "\u2200 x y, wn_substanceHolonymOf x y \u2192 wn_holonymOf x y",
+    "ax": [
+     "subprop",
+     "wn_substanceHolonymOf",
+     "wn_holonymOf"
+    ]
+   },
+   {
+    "name": "wn_substanceMeronymOf_sub_wn_meronymOf",
+    "owl": "wn:substanceMeronymOf \u2291 wn:meronymOf",
+    "stmt": "\u2200 x y, wn_substanceMeronymOf x y \u2192 wn_meronymOf x y",
+    "ax": [
+     "subprop",
+     "wn_substanceMeronymOf",
+     "wn_meronymOf"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "wn_antonymOf_inv_wn_antonymOf",
+    "owl": "wn:antonymOf \u2261 wn:antonymOf\u207b",
+    "stmt": "\u2200 x y, wn_antonymOf x y \u2194 wn_antonymOf y x",
+    "ax": [
+     "inv",
+     "wn_antonymOf",
+     "wn_antonymOf"
+    ]
+   },
+   {
+    "name": "wn_attribute_inv_wn_attributeOf",
+    "owl": "wn:attribute \u2261 wn:attributeOf\u207b",
+    "stmt": "\u2200 x y, wn_attribute x y \u2194 wn_attributeOf y x",
+    "ax": [
+     "inv",
+     "wn_attribute",
+     "wn_attributeOf"
+    ]
+   },
+   {
+    "name": "wn_causedBy_inv_wn_causes",
+    "owl": "wn:causedBy \u2261 wn:causes\u207b",
+    "stmt": "\u2200 x y, wn_causedBy x y \u2194 wn_causes y x",
+    "ax": [
+     "inv",
+     "wn_causedBy",
+     "wn_causes"
+    ]
+   },
+   {
+    "name": "wn_classifiedBy_inv_wn_classifies",
+    "owl": "wn:classifiedBy \u2261 wn:classifies\u207b",
+    "stmt": "\u2200 x y, wn_classifiedBy x y \u2194 wn_classifies y x",
+    "ax": [
+     "inv",
+     "wn_classifiedBy",
+     "wn_classifies"
+    ]
+   },
+   {
+    "name": "wn_classifiedByRegion_inv_wn_classifiesByRegion",
+    "owl": "wn:classifiedByRegion \u2261 wn:classifiesByRegion\u207b",
+    "stmt": "\u2200 x y, wn_classifiedByRegion x y \u2194 wn_classifiesByRegion y x",
+    "ax": [
+     "inv",
+     "wn_classifiedByRegion",
+     "wn_classifiesByRegion"
+    ]
+   },
+   {
+    "name": "wn_classifiedByTopic_inv_wn_classifiesByTopic",
+    "owl": "wn:classifiedByTopic \u2261 wn:classifiesByTopic\u207b",
+    "stmt": "\u2200 x y, wn_classifiedByTopic x y \u2194 wn_classifiesByTopic y x",
+    "ax": [
+     "inv",
+     "wn_classifiedByTopic",
+     "wn_classifiesByTopic"
+    ]
+   },
+   {
+    "name": "wn_classifiedByUsage_inv_wn_classifiesByUsage",
+    "owl": "wn:classifiedByUsage \u2261 wn:classifiesByUsage\u207b",
+    "stmt": "\u2200 x y, wn_classifiedByUsage x y \u2194 wn_classifiesByUsage y x",
+    "ax": [
+     "inv",
+     "wn_classifiedByUsage",
+     "wn_classifiesByUsage"
+    ]
+   },
+   {
+    "name": "wn_containsWordSense_inv_wn_inSynset",
+    "owl": "wn:containsWordSense \u2261 wn:inSynset\u207b",
+    "stmt": "\u2200 x y, wn_containsWordSense x y \u2194 wn_inSynset y x",
+    "ax": [
+     "inv",
+     "wn_containsWordSense",
+     "wn_inSynset"
+    ]
+   },
+   {
+    "name": "wn_derivationallyRelated_inv_wn_derivationallyRelated",
+    "owl": "wn:derivationallyRelated \u2261 wn:derivationallyRelated\u207b",
+    "stmt": "\u2200 x y, wn_derivationallyRelated x y \u2194 wn_derivationallyRelated y x",
+    "ax": [
+     "inv",
+     "wn_derivationallyRelated",
+     "wn_derivationallyRelated"
+    ]
+   },
+   {
+    "name": "wn_entailedBy_inv_wn_entails",
+    "owl": "wn:entailedBy \u2261 wn:entails\u207b",
+    "stmt": "\u2200 x y, wn_entailedBy x y \u2194 wn_entails y x",
+    "ax": [
+     "inv",
+     "wn_entailedBy",
+     "wn_entails"
+    ]
+   },
+   {
+    "name": "wn_hasInstance_inv_wn_instanceOf",
+    "owl": "wn:hasInstance \u2261 wn:instanceOf\u207b",
+    "stmt": "\u2200 x y, wn_hasInstance x y \u2194 wn_instanceOf y x",
+    "ax": [
+     "inv",
+     "wn_hasInstance",
+     "wn_instanceOf"
+    ]
+   },
+   {
+    "name": "wn_holonymOf_inv_wn_meronymOf",
+    "owl": "wn:holonymOf \u2261 wn:meronymOf\u207b",
+    "stmt": "\u2200 x y, wn_holonymOf x y \u2194 wn_meronymOf y x",
+    "ax": [
+     "inv",
+     "wn_holonymOf",
+     "wn_meronymOf"
+    ]
+   },
+   {
+    "name": "wn_hypernymOf_inv_wn_hyponymOf",
+    "owl": "wn:hypernymOf \u2261 wn:hyponymOf\u207b",
+    "stmt": "\u2200 x y, wn_hypernymOf x y \u2194 wn_hyponymOf y x",
+    "ax": [
+     "inv",
+     "wn_hypernymOf",
+     "wn_hyponymOf"
+    ]
+   },
+   {
+    "name": "wn_lexname_inv_wn_lexnameOf",
+    "owl": "wn:lexname \u2261 wn:lexnameOf\u207b",
+    "stmt": "\u2200 x y, wn_lexname x y \u2194 wn_lexnameOf y x",
+    "ax": [
+     "inv",
+     "wn_lexname",
+     "wn_lexnameOf"
+    ]
+   },
+   {
+    "name": "wn_memberHolonymOf_inv_wn_memberMeronymOf",
+    "owl": "wn:memberHolonymOf \u2261 wn:memberMeronymOf\u207b",
+    "stmt": "\u2200 x y, wn_memberHolonymOf x y \u2194 wn_memberMeronymOf y x",
+    "ax": [
+     "inv",
+     "wn_memberHolonymOf",
+     "wn_memberMeronymOf"
+    ]
+   },
+   {
+    "name": "wn_partHolonymOf_inv_wn_partMeronymOf",
+    "owl": "wn:partHolonymOf \u2261 wn:partMeronymOf\u207b",
+    "stmt": "\u2200 x y, wn_partHolonymOf x y \u2194 wn_partMeronymOf y x",
+    "ax": [
+     "inv",
+     "wn_partHolonymOf",
+     "wn_partMeronymOf"
+    ]
+   },
+   {
+    "name": "wn_participle_inv_wn_participleOf",
+    "owl": "wn:participle \u2261 wn:participleOf\u207b",
+    "stmt": "\u2200 x y, wn_participle x y \u2194 wn_participleOf y x",
+    "ax": [
+     "inv",
+     "wn_participle",
+     "wn_participleOf"
+    ]
+   },
+   {
+    "name": "wn_sameVerbGroupAs_inv_wn_sameVerbGroupAs",
+    "owl": "wn:sameVerbGroupAs \u2261 wn:sameVerbGroupAs\u207b",
+    "stmt": "\u2200 x y, wn_sameVerbGroupAs x y \u2194 wn_sameVerbGroupAs y x",
+    "ax": [
+     "inv",
+     "wn_sameVerbGroupAs",
+     "wn_sameVerbGroupAs"
+    ]
+   },
+   {
+    "name": "wn_sense_inv_wn_word",
+    "owl": "wn:sense \u2261 wn:word\u207b",
+    "stmt": "\u2200 x y, wn_sense x y \u2194 wn_word y x",
+    "ax": [
+     "inv",
+     "wn_sense",
+     "wn_word"
+    ]
+   },
+   {
+    "name": "wn_substanceHolonymOf_inv_wn_substanceMeronymOf",
+    "owl": "wn:substanceHolonymOf \u2261 wn:substanceMeronymOf\u207b",
+    "stmt": "\u2200 x y, wn_substanceHolonymOf x y \u2194 wn_substanceMeronymOf y x",
+    "ax": [
+     "inv",
+     "wn_substanceHolonymOf",
+     "wn_substanceMeronymOf"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "wn_antonymOf_symm",
+    "owl": "Symmetric(wn:antonymOf)",
+    "stmt": "\u2200 x y, wn_antonymOf x y \u2192 wn_antonymOf y x",
+    "ax": [
+     "sym",
+     "wn_antonymOf"
+    ]
+   },
+   {
+    "name": "wn_derivationallyRelated_symm",
+    "owl": "Symmetric(wn:derivationallyRelated)",
+    "stmt": "\u2200 x y, wn_derivationallyRelated x y \u2192 wn_derivationallyRelated y x",
+    "ax": [
+     "sym",
+     "wn_derivationallyRelated"
+    ]
+   },
+   {
+    "name": "wn_sameVerbGroupAs_symm",
+    "owl": "Symmetric(wn:sameVerbGroupAs)",
+    "stmt": "\u2200 x y, wn_sameVerbGroupAs x y \u2192 wn_sameVerbGroupAs y x",
+    "ax": [
+     "sym",
+     "wn_sameVerbGroupAs"
+    ]
+   },
+   {
+    "name": "wn_entailedBy_trans",
+    "owl": "Transitive(wn:entailedBy)",
+    "stmt": "\u2200 x y z, wn_entailedBy x y \u2192 wn_entailedBy y z \u2192 wn_entailedBy x z",
+    "ax": [
+     "trans",
+     "wn_entailedBy"
+    ]
+   },
+   {
+    "name": "wn_entails_trans",
+    "owl": "Transitive(wn:entails)",
+    "stmt": "\u2200 x y z, wn_entails x y \u2192 wn_entails y z \u2192 wn_entails x z",
+    "ax": [
+     "trans",
+     "wn_entails"
+    ]
+   },
+   {
+    "name": "wn_hasInstance_trans",
+    "owl": "Transitive(wn:hasInstance)",
+    "stmt": "\u2200 x y z, wn_hasInstance x y \u2192 wn_hasInstance y z \u2192 wn_hasInstance x z",
+    "ax": [
+     "trans",
+     "wn_hasInstance"
+    ]
+   },
+   {
+    "name": "wn_hypernymOf_trans",
+    "owl": "Transitive(wn:hypernymOf)",
+    "stmt": "\u2200 x y z, wn_hypernymOf x y \u2192 wn_hypernymOf y z \u2192 wn_hypernymOf x z",
+    "ax": [
+     "trans",
+     "wn_hypernymOf"
+    ]
+   },
+   {
+    "name": "wn_hyponymOf_trans",
+    "owl": "Transitive(wn:hyponymOf)",
+    "stmt": "\u2200 x y z, wn_hyponymOf x y \u2192 wn_hyponymOf y z \u2192 wn_hyponymOf x z",
+    "ax": [
+     "trans",
+     "wn_hyponymOf"
+    ]
+   },
+   {
+    "name": "wn_instanceOf_trans",
+    "owl": "Transitive(wn:instanceOf)",
+    "stmt": "\u2200 x y z, wn_instanceOf x y \u2192 wn_instanceOf y z \u2192 wn_instanceOf x z",
+    "ax": [
+     "trans",
+     "wn_instanceOf"
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "wn_frame_domain",
+    "owl": "domain(wn:frame) = wn:VerbWordSense",
+    "stmt": "\u2200 x v, wn_frame x v \u2192 wn_VerbWordSense x",
+    "ax": [
+     "ddom",
+     "wn_frame",
+     [
+      "name",
+      "wn_VerbWordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_gloss_domain",
+    "owl": "domain(wn:gloss) = wn:Synset",
+    "stmt": "\u2200 x v, wn_gloss x v \u2192 wn_Synset x",
+    "ax": [
+     "ddom",
+     "wn_gloss",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_lexicalForm_domain",
+    "owl": "domain(wn:lexicalForm) = wn:Word",
+    "stmt": "\u2200 x v, wn_lexicalForm x v \u2192 wn_Word x",
+    "ax": [
+     "ddom",
+     "wn_lexicalForm",
+     [
+      "name",
+      "wn_Word"
+     ]
+    ]
+   },
+   {
+    "name": "wn_senseKey_domain",
+    "owl": "domain(wn:senseKey) = wn:WordSense",
+    "stmt": "\u2200 x v, wn_senseKey x v \u2192 wn_WordSense x",
+    "ax": [
+     "ddom",
+     "wn_senseKey",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_supersenseId_domain",
+    "owl": "domain(wn:supersenseId) = wn:SuperSense",
+    "stmt": "\u2200 x v, wn_supersenseId x v \u2192 wn_SuperSense x",
+    "ax": [
+     "ddom",
+     "wn_supersenseId",
+     [
+      "name",
+      "wn_SuperSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_synsetId_domain",
+    "owl": "domain(wn:synsetId) = wn:Synset",
+    "stmt": "\u2200 x v, wn_synsetId x v \u2192 wn_Synset x",
+    "ax": [
+     "ddom",
+     "wn_synsetId",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_tagCount_domain",
+    "owl": "domain(wn:tagCount) = wn:WordSense",
+    "stmt": "\u2200 x v, wn_tagCount x v \u2192 wn_WordSense x",
+    "ax": [
+     "ddom",
+     "wn_tagCount",
+     [
+      "name",
+      "wn_WordSense"
+     ]
+    ]
+   },
+   {
+    "name": "wn_wn20synsetId_domain",
+    "owl": "domain(wn:wn20synsetId) = wn:Synset",
+    "stmt": "\u2200 x v, wn_wn20synsetId x v \u2192 wn_Synset x",
+    "ax": [
+     "ddom",
+     "wn_wn20synsetId",
+     [
+      "name",
+      "wn_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "wn_frame_range",
+    "owl": "range(wn:frame) = rdfs:Literal",
+    "stmt": "\u2200 x v, wn_frame x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "wn_frame",
+     "Literal"
+    ]
+   },
+   {
+    "name": "wn_gloss_range",
+    "owl": "range(wn:gloss) = rdfs:Literal",
+    "stmt": "\u2200 x v, wn_gloss x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "wn_gloss",
+     "Literal"
+    ]
+   },
+   {
+    "name": "wn_lexicalForm_range",
+    "owl": "range(wn:lexicalForm) = rdfs:Literal",
+    "stmt": "\u2200 x v, wn_lexicalForm x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "wn_lexicalForm",
+     "Literal"
+    ]
+   },
+   {
+    "name": "wn_senseKey_range",
+    "owl": "range(wn:senseKey) = xsd:string",
+    "stmt": "\u2200 x v, wn_senseKey x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "wn_senseKey",
+     "string"
+    ]
+   },
+   {
+    "name": "wn_supersenseId_range",
+    "owl": "range(wn:supersenseId) = xsd:string",
+    "stmt": "\u2200 x v, wn_supersenseId x v \u2192 xsd_string v",
+    "ax": [
+     "drng",
+     "wn_supersenseId",
+     "string"
+    ]
+   },
+   {
+    "name": "wn_synsetId_range",
+    "owl": "range(wn:synsetId) = xsd:nonNegativeInteger",
+    "stmt": "\u2200 x v, wn_synsetId x v \u2192 xsd_nonNegativeInteger v",
+    "ax": [
+     "drng",
+     "wn_synsetId",
+     "nonNegativeInteger"
+    ]
+   },
+   {
+    "name": "wn_tagCount_range",
+    "owl": "range(wn:tagCount) = xsd:nonNegativeInteger",
+    "stmt": "\u2200 x v, wn_tagCount x v \u2192 xsd_nonNegativeInteger v",
+    "ax": [
+     "drng",
+     "wn_tagCount",
+     "nonNegativeInteger"
+    ]
+   },
+   {
+    "name": "wn_wn20synsetId_range",
+    "owl": "range(wn:wn20synsetId) = xsd:nonNegativeInteger",
+    "stmt": "\u2200 x v, wn_wn20synsetId x v \u2192 xsd_nonNegativeInteger v",
+    "ax": [
+     "drng",
+     "wn_wn20synsetId",
+     "nonNegativeInteger"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "wn_frame",
+  "wn_gloss",
+  "wn_lexicalForm",
+  "wn_senseKey",
+  "wn_supersenseId",
+  "wn_synsetId",
+  "wn_tagCount",
+  "wn_wn20synsetId"
+ ],
+ "untyped": [],
+ "trivial_top": 0
+}

@@ -1,0 +1,1715 @@
+{
+ "module": "fspatterns",
+ "ns": "Framester.Patterns",
+ "sfx": "Cp",
+ "classes": [
+  "agr_Agent",
+  "cla_Concept",
+  "des_Concept",
+  "des_Description",
+  "par_Event",
+  "par_Object",
+  "sem_Expression",
+  "sem_InformationEntity",
+  "sem_LinguisticAct",
+  "sem_Manifestation",
+  "sem_Meaning",
+  "sem_Reference",
+  "sit_Situation"
+ ],
+ "oprops": [
+  "cla_classifies",
+  "cla_isClassifiedBy",
+  "cop_coparticipatesWith",
+  "das_describes",
+  "das_isDescribedBy",
+  "das_isSatisfiedBy",
+  "das_satisfies",
+  "des_defines",
+  "des_isConceptUsedIn",
+  "des_isDefinedIn",
+  "des_usesConcept",
+  "par_hasParticipant",
+  "par_isParticipantIn",
+  "sem_denotes",
+  "sem_expresses",
+  "sem_hasConceptualization",
+  "sem_hasInterpretant",
+  "sem_hasManifestation",
+  "sem_isConceptualizationOf",
+  "sem_isDenotedBy",
+  "sem_isExpressedBy",
+  "sem_isInterpretantFor",
+  "sem_isManifestationOf",
+  "sem_relatedMeaning",
+  "sit_hasSetting",
+  "sit_isSettingFor",
+  "spe_isRequiredBy",
+  "spe_isSpecializedBy",
+  "spe_requires",
+  "spe_specializes"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "cla_Concept_sub_atLeast1_des_isDefinedIn",
+    "owl": "cla:Concept \u2291 (\u2265 1 des:isDefinedIn)",
+    "stmt": "\u2200 x, cla_Concept x \u2192 (\u2203 y1, des_isDefinedIn x y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "cla_Concept"
+     ],
+     [
+      "min",
+      1,
+      "des_isDefinedIn",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "des_Concept_sub_atLeast1_des_isConceptUsedIn",
+    "owl": "des:Concept \u2291 (\u2265 1 des:isConceptUsedIn)",
+    "stmt": "\u2200 x, des_Concept x \u2192 (\u2203 y1, des_isConceptUsedIn x y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "des_Concept"
+     ],
+     [
+      "min",
+      1,
+      "des_isConceptUsedIn",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "par_Event_sub_some_par_hasParticipant_par_Object",
+    "owl": "par:Event \u2291 \u2203par:hasParticipant.par:Object",
+    "stmt": "\u2200 x, par_Event x \u2192 (\u2203 y1, par_hasParticipant x y1 \u2227 par_Object y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "par_Event"
+     ],
+     [
+      "some",
+      "par_hasParticipant",
+      [
+       "name",
+       "par_Object"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "par_Object_sub_some_cop_coparticipatesWith_par_Object",
+    "owl": "par:Object \u2291 \u2203cop:coparticipatesWith.par:Object",
+    "stmt": "\u2200 x, par_Object x \u2192 (\u2203 y1, cop_coparticipatesWith x y1 \u2227 par_Object y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "par_Object"
+     ],
+     [
+      "some",
+      "cop_coparticipatesWith",
+      [
+       "name",
+       "par_Object"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "par_Object_sub_some_par_isParticipantIn_par_Event",
+    "owl": "par:Object \u2291 \u2203par:isParticipantIn.par:Event",
+    "stmt": "\u2200 x, par_Object x \u2192 (\u2203 y1, par_isParticipantIn x y1 \u2227 par_Event y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "par_Object"
+     ],
+     [
+      "some",
+      "par_isParticipantIn",
+      [
+       "name",
+       "par_Event"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Expression_sub_sem_InformationEntity",
+    "owl": "sem:Expression \u2291 sem:InformationEntity",
+    "stmt": "\u2200 x, sem_Expression x \u2192 sem_InformationEntity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_Expression"
+     ],
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation",
+    "owl": "sem:Expression \u2291 \u2203sem:hasManifestation.sem:Manifestation",
+    "stmt": "\u2200 x, sem_Expression x \u2192 (\u2203 y1, sem_hasManifestation x y1 \u2227 sem_Manifestation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_Expression"
+     ],
+     [
+      "some",
+      "sem_hasManifestation",
+      [
+       "name",
+       "sem_Manifestation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_sit_Situation",
+    "owl": "sem:LinguisticAct \u2291 sit:Situation",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 sit_Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "name",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_some_sit_isSettingFor_agr_Agent",
+    "owl": "sem:LinguisticAct \u2291 \u2203sit:isSettingFor.agr:Agent",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 (\u2203 y1, sit_isSettingFor x y1 \u2227 agr_Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "some",
+      "sit_isSettingFor",
+      [
+       "name",
+       "agr_Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Expression",
+    "owl": "sem:LinguisticAct \u2291 \u2203sit:isSettingFor.sem:Expression",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 (\u2203 y1, sit_isSettingFor x y1 \u2227 sem_Expression y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "some",
+      "sit_isSettingFor",
+      [
+       "name",
+       "sem_Expression"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Manifestation",
+    "owl": "sem:LinguisticAct \u2291 \u2203sit:isSettingFor.sem:Manifestation",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 (\u2203 y1, sit_isSettingFor x y1 \u2227 sem_Manifestation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "some",
+      "sit_isSettingFor",
+      [
+       "name",
+       "sem_Manifestation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Meaning",
+    "owl": "sem:LinguisticAct \u2291 \u2203sit:isSettingFor.sem:Meaning",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 (\u2203 y1, sit_isSettingFor x y1 \u2227 sem_Meaning y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "some",
+      "sit_isSettingFor",
+      [
+       "name",
+       "sem_Meaning"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Reference",
+    "owl": "sem:LinguisticAct \u2291 \u2203sit:isSettingFor.sem:Reference",
+    "stmt": "\u2200 x, sem_LinguisticAct x \u2192 (\u2203 y1, sit_isSettingFor x y1 \u2227 sem_Reference y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_LinguisticAct"
+     ],
+     [
+      "some",
+      "sit_isSettingFor",
+      [
+       "name",
+       "sem_Reference"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Manifestation_sub_sem_InformationEntity",
+    "owl": "sem:Manifestation \u2291 sem:InformationEntity",
+    "stmt": "\u2200 x, sem_Manifestation x \u2192 sem_InformationEntity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sem_Manifestation"
+     ],
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sit_Situation_sub_atLeast1_das_satisfies",
+    "owl": "sit:Situation \u2291 (\u2265 1 das:satisfies)",
+    "stmt": "\u2200 x, sit_Situation x \u2192 (\u2203 y1, das_satisfies x y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sit_Situation"
+     ],
+     [
+      "min",
+      1,
+      "das_satisfies",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sit_Situation_sub_atLeast1_sit_isSettingFor",
+    "owl": "sit:Situation \u2291 (\u2265 1 sit:isSettingFor)",
+    "stmt": "\u2200 x, sit_Situation x \u2192 (\u2203 y1, sit_isSettingFor x y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "sit_Situation"
+     ],
+     [
+      "min",
+      1,
+      "sit_isSettingFor",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "cla_Concept_def",
+    "owl": "cla:Concept \u2261 des:Concept",
+    "stmt": "\u2200 x, cla_Concept x \u2194 des_Concept x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "cla_Concept"
+     ],
+     [
+      "name",
+      "des_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "par_Event_def",
+    "owl": "par:Event \u2261 (\u2265 2 par:hasParticipant.par:Object)",
+    "stmt": "\u2200 x, par_Event x \u2194 (\u2203 y1, (par_hasParticipant x y1 \u2227 par_Object y1) \u2227 \u2203 y2, (par_hasParticipant x y2 \u2227 par_Object y2) \u2227 y2 \u2260 y1)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "par_Event"
+     ],
+     [
+      "min",
+      2,
+      "par_hasParticipant",
+      [
+       "name",
+       "par_Object"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Expression_def",
+    "owl": "sem:Expression \u2261 \u2203sem:expresses.sem:Meaning",
+    "stmt": "\u2200 x, sem_Expression x \u2194 (\u2203 y1, sem_expresses x y1 \u2227 sem_Meaning y1)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_Expression"
+     ],
+     [
+      "some",
+      "sem_expresses",
+      [
+       "name",
+       "sem_Meaning"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_InformationEntity_def",
+    "owl": "sem:InformationEntity \u2261 (sem:Expression \u2294 sem:Manifestation)",
+    "stmt": "\u2200 x, sem_InformationEntity x \u2194 (sem_Expression x \u2228 sem_Manifestation x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_InformationEntity"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "sem_Expression"
+       ],
+       [
+        "name",
+        "sem_Manifestation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_InformationEntity_def_2",
+    "owl": "sem:InformationEntity \u2261 (\u2203sem:denotes.sem:Reference \u2294 \u2203sem:hasInterpretant.sem:Meaning)",
+    "stmt": "\u2200 x, sem_InformationEntity x \u2194 ((\u2203 y1, sem_denotes x y1 \u2227 sem_Reference y1) \u2228 (\u2203 y2, sem_hasInterpretant x y2 \u2227 sem_Meaning y2))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_InformationEntity"
+     ],
+     [
+      "or",
+      [
+       [
+        "some",
+        "sem_denotes",
+        [
+         "name",
+         "sem_Reference"
+        ]
+       ],
+       [
+        "some",
+        "sem_hasInterpretant",
+        [
+         "name",
+         "sem_Meaning"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Manifestation_def",
+    "owl": "sem:Manifestation \u2261 \u2203sem:isManifestationOf.sem:InformationEntity",
+    "stmt": "\u2200 x, sem_Manifestation x \u2194 (\u2203 y1, sem_isManifestationOf x y1 \u2227 sem_InformationEntity y1)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_Manifestation"
+     ],
+     [
+      "some",
+      "sem_isManifestationOf",
+      [
+       "name",
+       "sem_InformationEntity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Meaning_def",
+    "owl": "sem:Meaning \u2261 (\u2203sem:isConceptualizationOf.sem:Reference \u2294 \u2203sem:isInterpretantFor.sem:InformationEntity)",
+    "stmt": "\u2200 x, sem_Meaning x \u2194 ((\u2203 y1, sem_isConceptualizationOf x y1 \u2227 sem_Reference y1) \u2228 (\u2203 y2, sem_isInterpretantFor x y2 \u2227 sem_InformationEntity y2))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_Meaning"
+     ],
+     [
+      "or",
+      [
+       [
+        "some",
+        "sem_isConceptualizationOf",
+        [
+         "name",
+         "sem_Reference"
+        ]
+       ],
+       [
+        "some",
+        "sem_isInterpretantFor",
+        [
+         "name",
+         "sem_InformationEntity"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "sem_Reference_def",
+    "owl": "sem:Reference \u2261 (\u2203sem:hasConceptualization.sem:Meaning \u2294 \u2203sem:isDenotedBy.sem:InformationEntity)",
+    "stmt": "\u2200 x, sem_Reference x \u2194 ((\u2203 y1, sem_hasConceptualization x y1 \u2227 sem_Meaning y1) \u2228 (\u2203 y2, sem_isDenotedBy x y2 \u2227 sem_InformationEntity y2))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_Reference"
+     ],
+     [
+      "or",
+      [
+       [
+        "some",
+        "sem_hasConceptualization",
+        [
+         "name",
+         "sem_Meaning"
+        ]
+       ],
+       [
+        "some",
+        "sem_isDenotedBy",
+        [
+         "name",
+         "sem_InformationEntity"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "des_Concept_disj_des_Description",
+    "owl": "Disjoint(des:Concept, des:Description)",
+    "stmt": "\u2200 x, des_Concept x \u2192 des_Description x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "des_Concept",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "des_Concept_disj_sit_Situation",
+    "owl": "Disjoint(des:Concept, sit:Situation)",
+    "stmt": "\u2200 x, des_Concept x \u2192 sit_Situation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "des_Concept",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "des_Description_disj_sit_Situation",
+    "owl": "Disjoint(des:Description, sit:Situation)",
+    "stmt": "\u2200 x, des_Description x \u2192 sit_Situation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "des_Description",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "par_Event_disj_par_Object",
+    "owl": "Disjoint(par:Event, par:Object)",
+    "stmt": "\u2200 x, par_Event x \u2192 par_Object x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "par_Event",
+      "par_Object"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "cla_classifies_domain",
+    "owl": "domain(cla:classifies) = cla:Concept",
+    "stmt": "\u2200 x y, cla_classifies x y \u2192 cla_Concept x",
+    "ax": [
+     "dom",
+     "cla_classifies",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "cla_isClassifiedBy_domain",
+    "owl": "domain(cla:isClassifiedBy) = Thing",
+    "stmt": "\u2200 x y, cla_isClassifiedBy x y \u2192 True",
+    "ax": [
+     "dom",
+     "cla_isClassifiedBy",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "cop_coparticipatesWith_domain",
+    "owl": "domain(cop:coparticipatesWith) = par:Object",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2192 par_Object x",
+    "ax": [
+     "dom",
+     "cop_coparticipatesWith",
+     [
+      "name",
+      "par_Object"
+     ]
+    ]
+   },
+   {
+    "name": "das_describes_domain",
+    "owl": "domain(das:describes) = des:Description",
+    "stmt": "\u2200 x y, das_describes x y \u2192 des_Description x",
+    "ax": [
+     "dom",
+     "das_describes",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "das_isDescribedBy_domain",
+    "owl": "domain(das:isDescribedBy) = Thing",
+    "stmt": "\u2200 x y, das_isDescribedBy x y \u2192 True",
+    "ax": [
+     "dom",
+     "das_isDescribedBy",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "das_isSatisfiedBy_domain",
+    "owl": "domain(das:isSatisfiedBy) = des:Description",
+    "stmt": "\u2200 x y, das_isSatisfiedBy x y \u2192 des_Description x",
+    "ax": [
+     "dom",
+     "das_isSatisfiedBy",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "das_satisfies_domain",
+    "owl": "domain(das:satisfies) = sit:Situation",
+    "stmt": "\u2200 x y, das_satisfies x y \u2192 sit_Situation x",
+    "ax": [
+     "dom",
+     "das_satisfies",
+     [
+      "name",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "des_defines_domain",
+    "owl": "domain(des:defines) = des:Description",
+    "stmt": "\u2200 x y, des_defines x y \u2192 des_Description x",
+    "ax": [
+     "dom",
+     "des_defines",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "des_isConceptUsedIn_domain",
+    "owl": "domain(des:isConceptUsedIn) = des:Concept",
+    "stmt": "\u2200 x y, des_isConceptUsedIn x y \u2192 des_Concept x",
+    "ax": [
+     "dom",
+     "des_isConceptUsedIn",
+     [
+      "name",
+      "des_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "des_isDefinedIn_domain",
+    "owl": "domain(des:isDefinedIn) = des:Concept",
+    "stmt": "\u2200 x y, des_isDefinedIn x y \u2192 des_Concept x",
+    "ax": [
+     "dom",
+     "des_isDefinedIn",
+     [
+      "name",
+      "des_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "des_usesConcept_domain",
+    "owl": "domain(des:usesConcept) = des:Description",
+    "stmt": "\u2200 x y, des_usesConcept x y \u2192 des_Description x",
+    "ax": [
+     "dom",
+     "des_usesConcept",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "par_hasParticipant_domain",
+    "owl": "domain(par:hasParticipant) = par:Event",
+    "stmt": "\u2200 x y, par_hasParticipant x y \u2192 par_Event x",
+    "ax": [
+     "dom",
+     "par_hasParticipant",
+     [
+      "name",
+      "par_Event"
+     ]
+    ]
+   },
+   {
+    "name": "par_isParticipantIn_domain",
+    "owl": "domain(par:isParticipantIn) = par:Object",
+    "stmt": "\u2200 x y, par_isParticipantIn x y \u2192 par_Object x",
+    "ax": [
+     "dom",
+     "par_isParticipantIn",
+     [
+      "name",
+      "par_Object"
+     ]
+    ]
+   },
+   {
+    "name": "sem_denotes_domain",
+    "owl": "domain(sem:denotes) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_denotes x y \u2192 sem_InformationEntity x",
+    "ax": [
+     "dom",
+     "sem_denotes",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_expresses_domain",
+    "owl": "domain(sem:expresses) = sem:Expression",
+    "stmt": "\u2200 x y, sem_expresses x y \u2192 sem_Expression x",
+    "ax": [
+     "dom",
+     "sem_expresses",
+     [
+      "name",
+      "sem_Expression"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasConceptualization_domain",
+    "owl": "domain(sem:hasConceptualization) = sem:Reference",
+    "stmt": "\u2200 x y, sem_hasConceptualization x y \u2192 sem_Reference x",
+    "ax": [
+     "dom",
+     "sem_hasConceptualization",
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasInterpretant_domain",
+    "owl": "domain(sem:hasInterpretant) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_hasInterpretant x y \u2192 sem_InformationEntity x",
+    "ax": [
+     "dom",
+     "sem_hasInterpretant",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasManifestation_domain",
+    "owl": "domain(sem:hasManifestation) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_hasManifestation x y \u2192 sem_InformationEntity x",
+    "ax": [
+     "dom",
+     "sem_hasManifestation",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isConceptualizationOf_domain",
+    "owl": "domain(sem:isConceptualizationOf) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_isConceptualizationOf x y \u2192 sem_Meaning x",
+    "ax": [
+     "dom",
+     "sem_isConceptualizationOf",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isDenotedBy_domain",
+    "owl": "domain(sem:isDenotedBy) = sem:Reference",
+    "stmt": "\u2200 x y, sem_isDenotedBy x y \u2192 sem_Reference x",
+    "ax": [
+     "dom",
+     "sem_isDenotedBy",
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isExpressedBy_domain",
+    "owl": "domain(sem:isExpressedBy) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_isExpressedBy x y \u2192 sem_Meaning x",
+    "ax": [
+     "dom",
+     "sem_isExpressedBy",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isInterpretantFor_domain",
+    "owl": "domain(sem:isInterpretantFor) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_isInterpretantFor x y \u2192 sem_Meaning x",
+    "ax": [
+     "dom",
+     "sem_isInterpretantFor",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isManifestationOf_domain",
+    "owl": "domain(sem:isManifestationOf) = sem:Manifestation",
+    "stmt": "\u2200 x y, sem_isManifestationOf x y \u2192 sem_Manifestation x",
+    "ax": [
+     "dom",
+     "sem_isManifestationOf",
+     [
+      "name",
+      "sem_Manifestation"
+     ]
+    ]
+   },
+   {
+    "name": "sem_relatedMeaning_domain",
+    "owl": "domain(sem:relatedMeaning) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_relatedMeaning x y \u2192 sem_Meaning x",
+    "ax": [
+     "dom",
+     "sem_relatedMeaning",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sit_hasSetting_domain",
+    "owl": "domain(sit:hasSetting) = Thing",
+    "stmt": "\u2200 x y, sit_hasSetting x y \u2192 True",
+    "ax": [
+     "dom",
+     "sit_hasSetting",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "sit_isSettingFor_domain",
+    "owl": "domain(sit:isSettingFor) = sit:Situation",
+    "stmt": "\u2200 x y, sit_isSettingFor x y \u2192 sit_Situation x",
+    "ax": [
+     "dom",
+     "sit_isSettingFor",
+     [
+      "name",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "spe_isRequiredBy_domain",
+    "owl": "domain(spe:isRequiredBy) = cla:Concept",
+    "stmt": "\u2200 x y, spe_isRequiredBy x y \u2192 cla_Concept x",
+    "ax": [
+     "dom",
+     "spe_isRequiredBy",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_isSpecializedBy_domain",
+    "owl": "domain(spe:isSpecializedBy) = cla:Concept",
+    "stmt": "\u2200 x y, spe_isSpecializedBy x y \u2192 cla_Concept x",
+    "ax": [
+     "dom",
+     "spe_isSpecializedBy",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_requires_domain",
+    "owl": "domain(spe:requires) = cla:Concept",
+    "stmt": "\u2200 x y, spe_requires x y \u2192 cla_Concept x",
+    "ax": [
+     "dom",
+     "spe_requires",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_specializes_domain",
+    "owl": "domain(spe:specializes) = cla:Concept",
+    "stmt": "\u2200 x y, spe_specializes x y \u2192 cla_Concept x",
+    "ax": [
+     "dom",
+     "spe_specializes",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "cla_classifies_range",
+    "owl": "range(cla:classifies) = Thing",
+    "stmt": "\u2200 x y, cla_classifies x y \u2192 True",
+    "ax": [
+     "rng",
+     "cla_classifies",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "cla_isClassifiedBy_range",
+    "owl": "range(cla:isClassifiedBy) = cla:Concept",
+    "stmt": "\u2200 x y, cla_isClassifiedBy x y \u2192 cla_Concept y",
+    "ax": [
+     "rng",
+     "cla_isClassifiedBy",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "cop_coparticipatesWith_range",
+    "owl": "range(cop:coparticipatesWith) = par:Object",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2192 par_Object y",
+    "ax": [
+     "rng",
+     "cop_coparticipatesWith",
+     [
+      "name",
+      "par_Object"
+     ]
+    ]
+   },
+   {
+    "name": "das_describes_range",
+    "owl": "range(das:describes) = Thing",
+    "stmt": "\u2200 x y, das_describes x y \u2192 True",
+    "ax": [
+     "rng",
+     "das_describes",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "das_isDescribedBy_range",
+    "owl": "range(das:isDescribedBy) = des:Description",
+    "stmt": "\u2200 x y, das_isDescribedBy x y \u2192 des_Description y",
+    "ax": [
+     "rng",
+     "das_isDescribedBy",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "das_isSatisfiedBy_range",
+    "owl": "range(das:isSatisfiedBy) = sit:Situation",
+    "stmt": "\u2200 x y, das_isSatisfiedBy x y \u2192 sit_Situation y",
+    "ax": [
+     "rng",
+     "das_isSatisfiedBy",
+     [
+      "name",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "das_satisfies_range",
+    "owl": "range(das:satisfies) = des:Description",
+    "stmt": "\u2200 x y, das_satisfies x y \u2192 des_Description y",
+    "ax": [
+     "rng",
+     "das_satisfies",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "des_defines_range",
+    "owl": "range(des:defines) = des:Concept",
+    "stmt": "\u2200 x y, des_defines x y \u2192 des_Concept y",
+    "ax": [
+     "rng",
+     "des_defines",
+     [
+      "name",
+      "des_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "des_isConceptUsedIn_range",
+    "owl": "range(des:isConceptUsedIn) = des:Description",
+    "stmt": "\u2200 x y, des_isConceptUsedIn x y \u2192 des_Description y",
+    "ax": [
+     "rng",
+     "des_isConceptUsedIn",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "des_isDefinedIn_range",
+    "owl": "range(des:isDefinedIn) = des:Description",
+    "stmt": "\u2200 x y, des_isDefinedIn x y \u2192 des_Description y",
+    "ax": [
+     "rng",
+     "des_isDefinedIn",
+     [
+      "name",
+      "des_Description"
+     ]
+    ]
+   },
+   {
+    "name": "des_usesConcept_range",
+    "owl": "range(des:usesConcept) = des:Concept",
+    "stmt": "\u2200 x y, des_usesConcept x y \u2192 des_Concept y",
+    "ax": [
+     "rng",
+     "des_usesConcept",
+     [
+      "name",
+      "des_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "par_hasParticipant_range",
+    "owl": "range(par:hasParticipant) = par:Object",
+    "stmt": "\u2200 x y, par_hasParticipant x y \u2192 par_Object y",
+    "ax": [
+     "rng",
+     "par_hasParticipant",
+     [
+      "name",
+      "par_Object"
+     ]
+    ]
+   },
+   {
+    "name": "par_isParticipantIn_range",
+    "owl": "range(par:isParticipantIn) = par:Event",
+    "stmt": "\u2200 x y, par_isParticipantIn x y \u2192 par_Event y",
+    "ax": [
+     "rng",
+     "par_isParticipantIn",
+     [
+      "name",
+      "par_Event"
+     ]
+    ]
+   },
+   {
+    "name": "sem_denotes_range",
+    "owl": "range(sem:denotes) = sem:Reference",
+    "stmt": "\u2200 x y, sem_denotes x y \u2192 sem_Reference y",
+    "ax": [
+     "rng",
+     "sem_denotes",
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "sem_expresses_range",
+    "owl": "range(sem:expresses) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_expresses x y \u2192 sem_Meaning y",
+    "ax": [
+     "rng",
+     "sem_expresses",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasConceptualization_range",
+    "owl": "range(sem:hasConceptualization) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_hasConceptualization x y \u2192 sem_Meaning y",
+    "ax": [
+     "rng",
+     "sem_hasConceptualization",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasInterpretant_range",
+    "owl": "range(sem:hasInterpretant) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_hasInterpretant x y \u2192 sem_Meaning y",
+    "ax": [
+     "rng",
+     "sem_hasInterpretant",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sem_hasManifestation_range",
+    "owl": "range(sem:hasManifestation) = sem:Manifestation",
+    "stmt": "\u2200 x y, sem_hasManifestation x y \u2192 sem_Manifestation y",
+    "ax": [
+     "rng",
+     "sem_hasManifestation",
+     [
+      "name",
+      "sem_Manifestation"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isConceptualizationOf_range",
+    "owl": "range(sem:isConceptualizationOf) = sem:Reference",
+    "stmt": "\u2200 x y, sem_isConceptualizationOf x y \u2192 sem_Reference y",
+    "ax": [
+     "rng",
+     "sem_isConceptualizationOf",
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isDenotedBy_range",
+    "owl": "range(sem:isDenotedBy) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_isDenotedBy x y \u2192 sem_InformationEntity y",
+    "ax": [
+     "rng",
+     "sem_isDenotedBy",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isExpressedBy_range",
+    "owl": "range(sem:isExpressedBy) = sem:Expression",
+    "stmt": "\u2200 x y, sem_isExpressedBy x y \u2192 sem_Expression y",
+    "ax": [
+     "rng",
+     "sem_isExpressedBy",
+     [
+      "name",
+      "sem_Expression"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isInterpretantFor_range",
+    "owl": "range(sem:isInterpretantFor) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_isInterpretantFor x y \u2192 sem_InformationEntity y",
+    "ax": [
+     "rng",
+     "sem_isInterpretantFor",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_isManifestationOf_range",
+    "owl": "range(sem:isManifestationOf) = sem:InformationEntity",
+    "stmt": "\u2200 x y, sem_isManifestationOf x y \u2192 sem_InformationEntity y",
+    "ax": [
+     "rng",
+     "sem_isManifestationOf",
+     [
+      "name",
+      "sem_InformationEntity"
+     ]
+    ]
+   },
+   {
+    "name": "sem_relatedMeaning_range",
+    "owl": "range(sem:relatedMeaning) = sem:Meaning",
+    "stmt": "\u2200 x y, sem_relatedMeaning x y \u2192 sem_Meaning y",
+    "ax": [
+     "rng",
+     "sem_relatedMeaning",
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "sit_hasSetting_range",
+    "owl": "range(sit:hasSetting) = sit:Situation",
+    "stmt": "\u2200 x y, sit_hasSetting x y \u2192 sit_Situation y",
+    "ax": [
+     "rng",
+     "sit_hasSetting",
+     [
+      "name",
+      "sit_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "sit_isSettingFor_range",
+    "owl": "range(sit:isSettingFor) = Thing",
+    "stmt": "\u2200 x y, sit_isSettingFor x y \u2192 True",
+    "ax": [
+     "rng",
+     "sit_isSettingFor",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "spe_isRequiredBy_range",
+    "owl": "range(spe:isRequiredBy) = cla:Concept",
+    "stmt": "\u2200 x y, spe_isRequiredBy x y \u2192 cla_Concept y",
+    "ax": [
+     "rng",
+     "spe_isRequiredBy",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_isSpecializedBy_range",
+    "owl": "range(spe:isSpecializedBy) = cla:Concept",
+    "stmt": "\u2200 x y, spe_isSpecializedBy x y \u2192 cla_Concept y",
+    "ax": [
+     "rng",
+     "spe_isSpecializedBy",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_requires_range",
+    "owl": "range(spe:requires) = cla:Concept",
+    "stmt": "\u2200 x y, spe_requires x y \u2192 cla_Concept y",
+    "ax": [
+     "rng",
+     "spe_requires",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "spe_specializes_range",
+    "owl": "range(spe:specializes) = cla:Concept",
+    "stmt": "\u2200 x y, spe_specializes x y \u2192 cla_Concept y",
+    "ax": [
+     "rng",
+     "spe_specializes",
+     [
+      "name",
+      "cla_Concept"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "des_defines_sub_des_usesConcept",
+    "owl": "des:defines \u2291 des:usesConcept",
+    "stmt": "\u2200 x y, des_defines x y \u2192 des_usesConcept x y",
+    "ax": [
+     "subprop",
+     "des_defines",
+     "des_usesConcept"
+    ]
+   },
+   {
+    "name": "des_isDefinedIn_sub_des_isConceptUsedIn",
+    "owl": "des:isDefinedIn \u2291 des:isConceptUsedIn",
+    "stmt": "\u2200 x y, des_isDefinedIn x y \u2192 des_isConceptUsedIn x y",
+    "ax": [
+     "subprop",
+     "des_isDefinedIn",
+     "des_isConceptUsedIn"
+    ]
+   },
+   {
+    "name": "sem_expresses_sub_sem_hasInterpretant",
+    "owl": "sem:expresses \u2291 sem:hasInterpretant",
+    "stmt": "\u2200 x y, sem_expresses x y \u2192 sem_hasInterpretant x y",
+    "ax": [
+     "subprop",
+     "sem_expresses",
+     "sem_hasInterpretant"
+    ]
+   },
+   {
+    "name": "sem_isExpressedBy_sub_sem_isInterpretantFor",
+    "owl": "sem:isExpressedBy \u2291 sem:isInterpretantFor",
+    "stmt": "\u2200 x y, sem_isExpressedBy x y \u2192 sem_isInterpretantFor x y",
+    "ax": [
+     "subprop",
+     "sem_isExpressedBy",
+     "sem_isInterpretantFor"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "cla_classifies_inv_cla_isClassifiedBy",
+    "owl": "cla:classifies \u2261 cla:isClassifiedBy\u207b",
+    "stmt": "\u2200 x y, cla_classifies x y \u2194 cla_isClassifiedBy y x",
+    "ax": [
+     "inv",
+     "cla_classifies",
+     "cla_isClassifiedBy"
+    ]
+   },
+   {
+    "name": "cop_coparticipatesWith_inv_cop_coparticipatesWith",
+    "owl": "cop:coparticipatesWith \u2261 cop:coparticipatesWith\u207b",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2194 cop_coparticipatesWith y x",
+    "ax": [
+     "inv",
+     "cop_coparticipatesWith",
+     "cop_coparticipatesWith"
+    ]
+   },
+   {
+    "name": "das_describes_inv_das_isDescribedBy",
+    "owl": "das:describes \u2261 das:isDescribedBy\u207b",
+    "stmt": "\u2200 x y, das_describes x y \u2194 das_isDescribedBy y x",
+    "ax": [
+     "inv",
+     "das_describes",
+     "das_isDescribedBy"
+    ]
+   },
+   {
+    "name": "das_isSatisfiedBy_inv_das_satisfies",
+    "owl": "das:isSatisfiedBy \u2261 das:satisfies\u207b",
+    "stmt": "\u2200 x y, das_isSatisfiedBy x y \u2194 das_satisfies y x",
+    "ax": [
+     "inv",
+     "das_isSatisfiedBy",
+     "das_satisfies"
+    ]
+   },
+   {
+    "name": "des_defines_inv_des_isDefinedIn",
+    "owl": "des:defines \u2261 des:isDefinedIn\u207b",
+    "stmt": "\u2200 x y, des_defines x y \u2194 des_isDefinedIn y x",
+    "ax": [
+     "inv",
+     "des_defines",
+     "des_isDefinedIn"
+    ]
+   },
+   {
+    "name": "des_isConceptUsedIn_inv_des_usesConcept",
+    "owl": "des:isConceptUsedIn \u2261 des:usesConcept\u207b",
+    "stmt": "\u2200 x y, des_isConceptUsedIn x y \u2194 des_usesConcept y x",
+    "ax": [
+     "inv",
+     "des_isConceptUsedIn",
+     "des_usesConcept"
+    ]
+   },
+   {
+    "name": "par_hasParticipant_inv_par_isParticipantIn",
+    "owl": "par:hasParticipant \u2261 par:isParticipantIn\u207b",
+    "stmt": "\u2200 x y, par_hasParticipant x y \u2194 par_isParticipantIn y x",
+    "ax": [
+     "inv",
+     "par_hasParticipant",
+     "par_isParticipantIn"
+    ]
+   },
+   {
+    "name": "sem_denotes_inv_sem_isDenotedBy",
+    "owl": "sem:denotes \u2261 sem:isDenotedBy\u207b",
+    "stmt": "\u2200 x y, sem_denotes x y \u2194 sem_isDenotedBy y x",
+    "ax": [
+     "inv",
+     "sem_denotes",
+     "sem_isDenotedBy"
+    ]
+   },
+   {
+    "name": "sem_expresses_inv_sem_isExpressedBy",
+    "owl": "sem:expresses \u2261 sem:isExpressedBy\u207b",
+    "stmt": "\u2200 x y, sem_expresses x y \u2194 sem_isExpressedBy y x",
+    "ax": [
+     "inv",
+     "sem_expresses",
+     "sem_isExpressedBy"
+    ]
+   },
+   {
+    "name": "sem_hasConceptualization_inv_sem_isConceptualizationOf",
+    "owl": "sem:hasConceptualization \u2261 sem:isConceptualizationOf\u207b",
+    "stmt": "\u2200 x y, sem_hasConceptualization x y \u2194 sem_isConceptualizationOf y x",
+    "ax": [
+     "inv",
+     "sem_hasConceptualization",
+     "sem_isConceptualizationOf"
+    ]
+   },
+   {
+    "name": "sem_hasInterpretant_inv_sem_isInterpretantFor",
+    "owl": "sem:hasInterpretant \u2261 sem:isInterpretantFor\u207b",
+    "stmt": "\u2200 x y, sem_hasInterpretant x y \u2194 sem_isInterpretantFor y x",
+    "ax": [
+     "inv",
+     "sem_hasInterpretant",
+     "sem_isInterpretantFor"
+    ]
+   },
+   {
+    "name": "sem_hasManifestation_inv_sem_isManifestationOf",
+    "owl": "sem:hasManifestation \u2261 sem:isManifestationOf\u207b",
+    "stmt": "\u2200 x y, sem_hasManifestation x y \u2194 sem_isManifestationOf y x",
+    "ax": [
+     "inv",
+     "sem_hasManifestation",
+     "sem_isManifestationOf"
+    ]
+   },
+   {
+    "name": "sem_relatedMeaning_inv_sem_relatedMeaning",
+    "owl": "sem:relatedMeaning \u2261 sem:relatedMeaning\u207b",
+    "stmt": "\u2200 x y, sem_relatedMeaning x y \u2194 sem_relatedMeaning y x",
+    "ax": [
+     "inv",
+     "sem_relatedMeaning",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "sit_hasSetting_inv_sit_isSettingFor",
+    "owl": "sit:hasSetting \u2261 sit:isSettingFor\u207b",
+    "stmt": "\u2200 x y, sit_hasSetting x y \u2194 sit_isSettingFor y x",
+    "ax": [
+     "inv",
+     "sit_hasSetting",
+     "sit_isSettingFor"
+    ]
+   },
+   {
+    "name": "spe_isRequiredBy_inv_spe_requires",
+    "owl": "spe:isRequiredBy \u2261 spe:requires\u207b",
+    "stmt": "\u2200 x y, spe_isRequiredBy x y \u2194 spe_requires y x",
+    "ax": [
+     "inv",
+     "spe_isRequiredBy",
+     "spe_requires"
+    ]
+   },
+   {
+    "name": "spe_isSpecializedBy_inv_spe_specializes",
+    "owl": "spe:isSpecializedBy \u2261 spe:specializes\u207b",
+    "stmt": "\u2200 x y, spe_isSpecializedBy x y \u2194 spe_specializes y x",
+    "ax": [
+     "inv",
+     "spe_isSpecializedBy",
+     "spe_specializes"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "cop_coparticipatesWith_symm",
+    "owl": "Symmetric(cop:coparticipatesWith)",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2192 cop_coparticipatesWith y x",
+    "ax": [
+     "sym",
+     "cop_coparticipatesWith"
+    ]
+   },
+   {
+    "name": "sem_relatedMeaning_symm",
+    "owl": "Symmetric(sem:relatedMeaning)",
+    "stmt": "\u2200 x y, sem_relatedMeaning x y \u2192 sem_relatedMeaning y x",
+    "ax": [
+     "sym",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "spe_isSpecializedBy_trans",
+    "owl": "Transitive(spe:isSpecializedBy)",
+    "stmt": "\u2200 x y z, spe_isSpecializedBy x y \u2192 spe_isSpecializedBy y z \u2192 spe_isSpecializedBy x z",
+    "ax": [
+     "trans",
+     "spe_isSpecializedBy"
+    ]
+   },
+   {
+    "name": "spe_specializes_trans",
+    "owl": "Transitive(spe:specializes)",
+    "stmt": "\u2200 x y z, spe_specializes x y \u2192 spe_specializes y z \u2192 spe_specializes x z",
+    "ax": [
+     "trans",
+     "spe_specializes"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "cop_coparticipatesWith_chain1",
+    "owl": "par:isParticipantIn \u2218 par:hasParticipant \u2291 cop:coparticipatesWith",
+    "stmt": "\u2200 x y z, par_isParticipantIn x y \u2192 par_hasParticipant y z \u2192 cop_coparticipatesWith x z",
+    "ax": [
+     "chain",
+     [
+      "par_isParticipantIn",
+      "par_hasParticipant"
+     ],
+     "cop_coparticipatesWith"
+    ]
+   },
+   {
+    "name": "sem_isDenotedBy_chain1",
+    "owl": "sem:isDenotedBy \u2218 sem:hasManifestation \u2291 sem:isDenotedBy",
+    "stmt": "\u2200 x y z, sem_isDenotedBy x y \u2192 sem_hasManifestation y z \u2192 sem_isDenotedBy x z",
+    "ax": [
+     "chain",
+     [
+      "sem_isDenotedBy",
+      "sem_hasManifestation"
+     ],
+     "sem_isDenotedBy"
+    ]
+   },
+   {
+    "name": "sem_isInterpretantFor_chain1",
+    "owl": "sem:isInterpretantFor \u2218 sem:hasManifestation \u2291 sem:isInterpretantFor",
+    "stmt": "\u2200 x y z, sem_isInterpretantFor x y \u2192 sem_hasManifestation y z \u2192 sem_isInterpretantFor x z",
+    "ax": [
+     "chain",
+     [
+      "sem_isInterpretantFor",
+      "sem_hasManifestation"
+     ],
+     "sem_isInterpretantFor"
+    ]
+   },
+   {
+    "name": "sem_denotes_chain1",
+    "owl": "sem:isManifestationOf \u2218 sem:denotes \u2291 sem:denotes",
+    "stmt": "\u2200 x y z, sem_isManifestationOf x y \u2192 sem_denotes y z \u2192 sem_denotes x z",
+    "ax": [
+     "chain",
+     [
+      "sem_isManifestationOf",
+      "sem_denotes"
+     ],
+     "sem_denotes"
+    ]
+   },
+   {
+    "name": "sem_hasInterpretant_chain1",
+    "owl": "sem:isManifestationOf \u2218 sem:hasInterpretant \u2291 sem:hasInterpretant",
+    "stmt": "\u2200 x y z, sem_isManifestationOf x y \u2192 sem_hasInterpretant y z \u2192 sem_hasInterpretant x z",
+    "ax": [
+     "chain",
+     [
+      "sem_isManifestationOf",
+      "sem_hasInterpretant"
+     ],
+     "sem_hasInterpretant"
+    ]
+   }
+  ]
+ },
+ "dprops": [],
+ "untyped": [],
+ "trivial_top": 0
+}

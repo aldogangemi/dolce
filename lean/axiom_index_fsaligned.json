@@ -1,0 +1,329 @@
+{
+ "module": "fsaligned",
+ "ns": "Framester.Aligned",
+ "sfx": "Fa",
+ "classes": [],
+ "oprops": [],
+ "groups": {
+  "Definitions": [
+   {
+    "name": "agr_Agent_def",
+    "owl": "agr:Agent \u2261 Agent",
+    "stmt": "\u2200 x, agr_Agent x \u2194 Agent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "agr_Agent"
+     ],
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "cla_Concept_def_2",
+    "owl": "cla:Concept \u2261 Concept",
+    "stmt": "\u2200 x, cla_Concept x \u2194 Concept x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "cla_Concept"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "des_Description_def",
+    "owl": "des:Description \u2261 Description",
+    "stmt": "\u2200 x, des_Description x \u2194 Description x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "des_Description"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "par_Event_def_2",
+    "owl": "par:Event \u2261 Event",
+    "stmt": "\u2200 x, par_Event x \u2194 Event x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "par_Event"
+     ],
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   },
+   {
+    "name": "par_Object_def",
+    "owl": "par:Object \u2261 Object",
+    "stmt": "\u2200 x, par_Object x \u2194 Object x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "par_Object"
+     ],
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   },
+   {
+    "name": "sit_Situation_def",
+    "owl": "sit:Situation \u2261 Situation",
+    "stmt": "\u2200 x, sit_Situation x \u2194 Situation x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sit_Situation"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "cla_classifies_equiv_classifies",
+    "owl": "cla:classifies \u2261 classifies",
+    "stmt": "\u2200 x y, cla_classifies x y \u2194 classifies x y",
+    "ax": [
+     "pequiv",
+     "cla_classifies",
+     "classifies"
+    ]
+   },
+   {
+    "name": "cla_isClassifiedBy_equiv_isClassifiedBy",
+    "owl": "cla:isClassifiedBy \u2261 isClassifiedBy",
+    "stmt": "\u2200 x y, cla_isClassifiedBy x y \u2194 isClassifiedBy x y",
+    "ax": [
+     "pequiv",
+     "cla_isClassifiedBy",
+     "isClassifiedBy"
+    ]
+   },
+   {
+    "name": "cop_coparticipatesWith_equiv_coparticipatesWith",
+    "owl": "cop:coparticipatesWith \u2261 coparticipatesWith",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2194 coparticipatesWith x y",
+    "ax": [
+     "pequiv",
+     "cop_coparticipatesWith",
+     "coparticipatesWith"
+    ]
+   },
+   {
+    "name": "das_describes_equiv_describes",
+    "owl": "das:describes \u2261 describes",
+    "stmt": "\u2200 x y, das_describes x y \u2194 describes x y",
+    "ax": [
+     "pequiv",
+     "das_describes",
+     "describes"
+    ]
+   },
+   {
+    "name": "das_isDescribedBy_equiv_isDescribedBy",
+    "owl": "das:isDescribedBy \u2261 isDescribedBy",
+    "stmt": "\u2200 x y, das_isDescribedBy x y \u2194 isDescribedBy x y",
+    "ax": [
+     "pequiv",
+     "das_isDescribedBy",
+     "isDescribedBy"
+    ]
+   },
+   {
+    "name": "das_isSatisfiedBy_equiv_isSatisfiedBy",
+    "owl": "das:isSatisfiedBy \u2261 isSatisfiedBy",
+    "stmt": "\u2200 x y, das_isSatisfiedBy x y \u2194 isSatisfiedBy x y",
+    "ax": [
+     "pequiv",
+     "das_isSatisfiedBy",
+     "isSatisfiedBy"
+    ]
+   },
+   {
+    "name": "das_satisfies_equiv_satisfies",
+    "owl": "das:satisfies \u2261 satisfies",
+    "stmt": "\u2200 x y, das_satisfies x y \u2194 satisfies x y",
+    "ax": [
+     "pequiv",
+     "das_satisfies",
+     "satisfies"
+    ]
+   },
+   {
+    "name": "des_defines_equiv_defines",
+    "owl": "des:defines \u2261 defines",
+    "stmt": "\u2200 x y, des_defines x y \u2194 defines x y",
+    "ax": [
+     "pequiv",
+     "des_defines",
+     "defines"
+    ]
+   },
+   {
+    "name": "des_isConceptUsedIn_equiv_isConceptUsedIn",
+    "owl": "des:isConceptUsedIn \u2261 isConceptUsedIn",
+    "stmt": "\u2200 x y, des_isConceptUsedIn x y \u2194 isConceptUsedIn x y",
+    "ax": [
+     "pequiv",
+     "des_isConceptUsedIn",
+     "isConceptUsedIn"
+    ]
+   },
+   {
+    "name": "des_isDefinedIn_equiv_isDefinedIn",
+    "owl": "des:isDefinedIn \u2261 isDefinedIn",
+    "stmt": "\u2200 x y, des_isDefinedIn x y \u2194 isDefinedIn x y",
+    "ax": [
+     "pequiv",
+     "des_isDefinedIn",
+     "isDefinedIn"
+    ]
+   },
+   {
+    "name": "des_usesConcept_equiv_usesConcept",
+    "owl": "des:usesConcept \u2261 usesConcept",
+    "stmt": "\u2200 x y, des_usesConcept x y \u2194 usesConcept x y",
+    "ax": [
+     "pequiv",
+     "des_usesConcept",
+     "usesConcept"
+    ]
+   },
+   {
+    "name": "par_hasParticipant_equiv_hasParticipant",
+    "owl": "par:hasParticipant \u2261 hasParticipant",
+    "stmt": "\u2200 x y, par_hasParticipant x y \u2194 hasParticipant x y",
+    "ax": [
+     "pequiv",
+     "par_hasParticipant",
+     "hasParticipant"
+    ]
+   },
+   {
+    "name": "par_isParticipantIn_equiv_isParticipantIn",
+    "owl": "par:isParticipantIn \u2261 isParticipantIn",
+    "stmt": "\u2200 x y, par_isParticipantIn x y \u2194 isParticipantIn x y",
+    "ax": [
+     "pequiv",
+     "par_isParticipantIn",
+     "isParticipantIn"
+    ]
+   },
+   {
+    "name": "sit_hasSetting_equiv_hasSetting",
+    "owl": "sit:hasSetting \u2261 hasSetting",
+    "stmt": "\u2200 x y, sit_hasSetting x y \u2194 hasSetting x y",
+    "ax": [
+     "pequiv",
+     "sit_hasSetting",
+     "hasSetting"
+    ]
+   },
+   {
+    "name": "sit_isSettingFor_equiv_isSettingFor",
+    "owl": "sit:isSettingFor \u2261 isSettingFor",
+    "stmt": "\u2200 x y, sit_isSettingFor x y \u2194 isSettingFor x y",
+    "ax": [
+     "pequiv",
+     "sit_isSettingFor",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "spe_isSpecializedBy_equiv_isSpecializedBy",
+    "owl": "spe:isSpecializedBy \u2261 isSpecializedBy",
+    "stmt": "\u2200 x y, spe_isSpecializedBy x y \u2194 isSpecializedBy x y",
+    "ax": [
+     "pequiv",
+     "spe_isSpecializedBy",
+     "isSpecializedBy"
+    ]
+   },
+   {
+    "name": "spe_specializes_equiv_specializes",
+    "owl": "spe:specializes \u2261 specializes",
+    "stmt": "\u2200 x y, spe_specializes x y \u2194 specializes x y",
+    "ax": [
+     "pequiv",
+     "spe_specializes",
+     "specializes"
+    ]
+   }
+  ]
+ },
+ "dprops": [],
+ "untyped": [
+  "Agent",
+  "Concept",
+  "Description",
+  "Event",
+  "Object",
+  "Situation",
+  "agr_Agent",
+  "cla_Concept",
+  "cla_classifies",
+  "cla_isClassifiedBy",
+  "classifies",
+  "cop_coparticipatesWith",
+  "coparticipatesWith",
+  "das_describes",
+  "das_isDescribedBy",
+  "das_isSatisfiedBy",
+  "das_satisfies",
+  "defines",
+  "des_Description",
+  "des_defines",
+  "des_isConceptUsedIn",
+  "des_isDefinedIn",
+  "des_usesConcept",
+  "describes",
+  "hasParticipant",
+  "hasSetting",
+  "isClassifiedBy",
+  "isConceptUsedIn",
+  "isDefinedIn",
+  "isDescribedBy",
+  "isParticipantIn",
+  "isSatisfiedBy",
+  "isSettingFor",
+  "isSpecializedBy",
+  "par_Event",
+  "par_Object",
+  "par_hasParticipant",
+  "par_isParticipantIn",
+  "satisfies",
+  "sit_Situation",
+  "sit_hasSetting",
+  "sit_isSettingFor",
+  "spe_isSpecializedBy",
+  "spe_specializes",
+  "specializes",
+  "usesConcept"
+ ],
+ "trivial_top": 0
+}

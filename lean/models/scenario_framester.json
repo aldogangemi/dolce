@@ -1,0 +1,17 @@
+{"elements": {
+  "frame_buy": ["fn_Frame", "fs_ConceptualFrame"],
+  "role_buyer": ["fn_FrameElement"], "role_goods": ["fn_FrameElement"],
+  "type_sentient": ["fn_SemType"],
+  "occurrence": ["fs_FrameOccurrence"],
+  "john": ["sem_Reference"], "saxophone": ["sem_Reference"],
+  "word_buy": ["wn_Word"], "sense_buy": ["wn_VerbWordSense"], "synset_buy": ["wn_VerbSynset"],
+  "prep_child": ["poOld_PrepType"], "prep_parent": ["poOld_PrepType"],
+  "prep_any": ["poOld_PrepType", "poOld_TopPrepType"], "prep_topic": ["poOld_PrepTopic"]},
+ "edges": [
+  ["fn_hasFrameElement", "frame_buy", "role_buyer"], ["fn_hasFrameElement", "frame_buy", "role_goods"],
+  ["fn_hasSemType", "role_buyer", "type_sentient"],
+  ["fs_occurrenceOf", "occurrence", "frame_buy"],
+  ["sit_isSettingFor", "occurrence", "john"], ["sit_isSettingFor", "occurrence", "saxophone"],
+  ["wn_sense", "word_buy", "sense_buy"], ["wn_containsWordSense", "synset_buy", "sense_buy"],
+  ["fs_evokes", "word_buy", "frame_buy"],
+  ["poOld_parent", "prep_child", "prep_parent"], ["poOld_parent", "prep_any", "prep_any"]]}

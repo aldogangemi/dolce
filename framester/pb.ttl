@@ -1,0 +1,10 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/framester/pb/schema/> a owl:Ontology ;
+    rdfs:comment "A simple schema for linked data design for the PropBank role sets (verbal frames), roles and role types."^^xsd:string ;
+    owl:versionInfo """2.1, updated on May 15th 2023 by reengineering PropBank release 3.4.0.
+      2.0, updated on April 15th 2022 by reengineering the latest PropBank release.
+      1.1 was created by Aldo Gangemi on February 16th, 2017"""^^xsd:string .
+

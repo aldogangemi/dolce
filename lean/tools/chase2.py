@@ -14,6 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from owl_ir import OWLIR, THING, owl_axiom
 
 
+SPREAD = False
+
+
 class Clash(Exception):
     pass
 
@@ -35,8 +38,53 @@ def flip(p):
     return p[1] if isinstance(p, tuple) else ('inv', p)
 
 
+def dlabel(p):
+    """Data properties are chased as unary labels: '§p' means "has a (default) value for p"."""
+    return '§' + p
+
+
+def lower(axioms):
+    """Rewrite the constructs the chase does not handle natively: property equivalences, chains of
+    three properties (via an auxiliary property), complex left-hand sides (via an auxiliary class)
+    and data properties (via labels). Auxiliary names contain '§' or start with 'aux_'."""
+    out, aux = [], {}
+
+    def ce(c):
+        if isinstance(c, (list, tuple)) and c:
+            if c[0] in ('dsome', 'dexact'):
+                return ('name', dlabel(c[1]))
+            if c[0] in ('and', 'or'):
+                return (c[0], [ce(x) for x in c[1]])
+            if c[0] == 'not':
+                return ('not', ce(c[1]))
+            if c[0] in ('some', 'all'):
+                return (c[0], c[1], ce(c[2]))
+        return c
+    for i, a in enumerate(axioms):
+        t = a[0]
+        if t == 'pequiv':
+            out += [('subprop', a[1], a[2]), ('subprop', a[2], a[1])]
+        elif t == 'chain' and len(a[1]) == 3:
+            x = f"aux_{a[2]}"
+            assert x not in aux
+            aux[x] = [a[1][0], a[1][1]]
+            out += [('chain', a[1][:2], x), ('chain', [x, a[1][2]], a[2])]
+        elif t == 'sub' and a[1][0] != 'name':
+            C = ('name', f"§lhs{i}")
+            out += [('equiv', C, ce(a[1])), ('sub', C, ce(a[2]))]
+        elif t in ('sub', 'equiv'):
+            out.append((t, a[1], ce(a[2])))
+        elif t == 'ddom':
+            out.append(('sub', ('name', dlabel(a[1])), ce(a[2])))
+        else:
+            out.append(a)
+    return out, aux
+
+
 class Theory:
     def __init__(self, classes, oprops, axioms, universal=()):
+        self.source = axioms               # as written, for the independent re-check
+        axioms, self.aux_props = lower(axioms)
         self.classes, self.oprops, self.ax = classes, oprops, axioms
         self.universal = list(universal)
         self.sup = defaultdict(list)       # C -> [ce]
@@ -313,7 +361,10 @@ def fulfil(m, x, ce):
             if not m.ok(c, y) and attempt(m, lambda y=y: m.impose(c, y)): return
     if missing == 1:
         cands = [y for y in range(m.n) if m.ok(c, y) and y not in m.succ(P, x)]
-        cands.sort(key=lambda y: (len(m.lab[y]), y))
+        if SPREAD:      # share witnesses evenly, which keeps cliques (e.g. co-participation) small
+            cands.sort(key=lambda y: (len(m.succ(flip(P), y)), len(m.lab[y]), y))
+        else:
+            cands.sort(key=lambda y: (len(m.lab[y]), y))
         for y in cands[:10]:
             if attempt(m, lambda y=y: m.addedge(P, x, y)): return
     def fresh():
@@ -376,7 +427,9 @@ if __name__ == '__main__':
     ap.add_argument('--universal', default='')
     ap.add_argument('--bridge', default=None)
     ap.add_argument('--scenario', default=None, help='JSON file of named elements and edges to seed first')
+    ap.add_argument('--spread', action='store_true', help='prefer witnesses with few incoming edges')
     a = ap.parse_args()
+    SPREAD = a.spread
     import time
     t0 = time.time()
     ir, th = load(a.srcs.split(','), a.bridge, [u for u in a.universal.split(',') if u])
@@ -386,8 +439,12 @@ if __name__ == '__main__':
     m, failed = build(th, order, sc)
     print('built in %.1fs' % (time.time() - t0), 'elements', m.n, 'seeds that clashed:', failed)
     rels = {p: sorted([x, y] for x in m.out[p] for y in m.out[p][x]) for p in th.oprops}
+    data = {p: sorted(x for x in range(m.n) if dlabel(p) in m.lab[x]) for p in ir.dprops}
+    aux = {p: dict(chain=c, edges=sorted([x, y] for x in m.out[p] for y in m.out[p][x])) for p, c in th.aux_props.items()}
     model = {'n': m.n, 'classes': {c: sorted(x for x in range(m.n) if c in m.lab[x]) for c in order},
              'rels': rels, 'origin': m.origin}
+    if any(data.values()): model['data'] = data
+    if aux: model['aux'] = aux
     if sc: model['scenario'] = m.scenario
     import check
     bad = check.check(th, model)
