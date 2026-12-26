@@ -1,0 +1,284 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix fn15schema: <https://w3id.org/framester/framenet/tbox/> .
+@prefix fschema: <https://w3id.org/framester/schema/> .
+@prefix metanet: <https://w3id.org/framester/metanet/schema/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix semio: <http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fn15schema:Frame a owl:Class ;
+    owl:equivalentClass metanet:Frame .
+
+fn15schema:LexUnit a owl:Class .
+
+metanet: a owl:Ontology ;
+    rdfs:comment "The ontology schema for MetaNet." ;
+    owl:imports fschema:1.6 ;
+    owl:versionInfo "1.0, 10-04-2018 by Aldo Gangemi" .
+
+metanet:Cog a owl:NamedIndividual,
+        metanet:FrameType .
+
+metanet:Composed a owl:NamedIndividual,
+        metanet:FrameType .
+
+metanet:Composed_or_Complex a owl:NamedIndividual,
+        metanet:MetaphorType .
+
+metanet:Entailed a owl:NamedIndividual,
+        metanet:MetaphorType .
+
+metanet:General a owl:NamedIndividual,
+        metanet:MetaphorLevel .
+
+metanet:Primary a owl:NamedIndividual,
+        metanet:FrameType,
+        metanet:MetaphorType .
+
+metanet:ProvenanceMetaphor a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+
+metanet:Simple a owl:NamedIndividual,
+        metanet:FrameType .
+
+metanet:Specific a owl:NamedIndividual,
+        metanet:MetaphorLevel .
+
+metanet:frameType a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:FrameType ;
+    rdfs:subPropertyOf owl:topObjectProperty,
+        fschema:hasUnaryType .
+
+metanet:frequentlyInteractsWith a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:genericRole a owl:ObjectProperty ;
+    dc:creator "Aldo Gangemi"^^xsd:string ;
+    dc:date "2021-02-01T00:22:15+00:00"^^xsd:dateTime ;
+    rdfs:domain metanet:Role ;
+    rdfs:range metanet:GenericRole ;
+    rdfs:subPropertyOf owl:topObjectProperty,
+        fschema:subsumedUnder .
+
+metanet:hasAsTransitiveSubpart a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:hasDescription a owl:AnnotationProperty .
+
+metanet:hasEntailmentDescription a owl:AnnotationProperty .
+
+metanet:hasExample a owl:AnnotationProperty .
+
+metanet:hasExperientialBasis a owl:AnnotationProperty .
+
+metanet:hasInferenceDescription a owl:AnnotationProperty .
+
+metanet:hasMapping a owl:ObjectProperty ;
+    rdfs:comment """This is a relation holding for a metaphor, and its role mapping between the component frames. 
+From a compositional Framester perspective, it can be considered as a pointer to the properties of the compositional operator for the metaphorical mapping.""" ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:MetaphoricRoleMapping ;
+    rdfs:seeAlso metanet:composesWith,
+        metanet:hasSourceFrame,
+        metanet:hasTargetFrame,
+        fschema:intensionalComponent ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:hasOppositePerspectivesOnTheSameSourceDomainActivity a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:incorporatesAsAMapping a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:incorporatesAsARole a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isAMappingWithin a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isAPerspectiveOn a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isASourceSpecialCaseOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isASourceSubcaseOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isASourceSuperordinateFor a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isASubprocessOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isATargetSubcaseOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isAnEntailmentOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isBothASourceAndTargetSubcaseOf a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isFrameRelatedTo a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isInADualRelationshipWith a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isInAScalarOppositionTo a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isInCausalRelationWith a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:isInSomeSourceRelationTo a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isInSomeTargetRelationTo a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:isMetaphorRelatedTo a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:makesUseOfFrame a owl:ObjectProperty ;
+    rdfs:domain metanet:Frame ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fn15schema:hasFrameRelation .
+
+metanet:makesUseOfMetaphor a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf semio:relatedMeaning .
+
+metanet:metaphorInvestigatedFor a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Language .
+
+metanet:metaphorLevel a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:MetaphorLevel .
+
+metanet:metaphorProvenance a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:MetaphorProvenance .
+
+metanet:metaphorType a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:MetaphorType ;
+    rdfs:subPropertyOf owl:topObjectProperty,
+        fschema:hasUnaryType .
+
+metanet:sourceRole a owl:ObjectProperty ;
+    rdfs:comment "This is a relation holding for a metaphorical mapping, and the source role that is mapped to a corresponding target role." ;
+    rdfs:domain metanet:MetaphoricRoleMapping ;
+    rdfs:range metanet:Role ;
+    rdfs:subPropertyOf fschema:intensionalComponent .
+
+metanet:targetRole a owl:ObjectProperty ;
+    rdfs:comment "This is a relation holding for a metaphorical mapping, and the target role that is mapped to a corresponding source role." ;
+    rdfs:domain metanet:MetaphoricRoleMapping ;
+    rdfs:range metanet:Role ;
+    rdfs:subPropertyOf fschema:intensionalComponent .
+
+metanet:GenericRole a owl:Class ;
+    rdfs:subClassOf metanet:Role .
+
+metanet:Language a owl:Class .
+
+metanet:composesWith a owl:ObjectProperty ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Metaphor ;
+    rdfs:subPropertyOf owl:topObjectProperty,
+        fschema:intensionalComponent .
+
+metanet:hasSourceFrame a owl:ObjectProperty ;
+    rdfs:comment """This is a relation holding for a metaphor, and the component frame assumed as the intensional 'source' of the metaphor. 
+From a compositional Framester perspective, it can be considered as a compositional operator for the metaphorical mapping.""" ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fschema:intensionalComponent .
+
+metanet:hasTargetFrame a owl:ObjectProperty ;
+    rdfs:comment """This is a relation holding for a metaphor, and the component frame assumed as the intensional 'target' of the metaphor. 
+From a compositional Framester perspective, it can be considered as a compositional operator for the metaphorical mapping.""" ;
+    rdfs:domain metanet:Metaphor ;
+    rdfs:range metanet:Frame ;
+    rdfs:subPropertyOf fschema:intensionalComponent .
+
+metanet:MetaphorProvenance a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+
+metanet:MetaphorLevel a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> .
+
+metanet:MetaphorType a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> .
+
+metanet:MetaphoricRoleMapping a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+
+metanet:FrameType a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> ;
+    owl:disjointWith metanet:Metaphor .
+
+metanet:Role a owl:Class ;
+    rdfs:subClassOf fschema:BinaryProjection .
+
+metanet:Frame a owl:Class ;
+    rdfs:subClassOf fschema:ConceptualFrame ;
+    owl:disjointWith metanet:FrameType,
+        metanet:Metaphor,
+        metanet:MetaphorProvenance,
+        metanet:MetaphoricRoleMapping,
+        metanet:Role .
+
+metanet:Metaphor a owl:Class ;
+    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> ;
+    owl:disjointWith metanet:MetaphoricRoleMapping,
+        metanet:Role .
+

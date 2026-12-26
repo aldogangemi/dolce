@@ -30,16 +30,19 @@
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl"/>
+        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/d0.owl"/>
+        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/metanet/metanetschema.ttl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl"/>
         <owl:imports rdf:resource="http://www.w3.org/2004/02/skos/core"/>
         <owl:imports rdf:resource="https://w3id.org/framester/framenet/tbox/"/>
-        <owl:imports rdf:resource="https://w3id.org/framester/pb/schema/"/>
+        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/pb/pbschema.owl"/>
         <owl:imports rdf:resource="https://w3id.org/framester/prep/prepont/"/>
         <owl:imports rdf:resource="https://w3id.org/framester/vn/schema/"/>
         <owl:imports rdf:resource="https://w3id.org/framester/wn/wn30/schema/"/>
         <rdfs:comment>The schema for Framester data. It provides a foundational OWL ontology for the schemas from WordNet, VerbNet, FrameNet, BabelNet, Propbank, Preposition Project, etc., using the descriptionandsituation.owl and semiotics.owl ontology design patterns. It is also compatible (and aligned) to SKOS, Lemon and Ontolex-Lemon.</rdfs:comment>
-        <owl:versionInfo>1.9.3, 05-19-2025. Fixed inconsistencies due to a rogue property chain for semanticRole, and a subproperty axiom for sameSettingAs. Added equivalences for double IRIs of WordNet, VerbNet, PrepOnto and other vocabularies&apos; classes and properties (to be fixed in data!).
+        <owl:versionInfo>1.9.4 (proposed), 12-27-2026. Imports DUL 4.5 and DOLCE-Zero. Corrected the order of the property chain for dul:sameSettingAs, which now relates the entities in the setting of one situation, as in DUL. Added the equivalence for the old IRI of the parent property of the Preposition Project ontology.
+1.9.3, 05-19-2025. Fixed inconsistencies due to a rogue property chain for semanticRole, and a subproperty axiom for sameSettingAs. Added equivalences for double IRIs of WordNet, VerbNet, PrepOnto and other vocabularies&apos; classes and properties (to be fixed in data!).
 1.9.2, 05-25-2023. Added disjointness axioms between Frame, FrameOccurrence, and WordExpression.
 1.9.1, 05-24-2023 by Aldo Gangemi. Added some classes (WordExpression, Synset, Sense), properties, restrictions, and comments for the Framester Core schema.
 1.9, 05-15-2023 by Aldo Gangemi. Added some missing classes, fixed namespaces and imports, updated PropBank schema alignment, added a few comments in Framester Core properties
@@ -205,8 +208,8 @@
         <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
         <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
         <owl:propertyChainAxiom rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor"/>
             <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#hasSetting"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor"/>
         </owl:propertyChainAxiom>
     </owl:ObjectProperty>
     
@@ -307,6 +310,14 @@
 
     <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/po/prepont.owl#oprep">
         <owl:equivalentProperty rdf:resource="https://w3id.org/framester/prep/prepont/oprep"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/po/prepont.owl#parent -->
+
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/po/prepont.owl#parent">
+        <owl:equivalentProperty rdf:resource="https://w3id.org/framester/prep/prepont/parent"/>
     </rdf:Description>
     
 

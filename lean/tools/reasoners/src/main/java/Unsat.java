@@ -10,6 +10,6 @@ public class Unsat {
         : openllet.owlapi.OpenlletReasonerFactory.getInstance();
     OWLReasoner r = f.createReasoner(o);
     System.out.println(a[0] + " consistent=" + r.isConsistent());
-    if (r.isConsistent()) for (OWLClass c : r.getUnsatisfiableClasses().getEntitiesMinusBottom()) System.out.println("  unsat " + c.getIRI().getShortForm());
+    if (a.length < 3 && r.isConsistent()) for (OWLClass c : r.getUnsatisfiableClasses().getEntitiesMinusBottom()) System.out.println("  unsat " + c.getIRI().getShortForm());
   }
 }

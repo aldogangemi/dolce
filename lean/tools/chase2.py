@@ -360,7 +360,7 @@ def fulfil(m, x, ce):
         for y in sorted(m.succ(P, x)):
             if not m.ok(c, y) and attempt(m, lambda y=y: m.impose(c, y)): return
     if missing == 1:
-        cands = [y for y in range(m.n) if m.ok(c, y) and y not in m.succ(P, x)]
+        cands = [y for y in range(m.n) if m.ok(c, y) and y not in m.succ(P, x) and y not in m.reserved]
         if SPREAD:      # share witnesses evenly, which keeps cliques (e.g. co-participation) small
             cands.sort(key=lambda y: (len(m.succ(flip(P), y)), len(m.lab[y]), y))
         else:
@@ -377,6 +377,7 @@ def fulfil(m, x, ce):
 
 def seed_scenario(m, sc):
     """Add a named scenario first: {"elements": {name: [classes]}, "edges": [[prop, a, b]]}.
+    Names listed under "reserved" are never reused as witnesses for other elements.
     Distinct names become distinct elements, so the model witnesses that the pattern is consistent."""
     ids = {}
     def f():
@@ -390,11 +391,14 @@ def seed_scenario(m, sc):
 
 def build(th, order, scenario=None):
     m = Model(th)
+    m.reserved = set()
     failed = []
     for C in order:
         if not attempt(m, lambda C=C: m.addlab(m.new(f"seed {C}"), C)):
             failed.append(C)
-    if scenario: m.scenario = seed_scenario(m, scenario)
+    if scenario:
+        m.scenario = seed_scenario(m, scenario)
+        m.reserved = {m.scenario[x] for x in scenario.get('reserved', [])}
     steps = 0
     while True:
         nd = m.needs()

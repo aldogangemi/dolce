@@ -7,6 +7,75 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(das:isSatisfiedBy) = des:Description` -/
+theorem ax_das_isSatisfiedBy_domain : ∀ x y, das_isSatisfiedBy x y → des_Description x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_das_isSatisfiedBy) (D := m_des_Description) (by decide +kernel) x y h
+/-- `domain(das:satisfies) = sit:Situation` -/
+theorem ax_das_satisfies_domain : ∀ x y, das_satisfies x y → sit_Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_das_satisfies) (D := m_sit_Situation) (by decide +kernel) x y h
+/-- `domain(des:defines) = des:Description` -/
+theorem ax_des_defines_domain : ∀ x y, des_defines x y → des_Description x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_defines) (D := m_des_Description) (by decide +kernel) x y h
+/-- `domain(des:isConceptUsedIn) = des:Concept` -/
+theorem ax_des_isConceptUsedIn_domain : ∀ x y, des_isConceptUsedIn x y → des_Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_isConceptUsedIn) (D := m_des_Concept) (by decide +kernel) x y h
+/-- `domain(des:isDefinedIn) = des:Concept` -/
+theorem ax_des_isDefinedIn_domain : ∀ x y, des_isDefinedIn x y → des_Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_isDefinedIn) (D := m_des_Concept) (by decide +kernel) x y h
+/-- `domain(des:usesConcept) = des:Description` -/
+theorem ax_des_usesConcept_domain : ∀ x y, des_usesConcept x y → des_Description x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_usesConcept) (D := m_des_Description) (by decide +kernel) x y h
+/-- `domain(par:hasParticipant) = par:Event` -/
+theorem ax_par_hasParticipant_domain : ∀ x y, par_hasParticipant x y → par_Event x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_par_hasParticipant) (D := m_par_Event) (by decide +kernel) x y h
+/-- `domain(par:isParticipantIn) = par:Object` -/
+theorem ax_par_isParticipantIn_domain : ∀ x y, par_isParticipantIn x y → par_Object x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_par_isParticipantIn) (D := m_par_Object) (by decide +kernel) x y h
+/-- `domain(sem:denotes) = sem:InformationEntity` -/
+theorem ax_sem_denotes_domain : ∀ x y, sem_denotes x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_denotes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:expresses) = sem:Expression` -/
+theorem ax_sem_expresses_domain : ∀ x y, sem_expresses x y → sem_Expression x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_expresses) (D := m_sem_Expression) (by decide +kernel) x y h
+/-- `domain(sem:hasConceptualization) = sem:Reference` -/
+theorem ax_sem_hasConceptualization_domain : ∀ x y, sem_hasConceptualization x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `domain(sem:hasInterpretant) = sem:InformationEntity` -/
+theorem ax_sem_hasInterpretant_domain : ∀ x y, sem_hasInterpretant x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:hasManifestation) = sem:InformationEntity` -/
+theorem ax_sem_hasManifestation_domain : ∀ x y, sem_hasManifestation x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:isConceptualizationOf) = sem:Meaning` -/
+theorem ax_sem_isConceptualizationOf_domain : ∀ x y, sem_isConceptualizationOf x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isDenotedBy) = sem:Reference` -/
+theorem ax_sem_isDenotedBy_domain : ∀ x y, sem_isDenotedBy x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `domain(sem:isExpressedBy) = sem:Meaning` -/
+theorem ax_sem_isExpressedBy_domain : ∀ x y, sem_isExpressedBy x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isExpressedBy) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isInterpretantFor) = sem:Meaning` -/
+theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
+theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
+/-- `domain(sem:relatedMeaning) = sem:Meaning` -/
+theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sit:hasSetting) = Thing` -/
+theorem ax_sit_hasSetting_domain : ∀ x y, sit_hasSetting x y → True :=
+  fun _ _ _ => trivial
+/-- `domain(sit:isSettingFor) = sit:Situation` -/
+theorem ax_sit_isSettingFor_domain : ∀ x y, sit_isSettingFor x y → sit_Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sit_isSettingFor) (D := m_sit_Situation) (by decide +kernel) x y h
+/-- `domain(spe:isRequiredBy) = cla:Concept` -/
+theorem ax_spe_isRequiredBy_domain : ∀ x y, spe_isRequiredBy x y → cla_Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_isRequiredBy) (D := m_cla_Concept) (by decide +kernel) x y h
+/-- `domain(spe:isSpecializedBy) = cla:Concept` -/
+theorem ax_spe_isSpecializedBy_domain : ∀ x y, spe_isSpecializedBy x y → cla_Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_isSpecializedBy) (D := m_cla_Concept) (by decide +kernel) x y h
 /-- `domain(spe:requires) = cla:Concept` -/
 theorem ax_spe_requires_domain : ∀ x y, spe_requires x y → cla_Concept x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_requires) (D := m_cla_Concept) (by decide +kernel) x y h
@@ -298,74 +367,5 @@ theorem ax_skos_memberList_func : ∀ x y z, skos_memberList x y → skos_member
 /-- `Symmetric(skos:closeMatch)` -/
 theorem ax_skos_closeMatch_symm : ∀ x y, skos_closeMatch x y → skos_closeMatch y x :=
   DOLCE.Kit.flipE (n := N) (R := rl_skos_closeMatch) (S := rl_skos_closeMatch) (ER := el_rl_skos_closeMatch) (by decide +kernel)
-/-- `Symmetric(skos:exactMatch)` -/
-theorem ax_skos_exactMatch_symm : ∀ x y, skos_exactMatch x y → skos_exactMatch y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_skos_exactMatch) (S := rl_skos_exactMatch) (ER := el_rl_skos_exactMatch) (by decide +kernel)
-/-- `Symmetric(skos:related)` -/
-theorem ax_skos_related_symm : ∀ x y, skos_related x y → skos_related y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_skos_related) (S := rl_skos_related) (ER := el_rl_skos_related) (by decide +kernel)
-/-- `Symmetric(skos:relatedMatch)` -/
-theorem ax_skos_relatedMatch_symm : ∀ x y, skos_relatedMatch x y → skos_relatedMatch y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_skos_relatedMatch) (S := rl_skos_relatedMatch) (ER := el_rl_skos_relatedMatch) (by decide +kernel)
-/-- `Transitive(skos:broaderTransitive)` -/
-theorem ax_skos_broaderTransitive_trans : ∀ x y z, skos_broaderTransitive x y → skos_broaderTransitive y z → skos_broaderTransitive x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_skos_broaderTransitive) (S := rl_skos_broaderTransitive) (T := rl_skos_broaderTransitive) (ER := el_rl_skos_broaderTransitive) (by decide +kernel)
-/-- `Transitive(skos:exactMatch)` -/
-theorem ax_skos_exactMatch_trans : ∀ x y z, skos_exactMatch x y → skos_exactMatch y z → skos_exactMatch x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_skos_exactMatch) (S := rl_skos_exactMatch) (T := rl_skos_exactMatch) (ER := el_rl_skos_exactMatch) (by decide +kernel)
-/-- `Transitive(skos:narrowerTransitive)` -/
-theorem ax_skos_narrowerTransitive_trans : ∀ x y z, skos_narrowerTransitive x y → skos_narrowerTransitive y z → skos_narrowerTransitive x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_skos_narrowerTransitive) (S := rl_skos_narrowerTransitive) (T := rl_skos_narrowerTransitive) (ER := el_rl_skos_narrowerTransitive) (by decide +kernel)
-/-- `wn:AdjectiveSatelliteSynset ⊑ ∀wn:containsWordSense.wn:AdjectiveSatelliteWordSense` -/
-theorem ax_wn_AdjectiveSatelliteSynset_sub_only_wn_containsWordSense_wn_AdjectiveSatelliteWordSense : ∀ x, wn_AdjectiveSatelliteSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdjectiveSatelliteWordSense y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSatelliteSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveSatelliteWordSense) (by decide +kernel) x hx y hy
-/-- `wn:AdjectiveSatelliteSynset ⊑ wn:AdjectiveSynset` -/
-theorem ax_wn_AdjectiveSatelliteSynset_sub_wn_AdjectiveSynset : ∀ x, wn_AdjectiveSatelliteSynset x → wn_AdjectiveSynset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSatelliteSynset) (B := m_wn_AdjectiveSynset) (by decide +kernel) x h
-/-- `wn:AdjectiveSatelliteSynset ⊑ ∃wn:containsWordSense.wn:AdjectiveSatelliteWordSense` -/
-theorem ax_wn_AdjectiveSatelliteSynset_sub_some_wn_containsWordSense_wn_AdjectiveSatelliteWordSense : ∀ x, wn_AdjectiveSatelliteSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdjectiveSatelliteWordSense y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveSatelliteWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:AdjectiveSatelliteWordSense ⊑ ∀wn:inSynset.wn:AdjectiveSatelliteSynset` -/
-theorem ax_wn_AdjectiveSatelliteWordSense_sub_only_wn_inSynset_wn_AdjectiveSatelliteSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → (∀ y1, wn_inSynset x y1 → wn_AdjectiveSatelliteSynset y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSatelliteSynset) (by decide +kernel) x hx y hy
-/-- `wn:AdjectiveSatelliteWordSense ⊑ (= 1 wn:inSynset)` -/
-theorem ax_wn_AdjectiveSatelliteWordSense_sub_exactly1_wn_inSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → ((∃ y1, wn_inSynset x y1) ∧ (∀ y2 y3, wn_inSynset x y2 → wn_inSynset x y3 → (y2 = y3))) :=
-  fun x hx => ⟨(show ∀ x, wn_AdjectiveSatelliteWordSense x → (∃ y1, wn_inSynset x y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1) x hx, DOLCE.Kit.fol1 (DOLCE.Kit.maxuL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (k := 1) (by decide +kernel) x hx)⟩
-/-- `wn:AdjectiveSatelliteWordSense ⊑ wn:AdjectiveWordSense` -/
-theorem ax_wn_AdjectiveSatelliteWordSense_sub_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSatelliteWordSense x → wn_AdjectiveWordSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (B := m_wn_AdjectiveWordSense) (by decide +kernel) x h
-/-- `wn:AdjectiveSatelliteWordSense ⊑ ∃wn:inSynset.wn:AdjectiveSatelliteSynset` -/
-theorem ax_wn_AdjectiveSatelliteWordSense_sub_some_wn_inSynset_wn_AdjectiveSatelliteSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → (∃ y1, wn_inSynset x y1 ∧ wn_AdjectiveSatelliteSynset y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSatelliteSynset) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:AdjectiveSynset ⊑ ∀wn:containsWordSense.wn:AdjectiveWordSense` -/
-theorem ax_wn_AdjectiveSynset_sub_only_wn_containsWordSense_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdjectiveWordSense y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveWordSense) (by decide +kernel) x hx y hy
-/-- `wn:AdjectiveSynset ⊑ wn:Synset` -/
-theorem ax_wn_AdjectiveSynset_sub_wn_Synset : ∀ x, wn_AdjectiveSynset x → wn_Synset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSynset) (B := m_wn_Synset) (by decide +kernel) x h
-/-- `wn:AdjectiveSynset ⊑ ∃wn:containsWordSense.wn:AdjectiveWordSense` -/
-theorem ax_wn_AdjectiveSynset_sub_some_wn_containsWordSense_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdjectiveWordSense y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:AdjectiveWordSense ⊑ ∀wn:inSynset.wn:AdjectiveSynset` -/
-theorem ax_wn_AdjectiveWordSense_sub_only_wn_inSynset_wn_AdjectiveSynset : ∀ x, wn_AdjectiveWordSense x → (∀ y1, wn_inSynset x y1 → wn_AdjectiveSynset y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSynset) (by decide +kernel) x hx y hy
-/-- `wn:AdjectiveWordSense ⊑ (= 1 wn:inSynset)` -/
-theorem ax_wn_AdjectiveWordSense_sub_exactly1_wn_inSynset : ∀ x, wn_AdjectiveWordSense x → ((∃ y1, wn_inSynset x y1) ∧ (∀ y2 y3, wn_inSynset x y2 → wn_inSynset x y3 → (y2 = y3))) :=
-  fun x hx => ⟨(show ∀ x, wn_AdjectiveWordSense x → (∃ y1, wn_inSynset x y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1) x hx, DOLCE.Kit.fol1 (DOLCE.Kit.maxuL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (k := 1) (by decide +kernel) x hx)⟩
-/-- `wn:AdjectiveWordSense ⊑ wn:WordSense` -/
-theorem ax_wn_AdjectiveWordSense_sub_wn_WordSense : ∀ x, wn_AdjectiveWordSense x → wn_WordSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveWordSense) (B := m_wn_WordSense) (by decide +kernel) x h
-/-- `wn:AdjectiveWordSense ⊑ ∃wn:inSynset.wn:AdjectiveSynset` -/
-theorem ax_wn_AdjectiveWordSense_sub_some_wn_inSynset_wn_AdjectiveSynset : ∀ x, wn_AdjectiveWordSense x → (∃ y1, wn_inSynset x y1 ∧ wn_AdjectiveSynset y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSynset) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:AdverbSynset ⊑ ∀wn:containsWordSense.wn:AdverbWordSense` -/
-theorem ax_wn_AdverbSynset_sub_only_wn_containsWordSense_wn_AdverbWordSense : ∀ x, wn_AdverbSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdverbWordSense y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdverbSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdverbWordSense) (by decide +kernel) x hx y hy
-/-- `wn:AdverbSynset ⊑ wn:Synset` -/
-theorem ax_wn_AdverbSynset_sub_wn_Synset : ∀ x, wn_AdverbSynset x → wn_Synset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdverbSynset) (B := m_wn_Synset) (by decide +kernel) x h
-/-- `wn:AdverbSynset ⊑ ∃wn:containsWordSense.wn:AdverbWordSense` -/
-theorem ax_wn_AdverbSynset_sub_some_wn_containsWordSense_wn_AdverbWordSense : ∀ x, wn_AdverbSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdverbWordSense y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdverbSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdverbWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end Framester.Aligned.Model

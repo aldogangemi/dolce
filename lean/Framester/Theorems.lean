@@ -1,5 +1,5 @@
 /-
-  What the Framester schema 1.9.3 entails, with attention to consequences its author may not want.
+  What the Framester schema (1.9.4, proposed) entails, with attention to consequences its author may not want.
   Hand-written. Every theorem holds in all models of `Framester.Core.TheoryFs`, i.e. it follows from
   the schema and the imports that can still be downloaded.
 -/
@@ -8,7 +8,7 @@ import Framester.Core.Axioms
 namespace Framester.Theorems
 
 open Framester.Patterns.SignatureCp Framester.WordNet.SignatureWn Framester.FrameNet.SignatureFn
-  Framester.Lexica.SignatureLx Framester.Core.SignatureFs
+  Framester.Core.SignatureFs
 
 universe u
 variable {E : Type u} [T : Framester.Core.TheoryFs E]
@@ -42,9 +42,9 @@ theorem verbSense_not_wordSense {x : E} (h : vn_VerbSense x) (hw : wn_WordSense 
     (T.fs_Frame_sub_des_Description x (T.fs_LexicalFrame_sub_fs_Frame x
       (T.fs_SenseFrame_sub_fs_LexicalFrame x (T.vn_VerbSense_sub_fs_SenseFrame x h))))
 
-/-! ### The remaining subsumptions that HermiT infers and the schema does not assert
+/-! ### Subsumptions that HermiT infers and the schema does not assert
 
-(Together with `binaryProjection_description` below, these are all of them.) -/
+(With `binaryProjection_description` below, these were all of them for 1.9.3 and the imports then available.) -/
 
 theorem perspectivalFrame_frame {x : E} (h : fs_PerspectivalFrame x) : fs_Frame x := by
   obtain ⟨y, hy, _⟩ := (T.fs_PerspectivalFrame_def x).1 h
@@ -106,19 +106,21 @@ theorem F2_no_instance_of_role {o r : E} (h : rdf_type o r) (hr : fs_SemanticRol
   F1_role_not_concept hr (T.fs_UnaryProjection_sub_cla_Concept r
     (T.fs_hasUnaryType_range o r (T.rdf_type_sub_fs_hasUnaryType o r h)))
 
-/-! ### F3. The `sameSettingAs` chain is written the wrong way round
+/-! ### F3. `sameSettingAs`, corrected in 1.9.4
 
-`isSettingFor ∘ hasSetting` runs situation → entity → situation. DUL has `hasSetting ∘ isSettingFor`. -/
+Up to 1.9.3 the chain was `isSettingFor ∘ hasSetting` (situation → entity → situation), which related
+two situations sharing an entity. It is now `hasSetting ∘ isSettingFor`, as in DUL. -/
 
-/-- Two situations that share any entity are related by `dul:sameSettingAs`. -/
-theorem F3_situations_sharing_entity {s t e : E} (hs : sit_isSettingFor s e) (ht : sit_isSettingFor t e) :
-    sameSettingAs s t :=
-  T.sameSettingAs_chain2 s e t hs ((T.sit_hasSetting_inv_sit_isSettingFor e t).2 ht)
+/-- Two entities in the setting of one situation are related by `dul:sameSettingAs`. -/
+theorem F3_entities_sharing_situation {s a b : E} (ha : sit_isSettingFor s a) (hb : sit_isSettingFor s b) :
+    sameSettingAs a b :=
+  T.sameSettingAs_chain2 a s b ((T.sit_hasSetting_inv_sit_isSettingFor a s).2 ha) hb
 
-/-- So every situation has the same setting as itself. -/
-theorem F3_situation_refl {s : E} (h : sit_Situation s) : sameSettingAs s s := by
-  obtain ⟨e, he⟩ := T.sit_Situation_sub_atLeast1_sit_isSettingFor s h
-  exact F3_situations_sharing_entity he he
+/-- Co-participation implies `sameSettingAs`, and nothing else about events is needed. -/
+theorem F3_coparticipation {e a b : E} (ha : par_hasParticipant e a) (hb : par_hasParticipant e b) :
+    sameSettingAs a b :=
+  T.cop_coparticipatesWith_sub_sameSettingAs a b (T.cop_coparticipatesWith_chain1 a e b
+    ((T.par_hasParticipant_inv_par_isParticipantIn e a).1 ha) hb)
 
 /-! ### F4. A synset's DOLCE-Zero class and DUL class are forced to be the same class
 
@@ -187,5 +189,12 @@ theorem F8_one_preposition {s w w' : E} (h : po_oprep s w) (h' : po_oprep s w') 
   T.ontolex_sense_ifunc w w' s
     ((T.ontolex_isSenseOf_inv_ontolex_sense s w).1 (T.po_oprep_sub_ontolex_isSenseOf s w h))
     ((T.ontolex_isSenseOf_inv_ontolex_sense s w').1 (T.po_oprep_sub_ontolex_isSenseOf s w' h'))
+
+/-! ### F9. The preposition hierarchy, connected in 1.9.4
+
+The preposition data use the old IRI of `parent`, now declared equivalent to Framester's. -/
+
+theorem F9_parent_subsumed {a b : E} (h : poOld_parent a b) : fs_subsumedUnder a b :=
+  T.po_parent_sub_fs_subsumedUnder a b ((T.poOld_parent_equiv_po_parent a b).1 h)
 
 end Framester.Theorems

@@ -7,365 +7,366 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `fs:WnSynsetFrame ⊑ fs:SynsetFrame` -/
-theorem ax_fs_WnSynsetFrame_sub_fs_SynsetFrame : ∀ x, fs_WnSynsetFrame x → fs_SynsetFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_WnSynsetFrame) (B := m_fs_SynsetFrame) (by decide +kernel) x h
-/-- `fs:WordExpression ⊑ sem:InformationEntity` -/
-theorem ax_fs_WordExpression_sub_sem_InformationEntity : ∀ x, fs_WordExpression x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_WordExpression) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fs:WordExpression ⊑ ∃sem:expresses.fs:Sense` -/
-theorem ax_fs_WordExpression_sub_some_sem_expresses_fs_Sense : ∀ x, fs_WordExpression x → (∃ y1, sem_expresses x y1 ∧ fs_Sense y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_WordExpression) (R := rl_sem_expresses) (D := m_fs_Sense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `lemon:LexicalSense ⊑ sem:Meaning` -/
-theorem ax_lemon_LexicalSense_sub_sem_Meaning : ∀ x, lemon_LexicalSense x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lemon_LexicalSense) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `ontolex:LexicalConcept ⊑ sem:Meaning` -/
-theorem ax_ontolex_LexicalConcept_sub_sem_Meaning : ∀ x, ontolex_LexicalConcept x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_LexicalConcept) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `ontolex:LexicalEntry ⊑ fs:WordExpression` -/
-theorem ax_ontolex_LexicalEntry_sub_fs_WordExpression : ∀ x, ontolex_LexicalEntry x → fs_WordExpression x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_LexicalEntry) (B := m_fs_WordExpression) (by decide +kernel) x h
-/-- `ontolex:LexicalEntry ⊑ sem:Expression` -/
-theorem ax_ontolex_LexicalEntry_sub_sem_Expression : ∀ x, ontolex_LexicalEntry x → sem_Expression x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_LexicalEntry) (B := m_sem_Expression) (by decide +kernel) x h
-/-- `ontolex:LexicalSense ⊑ sem:Meaning` -/
-theorem ax_ontolex_LexicalSense_sub_sem_Meaning : ∀ x, ontolex_LexicalSense x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_LexicalSense) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `ontolex:OntologyEntity ⊑ sem:Meaning` -/
-theorem ax_ontolex_OntologyEntity_sub_sem_Meaning : ∀ x, ontolex_OntologyEntity x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_OntologyEntity) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `ontolex:SenseRelation ⊑ (= 2 ontolex:relates.ontolex:LexicalSense)` -/
-theorem ax_ontolex_SenseRelation_sub_exactly2_ontolex_relates_ontolex_LexicalSense : ∀ x, ontolex_SenseRelation x → ((∃ y1, (ontolex_relates x y1 ∧ ontolex_LexicalSense y1) ∧ ∃ y2, (ontolex_relates x y2 ∧ ontolex_LexicalSense y2) ∧ y2 ≠ y1) ∧ (∀ y3 y4 y5, (ontolex_relates x y3 ∧ ontolex_LexicalSense y3) → (ontolex_relates x y4 ∧ ontolex_LexicalSense y4) → (ontolex_relates x y5 ∧ ontolex_LexicalSense y5) → (y3 = y4 ∨ y3 = y5 ∨ y4 = y5))) :=
-  fun x hx => ⟨(show ∀ x, ontolex_SenseRelation x → (∃ y1, (ontolex_relates x y1 ∧ ontolex_LexicalSense y1) ∧ ∃ y2, (ontolex_relates x y2 ∧ ontolex_LexicalSense y2) ∧ y2 ≠ y1) from DOLCE.Kit.min2L (n := N) (A := m_ontolex_SenseRelation) (R := rl_ontolex_relates) (D := m_ontolex_LexicalSense) (by decide +kernel)) x hx, DOLCE.Kit.fol2 (DOLCE.Kit.maxqL (n := N) (A := m_ontolex_SenseRelation) (R := rl_ontolex_relates) (D := m_ontolex_LexicalSense) (k := 2) (by decide +kernel) x hx)⟩
-/-- `ontolex:SenseRelation ⊑ sem:Meaning` -/
-theorem ax_ontolex_SenseRelation_sub_sem_Meaning : ∀ x, ontolex_SenseRelation x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ontolex_SenseRelation) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `owl_Class ⊑ fs:OntologyClass` -/
-theorem ax_owl_Class_sub_fs_OntologyClass : ∀ x, owl_Class x → fs_OntologyClass x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_owl_Class) (B := m_fs_OntologyClass) (by decide +kernel) x h
-/-- `owl_Class ⊑ ontolex:OntologyEntity` -/
-theorem ax_owl_Class_sub_ontolex_OntologyEntity : ∀ x, owl_Class x → ontolex_OntologyEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_owl_Class) (B := m_ontolex_OntologyEntity) (by decide +kernel) x h
-/-- `par:Event ⊑ sem:Reference` -/
-theorem ax_par_Event_sub_sem_Reference : ∀ x, par_Event x → sem_Reference x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_par_Event) (B := m_sem_Reference) (by decide +kernel) x h
-/-- `par:Object ⊑ sem:Reference` -/
-theorem ax_par_Object_sub_sem_Reference : ∀ x, par_Object x → sem_Reference x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_par_Object) (B := m_sem_Reference) (by decide +kernel) x h
-/-- `pb:Role ⊑ fs:SemanticRole` -/
-theorem ax_pb_Role_sub_fs_SemanticRole : ∀ x, pb_Role x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_pb_Role) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `pb:RoleSet ⊑ fs:LexicalFrame` -/
-theorem ax_pb_RoleSet_sub_fs_LexicalFrame : ∀ x, pb_RoleSet x → fs_LexicalFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_pb_RoleSet) (B := m_fs_LexicalFrame) (by decide +kernel) x h
-/-- `pb:RoleType ⊑ fs:SemanticRole` -/
-theorem ax_pb_RoleType_sub_fs_SemanticRole : ∀ x, pb_RoleType x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_pb_RoleType) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `po:PrepSense ⊑ fs:Sense` -/
-theorem ax_po_PrepSense_sub_fs_Sense : ∀ x, po_PrepSense x → fs_Sense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepSense) (B := m_fs_Sense) (by decide +kernel) x h
-/-- `po:PrepSense ⊑ ontolex:LexicalSense` -/
-theorem ax_po_PrepSense_sub_ontolex_LexicalSense : ∀ x, po_PrepSense x → ontolex_LexicalSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepSense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
-/-- `po:PrepSynset ⊑ fs:Synset` -/
-theorem ax_po_PrepSynset_sub_fs_Synset : ∀ x, po_PrepSynset x → fs_Synset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepSynset) (B := m_fs_Synset) (by decide +kernel) x h
-/-- `po:PrepSynset ⊑ ontolex:LexicalConcept` -/
-theorem ax_po_PrepSynset_sub_ontolex_LexicalConcept : ∀ x, po_PrepSynset x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepSynset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `po:PrepTopic ⊑ skos:Concept` -/
-theorem ax_po_PrepTopic_sub_skos_Concept : ∀ x, po_PrepTopic x → skos_Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepTopic) (B := m_skos_Concept) (by decide +kernel) x h
-/-- `po:PrepType ⊑ fs:SemanticType` -/
-theorem ax_po_PrepType_sub_fs_SemanticType : ∀ x, po_PrepType x → fs_SemanticType x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepType) (B := m_fs_SemanticType) (by decide +kernel) x h
-/-- `po:PrepWord ⊑ wn:Word` -/
-theorem ax_po_PrepWord_sub_wn_Word : ∀ x, po_PrepWord x → wn_Word x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_PrepWord) (B := m_wn_Word) (by decide +kernel) x h
-/-- `po:TopPrepType ⊑ fs:SemanticType` -/
-theorem ax_po_TopPrepType_sub_fs_SemanticType : ∀ x, po_TopPrepType x → fs_SemanticType x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_po_TopPrepType) (B := m_fs_SemanticType) (by decide +kernel) x h
-/-- `sit:Situation ⊑ sem:Reference` -/
-theorem ax_sit_Situation_sub_sem_Reference : ∀ x, sit_Situation x → sem_Reference x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_sit_Situation) (B := m_sem_Reference) (by decide +kernel) x h
-/-- `skos:Concept ⊑ sem:Meaning` -/
-theorem ax_skos_Concept_sub_sem_Meaning : ∀ x, skos_Concept x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_skos_Concept) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `trope:TropeRole ⊑ fs:SemanticRole` -/
-theorem ax_trope_TropeRole_sub_fs_SemanticRole : ∀ x, trope_TropeRole x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_trope_TropeRole) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `vn:Argument ⊑ fs:SemanticRole` -/
-theorem ax_vn_Argument_sub_fs_SemanticRole : ∀ x, vn_Argument x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_Argument) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `vn:GenericArgument ⊑ fs:SemanticRole` -/
-theorem ax_vn_GenericArgument_sub_fs_SemanticRole : ∀ x, vn_GenericArgument x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_GenericArgument) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `vn:Predicate ⊑ fs:SemanticRole` -/
-theorem ax_vn_Predicate_sub_fs_SemanticRole : ∀ x, vn_Predicate x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_Predicate) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `vn:SelectionalRestriction ⊑ fs:SemanticType` -/
-theorem ax_vn_SelectionalRestriction_sub_fs_SemanticType : ∀ x, vn_SelectionalRestriction x → fs_SemanticType x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_SelectionalRestriction) (B := m_fs_SemanticType) (by decide +kernel) x h
-/-- `vn:VerbClass ⊑ fs:SynsetFrame` -/
-theorem ax_vn_VerbClass_sub_fs_SynsetFrame : ∀ x, vn_VerbClass x → fs_SynsetFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_VerbClass) (B := m_fs_SynsetFrame) (by decide +kernel) x h
-/-- `vn:VerbClass ⊑ ontolex:LexicalConcept` -/
-theorem ax_vn_VerbClass_sub_ontolex_LexicalConcept : ∀ x, vn_VerbClass x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_VerbClass) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `vn:VerbSense ⊑ fs:SenseFrame` -/
-theorem ax_vn_VerbSense_sub_fs_SenseFrame : ∀ x, vn_VerbSense x → fs_SenseFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_VerbSense) (B := m_fs_SenseFrame) (by decide +kernel) x h
-/-- `vn:VerbSense ⊑ ontolex:LexicalSense` -/
-theorem ax_vn_VerbSense_sub_ontolex_LexicalSense : ∀ x, vn_VerbSense x → ontolex_LexicalSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_vn_VerbSense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
-/-- `wn:SuperSense ⊑ fs:SemanticType` -/
-theorem ax_wn_SuperSense_sub_fs_SemanticType : ∀ x, wn_SuperSense x → fs_SemanticType x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_SuperSense) (B := m_fs_SemanticType) (by decide +kernel) x h
-/-- `wn:Synset ⊑ fs:Synset` -/
-theorem ax_wn_Synset_sub_fs_Synset : ∀ x, wn_Synset x → fs_Synset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_Synset) (B := m_fs_Synset) (by decide +kernel) x h
-/-- `wn:Synset ⊑ ontolex:LexicalConcept` -/
-theorem ax_wn_Synset_sub_ontolex_LexicalConcept : ∀ x, wn_Synset x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `wn:Synset ⊑ ∃fs:subsumes.fs:Sense` -/
-theorem ax_wn_Synset_sub_some_fs_subsumes_fs_Sense : ∀ x, wn_Synset x → (∃ y1, fs_subsumes x y1 ∧ fs_Sense y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_Synset) (R := rl_fs_subsumes) (D := m_fs_Sense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:Synset ⊑ ∃fs:unaryProjectionOf.fs:Frame` -/
-theorem ax_wn_Synset_sub_some_fs_unaryProjectionOf_fs_Frame : ∀ x, wn_Synset x → (∃ y1, fs_unaryProjectionOf x y1 ∧ fs_Frame y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_Synset) (R := rl_fs_unaryProjectionOf) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `wn:Word ⊑ ontolex:LexicalEntry` -/
-theorem ax_wn_Word_sub_ontolex_LexicalEntry : ∀ x, wn_Word x → ontolex_LexicalEntry x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_Word) (B := m_ontolex_LexicalEntry) (by decide +kernel) x h
-/-- `wn:WordSense ⊑ fs:Sense` -/
-theorem ax_wn_WordSense_sub_fs_Sense : ∀ x, wn_WordSense x → fs_Sense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_WordSense) (B := m_fs_Sense) (by decide +kernel) x h
-/-- `wn:WordSense ⊑ ontolex:LexicalSense` -/
-theorem ax_wn_WordSense_sub_ontolex_LexicalSense : ∀ x, wn_WordSense x → ontolex_LexicalSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_WordSense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
-/-- `fnOld:FrameElement ≡ fn:FrameElement` -/
-theorem ax_fnOld_FrameElement_def : ∀ x, fnOld_FrameElement x ↔ fn_FrameElement x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_fnOld_FrameElement) (U := m_fn_FrameElement) (by decide +kernel)
-/-- `fs:CompositionalFrame ≡ ∃fs:intensionalComponent.fs:Frame` -/
-theorem ax_fs_CompositionalFrame_def : ∀ x, fs_CompositionalFrame x ↔ (∃ y1, fs_intensionalComponent x y1 ∧ fs_Frame y1) :=
-  fun x => ⟨(show ∀ x, fs_CompositionalFrame x → (∃ y1, fs_intensionalComponent x y1 ∧ fs_Frame y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_CompositionalFrame) (R := rl_fs_intensionalComponent) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_fs_CompositionalFrame) (R := rl_fs_intensionalComponent) (D := m_fs_Frame) (by decide +kernel) x⟩
-/-- `fs:PerspectivalFrame ≡ ∃fs:perspectiveOn.fs:Frame` -/
-theorem ax_fs_PerspectivalFrame_def : ∀ x, fs_PerspectivalFrame x ↔ (∃ y1, fs_perspectiveOn x y1 ∧ fs_Frame y1) :=
-  fun x => ⟨(show ∀ x, fs_PerspectivalFrame x → (∃ y1, fs_perspectiveOn x y1 ∧ fs_Frame y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_PerspectivalFrame) (R := rl_fs_perspectiveOn) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_fs_PerspectivalFrame) (R := rl_fs_perspectiveOn) (D := m_fs_Frame) (by decide +kernel) x⟩
-/-- `lemon:LexicalSense ≡ ontolex:LexicalSense` -/
-theorem ax_lemon_LexicalSense_def : ∀ x, lemon_LexicalSense x ↔ ontolex_LexicalSense x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_lemon_LexicalSense) (U := m_ontolex_LexicalSense) (by decide +kernel)
-/-- `poOld:PrepSense ≡ po:PrepSense` -/
-theorem ax_poOld_PrepSense_def : ∀ x, poOld_PrepSense x ↔ po_PrepSense x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_PrepSense) (U := m_po_PrepSense) (by decide +kernel)
-/-- `poOld:PrepSynset ≡ po:PrepSynset` -/
-theorem ax_poOld_PrepSynset_def : ∀ x, poOld_PrepSynset x ↔ po_PrepSynset x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_PrepSynset) (U := m_po_PrepSynset) (by decide +kernel)
-/-- `poOld:PrepTopic ≡ po:PrepTopic` -/
-theorem ax_poOld_PrepTopic_def : ∀ x, poOld_PrepTopic x ↔ po_PrepTopic x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_PrepTopic) (U := m_po_PrepTopic) (by decide +kernel)
-/-- `poOld:PrepType ≡ po:PrepType` -/
-theorem ax_poOld_PrepType_def : ∀ x, poOld_PrepType x ↔ po_PrepType x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_PrepType) (U := m_po_PrepType) (by decide +kernel)
-/-- `poOld:PrepWord ≡ po:PrepWord` -/
-theorem ax_poOld_PrepWord_def : ∀ x, poOld_PrepWord x ↔ po_PrepWord x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_PrepWord) (U := m_po_PrepWord) (by decide +kernel)
-/-- `poOld:TopPrepType ≡ po:TopPrepType` -/
-theorem ax_poOld_TopPrepType_def : ∀ x, poOld_TopPrepType x ↔ po_TopPrepType x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_poOld_TopPrepType) (U := m_po_TopPrepType) (by decide +kernel)
-/-- `vnOld:VerbClass ≡ vn:VerbClass` -/
-theorem ax_vnOld_VerbClass_def : ∀ x, vnOld_VerbClass x ↔ vn_VerbClass x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbClass) (U := m_vn_VerbClass) (by decide +kernel)
-/-- `vnOld:VerbSense ≡ vn:VerbSense` -/
-theorem ax_vnOld_VerbSense_def : ∀ x, vnOld_VerbSense x ↔ vn_VerbSense x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbSense) (U := m_vn_VerbSense) (by decide +kernel)
-/-- `wnOld:Synset ≡ wn:Synset` -/
-theorem ax_wnOld_Synset_def : ∀ x, wnOld_Synset x ↔ wn_Synset x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_wnOld_Synset) (U := m_wn_Synset) (by decide +kernel)
-/-- `Disjoint(fs:Frame, fs:FrameOccurrence)` -/
-theorem ax_fs_Frame_disj_fs_FrameOccurrence : ∀ x, fs_Frame x → fs_FrameOccurrence x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_FrameOccurrence) (by decide +kernel)
-/-- `Disjoint(fs:Frame, fs:WordExpression)` -/
-theorem ax_fs_Frame_disj_fs_WordExpression : ∀ x, fs_Frame x → fs_WordExpression x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_WordExpression) (by decide +kernel)
-/-- `Disjoint(fs:FrameOccurrence, fs:WordExpression)` -/
-theorem ax_fs_FrameOccurrence_disj_fs_WordExpression : ∀ x, fs_FrameOccurrence x → fs_WordExpression x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fs_FrameOccurrence) (B := m_fs_WordExpression) (by decide +kernel)
-/-- `domain(fs:binaryProjection) = fs:Frame` -/
-theorem ax_fs_binaryProjection_domain : ∀ x y, fs_binaryProjection x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_binaryProjection) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:coprojection) = fs:SemanticRole` -/
-theorem ax_fs_coprojection_domain : ∀ x y, fs_coprojection x y → fs_SemanticRole x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_coprojection) (D := m_fs_SemanticRole) (by decide +kernel) x y h
-/-- `domain(fs:evokes) = sem:InformationEntity` -/
-theorem ax_fs_evokes_domain : ∀ x y, fs_evokes x y → sem_InformationEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_evokes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `domain(fs:frameFor) = fs:Frame` -/
-theorem ax_fs_frameFor_domain : ∀ x y, fs_frameFor x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_frameFor) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:hasPerspective) = fs:Frame` -/
-theorem ax_fs_hasPerspective_domain : ∀ x y, fs_hasPerspective x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasPerspective) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:hasProjection) = (fs:BinaryProjection ⊔ fs:Frame)` -/
-theorem ax_fs_hasProjection_domain : ∀ x y, fs_hasProjection x y → (fs_BinaryProjection x ∨ fs_Frame x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_fs_hasProjection) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
-/-- `domain(fs:hasUnaryType) = Thing` -/
-theorem ax_fs_hasUnaryType_domain : ∀ x y, fs_hasUnaryType x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(fs:hasUnaryType) = sem:Reference` -/
-theorem ax_fs_hasUnaryType_domain_2 : ∀ x y, fs_hasUnaryType x y → sem_Reference x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasUnaryType) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `domain(fs:intensionalComponent) = sem:Meaning` -/
-theorem ax_fs_intensionalComponent_domain : ∀ x y, fs_intensionalComponent x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_intensionalComponent) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(fs:occurrenceOf) = fs:FrameOccurrence` -/
-theorem ax_fs_occurrenceOf_domain : ∀ x y, fs_occurrenceOf x y → fs_FrameOccurrence x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_occurrenceOf) (D := m_fs_FrameOccurrence) (by decide +kernel) x y h
-/-- `domain(fs:ontoType) = fs:UnaryProjection` -/
-theorem ax_fs_ontoType_domain : ∀ x y, fs_ontoType x y → fs_UnaryProjection x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_ontoType) (D := m_fs_UnaryProjection) (by decide +kernel) x y h
-/-- `domain(fs:perspectiveOn) = fs:Frame` -/
-theorem ax_fs_perspectiveOn_domain : ∀ x y, fs_perspectiveOn x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_perspectiveOn) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:playsRoleIn) = Thing` -/
-theorem ax_fs_playsRoleIn_domain : ∀ x y, fs_playsRoleIn x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(fs:projectionOf) = fs:FrameProjection` -/
-theorem ax_fs_projectionOf_domain : ∀ x y, fs_projectionOf x y → fs_FrameProjection x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_projectionOf) (D := m_fs_FrameProjection) (by decide +kernel) x y h
-/-- `domain(fs:semanticRole) = fs:Frame` -/
-theorem ax_fs_semanticRole_domain : ∀ x y, fs_semanticRole x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_semanticRole) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:semanticRoleOf) = fs:SemanticRole` -/
-theorem ax_fs_semanticRoleOf_domain : ∀ x y, fs_semanticRoleOf x y → fs_SemanticRole x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_semanticRoleOf) (D := m_fs_SemanticRole) (by decide +kernel) x y h
-/-- `domain(fs:subsumedUnder) = sem:Meaning` -/
-theorem ax_fs_subsumedUnder_domain : ∀ x y, fs_subsumedUnder x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_subsumedUnder) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(fs:subsumes) = sem:Meaning` -/
-theorem ax_fs_subsumes_domain : ∀ x y, fs_subsumes x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_subsumes) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(fs:unaryProjection) = (fs:BinaryProjection ⊔ fs:Frame)` -/
-theorem ax_fs_unaryProjection_domain : ∀ x y, fs_unaryProjection x y → (fs_BinaryProjection x ∨ fs_Frame x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_fs_unaryProjection) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
-/-- `domain(fs:unarySelection) = fs:BinaryProjection` -/
-theorem ax_fs_unarySelection_domain : ∀ x y, fs_unarySelection x y → fs_BinaryProjection x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_unarySelection) (D := m_fs_BinaryProjection) (by decide +kernel) x y h
-/-- `domain(ontolex:concept) = ontolex:OntologyEntity` -/
-theorem ax_ontolex_concept_domain : ∀ x y, ontolex_concept x y → ontolex_OntologyEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_concept) (D := m_ontolex_OntologyEntity) (by decide +kernel) x y h
-/-- `domain(ontolex:denotes) = ontolex:LexicalEntry` -/
-theorem ax_ontolex_denotes_domain : ∀ x y, ontolex_denotes x y → ontolex_LexicalEntry x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_denotes) (D := m_ontolex_LexicalEntry) (by decide +kernel) x y h
-/-- `domain(ontolex:evokes) = ontolex:LexicalEntry` -/
-theorem ax_ontolex_evokes_domain : ∀ x y, ontolex_evokes x y → ontolex_LexicalEntry x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_evokes) (D := m_ontolex_LexicalEntry) (by decide +kernel) x y h
-/-- `domain(ontolex:isLexicalizedSenseOf) = ontolex:LexicalSense` -/
-theorem ax_ontolex_isLexicalizedSenseOf_domain : ∀ x y, ontolex_isLexicalizedSenseOf x y → ontolex_LexicalSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_isLexicalizedSenseOf) (D := m_ontolex_LexicalSense) (by decide +kernel) x y h
-/-- `domain(ontolex:isSenseOf) = ontolex:LexicalSense` -/
-theorem ax_ontolex_isSenseOf_domain : ∀ x y, ontolex_isSenseOf x y → ontolex_LexicalSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_isSenseOf) (D := m_ontolex_LexicalSense) (by decide +kernel) x y h
-/-- `domain(ontolex:lexicalizedSense) = ontolex:LexicalConcept` -/
-theorem ax_ontolex_lexicalizedSense_domain : ∀ x y, ontolex_lexicalizedSense x y → ontolex_LexicalConcept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_lexicalizedSense) (D := m_ontolex_LexicalConcept) (by decide +kernel) x y h
-/-- `domain(ontolex:reference) = ontolex:LexicalSense` -/
-theorem ax_ontolex_reference_domain : ∀ x y, ontolex_reference x y → ontolex_LexicalSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_reference) (D := m_ontolex_LexicalSense) (by decide +kernel) x y h
-/-- `domain(ontolex:relates) = ontolex:LexicalSense` -/
-theorem ax_ontolex_relates_domain : ∀ x y, ontolex_relates x y → ontolex_LexicalSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_relates) (D := m_ontolex_LexicalSense) (by decide +kernel) x y h
-/-- `domain(ontolex:sense) = ontolex:LexicalEntry` -/
-theorem ax_ontolex_sense_domain : ∀ x y, ontolex_sense x y → ontolex_LexicalEntry x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_ontolex_sense) (D := m_ontolex_LexicalEntry) (by decide +kernel) x y h
-/-- `domain(po:containsPrepSense) = po:PrepSynset` -/
-theorem ax_po_containsPrepSense_domain : ∀ x y, po_containsPrepSense x y → po_PrepSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_po_containsPrepSense) (D := m_po_PrepSynset) (by decide +kernel) x y h
-/-- `domain(sameSettingAs) = Thing` -/
-theorem ax_sameSettingAs_domain_2 : ∀ x y, sameSettingAs x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(vn:containsVerbSense) = vn:VerbClass` -/
-theorem ax_vn_containsVerbSense_domain : ∀ x y, vn_containsVerbSense x y → vn_VerbClass x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_containsVerbSense) (D := m_vn_VerbClass) (by decide +kernel) x y h
-/-- `domain(vn:inVerbSense) = vn:Argument` -/
-theorem ax_vn_inVerbSense_domain : ∀ x y, vn_inVerbSense x y → vn_Argument x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_inVerbSense) (D := m_vn_Argument) (by decide +kernel) x y h
-/-- `range(fs:binaryProjection) = fs:BinaryProjection` -/
-theorem ax_fs_binaryProjection_range : ∀ x y, fs_binaryProjection x y → fs_BinaryProjection y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_binaryProjection) (D := m_fs_BinaryProjection) (by decide +kernel) x y h
-/-- `range(fs:coprojection) = fs:SemanticRole` -/
-theorem ax_fs_coprojection_range : ∀ x y, fs_coprojection x y → fs_SemanticRole y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_coprojection) (D := m_fs_SemanticRole) (by decide +kernel) x y h
-/-- `range(fs:evokes) = fs:Frame` -/
-theorem ax_fs_evokes_range : ∀ x y, fs_evokes x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_evokes) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:frameFor) = fs:FrameOccurrence` -/
-theorem ax_fs_frameFor_range : ∀ x y, fs_frameFor x y → fs_FrameOccurrence y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_frameFor) (D := m_fs_FrameOccurrence) (by decide +kernel) x y h
-/-- `range(fs:hasPerspective) = fs:Frame` -/
-theorem ax_fs_hasPerspective_range : ∀ x y, fs_hasPerspective x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_hasPerspective) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:hasProjection) = fs:FrameProjection` -/
-theorem ax_fs_hasProjection_range : ∀ x y, fs_hasProjection x y → fs_FrameProjection y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_hasProjection) (D := m_fs_FrameProjection) (by decide +kernel) x y h
-/-- `range(fs:hasUnaryType) = fs:UnaryProjection` -/
-theorem ax_fs_hasUnaryType_range : ∀ x y, fs_hasUnaryType x y → fs_UnaryProjection y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_hasUnaryType) (D := m_fs_UnaryProjection) (by decide +kernel) x y h
-/-- `range(fs:intensionalComponent) = sem:Meaning` -/
-theorem ax_fs_intensionalComponent_range : ∀ x y, fs_intensionalComponent x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_intensionalComponent) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(fs:occurrenceOf) = fs:Frame` -/
-theorem ax_fs_occurrenceOf_range : ∀ x y, fs_occurrenceOf x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_occurrenceOf) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:ontoType) = fs:OntologyClass` -/
-theorem ax_fs_ontoType_range : ∀ x y, fs_ontoType x y → fs_OntologyClass y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_ontoType) (D := m_fs_OntologyClass) (by decide +kernel) x y h
-/-- `range(fs:perspectiveOn) = fs:Frame` -/
-theorem ax_fs_perspectiveOn_range : ∀ x y, fs_perspectiveOn x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_perspectiveOn) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:playsRoleIn) = fs:Frame` -/
-theorem ax_fs_playsRoleIn_range : ∀ x y, fs_playsRoleIn x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_playsRoleIn) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:projectionOf) = (fs:BinaryProjection ⊔ fs:Frame)` -/
-theorem ax_fs_projectionOf_range : ∀ x y, fs_projectionOf x y → (fs_BinaryProjection y ∨ fs_Frame y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_fs_projectionOf) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
-/-- `range(fs:semanticRole) = fs:SemanticRole` -/
-theorem ax_fs_semanticRole_range : ∀ x y, fs_semanticRole x y → fs_SemanticRole y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_semanticRole) (D := m_fs_SemanticRole) (by decide +kernel) x y h
-/-- `range(fs:semanticRoleOf) = fs:Frame` -/
-theorem ax_fs_semanticRoleOf_range : ∀ x y, fs_semanticRoleOf x y → fs_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_semanticRoleOf) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `range(fs:subsumedUnder) = sem:Meaning` -/
-theorem ax_fs_subsumedUnder_range : ∀ x y, fs_subsumedUnder x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_subsumedUnder) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(fs:subsumes) = sem:Meaning` -/
-theorem ax_fs_subsumes_range : ∀ x y, fs_subsumes x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_subsumes) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(fs:unaryProjection) = fs:UnaryProjection` -/
-theorem ax_fs_unaryProjection_range : ∀ x y, fs_unaryProjection x y → fs_UnaryProjection y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_unaryProjection) (D := m_fs_UnaryProjection) (by decide +kernel) x y h
-/-- `range(fs:unarySelection) = fs:UnaryProjection` -/
-theorem ax_fs_unarySelection_range : ∀ x y, fs_unarySelection x y → fs_UnaryProjection y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fs_unarySelection) (D := m_fs_UnaryProjection) (by decide +kernel) x y h
-/-- `range(o2d:d0) = fs:OntologyClass` -/
-theorem ax_o2d_d0_range_2 : ∀ x y, o2d_d0 x y → fs_OntologyClass y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_d0) (D := m_fs_OntologyClass) (by decide +kernel) x y h
-/-- `range(o2d:dul) = fs:OntologyClass` -/
-theorem ax_o2d_dul_range_2 : ∀ x y, o2d_dul x y → fs_OntologyClass y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_dul) (D := m_fs_OntologyClass) (by decide +kernel) x y h
-/-- `range(ontolex:concept) = ontolex:LexicalConcept` -/
-theorem ax_ontolex_concept_range : ∀ x y, ontolex_concept x y → ontolex_LexicalConcept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ontolex_concept) (D := m_ontolex_LexicalConcept) (by decide +kernel) x y h
-/-- `range(ontolex:denotes) = ontolex:OntologyEntity` -/
-theorem ax_ontolex_denotes_range : ∀ x y, ontolex_denotes x y → ontolex_OntologyEntity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ontolex_denotes) (D := m_ontolex_OntologyEntity) (by decide +kernel) x y h
-/-- `range(ontolex:evokes) = ontolex:LexicalConcept` -/
-theorem ax_ontolex_evokes_range : ∀ x y, ontolex_evokes x y → ontolex_LexicalConcept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ontolex_evokes) (D := m_ontolex_LexicalConcept) (by decide +kernel) x y h
-/-- `range(ontolex:isLexicalizedSenseOf) = ontolex:LexicalConcept` -/
-theorem ax_ontolex_isLexicalizedSenseOf_range : ∀ x y, ontolex_isLexicalizedSenseOf x y → ontolex_LexicalConcept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ontolex_isLexicalizedSenseOf) (D := m_ontolex_LexicalConcept) (by decide +kernel) x y h
-/-- `range(ontolex:isSenseOf) = ontolex:LexicalEntry` -/
-theorem ax_ontolex_isSenseOf_range : ∀ x y, ontolex_isSenseOf x y → ontolex_LexicalEntry y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ontolex_isSenseOf) (D := m_ontolex_LexicalEntry) (by decide +kernel) x y h
+/-- `range(mn:metaphorProvenance) = mn:MetaphorProvenance` -/
+theorem ax_mn_metaphorProvenance_range : ∀ x y, mn_metaphorProvenance x y → mn_MetaphorProvenance y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_metaphorProvenance) (D := m_mn_MetaphorProvenance) (by decide +kernel) x y h
+/-- `range(mn:metaphorType) = mn:MetaphorType` -/
+theorem ax_mn_metaphorType_range : ∀ x y, mn_metaphorType x y → mn_MetaphorType y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_metaphorType) (D := m_mn_MetaphorType) (by decide +kernel) x y h
+/-- `range(mn:sourceRole) = mn:Role` -/
+theorem ax_mn_sourceRole_range : ∀ x y, mn_sourceRole x y → mn_Role y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_sourceRole) (D := m_mn_Role) (by decide +kernel) x y h
+/-- `range(mn:targetRole) = mn:Role` -/
+theorem ax_mn_targetRole_range : ∀ x y, mn_targetRole x y → mn_Role y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_targetRole) (D := m_mn_Role) (by decide +kernel) x y h
+/-- `range(o2d:d0) = owl_Class` -/
+theorem ax_o2d_d0_range : ∀ x y, o2d_d0 x y → owl_Class y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_d0) (D := m_owl_Class) (by decide +kernel) x y h
+/-- `range(o2d:d0map) = owl_Class` -/
+theorem ax_o2d_d0map_range : ∀ x y, o2d_d0map x y → owl_Class y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_d0map) (D := m_owl_Class) (by decide +kernel) x y h
+/-- `range(o2d:dul) = owl_Class` -/
+theorem ax_o2d_dul_range : ∀ x y, o2d_dul x y → owl_Class y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_dul) (D := m_owl_Class) (by decide +kernel) x y h
+/-- `range(o2d:hyp) = o2d:TopMappingSynset` -/
+theorem ax_o2d_hyp_range : ∀ x y, o2d_hyp x y → o2d_TopMappingSynset y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_hyp) (D := m_o2d_TopMappingSynset) (by decide +kernel) x y h
+/-- `range(o2d:ihyp) = o2d:TopMappingSynset` -/
+theorem ax_o2d_ihyp_range : ∀ x y, o2d_ihyp x y → o2d_TopMappingSynset y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_ihyp) (D := m_o2d_TopMappingSynset) (by decide +kernel) x y h
+/-- `range(o2d:ins) = wnOld:Synset` -/
+theorem ax_o2d_ins_range : ∀ x y, o2d_ins x y → wnOld_Synset y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_ins) (D := m_wnOld_Synset) (by decide +kernel) x y h
+/-- `range(o2d:proxhyp) = wnOld:Synset` -/
+theorem ax_o2d_proxhyp_range : ∀ x y, o2d_proxhyp x y → wnOld_Synset y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_proxhyp) (D := m_wnOld_Synset) (by decide +kernel) x y h
+/-- `range(pb:forRoleSet) = pb:RoleSet` -/
+theorem ax_pb_forRoleSet_range : ∀ x y, pb_forRoleSet x y → pb_RoleSet y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_forRoleSet) (D := m_pb_RoleSet) (by decide +kernel) x y h
+/-- `range(pb:hasAlias) = pb:Alias` -/
+theorem ax_pb_hasAlias_range : ∀ x y, pb_hasAlias x y → pb_Alias y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_hasAlias) (D := m_pb_Alias) (by decide +kernel) x y h
+/-- `range(pb:hasRole) = pb:Role` -/
+theorem ax_pb_hasRole_range : ∀ x y, pb_hasRole x y → pb_Role y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_hasRole) (D := m_pb_Role) (by decide +kernel) x y h
+/-- `range(poOld:containsPrepSense) = poOld:PrepSense` -/
+theorem ax_poOld_containsPrepSense_range : ∀ x y, poOld_containsPrepSense x y → poOld_PrepSense y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_containsPrepSense) (D := m_poOld_PrepSense) (by decide +kernel) x y h
+/-- `range(poOld:frfe) = fnOld:FrameElement` -/
+theorem ax_poOld_frfe_range : ∀ x y, poOld_frfe x y → fnOld_FrameElement y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_frfe) (D := m_fnOld_FrameElement) (by decide +kernel) x y h
+/-- `range(poOld:mprep) = poOld:PrepWord` -/
+theorem ax_poOld_mprep_range : ∀ x y, poOld_mprep x y → poOld_PrepWord y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_mprep) (D := m_poOld_PrepWord) (by decide +kernel) x y h
+/-- `range(poOld:oprep) = poOld:PrepWord` -/
+theorem ax_poOld_oprep_range : ∀ x y, poOld_oprep x y → poOld_PrepWord y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_oprep) (D := m_poOld_PrepWord) (by decide +kernel) x y h
+/-- `range(poOld:parent) = poOld:PrepType` -/
+theorem ax_poOld_parent_range : ∀ x y, poOld_parent x y → poOld_PrepType y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_parent) (D := m_poOld_PrepType) (by decide +kernel) x y h
+/-- `range(poOld:srtype) = poOld:PrepType` -/
+theorem ax_poOld_srtype_range : ∀ x y, poOld_srtype x y → poOld_PrepType y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_srtype) (D := m_poOld_PrepType) (by decide +kernel) x y h
+/-- `range(poOld:ss) = poOld:PrepTopic` -/
+theorem ax_poOld_ss_range : ∀ x y, poOld_ss x y → poOld_PrepTopic y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_ss) (D := m_poOld_PrepTopic) (by decide +kernel) x y h
+/-- `range(poOld:sup) = poOld:PrepType` -/
+theorem ax_poOld_sup_range : ∀ x y, poOld_sup x y → poOld_PrepType y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_sup) (D := m_poOld_PrepType) (by decide +kernel) x y h
+/-- `range(vn:argumentOfVC) = vn:VerbClass` -/
+theorem ax_vn_argumentOfVC_range : ∀ x y, vn_argumentOfVC x y → vn_VerbClass y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_argumentOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
+/-- `range(vn:containsVerbSense) = vn:VerbSense` -/
+theorem ax_vn_containsVerbSense_range : ∀ x y, vn_containsVerbSense x y → vn_VerbSense y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_containsVerbSense) (D := m_vn_VerbSense) (by decide +kernel) x y h
+/-- `range(vn:hasArgument) = vn:Argument` -/
+theorem ax_vn_hasArgument_range : ∀ x y, vn_hasArgument x y → vn_Argument y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasArgument) (D := m_vn_Argument) (by decide +kernel) x y h
+/-- `range(vn:hasNegativeSelectionalRestriction) = vn:SelectionalRestriction` -/
+theorem ax_vn_hasNegativeSelectionalRestriction_range : ∀ x y, vn_hasNegativeSelectionalRestriction x y → vn_SelectionalRestriction y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasNegativeSelectionalRestriction) (D := m_vn_SelectionalRestriction) (by decide +kernel) x y h
+/-- `range(vn:hasPredicate) = vn:Predicate` -/
+theorem ax_vn_hasPredicate_range : ∀ x y, vn_hasPredicate x y → vn_Predicate y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasPredicate) (D := m_vn_Predicate) (by decide +kernel) x y h
+/-- `range(vn:hasSelectionalRestriction) = vn:SelectionalRestriction` -/
+theorem ax_vn_hasSelectionalRestriction_range : ∀ x y, vn_hasSelectionalRestriction x y → vn_SelectionalRestriction y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasSelectionalRestriction) (D := m_vn_SelectionalRestriction) (by decide +kernel) x y h
+/-- `range(vn:subClassOfVC) = vn:VerbClass` -/
+theorem ax_vn_subClassOfVC_range : ∀ x y, vn_subClassOfVC x y → vn_VerbClass y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_subClassOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
+/-- `mn:composesWith ⊑ fs:intensionalComponent` -/
+theorem ax_mn_composesWith_sub_fs_intensionalComponent : ∀ x y, mn_composesWith x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_composesWith) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `mn:frameType ⊑ fs:hasUnaryType` -/
+theorem ax_mn_frameType_sub_fs_hasUnaryType : ∀ x y, mn_frameType x y → fs_hasUnaryType x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_frameType) (S := rl_fs_hasUnaryType) (by decide +kernel)
+/-- `mn:frequentlyInteractsWith ⊑ sem:relatedMeaning` -/
+theorem ax_mn_frequentlyInteractsWith_sub_sem_relatedMeaning : ∀ x y, mn_frequentlyInteractsWith x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_frequentlyInteractsWith) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:genericRole ⊑ fs:subsumedUnder` -/
+theorem ax_mn_genericRole_sub_fs_subsumedUnder : ∀ x y, mn_genericRole x y → fs_subsumedUnder x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_genericRole) (S := rl_fs_subsumedUnder) (by decide +kernel)
+/-- `mn:hasAsTransitiveSubpart ⊑ sem:relatedMeaning` -/
+theorem ax_mn_hasAsTransitiveSubpart_sub_sem_relatedMeaning : ∀ x y, mn_hasAsTransitiveSubpart x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasAsTransitiveSubpart) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:hasMapping ⊑ sem:relatedMeaning` -/
+theorem ax_mn_hasMapping_sub_sem_relatedMeaning : ∀ x y, mn_hasMapping x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasMapping) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:hasOppositePerspectivesOnTheSameSourceDomainActivity ⊑ sem:relatedMeaning` -/
+theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_sub_sem_relatedMeaning : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:hasSourceFrame ⊑ fs:intensionalComponent` -/
+theorem ax_mn_hasSourceFrame_sub_fs_intensionalComponent : ∀ x y, mn_hasSourceFrame x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasSourceFrame) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `mn:hasTargetFrame ⊑ fs:intensionalComponent` -/
+theorem ax_mn_hasTargetFrame_sub_fs_intensionalComponent : ∀ x y, mn_hasTargetFrame x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasTargetFrame) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `mn:incorporatesAsAMapping ⊑ sem:relatedMeaning` -/
+theorem ax_mn_incorporatesAsAMapping_sub_sem_relatedMeaning : ∀ x y, mn_incorporatesAsAMapping x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_incorporatesAsAMapping) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:incorporatesAsARole ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_incorporatesAsARole_sub_fn_hasFrameRelation : ∀ x y, mn_incorporatesAsARole x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_incorporatesAsARole) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isAMappingWithin ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isAMappingWithin_sub_sem_relatedMeaning : ∀ x y, mn_isAMappingWithin x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAMappingWithin) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isAPerspectiveOn ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_isAPerspectiveOn_sub_fn_hasFrameRelation : ∀ x y, mn_isAPerspectiveOn x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAPerspectiveOn) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isASourceSpecialCaseOf ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isASourceSpecialCaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSpecialCaseOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSpecialCaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isASourceSubcaseOf ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isASourceSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSubcaseOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isASourceSuperordinateFor ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isASourceSuperordinateFor_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSuperordinateFor x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSuperordinateFor) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isASubprocessOf ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_isASubprocessOf_sub_fn_hasFrameRelation : ∀ x y, mn_isASubprocessOf x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASubprocessOf) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isATargetSubcaseOf ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isATargetSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isATargetSubcaseOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isATargetSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isAnEntailmentOf ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isAnEntailmentOf_sub_sem_relatedMeaning : ∀ x y, mn_isAnEntailmentOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAnEntailmentOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isBothASourceAndTargetSubcaseOf ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isBothASourceAndTargetSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isBothASourceAndTargetSubcaseOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isBothASourceAndTargetSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isFrameRelatedTo ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_isFrameRelatedTo_sub_fn_hasFrameRelation : ∀ x y, mn_isFrameRelatedTo x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isFrameRelatedTo) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isInADualRelationshipWith ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isInADualRelationshipWith_sub_sem_relatedMeaning : ∀ x y, mn_isInADualRelationshipWith x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInADualRelationshipWith) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isInAScalarOppositionTo ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_isInAScalarOppositionTo_sub_fn_hasFrameRelation : ∀ x y, mn_isInAScalarOppositionTo x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInAScalarOppositionTo) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isInCausalRelationWith ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_isInCausalRelationWith_sub_fn_hasFrameRelation : ∀ x y, mn_isInCausalRelationWith x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInCausalRelationWith) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:isInSomeSourceRelationTo ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isInSomeSourceRelationTo_sub_sem_relatedMeaning : ∀ x y, mn_isInSomeSourceRelationTo x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInSomeSourceRelationTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isInSomeTargetRelationTo ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isInSomeTargetRelationTo_sub_sem_relatedMeaning : ∀ x y, mn_isInSomeTargetRelationTo x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInSomeTargetRelationTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:isMetaphorRelatedTo ⊑ sem:relatedMeaning` -/
+theorem ax_mn_isMetaphorRelatedTo_sub_sem_relatedMeaning : ∀ x y, mn_isMetaphorRelatedTo x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isMetaphorRelatedTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:makesUseOfFrame ⊑ fn:hasFrameRelation` -/
+theorem ax_mn_makesUseOfFrame_sub_fn_hasFrameRelation : ∀ x y, mn_makesUseOfFrame x y → fn_hasFrameRelation x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_makesUseOfFrame) (S := rl_fn_hasFrameRelation) (by decide +kernel)
+/-- `mn:makesUseOfMetaphor ⊑ sem:relatedMeaning` -/
+theorem ax_mn_makesUseOfMetaphor_sub_sem_relatedMeaning : ∀ x y, mn_makesUseOfMetaphor x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_makesUseOfMetaphor) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `mn:metaphorType ⊑ fs:hasUnaryType` -/
+theorem ax_mn_metaphorType_sub_fs_hasUnaryType : ∀ x y, mn_metaphorType x y → fs_hasUnaryType x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_metaphorType) (S := rl_fs_hasUnaryType) (by decide +kernel)
+/-- `mn:sourceRole ⊑ fs:intensionalComponent` -/
+theorem ax_mn_sourceRole_sub_fs_intensionalComponent : ∀ x y, mn_sourceRole x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_sourceRole) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `mn:targetRole ⊑ fs:intensionalComponent` -/
+theorem ax_mn_targetRole_sub_fs_intensionalComponent : ∀ x y, mn_targetRole x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_mn_targetRole) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `domain(pb:rolesetId) = pb:RoleSet` -/
+theorem ax_pb_rolesetId_domain : ∀ x v, pb_rolesetId x v → pb_RoleSet x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_pb_rolesetId) (B := m_pb_RoleSet) (by decide +kernel) x h.1
+/-- `domain(poOld:aprop) = poOld:PrepSense` -/
+theorem ax_poOld_aprop_domain : ∀ x v, poOld_aprop x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_aprop) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:cprop) = poOld:PrepSense` -/
+theorem ax_poOld_cprop_domain : ∀ x v, poOld_cprop x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_cprop) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:df) = poOld:PrepSense` -/
+theorem ax_poOld_df_domain : ∀ x v, poOld_df x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_df) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:ex) = poOld:PrepSense` -/
+theorem ax_poOld_ex_domain : ∀ x v, poOld_ex x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_ex) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:fepreps) = poOld:PrepSense` -/
+theorem ax_poOld_fepreps_domain : ∀ x v, poOld_fepreps x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_fepreps) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:qsyn) = poOld:PrepSense` -/
+theorem ax_poOld_qsyn_domain : ∀ x v, poOld_qsyn x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_qsyn) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:senseid) = poOld:PrepSense` -/
+theorem ax_poOld_senseid_domain : ∀ x v, poOld_senseid x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_senseid) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(poOld:srel) = poOld:PrepSense` -/
+theorem ax_poOld_srel_domain : ∀ x v, poOld_srel x v → poOld_PrepSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_srel) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
+/-- `domain(vn:mapsToWordSenseKey) = vn:VerbSense` -/
+theorem ax_vn_mapsToWordSenseKey_domain : ∀ x v, vn_mapsToWordSenseKey x v → vn_VerbSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_vn_mapsToWordSenseKey) (B := m_vn_VerbSense) (by decide +kernel) x h.1
+/-- `domain(vn:offset) = vn:VerbSense` -/
+theorem ax_vn_offset_domain : ∀ x v, vn_offset x v → vn_VerbSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_vn_offset) (B := m_vn_VerbSense) (by decide +kernel) x h.1
+/-- `range(pb:rolesetId) = rdfs:Literal` -/
+theorem ax_pb_rolesetId_range : ∀ x v, pb_rolesetId x v → rdfs_Literal v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `(fn:FrameElement ⊓ ∃fn:hasSemType.fn:SemType) ⊑ ∃fs:unarySelection.fn:SemType` -/
+theorem ax_fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType : ∀ x, (fn_FrameElement x ∧ (∃ y1, fn_hasSemType x y1 ∧ fn_SemType y1)) → (∃ y2, fs_unarySelection x y2 ∧ fn_SemType y2) :=
+  fun x h => DOLCE.Kit.someL (n := N) (A := m_lhs_fn_FrameElement_fn_hasSemType) (R := rl_fs_unarySelection) (D := m_fn_SemType) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.andSomeRevL (n := N) (A := m_fn_FrameElement) (C := m_lhs_fn_FrameElement_fn_hasSemType) (R := rl_fn_hasSemType) (D := m_fn_SemType) (by decide +kernel) x h.1 h.2)
+/-- `agr:Agent ⊑ sem:Reference` -/
+theorem ax_agr_Agent_sub_sem_Reference : ∀ x, agr_Agent x → sem_Reference x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_agr_Agent) (B := m_sem_Reference) (by decide +kernel) x h
+/-- `bn:Sense ⊑ fs:Sense` -/
+theorem ax_bn_Sense_sub_fs_Sense : ∀ x, bn_Sense x → fs_Sense x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_fs_Sense) (by decide +kernel) x h
+/-- `bn:Sense ⊑ lemon:LexicalSense` -/
+theorem ax_bn_Sense_sub_lemon_LexicalSense : ∀ x, bn_Sense x → lemon_LexicalSense x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_lemon_LexicalSense) (by decide +kernel) x h
+/-- `bn:Sense ⊑ ontolex:LexicalSense` -/
+theorem ax_bn_Sense_sub_ontolex_LexicalSense : ∀ x, bn_Sense x → ontolex_LexicalSense x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
+/-- `bn:Synset ⊑ fs:Synset` -/
+theorem ax_bn_Synset_sub_fs_Synset : ∀ x, bn_Synset x → fs_Synset x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_fs_Synset) (by decide +kernel) x h
+/-- `bn:Synset ⊑ ontolex:LexicalConcept` -/
+theorem ax_bn_Synset_sub_ontolex_LexicalConcept : ∀ x, bn_Synset x → ontolex_LexicalConcept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
+/-- `bn:Synset ⊑ skos:Concept` -/
+theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
+/-- `cla:Concept ⊑ sem:Meaning` -/
+theorem ax_cla_Concept_sub_sem_Meaning : ∀ x, cla_Concept x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_cla_Concept) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `des:Concept ⊑ sem:Meaning` -/
+theorem ax_des_Concept_sub_sem_Meaning : ∀ x, des_Concept x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_des_Concept) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `des:Description ⊑ sem:Meaning` -/
+theorem ax_des_Description_sub_sem_Meaning : ∀ x, des_Description x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_des_Description) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:AnnotationSet ⊑ sem:Meaning` -/
+theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:CorpDoc ⊑ sem:InformationEntity` -/
+theorem ax_fn_CorpDoc_sub_sem_InformationEntity : ∀ x, fn_CorpDoc x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:Document ⊑ sem:InformationEntity` -/
+theorem ax_fn_Document_sub_sem_InformationEntity : ∀ x, fn_Document x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:FECoreSet ⊑ fs:FrameProjection` -/
+theorem ax_fn_FECoreSet_sub_fs_FrameProjection : ∀ x, fn_FECoreSet x → fs_FrameProjection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FECoreSet) (B := m_fs_FrameProjection) (by decide +kernel) x h
+/-- `fn:FramalLexUnit ⊑ fn:LexUnit` -/
+theorem ax_fn_FramalLexUnit_sub_fn_LexUnit : ∀ x, fn_FramalLexUnit x → fn_LexUnit x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fn_LexUnit) (by decide +kernel) x h
+/-- `fn:FramalLexUnit ⊑ fs:SenseFrame` -/
+theorem ax_fn_FramalLexUnit_sub_fs_SenseFrame : ∀ x, fn_FramalLexUnit x → fs_SenseFrame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fs_SenseFrame) (by decide +kernel) x h
+/-- `fn:Frame ⊑ fs:ConceptualFrame` -/
+theorem ax_fn_Frame_sub_fs_ConceptualFrame : ∀ x, fn_Frame x → fs_ConceptualFrame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_fs_ConceptualFrame) (by decide +kernel) x h
+/-- `fn:Frame ⊑ ontolex:LexicalConcept` -/
+theorem ax_fn_Frame_sub_ontolex_LexicalConcept : ∀ x, fn_Frame x → ontolex_LexicalConcept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
+/-- `fn:Frame ⊑ sem:Meaning` -/
+theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
+theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
+/-- `fn:FullTextAnnotation ⊑ sem:Meaning` -/
+theorem ax_fn_FullTextAnnotation_sub_sem_Meaning : ∀ x, fn_FullTextAnnotation x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FullTextAnnotation) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:GenericFE ⊑ fs:SemanticRole` -/
+theorem ax_fn_GenericFE_sub_fs_SemanticRole : ∀ x, fn_GenericFE x → fs_SemanticRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_GenericFE) (B := m_fs_SemanticRole) (by decide +kernel) x h
+/-- `fn:Header ⊑ sem:InformationEntity` -/
+theorem ax_fn_Header_sub_sem_InformationEntity : ∀ x, fn_Header x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Header) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:Label ⊑ sem:Expression` -/
+theorem ax_fn_Label_sub_sem_Expression : ∀ x, fn_Label x → sem_Expression x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := m_sem_Expression) (by decide +kernel) x h
+/-- `fn:Layer ⊑ sem:Meaning` -/
+theorem ax_fn_Layer_sub_sem_Meaning : ∀ x, fn_Layer x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Layer) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:LexUnit ⊑ sem:Meaning` -/
+theorem ax_fn_LexUnit_sub_sem_Meaning : ∀ x, fn_LexUnit x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:Lexeme ⊑ ontolex:LexicalEntry` -/
+theorem ax_fn_Lexeme_sub_ontolex_LexicalEntry : ∀ x, fn_Lexeme x → ontolex_LexicalEntry x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := m_ontolex_LexicalEntry) (by decide +kernel) x h
+/-- `fn:SemType ⊑ fs:SemanticType` -/
+theorem ax_fn_SemType_sub_fs_SemanticType : ∀ x, fn_SemType x → fs_SemanticType x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_SemType) (B := m_fs_SemanticType) (by decide +kernel) x h
+/-- `fn:Sentence ⊑ sem:InformationEntity` -/
+theorem ax_fn_Sentence_sub_sem_InformationEntity : ∀ x, fn_Sentence x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:SentenceCount ⊑ sem:Reference` -/
+theorem ax_fn_SentenceCount_sub_sem_Reference : ∀ x, fn_SentenceCount x → sem_Reference x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_SentenceCount) (B := m_sem_Reference) (by decide +kernel) x h
+/-- `fs:AbstractRole ⊑ fs:SemanticRole` -/
+theorem ax_fs_AbstractRole_sub_fs_SemanticRole : ∀ x, fs_AbstractRole x → fs_SemanticRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_AbstractRole) (B := m_fs_SemanticRole) (by decide +kernel) x h
+/-- `fs:BinaryProjection ⊑ (= 2 fs:unarySelection)` -/
+theorem ax_fs_BinaryProjection_sub_exactly2_fs_unarySelection : ∀ x, fs_BinaryProjection x → ((∃ y1, fs_unarySelection x y1 ∧ ∃ y2, fs_unarySelection x y2 ∧ y2 ≠ y1) ∧ (∀ y3 y4 y5, fs_unarySelection x y3 → fs_unarySelection x y4 → fs_unarySelection x y5 → (y3 = y4 ∨ y3 = y5 ∨ y4 = y5))) :=
+  fun x hx => ⟨(show ∀ x, fs_BinaryProjection x → (∃ y1, fs_unarySelection x y1 ∧ ∃ y2, fs_unarySelection x y2 ∧ y2 ≠ y1) from fun x hx => let ⟨y1, h1, y2, h2, ne⟩ := DOLCE.Kit.min2L (n := N) (A := m_fs_BinaryProjection) (R := rl_fs_unarySelection) (D := m_Top) (by decide +kernel) x hx; ⟨y1, h1.1, y2, h2.1, ne⟩) x hx, DOLCE.Kit.fol2 (DOLCE.Kit.maxuL (n := N) (A := m_fs_BinaryProjection) (R := rl_fs_unarySelection) (k := 2) (by decide +kernel) x hx)⟩
+/-- `fs:BinaryProjection ⊑ fs:FrameProjection` -/
+theorem ax_fs_BinaryProjection_sub_fs_FrameProjection : ∀ x, fs_BinaryProjection x → fs_FrameProjection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_BinaryProjection) (B := m_fs_FrameProjection) (by decide +kernel) x h
+/-- `fs:CoParticipationRelation ⊑ fs:BinaryProjection` -/
+theorem ax_fs_CoParticipationRelation_sub_fs_BinaryProjection : ∀ x, fs_CoParticipationRelation x → fs_BinaryProjection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CoParticipationRelation) (B := m_fs_BinaryProjection) (by decide +kernel) x h
+/-- `fs:CoParticipationRelation ⊑ fs:OntologyProperty` -/
+theorem ax_fs_CoParticipationRelation_sub_fs_OntologyProperty : ∀ x, fs_CoParticipationRelation x → fs_OntologyProperty x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CoParticipationRelation) (B := m_fs_OntologyProperty) (by decide +kernel) x h
+/-- `fs:CompositionalFrame ⊑ fs:Frame` -/
+theorem ax_fs_CompositionalFrame_sub_fs_Frame : ∀ x, fs_CompositionalFrame x → fs_Frame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CompositionalFrame) (B := m_fs_Frame) (by decide +kernel) x h
+/-- `fs:ConceptualFrame ⊑ fs:Frame` -/
+theorem ax_fs_ConceptualFrame_sub_fs_Frame : ∀ x, fs_ConceptualFrame x → fs_Frame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_ConceptualFrame) (B := m_fs_Frame) (by decide +kernel) x h
+/-- `fs:DataFrame ⊑ fs:Frame` -/
+theorem ax_fs_DataFrame_sub_fs_Frame : ∀ x, fs_DataFrame x → fs_Frame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_DataFrame) (B := m_fs_Frame) (by decide +kernel) x h
+/-- `fs:EncyclopedicFrame ⊑ fs:Frame` -/
+theorem ax_fs_EncyclopedicFrame_sub_fs_Frame : ∀ x, fs_EncyclopedicFrame x → fs_Frame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_EncyclopedicFrame) (B := m_fs_Frame) (by decide +kernel) x h
+/-- `fs:Frame ⊑ des:Description` -/
+theorem ax_fs_Frame_sub_des_Description : ∀ x, fs_Frame x → des_Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_Frame) (B := m_des_Description) (by decide +kernel) x h
+/-- `fs:Frame ⊑ sem:Meaning` -/
+theorem ax_fs_Frame_sub_sem_Meaning : ∀ x, fs_Frame x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fs:Frame ⊑ ∃fs:semanticRole.fs:SemanticRole` -/
+theorem ax_fs_Frame_sub_some_fs_semanticRole_fs_SemanticRole : ∀ x, fs_Frame x → (∃ y1, fs_semanticRole x y1 ∧ fs_SemanticRole y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_Frame) (R := rl_fs_semanticRole) (D := m_fs_SemanticRole) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fs:FrameOccurrence ⊑ sit:Situation` -/
+theorem ax_fs_FrameOccurrence_sub_sit_Situation : ∀ x, fs_FrameOccurrence x → sit_Situation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_FrameOccurrence) (B := m_sit_Situation) (by decide +kernel) x h
+/-- `fs:FrameOccurrence ⊑ ∃fs:occurrenceOf.fs:Frame` -/
+theorem ax_fs_FrameOccurrence_sub_some_fs_occurrenceOf_fs_Frame : ∀ x, fs_FrameOccurrence x → (∃ y1, fs_occurrenceOf x y1 ∧ fs_Frame y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_FrameOccurrence) (R := rl_fs_occurrenceOf) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fs:FrameProjection ⊑ sem:Meaning` -/
+theorem ax_fs_FrameProjection_sub_sem_Meaning : ∀ x, fs_FrameProjection x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_FrameProjection) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fs:FrameProjection ⊑ ∃fs:projectionOf.fs:Frame` -/
+theorem ax_fs_FrameProjection_sub_some_fs_projectionOf_fs_Frame : ∀ x, fs_FrameProjection x → (∃ y1, fs_projectionOf x y1 ∧ fs_Frame y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_FrameProjection) (R := rl_fs_projectionOf) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end Framester.Core.Model

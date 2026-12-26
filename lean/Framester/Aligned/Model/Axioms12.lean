@@ -7,6 +7,75 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(fn:isExcludedBy) = fn:FrameElement` -/
+theorem ax_fn_isExcludedBy_range : ∀ x y, fn_isExcludedBy x y → fn_FrameElement y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isExcludedBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `range(fn:isFECoreSetOf) = fn:Frame` -/
+theorem ax_fn_isFECoreSetOf_range : ∀ x y, fn_isFECoreSetOf x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isFECoreSetOf) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:isInchoativeOf) = fn:Frame` -/
+theorem ax_fn_isInchoativeOf_range : ∀ x y, fn_isInchoativeOf x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:isInheritedBy) = fn:Frame` -/
+theorem ax_fn_isInheritedBy_range : ∀ x y, fn_isInheritedBy x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:isPerspectivizedIn) = fn:Frame` -/
+theorem ax_fn_isPerspectivizedIn_range : ∀ x y, fn_isPerspectivizedIn x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPerspectivizedIn) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:isPrecededBy) = fn:Frame` -/
+theorem ax_fn_isPrecededBy_range : ∀ x y, fn_isPrecededBy x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPrecededBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:isRequiredBy) = fn:FrameElement` -/
+theorem ax_fn_isRequiredBy_range : ∀ x y, fn_isRequiredBy x y → fn_FrameElement y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isRequiredBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `range(fn:isSemTypeOf) = (fn:Frame ⊔ fn:FrameElement ⊔ fn:LexUnit)` -/
+theorem ax_fn_isSemTypeOf_range : ∀ x y, fn_isSemTypeOf x y → (fn_Frame y ∨ fn_FrameElement y ∨ fn_LexUnit y) :=
+  fun x y h => (DOLCE.Kit.or3.1 (DOLCE.Kit.rangeL (n := N) (R := rl_fn_isSemTypeOf) (D := (m_fn_Frame ||| (m_fn_FrameElement ||| m_fn_LexUnit))) (by decide +kernel) x y h))
+/-- `range(fn:isUsedBy) = fn:Frame` -/
+theorem ax_fn_isUsedBy_range : ∀ x y, fn_isUsedBy x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isUsedBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:labelLayer) = fn:Layer` -/
+theorem ax_fn_labelLayer_range : ∀ x y, fn_labelLayer x y → fn_Layer y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Layer) (by decide +kernel) x y h
+/-- `range(fn:label_FE) = fn:FrameElement` -/
+theorem ax_fn_label_FE_range : ∀ x y, fn_label_FE x y → fn_FrameElement y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_label_FE) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `range(fn:layerAnnoSet) = fn:AnnotationSet` -/
+theorem ax_fn_layerAnnoSet_range : ∀ x y, fn_layerAnnoSet x y → fn_AnnotationSet y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
+/-- `range(fn:lexUnitFrame) = fn:Frame` -/
+theorem ax_fn_lexUnitFrame_range : ∀ x y, fn_lexUnitFrame x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexUnitFrame) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:lexemeLU) = fn:LexUnit` -/
+theorem ax_fn_lexemeLU_range : ∀ x y, fn_lexemeLU x y → fn_LexUnit y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexemeLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
+/-- `range(fn:perspectiveOn) = fn:Frame` -/
+theorem ax_fn_perspectiveOn_range : ∀ x y, fn_perspectiveOn x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_perspectiveOn) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:precedes) = fn:Frame` -/
+theorem ax_fn_precedes_range : ∀ x y, fn_precedes x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_precedes) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:requires) = fn:FrameElement` -/
+theorem ax_fn_requires_range : ∀ x y, fn_requires x y → fn_FrameElement y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_requires) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `range(fn:seeAlso) = fn:Frame` -/
+theorem ax_fn_seeAlso_range : ∀ x y, fn_seeAlso x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_seeAlso) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `range(fn:sentenceCountLU) = fn:LexUnit` -/
+theorem ax_fn_sentenceCountLU_range : ∀ x y, fn_sentenceCountLU x y → fn_LexUnit y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceCountLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
+/-- `range(fn:sentenceFullTextAnno) = fn:FullTextAnnotation` -/
+theorem ax_fn_sentenceFullTextAnno_range : ∀ x y, fn_sentenceFullTextAnno x y → fn_FullTextAnnotation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceFullTextAnno) (D := m_fn_FullTextAnnotation) (by decide +kernel) x y h
+/-- `range(fn:sentenceInCorpDoc) = fn:CorpDoc` -/
+theorem ax_fn_sentenceInCorpDoc_range : ∀ x y, fn_sentenceInCorpDoc x y → fn_CorpDoc y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) x y h
+/-- `range(fn:sentenceInDocument) = fn:Document` -/
+theorem ax_fn_sentenceInDocument_range : ∀ x y, fn_sentenceInDocument x y → fn_Document y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInDocument) (D := m_fn_Document) (by decide +kernel) x y h
+/-- `range(fn:subframeOf) = fn:Frame` -/
+theorem ax_fn_subframeOf_range : ∀ x y, fn_subframeOf x y → fn_Frame y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_subframeOf) (D := m_fn_Frame) (by decide +kernel) x y h
 /-- `range(fn:uses) = fn:Frame` -/
 theorem ax_fn_uses_range : ∀ x y, fn_uses x y → fn_Frame y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_uses) (D := m_fn_Frame) (by decide +kernel) x y h
@@ -298,74 +367,5 @@ theorem ax_fn_lexeme_breakBefore_domain : ∀ x v, fn_lexeme_breakBefore x v →
 /-- `domain(fn:lexeme_headword) = fn:Lexeme` -/
 theorem ax_fn_lexeme_headword_domain : ∀ x v, fn_lexeme_headword x v → fn_Lexeme x :=
   fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_lexeme_headword) (B := m_fn_Lexeme) (by decide +kernel) x h.1
-/-- `domain(fn:lexeme_name) = fn:Lexeme` -/
-theorem ax_fn_lexeme_name_domain : ∀ x v, fn_lexeme_name x v → fn_Lexeme x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_lexeme_name) (B := m_fn_Lexeme) (by decide +kernel) x h.1
-/-- `domain(fn:lexeme_order) = fn:Lexeme` -/
-theorem ax_fn_lexeme_order_domain : ∀ x v, fn_lexeme_order x v → fn_Lexeme x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_lexeme_order) (B := m_fn_Lexeme) (by decide +kernel) x h.1
-/-- `domain(fn:semType_ID) = fn:SemType` -/
-theorem ax_fn_semType_ID_domain : ∀ x v, fn_semType_ID x v → fn_SemType x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_semType_ID) (B := m_fn_SemType) (by decide +kernel) x h.1
-/-- `domain(fn:semType_abbrev) = fn:SemType` -/
-theorem ax_fn_semType_abbrev_domain : ∀ x v, fn_semType_abbrev x v → fn_SemType x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_semType_abbrev) (B := m_fn_SemType) (by decide +kernel) x h.1
-/-- `domain(fn:semType_name) = fn:SemType` -/
-theorem ax_fn_semType_name_domain : ∀ x v, fn_semType_name x v → fn_SemType x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_semType_name) (B := m_fn_SemType) (by decide +kernel) x h.1
-/-- `domain(fn:sentenceCount_annotated) = fn:SentenceCount` -/
-theorem ax_fn_sentenceCount_annotated_domain : ∀ x v, fn_sentenceCount_annotated x v → fn_SentenceCount x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentenceCount_annotated) (B := m_fn_SentenceCount) (by decide +kernel) x h.1
-/-- `domain(fn:sentenceCount_total) = fn:SentenceCount` -/
-theorem ax_fn_sentenceCount_total_domain : ∀ x v, fn_sentenceCount_total x v → fn_SentenceCount x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentenceCount_total) (B := m_fn_SentenceCount) (by decide +kernel) x h.1
-/-- `domain(fn:sentence_ID) = fn:Sentence` -/
-theorem ax_fn_sentence_ID_domain : ∀ x v, fn_sentence_ID x v → fn_Sentence x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentence_ID) (B := m_fn_Sentence) (by decide +kernel) x h.1
-/-- `domain(fn:sentence_aPos) = fn:Sentence` -/
-theorem ax_fn_sentence_aPos_domain : ∀ x v, fn_sentence_aPos x v → fn_Sentence x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentence_aPos) (B := m_fn_Sentence) (by decide +kernel) x h.1
-/-- `domain(fn:sentence_paragNo) = fn:Sentence` -/
-theorem ax_fn_sentence_paragNo_domain : ∀ x v, fn_sentence_paragNo x v → fn_Sentence x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentence_paragNo) (B := m_fn_Sentence) (by decide +kernel) x h.1
-/-- `domain(fn:sentence_sentNo) = fn:Sentence` -/
-theorem ax_fn_sentence_sentNo_domain : ∀ x v, fn_sentence_sentNo x v → fn_Sentence x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_sentence_sentNo) (B := m_fn_Sentence) (by decide +kernel) x h.1
-/-- `domain(fn:text) = fn:Sentence` -/
-theorem ax_fn_text_domain : ∀ x v, fn_text x v → fn_Sentence x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_text) (B := m_fn_Sentence) (by decide +kernel) x h.1
-/-- `Functional(fn:FE_ID)` -/
-theorem ax_fn_FE_ID_func : ∀ x v w, fn_FE_ID x v → fn_FE_ID x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:FE_abbrev)` -/
-theorem ax_fn_FE_abbrev_func : ∀ x v w, fn_FE_abbrev x v → fn_FE_abbrev x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:FE_cBy)` -/
-theorem ax_fn_FE_cBy_func : ∀ x v w, fn_FE_cBy x v → fn_FE_cBy x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:FE_cDate)` -/
-theorem ax_fn_FE_cDate_func : ∀ x v w, fn_FE_cDate x v → fn_FE_cDate x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:FE_coreType)` -/
-theorem ax_fn_FE_coreType_func : ∀ x v w, fn_FE_coreType x v → fn_FE_coreType x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:FE_name)` -/
-theorem ax_fn_FE_name_func : ∀ x v w, fn_FE_name x v → fn_FE_name x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:LU_ID)` -/
-theorem ax_fn_LU_ID_func : ∀ x v w, fn_LU_ID x v → fn_LU_ID x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:LU_cBy)` -/
-theorem ax_fn_LU_cBy_func : ∀ x v w, fn_LU_cBy x v → fn_LU_cBy x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:LU_cDate)` -/
-theorem ax_fn_LU_cDate_func : ∀ x v w, fn_LU_cDate x v → fn_LU_cDate x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:LU_lemmaID)` -/
-theorem ax_fn_LU_lemmaID_func : ∀ x v w, fn_LU_lemmaID x v → fn_LU_lemmaID x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
-/-- `Functional(fn:LU_name)` -/
-theorem ax_fn_LU_name_func : ∀ x v w, fn_LU_name x v → fn_LU_name x w → v = w :=
-  fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
 
 end Framester.Aligned.Model

@@ -24,6 +24,7 @@ import Framester.Aligned.Model.Axioms14
 import Framester.Aligned.Model.Axioms15
 import Framester.Aligned.Model.Axioms16
 import Framester.Aligned.Model.Axioms17
+import Framester.Aligned.Model.Axioms18
 
 namespace Framester.Aligned.Model
 open DUL.Kit DOLCE.Kit
@@ -116,6 +117,16 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   bn_Sense := Framester.Aligned.Model.bn_Sense
   bn_Synset := Framester.Aligned.Model.bn_Synset
   cla_Concept := Framester.Aligned.Model.cla_Concept
+  d0_Activity := Framester.Aligned.Model.d0_Activity
+  d0_Characteristic := Framester.Aligned.Model.d0_Characteristic
+  d0_CognitiveEntity := Framester.Aligned.Model.d0_CognitiveEntity
+  d0_CollectiveEntity := Framester.Aligned.Model.d0_CollectiveEntity
+  d0_Domain := Framester.Aligned.Model.d0_Domain
+  d0_Event := Framester.Aligned.Model.d0_Event
+  d0_Eventuality := Framester.Aligned.Model.d0_Eventuality
+  d0_Location := Framester.Aligned.Model.d0_Location
+  d0_Subject := Framester.Aligned.Model.d0_Subject
+  d0_System := Framester.Aligned.Model.d0_System
   des_Concept := Framester.Aligned.Model.des_Concept
   des_Description := Framester.Aligned.Model.des_Description
   fnOld_FrameElement := Framester.Aligned.Model.fnOld_FrameElement
@@ -168,6 +179,17 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   fs_WnSynsetFrame := Framester.Aligned.Model.fs_WnSynsetFrame
   fs_WordExpression := Framester.Aligned.Model.fs_WordExpression
   lemon_LexicalSense := Framester.Aligned.Model.lemon_LexicalSense
+  mn_Frame := Framester.Aligned.Model.mn_Frame
+  mn_FrameType := Framester.Aligned.Model.mn_FrameType
+  mn_GenericRole := Framester.Aligned.Model.mn_GenericRole
+  mn_Language := Framester.Aligned.Model.mn_Language
+  mn_Metaphor := Framester.Aligned.Model.mn_Metaphor
+  mn_MetaphorLevel := Framester.Aligned.Model.mn_MetaphorLevel
+  mn_MetaphorProvenance := Framester.Aligned.Model.mn_MetaphorProvenance
+  mn_MetaphorType := Framester.Aligned.Model.mn_MetaphorType
+  mn_MetaphoricRoleMapping := Framester.Aligned.Model.mn_MetaphoricRoleMapping
+  mn_ProvenanceMetaphor := Framester.Aligned.Model.mn_ProvenanceMetaphor
+  mn_Role := Framester.Aligned.Model.mn_Role
   o2d_InstanceSynset := Framester.Aligned.Model.o2d_InstanceSynset
   o2d_TopMappingSynset := Framester.Aligned.Model.o2d_TopMappingSynset
   ontolex_LexicalConcept := Framester.Aligned.Model.ontolex_LexicalConcept
@@ -175,12 +197,19 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   ontolex_LexicalSense := Framester.Aligned.Model.ontolex_LexicalSense
   ontolex_OntologyEntity := Framester.Aligned.Model.ontolex_OntologyEntity
   ontolex_SenseRelation := Framester.Aligned.Model.ontolex_SenseRelation
+  ontos_dolceclass := Framester.Aligned.Model.ontos_dolceclass
   owl_Class := Framester.Aligned.Model.owl_Class
   par_Event := Framester.Aligned.Model.par_Event
   par_Object := Framester.Aligned.Model.par_Object
+  pb_AMR_RoleType := Framester.Aligned.Model.pb_AMR_RoleType
+  pb_Alias := Framester.Aligned.Model.pb_Alias
+  pb_GenericRole := Framester.Aligned.Model.pb_GenericRole
+  pb_LocalRole := Framester.Aligned.Model.pb_LocalRole
+  pb_Predicate := Framester.Aligned.Model.pb_Predicate
   pb_Role := Framester.Aligned.Model.pb_Role
   pb_RoleSet := Framester.Aligned.Model.pb_RoleSet
   pb_RoleType := Framester.Aligned.Model.pb_RoleType
+  pb_TopGenericRole := Framester.Aligned.Model.pb_TopGenericRole
   poOld_PrepSense := Framester.Aligned.Model.poOld_PrepSense
   poOld_PrepSynset := Framester.Aligned.Model.poOld_PrepSynset
   poOld_PrepTopic := Framester.Aligned.Model.poOld_PrepTopic
@@ -215,7 +244,6 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   vn_VerbClass := Framester.Aligned.Model.vn_VerbClass
   vn_VerbSense := Framester.Aligned.Model.vn_VerbSense
   wnOld_Synset := Framester.Aligned.Model.wnOld_Synset
-  wnOld_VerbWordSense := Framester.Aligned.Model.wnOld_VerbWordSense
   wn_AdjectiveSatelliteSynset := Framester.Aligned.Model.wn_AdjectiveSatelliteSynset
   wn_AdjectiveSatelliteWordSense := Framester.Aligned.Model.wn_AdjectiveSatelliteWordSense
   wn_AdjectiveSynset := Framester.Aligned.Model.wn_AdjectiveSynset
@@ -244,6 +272,8 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   cop_coparticipatesWith := Framester.Aligned.Model.cop_coparticipatesWith
   coparticipatesWith := Framester.Aligned.Model.coparticipatesWith
   covers := Framester.Aligned.Model.covers
+  d0_hasFocus := Framester.Aligned.Model.d0_hasFocus
+  d0_isFocusOf := Framester.Aligned.Model.d0_isFocusOf
   das_describes := Framester.Aligned.Model.das_describes
   das_isDescribedBy := Framester.Aligned.Model.das_isDescribedBy
   das_isSatisfiedBy := Framester.Aligned.Model.das_isSatisfiedBy
@@ -453,6 +483,41 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   isUnifiedBy := Framester.Aligned.Model.isUnifiedBy
   isWholeIncludedIn := Framester.Aligned.Model.isWholeIncludedIn
   lemon_isReferenceOf := Framester.Aligned.Model.lemon_isReferenceOf
+  mn_composesWith := Framester.Aligned.Model.mn_composesWith
+  mn_frameType := Framester.Aligned.Model.mn_frameType
+  mn_frequentlyInteractsWith := Framester.Aligned.Model.mn_frequentlyInteractsWith
+  mn_genericRole := Framester.Aligned.Model.mn_genericRole
+  mn_hasAsTransitiveSubpart := Framester.Aligned.Model.mn_hasAsTransitiveSubpart
+  mn_hasMapping := Framester.Aligned.Model.mn_hasMapping
+  mn_hasOppositePerspectivesOnTheSameSourceDomainActivity := Framester.Aligned.Model.mn_hasOppositePerspectivesOnTheSameSourceDomainActivity
+  mn_hasSourceFrame := Framester.Aligned.Model.mn_hasSourceFrame
+  mn_hasTargetFrame := Framester.Aligned.Model.mn_hasTargetFrame
+  mn_incorporatesAsAMapping := Framester.Aligned.Model.mn_incorporatesAsAMapping
+  mn_incorporatesAsARole := Framester.Aligned.Model.mn_incorporatesAsARole
+  mn_isAMappingWithin := Framester.Aligned.Model.mn_isAMappingWithin
+  mn_isAPerspectiveOn := Framester.Aligned.Model.mn_isAPerspectiveOn
+  mn_isASourceSpecialCaseOf := Framester.Aligned.Model.mn_isASourceSpecialCaseOf
+  mn_isASourceSubcaseOf := Framester.Aligned.Model.mn_isASourceSubcaseOf
+  mn_isASourceSuperordinateFor := Framester.Aligned.Model.mn_isASourceSuperordinateFor
+  mn_isASubprocessOf := Framester.Aligned.Model.mn_isASubprocessOf
+  mn_isATargetSubcaseOf := Framester.Aligned.Model.mn_isATargetSubcaseOf
+  mn_isAnEntailmentOf := Framester.Aligned.Model.mn_isAnEntailmentOf
+  mn_isBothASourceAndTargetSubcaseOf := Framester.Aligned.Model.mn_isBothASourceAndTargetSubcaseOf
+  mn_isFrameRelatedTo := Framester.Aligned.Model.mn_isFrameRelatedTo
+  mn_isInADualRelationshipWith := Framester.Aligned.Model.mn_isInADualRelationshipWith
+  mn_isInAScalarOppositionTo := Framester.Aligned.Model.mn_isInAScalarOppositionTo
+  mn_isInCausalRelationWith := Framester.Aligned.Model.mn_isInCausalRelationWith
+  mn_isInSomeSourceRelationTo := Framester.Aligned.Model.mn_isInSomeSourceRelationTo
+  mn_isInSomeTargetRelationTo := Framester.Aligned.Model.mn_isInSomeTargetRelationTo
+  mn_isMetaphorRelatedTo := Framester.Aligned.Model.mn_isMetaphorRelatedTo
+  mn_makesUseOfFrame := Framester.Aligned.Model.mn_makesUseOfFrame
+  mn_makesUseOfMetaphor := Framester.Aligned.Model.mn_makesUseOfMetaphor
+  mn_metaphorInvestigatedFor := Framester.Aligned.Model.mn_metaphorInvestigatedFor
+  mn_metaphorLevel := Framester.Aligned.Model.mn_metaphorLevel
+  mn_metaphorProvenance := Framester.Aligned.Model.mn_metaphorProvenance
+  mn_metaphorType := Framester.Aligned.Model.mn_metaphorType
+  mn_sourceRole := Framester.Aligned.Model.mn_sourceRole
+  mn_targetRole := Framester.Aligned.Model.mn_targetRole
   nearTo := Framester.Aligned.Model.nearTo
   o2d_d0 := Framester.Aligned.Model.o2d_d0
   o2d_d0map := Framester.Aligned.Model.o2d_d0map
@@ -478,6 +543,8 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   par_hasParticipant := Framester.Aligned.Model.par_hasParticipant
   par_isParticipantIn := Framester.Aligned.Model.par_isParticipantIn
   parametrizes := Framester.Aligned.Model.parametrizes
+  pb_forRoleSet := Framester.Aligned.Model.pb_forRoleSet
+  pb_hasAlias := Framester.Aligned.Model.pb_hasAlias
   pb_hasRole := Framester.Aligned.Model.pb_hasRole
   poOld_containsPrepSense := Framester.Aligned.Model.poOld_containsPrepSense
   poOld_frfe := Framester.Aligned.Model.poOld_frfe
@@ -639,6 +706,7 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   fn_sentence_paragNo := Framester.Aligned.Model.fn_sentence_paragNo
   fn_sentence_sentNo := Framester.Aligned.Model.fn_sentence_sentNo
   fn_text := Framester.Aligned.Model.fn_text
+  pb_rolesetId := Framester.Aligned.Model.pb_rolesetId
   poOld_aprop := Framester.Aligned.Model.poOld_aprop
   poOld_cprop := Framester.Aligned.Model.poOld_cprop
   poOld_df := Framester.Aligned.Model.poOld_df
@@ -648,7 +716,6 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   poOld_senseid := Framester.Aligned.Model.poOld_senseid
   poOld_srel := Framester.Aligned.Model.poOld_srel
   skos_notation := Framester.Aligned.Model.skos_notation
-  vnOld_mapsToWordSenseKey := Framester.Aligned.Model.vnOld_mapsToWordSenseKey
   vn_mapsToWordSenseKey := Framester.Aligned.Model.vn_mapsToWordSenseKey
   vn_offset := Framester.Aligned.Model.vn_offset
   wn_frame := Framester.Aligned.Model.wn_frame
@@ -1329,6 +1396,29 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   DimensionalAttribution_key := ax_DimensionalAttribution_key
   IndividualAttribution_key := ax_IndividualAttribution_key
   Parthood_key := ax_Parthood_key
+  Action_sub_d0_Activity := ax_Action_sub_d0_Activity
+  Parameter_sub_d0_Characteristic := ax_Parameter_sub_d0_Characteristic
+  PhysicalPlace_sub_d0_Location := ax_PhysicalPlace_sub_d0_Location
+  Place_sub_d0_Location := ax_Place_sub_d0_Location
+  Quality_sub_d0_Characteristic := ax_Quality_sub_d0_Characteristic
+  Region_sub_d0_Characteristic := ax_Region_sub_d0_Characteristic
+  SpaceRegion_sub_d0_Location := ax_SpaceRegion_sub_d0_Location
+  Task_sub_d0_Activity := ax_Task_sub_d0_Activity
+  d0_CognitiveEntity_sub_Event_or_Object_or_Quality := ax_d0_CognitiveEntity_sub_Event_or_Object_or_Quality
+  d0_CognitiveEntity_sub_some_hasLocation_PhysicalAgent := ax_d0_CognitiveEntity_sub_some_hasLocation_PhysicalAgent
+  d0_Domain_sub_d0_System_and_atLeast2_hasComponent_SocialObject := ax_d0_Domain_sub_d0_System_and_atLeast2_hasComponent_SocialObject
+  d0_Domain_sub_d0_Subject := ax_d0_Domain_sub_d0_Subject
+  d0_System_sub_ObjectAggregate_and_atLeast2_hasComponent_Object := ax_d0_System_sub_ObjectAggregate_and_atLeast2_hasComponent_Object
+  d0_Activity_def := ax_d0_Activity_def
+  d0_Characteristic_def := ax_d0_Characteristic_def
+  d0_CollectiveEntity_def := ax_d0_CollectiveEntity_def
+  d0_Event_def := ax_d0_Event_def
+  d0_Eventuality_def := ax_d0_Eventuality_def
+  d0_Location_def := ax_d0_Location_def
+  d0_Subject_def := ax_d0_Subject_def
+  d0_hasFocus_sub_isAbout := ax_d0_hasFocus_sub_isAbout
+  d0_isFocusOf_sub_isReferenceOf := ax_d0_isFocusOf_sub_isReferenceOf
+  d0_hasFocus_inv_d0_isFocusOf := ax_d0_hasFocus_inv_d0_isFocusOf
   cla_Concept_sub_atLeast1_des_isDefinedIn := ax_cla_Concept_sub_atLeast1_des_isDefinedIn
   des_Concept_sub_atLeast1_des_isConceptUsedIn := ax_des_Concept_sub_atLeast1_des_isConceptUsedIn
   par_Event_sub_some_par_hasParticipant_par_Object := ax_par_Event_sub_some_par_hasParticipant_par_Object
@@ -2173,8 +2263,66 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   fn_sentence_paragNo_range := ax_fn_sentence_paragNo_range
   fn_sentence_sentNo_range := ax_fn_sentence_sentNo_range
   fn_text_range := ax_fn_text_range
+  mn_Frame_sub_fs_ConceptualFrame := ax_mn_Frame_sub_fs_ConceptualFrame
+  mn_FrameType_sub_cla_Concept := ax_mn_FrameType_sub_cla_Concept
+  mn_GenericRole_sub_mn_Role := ax_mn_GenericRole_sub_mn_Role
+  mn_Metaphor_sub_des_Description := ax_mn_Metaphor_sub_des_Description
+  mn_MetaphorLevel_sub_cla_Concept := ax_mn_MetaphorLevel_sub_cla_Concept
+  mn_MetaphorProvenance_sub_des_Description := ax_mn_MetaphorProvenance_sub_des_Description
+  mn_MetaphorType_sub_cla_Concept := ax_mn_MetaphorType_sub_cla_Concept
+  mn_MetaphoricRoleMapping_sub_des_Description := ax_mn_MetaphoricRoleMapping_sub_des_Description
+  mn_ProvenanceMetaphor_sub_des_Description := ax_mn_ProvenanceMetaphor_sub_des_Description
+  mn_Role_sub_fs_BinaryProjection := ax_mn_Role_sub_fs_BinaryProjection
   o2d_InstanceSynset_sub_wnOld_Synset := ax_o2d_InstanceSynset_sub_wnOld_Synset
   o2d_TopMappingSynset_sub_wnOld_Synset := ax_o2d_TopMappingSynset_sub_wnOld_Synset
+  pb_AMR_RoleType_sub_pb_RoleType := ax_pb_AMR_RoleType_sub_pb_RoleType
+  pb_GenericRole_sub_pb_Role := ax_pb_GenericRole_sub_pb_Role
+  pb_LocalRole_sub_pb_Role := ax_pb_LocalRole_sub_pb_Role
+  pb_TopGenericRole_sub_pb_GenericRole := ax_pb_TopGenericRole_sub_pb_GenericRole
+  fn_Frame_def := ax_fn_Frame_def
+  mn_Frame_disj_mn_FrameType := ax_mn_Frame_disj_mn_FrameType
+  mn_Frame_disj_mn_Metaphor := ax_mn_Frame_disj_mn_Metaphor
+  mn_Frame_disj_mn_MetaphorProvenance := ax_mn_Frame_disj_mn_MetaphorProvenance
+  mn_Frame_disj_mn_MetaphoricRoleMapping := ax_mn_Frame_disj_mn_MetaphoricRoleMapping
+  mn_Frame_disj_mn_Role := ax_mn_Frame_disj_mn_Role
+  mn_FrameType_disj_mn_Metaphor := ax_mn_FrameType_disj_mn_Metaphor
+  mn_Metaphor_disj_mn_MetaphoricRoleMapping := ax_mn_Metaphor_disj_mn_MetaphoricRoleMapping
+  mn_Metaphor_disj_mn_Role := ax_mn_Metaphor_disj_mn_Role
+  mn_composesWith_domain := ax_mn_composesWith_domain
+  mn_frameType_domain := ax_mn_frameType_domain
+  mn_frequentlyInteractsWith_domain := ax_mn_frequentlyInteractsWith_domain
+  mn_genericRole_domain := ax_mn_genericRole_domain
+  mn_hasAsTransitiveSubpart_domain := ax_mn_hasAsTransitiveSubpart_domain
+  mn_hasMapping_domain := ax_mn_hasMapping_domain
+  mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_domain := ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_domain
+  mn_hasSourceFrame_domain := ax_mn_hasSourceFrame_domain
+  mn_hasTargetFrame_domain := ax_mn_hasTargetFrame_domain
+  mn_incorporatesAsAMapping_domain := ax_mn_incorporatesAsAMapping_domain
+  mn_incorporatesAsARole_domain := ax_mn_incorporatesAsARole_domain
+  mn_isAMappingWithin_domain := ax_mn_isAMappingWithin_domain
+  mn_isAPerspectiveOn_domain := ax_mn_isAPerspectiveOn_domain
+  mn_isASourceSpecialCaseOf_domain := ax_mn_isASourceSpecialCaseOf_domain
+  mn_isASourceSubcaseOf_domain := ax_mn_isASourceSubcaseOf_domain
+  mn_isASourceSuperordinateFor_domain := ax_mn_isASourceSuperordinateFor_domain
+  mn_isASubprocessOf_domain := ax_mn_isASubprocessOf_domain
+  mn_isATargetSubcaseOf_domain := ax_mn_isATargetSubcaseOf_domain
+  mn_isAnEntailmentOf_domain := ax_mn_isAnEntailmentOf_domain
+  mn_isBothASourceAndTargetSubcaseOf_domain := ax_mn_isBothASourceAndTargetSubcaseOf_domain
+  mn_isFrameRelatedTo_domain := ax_mn_isFrameRelatedTo_domain
+  mn_isInADualRelationshipWith_domain := ax_mn_isInADualRelationshipWith_domain
+  mn_isInAScalarOppositionTo_domain := ax_mn_isInAScalarOppositionTo_domain
+  mn_isInCausalRelationWith_domain := ax_mn_isInCausalRelationWith_domain
+  mn_isInSomeSourceRelationTo_domain := ax_mn_isInSomeSourceRelationTo_domain
+  mn_isInSomeTargetRelationTo_domain := ax_mn_isInSomeTargetRelationTo_domain
+  mn_isMetaphorRelatedTo_domain := ax_mn_isMetaphorRelatedTo_domain
+  mn_makesUseOfFrame_domain := ax_mn_makesUseOfFrame_domain
+  mn_makesUseOfMetaphor_domain := ax_mn_makesUseOfMetaphor_domain
+  mn_metaphorInvestigatedFor_domain := ax_mn_metaphorInvestigatedFor_domain
+  mn_metaphorLevel_domain := ax_mn_metaphorLevel_domain
+  mn_metaphorProvenance_domain := ax_mn_metaphorProvenance_domain
+  mn_metaphorType_domain := ax_mn_metaphorType_domain
+  mn_sourceRole_domain := ax_mn_sourceRole_domain
+  mn_targetRole_domain := ax_mn_targetRole_domain
   o2d_d0_domain := ax_o2d_d0_domain
   o2d_d0map_domain := ax_o2d_d0map_domain
   o2d_dul_domain := ax_o2d_dul_domain
@@ -2182,6 +2330,9 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   o2d_ihyp_domain := ax_o2d_ihyp_domain
   o2d_ins_domain := ax_o2d_ins_domain
   o2d_proxhyp_domain := ax_o2d_proxhyp_domain
+  pb_forRoleSet_domain := ax_pb_forRoleSet_domain
+  pb_hasAlias_domain := ax_pb_hasAlias_domain
+  pb_hasRole_domain := ax_pb_hasRole_domain
   poOld_containsPrepSense_domain := ax_poOld_containsPrepSense_domain
   poOld_frfe_domain := ax_poOld_frfe_domain
   poOld_mprep_domain := ax_poOld_mprep_domain
@@ -2190,7 +2341,48 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   poOld_srtype_domain := ax_poOld_srtype_domain
   poOld_ss_domain := ax_poOld_ss_domain
   poOld_sup_domain := ax_poOld_sup_domain
-  vnOld_containsVerbSense_domain := ax_vnOld_containsVerbSense_domain
+  vn_argumentOfVC_domain := ax_vn_argumentOfVC_domain
+  vn_containsVerbSense_domain := ax_vn_containsVerbSense_domain
+  vn_hasArgument_domain := ax_vn_hasArgument_domain
+  vn_hasNegativeSelectionalRestriction_domain := ax_vn_hasNegativeSelectionalRestriction_domain
+  vn_hasPredicate_domain := ax_vn_hasPredicate_domain
+  vn_hasSelectionalRestriction_domain := ax_vn_hasSelectionalRestriction_domain
+  vn_subClassOfVC_domain := ax_vn_subClassOfVC_domain
+  mn_composesWith_range := ax_mn_composesWith_range
+  mn_frameType_range := ax_mn_frameType_range
+  mn_frequentlyInteractsWith_range := ax_mn_frequentlyInteractsWith_range
+  mn_genericRole_range := ax_mn_genericRole_range
+  mn_hasAsTransitiveSubpart_range := ax_mn_hasAsTransitiveSubpart_range
+  mn_hasMapping_range := ax_mn_hasMapping_range
+  mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range := ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range
+  mn_hasSourceFrame_range := ax_mn_hasSourceFrame_range
+  mn_hasTargetFrame_range := ax_mn_hasTargetFrame_range
+  mn_incorporatesAsAMapping_range := ax_mn_incorporatesAsAMapping_range
+  mn_incorporatesAsARole_range := ax_mn_incorporatesAsARole_range
+  mn_isAMappingWithin_range := ax_mn_isAMappingWithin_range
+  mn_isAPerspectiveOn_range := ax_mn_isAPerspectiveOn_range
+  mn_isASourceSpecialCaseOf_range := ax_mn_isASourceSpecialCaseOf_range
+  mn_isASourceSubcaseOf_range := ax_mn_isASourceSubcaseOf_range
+  mn_isASourceSuperordinateFor_range := ax_mn_isASourceSuperordinateFor_range
+  mn_isASubprocessOf_range := ax_mn_isASubprocessOf_range
+  mn_isATargetSubcaseOf_range := ax_mn_isATargetSubcaseOf_range
+  mn_isAnEntailmentOf_range := ax_mn_isAnEntailmentOf_range
+  mn_isBothASourceAndTargetSubcaseOf_range := ax_mn_isBothASourceAndTargetSubcaseOf_range
+  mn_isFrameRelatedTo_range := ax_mn_isFrameRelatedTo_range
+  mn_isInADualRelationshipWith_range := ax_mn_isInADualRelationshipWith_range
+  mn_isInAScalarOppositionTo_range := ax_mn_isInAScalarOppositionTo_range
+  mn_isInCausalRelationWith_range := ax_mn_isInCausalRelationWith_range
+  mn_isInSomeSourceRelationTo_range := ax_mn_isInSomeSourceRelationTo_range
+  mn_isInSomeTargetRelationTo_range := ax_mn_isInSomeTargetRelationTo_range
+  mn_isMetaphorRelatedTo_range := ax_mn_isMetaphorRelatedTo_range
+  mn_makesUseOfFrame_range := ax_mn_makesUseOfFrame_range
+  mn_makesUseOfMetaphor_range := ax_mn_makesUseOfMetaphor_range
+  mn_metaphorInvestigatedFor_range := ax_mn_metaphorInvestigatedFor_range
+  mn_metaphorLevel_range := ax_mn_metaphorLevel_range
+  mn_metaphorProvenance_range := ax_mn_metaphorProvenance_range
+  mn_metaphorType_range := ax_mn_metaphorType_range
+  mn_sourceRole_range := ax_mn_sourceRole_range
+  mn_targetRole_range := ax_mn_targetRole_range
   o2d_d0_range := ax_o2d_d0_range
   o2d_d0map_range := ax_o2d_d0map_range
   o2d_dul_range := ax_o2d_dul_range
@@ -2198,6 +2390,9 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   o2d_ihyp_range := ax_o2d_ihyp_range
   o2d_ins_range := ax_o2d_ins_range
   o2d_proxhyp_range := ax_o2d_proxhyp_range
+  pb_forRoleSet_range := ax_pb_forRoleSet_range
+  pb_hasAlias_range := ax_pb_hasAlias_range
+  pb_hasRole_range := ax_pb_hasRole_range
   poOld_containsPrepSense_range := ax_poOld_containsPrepSense_range
   poOld_frfe_range := ax_poOld_frfe_range
   poOld_mprep_range := ax_poOld_mprep_range
@@ -2206,7 +2401,46 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   poOld_srtype_range := ax_poOld_srtype_range
   poOld_ss_range := ax_poOld_ss_range
   poOld_sup_range := ax_poOld_sup_range
-  vnOld_containsVerbSense_range := ax_vnOld_containsVerbSense_range
+  vn_argumentOfVC_range := ax_vn_argumentOfVC_range
+  vn_containsVerbSense_range := ax_vn_containsVerbSense_range
+  vn_hasArgument_range := ax_vn_hasArgument_range
+  vn_hasNegativeSelectionalRestriction_range := ax_vn_hasNegativeSelectionalRestriction_range
+  vn_hasPredicate_range := ax_vn_hasPredicate_range
+  vn_hasSelectionalRestriction_range := ax_vn_hasSelectionalRestriction_range
+  vn_subClassOfVC_range := ax_vn_subClassOfVC_range
+  mn_composesWith_sub_fs_intensionalComponent := ax_mn_composesWith_sub_fs_intensionalComponent
+  mn_frameType_sub_fs_hasUnaryType := ax_mn_frameType_sub_fs_hasUnaryType
+  mn_frequentlyInteractsWith_sub_sem_relatedMeaning := ax_mn_frequentlyInteractsWith_sub_sem_relatedMeaning
+  mn_genericRole_sub_fs_subsumedUnder := ax_mn_genericRole_sub_fs_subsumedUnder
+  mn_hasAsTransitiveSubpart_sub_sem_relatedMeaning := ax_mn_hasAsTransitiveSubpart_sub_sem_relatedMeaning
+  mn_hasMapping_sub_sem_relatedMeaning := ax_mn_hasMapping_sub_sem_relatedMeaning
+  mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_sub_sem_relatedMeaning := ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_sub_sem_relatedMeaning
+  mn_hasSourceFrame_sub_fs_intensionalComponent := ax_mn_hasSourceFrame_sub_fs_intensionalComponent
+  mn_hasTargetFrame_sub_fs_intensionalComponent := ax_mn_hasTargetFrame_sub_fs_intensionalComponent
+  mn_incorporatesAsAMapping_sub_sem_relatedMeaning := ax_mn_incorporatesAsAMapping_sub_sem_relatedMeaning
+  mn_incorporatesAsARole_sub_fn_hasFrameRelation := ax_mn_incorporatesAsARole_sub_fn_hasFrameRelation
+  mn_isAMappingWithin_sub_sem_relatedMeaning := ax_mn_isAMappingWithin_sub_sem_relatedMeaning
+  mn_isAPerspectiveOn_sub_fn_hasFrameRelation := ax_mn_isAPerspectiveOn_sub_fn_hasFrameRelation
+  mn_isASourceSpecialCaseOf_sub_sem_relatedMeaning := ax_mn_isASourceSpecialCaseOf_sub_sem_relatedMeaning
+  mn_isASourceSubcaseOf_sub_sem_relatedMeaning := ax_mn_isASourceSubcaseOf_sub_sem_relatedMeaning
+  mn_isASourceSuperordinateFor_sub_sem_relatedMeaning := ax_mn_isASourceSuperordinateFor_sub_sem_relatedMeaning
+  mn_isASubprocessOf_sub_fn_hasFrameRelation := ax_mn_isASubprocessOf_sub_fn_hasFrameRelation
+  mn_isATargetSubcaseOf_sub_sem_relatedMeaning := ax_mn_isATargetSubcaseOf_sub_sem_relatedMeaning
+  mn_isAnEntailmentOf_sub_sem_relatedMeaning := ax_mn_isAnEntailmentOf_sub_sem_relatedMeaning
+  mn_isBothASourceAndTargetSubcaseOf_sub_sem_relatedMeaning := ax_mn_isBothASourceAndTargetSubcaseOf_sub_sem_relatedMeaning
+  mn_isFrameRelatedTo_sub_fn_hasFrameRelation := ax_mn_isFrameRelatedTo_sub_fn_hasFrameRelation
+  mn_isInADualRelationshipWith_sub_sem_relatedMeaning := ax_mn_isInADualRelationshipWith_sub_sem_relatedMeaning
+  mn_isInAScalarOppositionTo_sub_fn_hasFrameRelation := ax_mn_isInAScalarOppositionTo_sub_fn_hasFrameRelation
+  mn_isInCausalRelationWith_sub_fn_hasFrameRelation := ax_mn_isInCausalRelationWith_sub_fn_hasFrameRelation
+  mn_isInSomeSourceRelationTo_sub_sem_relatedMeaning := ax_mn_isInSomeSourceRelationTo_sub_sem_relatedMeaning
+  mn_isInSomeTargetRelationTo_sub_sem_relatedMeaning := ax_mn_isInSomeTargetRelationTo_sub_sem_relatedMeaning
+  mn_isMetaphorRelatedTo_sub_sem_relatedMeaning := ax_mn_isMetaphorRelatedTo_sub_sem_relatedMeaning
+  mn_makesUseOfFrame_sub_fn_hasFrameRelation := ax_mn_makesUseOfFrame_sub_fn_hasFrameRelation
+  mn_makesUseOfMetaphor_sub_sem_relatedMeaning := ax_mn_makesUseOfMetaphor_sub_sem_relatedMeaning
+  mn_metaphorType_sub_fs_hasUnaryType := ax_mn_metaphorType_sub_fs_hasUnaryType
+  mn_sourceRole_sub_fs_intensionalComponent := ax_mn_sourceRole_sub_fs_intensionalComponent
+  mn_targetRole_sub_fs_intensionalComponent := ax_mn_targetRole_sub_fs_intensionalComponent
+  pb_rolesetId_domain := ax_pb_rolesetId_domain
   poOld_aprop_domain := ax_poOld_aprop_domain
   poOld_cprop_domain := ax_poOld_cprop_domain
   poOld_df_domain := ax_poOld_df_domain
@@ -2215,7 +2449,9 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   poOld_qsyn_domain := ax_poOld_qsyn_domain
   poOld_senseid_domain := ax_poOld_senseid_domain
   poOld_srel_domain := ax_poOld_srel_domain
-  vnOld_mapsToWordSenseKey_domain := ax_vnOld_mapsToWordSenseKey_domain
+  vn_mapsToWordSenseKey_domain := ax_vn_mapsToWordSenseKey_domain
+  vn_offset_domain := ax_vn_offset_domain
+  pb_rolesetId_range := ax_pb_rolesetId_range
   fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType := ax_fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType
   agr_Agent_sub_sem_Reference := ax_agr_Agent_sub_sem_Reference
   bn_Sense_sub_fs_Sense := ax_bn_Sense_sub_fs_Sense
@@ -2381,7 +2617,6 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   ontolex_sense_domain := ax_ontolex_sense_domain
   po_containsPrepSense_domain := ax_po_containsPrepSense_domain
   sameSettingAs_domain_2 := ax_sameSettingAs_domain_2
-  vn_containsVerbSense_domain := ax_vn_containsVerbSense_domain
   vn_inVerbSense_domain := ax_vn_inVerbSense_domain
   fs_binaryProjection_range := ax_fs_binaryProjection_range
   fs_coprojection_range := ax_fs_coprojection_range
@@ -2415,13 +2650,13 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   ontolex_sense_range := ax_ontolex_sense_range
   po_containsPrepSense_range := ax_po_containsPrepSense_range
   sameSettingAs_range_2 := ax_sameSettingAs_range_2
-  vn_containsVerbSense_range := ax_vn_containsVerbSense_range
   vn_inVerbSense_range := ax_vn_inVerbSense_range
   lemon_isReferenceOf_equiv_ontolex_isReferenceOf := ax_lemon_isReferenceOf_equiv_ontolex_isReferenceOf
   poOld_containsPrepSense_equiv_po_containsPrepSense := ax_poOld_containsPrepSense_equiv_po_containsPrepSense
   poOld_frfe_equiv_po_frfe := ax_poOld_frfe_equiv_po_frfe
   poOld_mprep_equiv_po_mprep := ax_poOld_mprep_equiv_po_mprep
   poOld_oprep_equiv_po_oprep := ax_poOld_oprep_equiv_po_oprep
+  poOld_parent_equiv_po_parent := ax_poOld_parent_equiv_po_parent
   poOld_srtype_equiv_po_srtype := ax_poOld_srtype_equiv_po_srtype
   poOld_ss_equiv_po_ss := ax_poOld_ss_equiv_po_ss
   poOld_sup_equiv_po_sup := ax_poOld_sup_equiv_po_sup
@@ -2624,15 +2859,14 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   ontolex_denotes_chain1 := ax_ontolex_denotes_chain1
   fs_evokes_chain1 := ax_fs_evokes_chain1
   sameSettingAs_chain2 := ax_sameSettingAs_chain2
+  par_Event_sub_Event := ax_par_Event_sub_Event
+  par_Object_sub_Object := ax_par_Object_sub_Object
   agr_Agent_def := ax_agr_Agent_def
   cla_Concept_def_2 := ax_cla_Concept_def_2
   des_Description_def := ax_des_Description_def
-  par_Event_def_2 := ax_par_Event_def_2
-  par_Object_def := ax_par_Object_def
   sit_Situation_def := ax_sit_Situation_def
   cla_classifies_equiv_classifies := ax_cla_classifies_equiv_classifies
   cla_isClassifiedBy_equiv_isClassifiedBy := ax_cla_isClassifiedBy_equiv_isClassifiedBy
-  cop_coparticipatesWith_equiv_coparticipatesWith := ax_cop_coparticipatesWith_equiv_coparticipatesWith
   das_describes_equiv_describes := ax_das_describes_equiv_describes
   das_isDescribedBy_equiv_isDescribedBy := ax_das_isDescribedBy_equiv_isDescribedBy
   das_isSatisfiedBy_equiv_isSatisfiedBy := ax_das_isSatisfiedBy_equiv_isSatisfiedBy
@@ -2641,12 +2875,13 @@ instance model : Framester.Aligned.TheoryWithKeysFa E where
   des_isConceptUsedIn_equiv_isConceptUsedIn := ax_des_isConceptUsedIn_equiv_isConceptUsedIn
   des_isDefinedIn_equiv_isDefinedIn := ax_des_isDefinedIn_equiv_isDefinedIn
   des_usesConcept_equiv_usesConcept := ax_des_usesConcept_equiv_usesConcept
-  par_hasParticipant_equiv_hasParticipant := ax_par_hasParticipant_equiv_hasParticipant
-  par_isParticipantIn_equiv_isParticipantIn := ax_par_isParticipantIn_equiv_isParticipantIn
   sit_hasSetting_equiv_hasSetting := ax_sit_hasSetting_equiv_hasSetting
   sit_isSettingFor_equiv_isSettingFor := ax_sit_isSettingFor_equiv_isSettingFor
   spe_isSpecializedBy_equiv_isSpecializedBy := ax_spe_isSpecializedBy_equiv_isSpecializedBy
   spe_specializes_equiv_specializes := ax_spe_specializes_equiv_specializes
+  cop_coparticipatesWith_sub_coparticipatesWith := ax_cop_coparticipatesWith_sub_coparticipatesWith
+  par_hasParticipant_sub_hasParticipant := ax_par_hasParticipant_sub_hasParticipant
+  par_isParticipantIn_sub_isParticipantIn := ax_par_isParticipantIn_sub_isParticipantIn
 
 /-! Every named class has an instance in the model. -/
 theorem inhabited_Abstract : ∃ x, Abstract x := by decide +kernel
@@ -2735,6 +2970,16 @@ theorem inhabited_agr_Agent : ∃ x, agr_Agent x := by decide +kernel
 theorem inhabited_bn_Sense : ∃ x, bn_Sense x := by decide +kernel
 theorem inhabited_bn_Synset : ∃ x, bn_Synset x := by decide +kernel
 theorem inhabited_cla_Concept : ∃ x, cla_Concept x := by decide +kernel
+theorem inhabited_d0_Activity : ∃ x, d0_Activity x := by decide +kernel
+theorem inhabited_d0_Characteristic : ∃ x, d0_Characteristic x := by decide +kernel
+theorem inhabited_d0_CognitiveEntity : ∃ x, d0_CognitiveEntity x := by decide +kernel
+theorem inhabited_d0_CollectiveEntity : ∃ x, d0_CollectiveEntity x := by decide +kernel
+theorem inhabited_d0_Domain : ∃ x, d0_Domain x := by decide +kernel
+theorem inhabited_d0_Event : ∃ x, d0_Event x := by decide +kernel
+theorem inhabited_d0_Eventuality : ∃ x, d0_Eventuality x := by decide +kernel
+theorem inhabited_d0_Location : ∃ x, d0_Location x := by decide +kernel
+theorem inhabited_d0_Subject : ∃ x, d0_Subject x := by decide +kernel
+theorem inhabited_d0_System : ∃ x, d0_System x := by decide +kernel
 theorem inhabited_des_Concept : ∃ x, des_Concept x := by decide +kernel
 theorem inhabited_des_Description : ∃ x, des_Description x := by decide +kernel
 theorem inhabited_fnOld_FrameElement : ∃ x, fnOld_FrameElement x := by decide +kernel
@@ -2787,6 +3032,17 @@ theorem inhabited_fs_WnSenseFrame : ∃ x, fs_WnSenseFrame x := by decide +kerne
 theorem inhabited_fs_WnSynsetFrame : ∃ x, fs_WnSynsetFrame x := by decide +kernel
 theorem inhabited_fs_WordExpression : ∃ x, fs_WordExpression x := by decide +kernel
 theorem inhabited_lemon_LexicalSense : ∃ x, lemon_LexicalSense x := by decide +kernel
+theorem inhabited_mn_Frame : ∃ x, mn_Frame x := by decide +kernel
+theorem inhabited_mn_FrameType : ∃ x, mn_FrameType x := by decide +kernel
+theorem inhabited_mn_GenericRole : ∃ x, mn_GenericRole x := by decide +kernel
+theorem inhabited_mn_Language : ∃ x, mn_Language x := by decide +kernel
+theorem inhabited_mn_Metaphor : ∃ x, mn_Metaphor x := by decide +kernel
+theorem inhabited_mn_MetaphorLevel : ∃ x, mn_MetaphorLevel x := by decide +kernel
+theorem inhabited_mn_MetaphorProvenance : ∃ x, mn_MetaphorProvenance x := by decide +kernel
+theorem inhabited_mn_MetaphorType : ∃ x, mn_MetaphorType x := by decide +kernel
+theorem inhabited_mn_MetaphoricRoleMapping : ∃ x, mn_MetaphoricRoleMapping x := by decide +kernel
+theorem inhabited_mn_ProvenanceMetaphor : ∃ x, mn_ProvenanceMetaphor x := by decide +kernel
+theorem inhabited_mn_Role : ∃ x, mn_Role x := by decide +kernel
 theorem inhabited_o2d_InstanceSynset : ∃ x, o2d_InstanceSynset x := by decide +kernel
 theorem inhabited_o2d_TopMappingSynset : ∃ x, o2d_TopMappingSynset x := by decide +kernel
 theorem inhabited_ontolex_LexicalConcept : ∃ x, ontolex_LexicalConcept x := by decide +kernel
@@ -2794,12 +3050,19 @@ theorem inhabited_ontolex_LexicalEntry : ∃ x, ontolex_LexicalEntry x := by dec
 theorem inhabited_ontolex_LexicalSense : ∃ x, ontolex_LexicalSense x := by decide +kernel
 theorem inhabited_ontolex_OntologyEntity : ∃ x, ontolex_OntologyEntity x := by decide +kernel
 theorem inhabited_ontolex_SenseRelation : ∃ x, ontolex_SenseRelation x := by decide +kernel
+theorem inhabited_ontos_dolceclass : ∃ x, ontos_dolceclass x := by decide +kernel
 theorem inhabited_owl_Class : ∃ x, owl_Class x := by decide +kernel
 theorem inhabited_par_Event : ∃ x, par_Event x := by decide +kernel
 theorem inhabited_par_Object : ∃ x, par_Object x := by decide +kernel
+theorem inhabited_pb_AMR_RoleType : ∃ x, pb_AMR_RoleType x := by decide +kernel
+theorem inhabited_pb_Alias : ∃ x, pb_Alias x := by decide +kernel
+theorem inhabited_pb_GenericRole : ∃ x, pb_GenericRole x := by decide +kernel
+theorem inhabited_pb_LocalRole : ∃ x, pb_LocalRole x := by decide +kernel
+theorem inhabited_pb_Predicate : ∃ x, pb_Predicate x := by decide +kernel
 theorem inhabited_pb_Role : ∃ x, pb_Role x := by decide +kernel
 theorem inhabited_pb_RoleSet : ∃ x, pb_RoleSet x := by decide +kernel
 theorem inhabited_pb_RoleType : ∃ x, pb_RoleType x := by decide +kernel
+theorem inhabited_pb_TopGenericRole : ∃ x, pb_TopGenericRole x := by decide +kernel
 theorem inhabited_poOld_PrepSense : ∃ x, poOld_PrepSense x := by decide +kernel
 theorem inhabited_poOld_PrepSynset : ∃ x, poOld_PrepSynset x := by decide +kernel
 theorem inhabited_poOld_PrepTopic : ∃ x, poOld_PrepTopic x := by decide +kernel
@@ -2834,7 +3097,6 @@ theorem inhabited_vn_SelectionalRestriction : ∃ x, vn_SelectionalRestriction x
 theorem inhabited_vn_VerbClass : ∃ x, vn_VerbClass x := by decide +kernel
 theorem inhabited_vn_VerbSense : ∃ x, vn_VerbSense x := by decide +kernel
 theorem inhabited_wnOld_Synset : ∃ x, wnOld_Synset x := by decide +kernel
-theorem inhabited_wnOld_VerbWordSense : ∃ x, wnOld_VerbWordSense x := by decide +kernel
 theorem inhabited_wn_AdjectiveSatelliteSynset : ∃ x, wn_AdjectiveSatelliteSynset x := by decide +kernel
 theorem inhabited_wn_AdjectiveSatelliteWordSense : ∃ x, wn_AdjectiveSatelliteWordSense x := by decide +kernel
 theorem inhabited_wn_AdjectiveSynset : ∃ x, wn_AdjectiveSynset x := by decide +kernel
@@ -3030,11 +3292,31 @@ theorem satisfiable_bn_Sense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithK
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_bn_Sense⟩
 theorem satisfiable_bn_Synset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.bn_Synset x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_bn_Synset⟩
-theorem satisfiable_cla_Concept : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Patterns.SignatureCp.cla_Concept x :=
+theorem satisfiable_cla_Concept : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.cla_Concept x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_cla_Concept⟩
+theorem satisfiable_d0_Activity : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Activity (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Activity⟩
+theorem satisfiable_d0_Characteristic : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Characteristic (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Characteristic⟩
+theorem satisfiable_d0_CognitiveEntity : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_CognitiveEntity (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_CognitiveEntity⟩
+theorem satisfiable_d0_CollectiveEntity : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_CollectiveEntity (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_CollectiveEntity⟩
+theorem satisfiable_d0_Domain : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Domain (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Domain⟩
+theorem satisfiable_d0_Event : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Event (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Event⟩
+theorem satisfiable_d0_Eventuality : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Eventuality (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Eventuality⟩
+theorem satisfiable_d0_Location : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Location (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Location⟩
+theorem satisfiable_d0_Subject : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_Subject (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_Subject⟩
+theorem satisfiable_d0_System : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), DUL.D0.SignatureD0.d0_System (L := Framester.Literal) x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_d0_System⟩
 theorem satisfiable_des_Concept : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Patterns.SignatureCp.des_Concept x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_des_Concept⟩
-theorem satisfiable_des_Description : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Patterns.SignatureCp.des_Description x :=
+theorem satisfiable_des_Description : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.des_Description x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_des_Description⟩
 theorem satisfiable_fnOld_FrameElement : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.fnOld_FrameElement x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fnOld_FrameElement⟩
@@ -3074,13 +3356,13 @@ theorem satisfiable_fn_SentenceCount : ∃ (E : Type) (_ : Framester.Aligned.The
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fn_SentenceCount⟩
 theorem satisfiable_fs_AbstractRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_AbstractRole x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_AbstractRole⟩
-theorem satisfiable_fs_BinaryProjection : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_BinaryProjection x :=
+theorem satisfiable_fs_BinaryProjection : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.fs_BinaryProjection x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_BinaryProjection⟩
 theorem satisfiable_fs_CoParticipationRelation : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_CoParticipationRelation x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_CoParticipationRelation⟩
 theorem satisfiable_fs_CompositionalFrame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_CompositionalFrame x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_CompositionalFrame⟩
-theorem satisfiable_fs_ConceptualFrame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_ConceptualFrame x :=
+theorem satisfiable_fs_ConceptualFrame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.fs_ConceptualFrame x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_ConceptualFrame⟩
 theorem satisfiable_fs_DataFrame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_DataFrame x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_DataFrame⟩
@@ -3108,7 +3390,7 @@ theorem satisfiable_fs_PerspectivalFrame : ∃ (E : Type) (_ : Framester.Aligned
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_PerspectivalFrame⟩
 theorem satisfiable_fs_SchemaFrame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_SchemaFrame x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_SchemaFrame⟩
-theorem satisfiable_fs_SemanticRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_SemanticRole x :=
+theorem satisfiable_fs_SemanticRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.fs_SemanticRole x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_SemanticRole⟩
 theorem satisfiable_fs_SemanticType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.fs_SemanticType x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_SemanticType⟩
@@ -3136,6 +3418,28 @@ theorem satisfiable_fs_WordExpression : ∃ (E : Type) (_ : Framester.Aligned.Th
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_fs_WordExpression⟩
 theorem satisfiable_lemon_LexicalSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.lemon_LexicalSense x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_lemon_LexicalSense⟩
+theorem satisfiable_mn_Frame : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_Frame x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_Frame⟩
+theorem satisfiable_mn_FrameType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_FrameType x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_FrameType⟩
+theorem satisfiable_mn_GenericRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_GenericRole x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_GenericRole⟩
+theorem satisfiable_mn_Language : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_Language x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_Language⟩
+theorem satisfiable_mn_Metaphor : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_Metaphor x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_Metaphor⟩
+theorem satisfiable_mn_MetaphorLevel : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_MetaphorLevel x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_MetaphorLevel⟩
+theorem satisfiable_mn_MetaphorProvenance : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_MetaphorProvenance x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_MetaphorProvenance⟩
+theorem satisfiable_mn_MetaphorType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_MetaphorType x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_MetaphorType⟩
+theorem satisfiable_mn_MetaphoricRoleMapping : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_MetaphoricRoleMapping x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_MetaphoricRoleMapping⟩
+theorem satisfiable_mn_ProvenanceMetaphor : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_ProvenanceMetaphor x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_ProvenanceMetaphor⟩
+theorem satisfiable_mn_Role : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.mn_Role x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_mn_Role⟩
 theorem satisfiable_o2d_InstanceSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.o2d_InstanceSynset x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_o2d_InstanceSynset⟩
 theorem satisfiable_o2d_TopMappingSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.o2d_TopMappingSynset x :=
@@ -3150,18 +3454,32 @@ theorem satisfiable_ontolex_OntologyEntity : ∃ (E : Type) (_ : Framester.Align
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_ontolex_OntologyEntity⟩
 theorem satisfiable_ontolex_SenseRelation : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.ontolex_SenseRelation x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_ontolex_SenseRelation⟩
+theorem satisfiable_ontos_dolceclass : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.ontos_dolceclass x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_ontos_dolceclass⟩
 theorem satisfiable_owl_Class : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.owl_Class x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_owl_Class⟩
 theorem satisfiable_par_Event : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Patterns.SignatureCp.par_Event x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_par_Event⟩
 theorem satisfiable_par_Object : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Patterns.SignatureCp.par_Object x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_par_Object⟩
-theorem satisfiable_pb_Role : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.pb_Role x :=
+theorem satisfiable_pb_AMR_RoleType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_AMR_RoleType x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_AMR_RoleType⟩
+theorem satisfiable_pb_Alias : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_Alias x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_Alias⟩
+theorem satisfiable_pb_GenericRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_GenericRole x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_GenericRole⟩
+theorem satisfiable_pb_LocalRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_LocalRole x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_LocalRole⟩
+theorem satisfiable_pb_Predicate : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_Predicate x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_Predicate⟩
+theorem satisfiable_pb_Role : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_Role x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_Role⟩
-theorem satisfiable_pb_RoleSet : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.pb_RoleSet x :=
+theorem satisfiable_pb_RoleSet : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_RoleSet x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_RoleSet⟩
-theorem satisfiable_pb_RoleType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.pb_RoleType x :=
+theorem satisfiable_pb_RoleType : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_RoleType x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_RoleType⟩
+theorem satisfiable_pb_TopGenericRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.pb_TopGenericRole x :=
+  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_pb_TopGenericRole⟩
 theorem satisfiable_poOld_PrepSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.poOld_PrepSense x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_poOld_PrepSense⟩
 theorem satisfiable_poOld_PrepSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.poOld_PrepSynset x :=
@@ -3212,26 +3530,24 @@ theorem satisfiable_skos_OrderedCollection : ∃ (E : Type) (_ : Framester.Align
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_skos_OrderedCollection⟩
 theorem satisfiable_trope_TropeRole : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.trope_TropeRole x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_trope_TropeRole⟩
-theorem satisfiable_vnOld_VerbClass : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vnOld_VerbClass x :=
+theorem satisfiable_vnOld_VerbClass : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vnOld_VerbClass x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vnOld_VerbClass⟩
-theorem satisfiable_vnOld_VerbSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vnOld_VerbSense x :=
+theorem satisfiable_vnOld_VerbSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vnOld_VerbSense x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vnOld_VerbSense⟩
-theorem satisfiable_vn_Argument : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_Argument x :=
+theorem satisfiable_vn_Argument : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vn_Argument x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_Argument⟩
 theorem satisfiable_vn_GenericArgument : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_GenericArgument x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_GenericArgument⟩
-theorem satisfiable_vn_Predicate : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_Predicate x :=
+theorem satisfiable_vn_Predicate : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vn_Predicate x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_Predicate⟩
-theorem satisfiable_vn_SelectionalRestriction : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_SelectionalRestriction x :=
+theorem satisfiable_vn_SelectionalRestriction : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vn_SelectionalRestriction x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_SelectionalRestriction⟩
-theorem satisfiable_vn_VerbClass : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_VerbClass x :=
+theorem satisfiable_vn_VerbClass : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vn_VerbClass x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_VerbClass⟩
-theorem satisfiable_vn_VerbSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Core.SignatureFs.vn_VerbSense x :=
+theorem satisfiable_vn_VerbSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.vn_VerbSense x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_vn_VerbSense⟩
 theorem satisfiable_wnOld_Synset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.wnOld_Synset x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wnOld_Synset⟩
-theorem satisfiable_wnOld_VerbWordSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.wnOld_VerbWordSense x :=
-  ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wnOld_VerbWordSense⟩
 theorem satisfiable_wn_AdjectiveSatelliteSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.WordNet.SignatureWn.wn_AdjectiveSatelliteSynset x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wn_AdjectiveSatelliteSynset⟩
 theorem satisfiable_wn_AdjectiveSatelliteWordSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.WordNet.SignatureWn.wn_AdjectiveSatelliteWordSense x :=
@@ -3246,7 +3562,7 @@ theorem satisfiable_wn_AdverbWordSense : ∃ (E : Type) (_ : Framester.Aligned.T
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wn_AdverbWordSense⟩
 theorem satisfiable_wn_Collocation : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.WordNet.SignatureWn.wn_Collocation x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wn_Collocation⟩
-theorem satisfiable_wn_NounSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.WordNet.SignatureWn.wn_NounSynset x :=
+theorem satisfiable_wn_NounSynset : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.Lexica.SignatureLx.wn_NounSynset x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wn_NounSynset⟩
 theorem satisfiable_wn_NounWordSense : ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (x : E), Framester.WordNet.SignatureWn.wn_NounWordSense x :=
   ⟨Framester.Aligned.Model.E, Framester.Aligned.Model.model, Framester.Aligned.Model.inhabited_wn_NounWordSense⟩

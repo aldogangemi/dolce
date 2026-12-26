@@ -1,0 +1,4 @@
+{"elements": {
+  "solo_event": ["Event"], "solo_walker": ["NaturalPerson"]},
+ "edges": [["hasParticipant", "solo_event", "solo_walker"]],
+ "reserved": ["solo_event", "solo_walker"]}

@@ -13,13 +13,15 @@
 
 <https://w3id.org/framester/schema/dul-alignment> a owl:Ontology ;
     owl:imports <https://w3id.org/framester/schema/>, <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    rdfs:comment "DRAFT, proposed by the AutoLean project. Identifies the classes and properties of the content patterns imported by Framester (situation, classification, description, descriptionandsituation, participation, coparticipation, specialization, agentrole) with the DUL 4.5 entities they were cloned from. The published patterns only record that origin in an annotation (cpannotationschema:extractedFrom)."@en .
+    rdfs:comment "DRAFT, proposed by the AutoLean project. Identifies (or, for participation, subsumes) the classes and properties of the content patterns imported by Framester (situation, classification, description, descriptionandsituation, participation, coparticipation, specialization, agentrole) with the DUL 4.5 entities they were cloned from. The published patterns only record that origin in an annotation (cpannotationschema:extractedFrom)."@en .
 
 sit:Situation owl:equivalentClass dul:Situation .
 cla:Concept owl:equivalentClass dul:Concept .
 des:Description owl:equivalentClass dul:Description .
-par:Event owl:equivalentClass dul:Event .
-par:Object owl:equivalentClass dul:Object .
+# coparticipation.owl defines par:Event as something with at least two participants, which DUL does not
+# require of its events: the participation patterns are therefore placed under DUL, not equated with it.
+par:Event rdfs:subClassOf dul:Event .
+par:Object rdfs:subClassOf dul:Object .
 agr:Agent owl:equivalentClass dul:Agent .
 
 sit:isSettingFor owl:equivalentProperty dul:isSettingFor .
@@ -34,8 +36,8 @@ das:satisfies owl:equivalentProperty dul:satisfies .
 das:isSatisfiedBy owl:equivalentProperty dul:isSatisfiedBy .
 das:describes owl:equivalentProperty dul:describes .
 das:isDescribedBy owl:equivalentProperty dul:isDescribedBy .
-par:hasParticipant owl:equivalentProperty dul:hasParticipant .
-par:isParticipantIn owl:equivalentProperty dul:isParticipantIn .
-cop:coparticipatesWith owl:equivalentProperty dul:coparticipatesWith .
+par:hasParticipant rdfs:subPropertyOf dul:hasParticipant .
+par:isParticipantIn rdfs:subPropertyOf dul:isParticipantIn .
+cop:coparticipatesWith rdfs:subPropertyOf dul:coparticipatesWith .
 spe:specializes owl:equivalentProperty dul:specializes .
 spe:isSpecializedBy owl:equivalentProperty dul:isSpecializedBy .

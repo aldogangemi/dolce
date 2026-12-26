@@ -48,6 +48,7 @@ NS_FRAMESTER = {
     FS + "schema/propbank/": "pb_", FS + "schema/": "fs_", FS + "framenet/tbox/": "fn_",
     FS + "vn/schema/": "vn_", FS + "prep/prepont/": "po_", FS + "wn/wn30/schema/": "wn_",
     FS + "wn/wn30/wordnet-verbnountropes/": "trope_",
+    FS + "metanet/schema/": "mn_", FS + "ontos/": "ontos_",
     ODPONT + "framenet/tbox/": "fnOld_", ODPONT + "vn/vnschema31.owl#": "vnOld_",
     ODPONT + "po/prepont.owl#": "poOld_", ODPONT + "wn/wn30/schema/": "wnOld_",
     ODPONT + "own3/own2dul.owl#": "o2d_",
@@ -69,7 +70,7 @@ def local(u):
         return BUILTIN[s]
     for ns, pre in NS.items():
         if s.startswith(ns):
-            return pre + s[len(ns):]
+            return pre + s[len(ns):].replace('-', '_')
     raise ValueError(f"unknown namespace: {s}")
 
 
@@ -267,6 +268,10 @@ class OWLIR:
         unhandled = {OWL.propertyDisjointWith, OWL.hasValue,
                      OWL.sameAs, OWL.differentFrom, OWL.sourceIndividual, OWL.onProperties}
         bad = [p for p in set(g.predicates()) if p in unhandled]
+        # sameAs between individuals is data, left out like every other assertion about individuals
+        inds = set(g.subjects(RDF.type, OWL.NamedIndividual))
+        if all(s in inds and o in inds for s, o in g.subject_objects(OWL.sameAs)):
+            bad = [p for p in bad if p != OWL.sameAs]
         assert not bad, bad
 
 

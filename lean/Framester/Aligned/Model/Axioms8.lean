@@ -7,6 +7,75 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Symmetric(skos:exactMatch)` -/
+theorem ax_skos_exactMatch_symm : ∀ x y, skos_exactMatch x y → skos_exactMatch y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_skos_exactMatch) (S := rl_skos_exactMatch) (ER := el_rl_skos_exactMatch) (by decide +kernel)
+/-- `Symmetric(skos:related)` -/
+theorem ax_skos_related_symm : ∀ x y, skos_related x y → skos_related y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_skos_related) (S := rl_skos_related) (ER := el_rl_skos_related) (by decide +kernel)
+/-- `Symmetric(skos:relatedMatch)` -/
+theorem ax_skos_relatedMatch_symm : ∀ x y, skos_relatedMatch x y → skos_relatedMatch y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_skos_relatedMatch) (S := rl_skos_relatedMatch) (ER := el_rl_skos_relatedMatch) (by decide +kernel)
+/-- `Transitive(skos:broaderTransitive)` -/
+theorem ax_skos_broaderTransitive_trans : ∀ x y z, skos_broaderTransitive x y → skos_broaderTransitive y z → skos_broaderTransitive x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_skos_broaderTransitive) (S := rl_skos_broaderTransitive) (T := rl_skos_broaderTransitive) (ER := el_rl_skos_broaderTransitive) (by decide +kernel)
+/-- `Transitive(skos:exactMatch)` -/
+theorem ax_skos_exactMatch_trans : ∀ x y z, skos_exactMatch x y → skos_exactMatch y z → skos_exactMatch x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_skos_exactMatch) (S := rl_skos_exactMatch) (T := rl_skos_exactMatch) (ER := el_rl_skos_exactMatch) (by decide +kernel)
+/-- `Transitive(skos:narrowerTransitive)` -/
+theorem ax_skos_narrowerTransitive_trans : ∀ x y z, skos_narrowerTransitive x y → skos_narrowerTransitive y z → skos_narrowerTransitive x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_skos_narrowerTransitive) (S := rl_skos_narrowerTransitive) (T := rl_skos_narrowerTransitive) (ER := el_rl_skos_narrowerTransitive) (by decide +kernel)
+/-- `wn:AdjectiveSatelliteSynset ⊑ ∀wn:containsWordSense.wn:AdjectiveSatelliteWordSense` -/
+theorem ax_wn_AdjectiveSatelliteSynset_sub_only_wn_containsWordSense_wn_AdjectiveSatelliteWordSense : ∀ x, wn_AdjectiveSatelliteSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdjectiveSatelliteWordSense y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSatelliteSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveSatelliteWordSense) (by decide +kernel) x hx y hy
+/-- `wn:AdjectiveSatelliteSynset ⊑ wn:AdjectiveSynset` -/
+theorem ax_wn_AdjectiveSatelliteSynset_sub_wn_AdjectiveSynset : ∀ x, wn_AdjectiveSatelliteSynset x → wn_AdjectiveSynset x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSatelliteSynset) (B := m_wn_AdjectiveSynset) (by decide +kernel) x h
+/-- `wn:AdjectiveSatelliteSynset ⊑ ∃wn:containsWordSense.wn:AdjectiveSatelliteWordSense` -/
+theorem ax_wn_AdjectiveSatelliteSynset_sub_some_wn_containsWordSense_wn_AdjectiveSatelliteWordSense : ∀ x, wn_AdjectiveSatelliteSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdjectiveSatelliteWordSense y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveSatelliteWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `wn:AdjectiveSatelliteWordSense ⊑ ∀wn:inSynset.wn:AdjectiveSatelliteSynset` -/
+theorem ax_wn_AdjectiveSatelliteWordSense_sub_only_wn_inSynset_wn_AdjectiveSatelliteSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → (∀ y1, wn_inSynset x y1 → wn_AdjectiveSatelliteSynset y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSatelliteSynset) (by decide +kernel) x hx y hy
+/-- `wn:AdjectiveSatelliteWordSense ⊑ (= 1 wn:inSynset)` -/
+theorem ax_wn_AdjectiveSatelliteWordSense_sub_exactly1_wn_inSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → ((∃ y1, wn_inSynset x y1) ∧ (∀ y2 y3, wn_inSynset x y2 → wn_inSynset x y3 → (y2 = y3))) :=
+  fun x hx => ⟨(show ∀ x, wn_AdjectiveSatelliteWordSense x → (∃ y1, wn_inSynset x y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1) x hx, DOLCE.Kit.fol1 (DOLCE.Kit.maxuL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (k := 1) (by decide +kernel) x hx)⟩
+/-- `wn:AdjectiveSatelliteWordSense ⊑ wn:AdjectiveWordSense` -/
+theorem ax_wn_AdjectiveSatelliteWordSense_sub_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSatelliteWordSense x → wn_AdjectiveWordSense x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (B := m_wn_AdjectiveWordSense) (by decide +kernel) x h
+/-- `wn:AdjectiveSatelliteWordSense ⊑ ∃wn:inSynset.wn:AdjectiveSatelliteSynset` -/
+theorem ax_wn_AdjectiveSatelliteWordSense_sub_some_wn_inSynset_wn_AdjectiveSatelliteSynset : ∀ x, wn_AdjectiveSatelliteWordSense x → (∃ y1, wn_inSynset x y1 ∧ wn_AdjectiveSatelliteSynset y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSatelliteWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSatelliteSynset) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `wn:AdjectiveSynset ⊑ ∀wn:containsWordSense.wn:AdjectiveWordSense` -/
+theorem ax_wn_AdjectiveSynset_sub_only_wn_containsWordSense_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdjectiveWordSense y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveWordSense) (by decide +kernel) x hx y hy
+/-- `wn:AdjectiveSynset ⊑ wn:Synset` -/
+theorem ax_wn_AdjectiveSynset_sub_wn_Synset : ∀ x, wn_AdjectiveSynset x → wn_Synset x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveSynset) (B := m_wn_Synset) (by decide +kernel) x h
+/-- `wn:AdjectiveSynset ⊑ ∃wn:containsWordSense.wn:AdjectiveWordSense` -/
+theorem ax_wn_AdjectiveSynset_sub_some_wn_containsWordSense_wn_AdjectiveWordSense : ∀ x, wn_AdjectiveSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdjectiveWordSense y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdjectiveWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `wn:AdjectiveWordSense ⊑ ∀wn:inSynset.wn:AdjectiveSynset` -/
+theorem ax_wn_AdjectiveWordSense_sub_only_wn_inSynset_wn_AdjectiveSynset : ∀ x, wn_AdjectiveWordSense x → (∀ y1, wn_inSynset x y1 → wn_AdjectiveSynset y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSynset) (by decide +kernel) x hx y hy
+/-- `wn:AdjectiveWordSense ⊑ (= 1 wn:inSynset)` -/
+theorem ax_wn_AdjectiveWordSense_sub_exactly1_wn_inSynset : ∀ x, wn_AdjectiveWordSense x → ((∃ y1, wn_inSynset x y1) ∧ (∀ y2 y3, wn_inSynset x y2 → wn_inSynset x y3 → (y2 = y3))) :=
+  fun x hx => ⟨(show ∀ x, wn_AdjectiveWordSense x → (∃ y1, wn_inSynset x y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1) x hx, DOLCE.Kit.fol1 (DOLCE.Kit.maxuL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (k := 1) (by decide +kernel) x hx)⟩
+/-- `wn:AdjectiveWordSense ⊑ wn:WordSense` -/
+theorem ax_wn_AdjectiveWordSense_sub_wn_WordSense : ∀ x, wn_AdjectiveWordSense x → wn_WordSense x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdjectiveWordSense) (B := m_wn_WordSense) (by decide +kernel) x h
+/-- `wn:AdjectiveWordSense ⊑ ∃wn:inSynset.wn:AdjectiveSynset` -/
+theorem ax_wn_AdjectiveWordSense_sub_some_wn_inSynset_wn_AdjectiveSynset : ∀ x, wn_AdjectiveWordSense x → (∃ y1, wn_inSynset x y1 ∧ wn_AdjectiveSynset y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdjectiveWordSense) (R := rl_wn_inSynset) (D := m_wn_AdjectiveSynset) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `wn:AdverbSynset ⊑ ∀wn:containsWordSense.wn:AdverbWordSense` -/
+theorem ax_wn_AdverbSynset_sub_only_wn_containsWordSense_wn_AdverbWordSense : ∀ x, wn_AdverbSynset x → (∀ y1, wn_containsWordSense x y1 → wn_AdverbWordSense y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdverbSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdverbWordSense) (by decide +kernel) x hx y hy
+/-- `wn:AdverbSynset ⊑ wn:Synset` -/
+theorem ax_wn_AdverbSynset_sub_wn_Synset : ∀ x, wn_AdverbSynset x → wn_Synset x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_AdverbSynset) (B := m_wn_Synset) (by decide +kernel) x h
+/-- `wn:AdverbSynset ⊑ ∃wn:containsWordSense.wn:AdverbWordSense` -/
+theorem ax_wn_AdverbSynset_sub_some_wn_containsWordSense_wn_AdverbWordSense : ∀ x, wn_AdverbSynset x → (∃ y1, wn_containsWordSense x y1 ∧ wn_AdverbWordSense y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_wn_AdverbSynset) (R := rl_wn_containsWordSense) (D := m_wn_AdverbWordSense) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `wn:AdverbWordSense ⊑ ∀wn:inSynset.wn:AdverbSynset` -/
 theorem ax_wn_AdverbWordSense_sub_only_wn_inSynset_wn_AdverbSynset : ∀ x, wn_AdverbWordSense x → (∀ y1, wn_inSynset x y1 → wn_AdverbSynset y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_wn_AdverbWordSense) (R := rl_wn_inSynset) (D := m_wn_AdverbSynset) (by decide +kernel) x hx y hy
@@ -298,74 +367,5 @@ theorem ax_wn_hyponymOf_range : ∀ x y, wn_hyponymOf x y → wn_Synset y :=
 /-- `range(wn:inSynset) = wn:Synset` -/
 theorem ax_wn_inSynset_range : ∀ x y, wn_inSynset x y → wn_Synset y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_inSynset) (D := m_wn_Synset) (by decide +kernel) x y h
-/-- `range(wn:instanceOf) = wn:Synset` -/
-theorem ax_wn_instanceOf_range : ∀ x y, wn_instanceOf x y → wn_Synset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_instanceOf) (D := m_wn_Synset) (by decide +kernel) x y h
-/-- `range(wn:lexname) = wn:SuperSense` -/
-theorem ax_wn_lexname_range : ∀ x y, wn_lexname x y → wn_SuperSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_lexname) (D := m_wn_SuperSense) (by decide +kernel) x y h
-/-- `range(wn:lexnameOf) = wn:Synset` -/
-theorem ax_wn_lexnameOf_range : ∀ x y, wn_lexnameOf x y → wn_Synset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_lexnameOf) (D := m_wn_Synset) (by decide +kernel) x y h
-/-- `range(wn:memberHolonymOf) = wn:NounSynset` -/
-theorem ax_wn_memberHolonymOf_range : ∀ x y, wn_memberHolonymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_memberHolonymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:memberMeronymOf) = wn:NounSynset` -/
-theorem ax_wn_memberMeronymOf_range : ∀ x y, wn_memberMeronymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_memberMeronymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:meronymOf) = wn:NounSynset` -/
-theorem ax_wn_meronymOf_range : ∀ x y, wn_meronymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_meronymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:partHolonymOf) = wn:NounSynset` -/
-theorem ax_wn_partHolonymOf_range : ∀ x y, wn_partHolonymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_partHolonymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:partMeronymOf) = wn:NounSynset` -/
-theorem ax_wn_partMeronymOf_range : ∀ x y, wn_partMeronymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_partMeronymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:participle) = wn:AdjectiveWordSense` -/
-theorem ax_wn_participle_range : ∀ x y, wn_participle x y → wn_AdjectiveWordSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_participle) (D := m_wn_AdjectiveWordSense) (by decide +kernel) x y h
-/-- `range(wn:participleOf) = wn:VerbWordSense` -/
-theorem ax_wn_participleOf_range : ∀ x y, wn_participleOf x y → wn_VerbWordSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_participleOf) (D := m_wn_VerbWordSense) (by decide +kernel) x y h
-/-- `range(wn:sameVerbGroupAs) = wn:VerbSynset` -/
-theorem ax_wn_sameVerbGroupAs_range : ∀ x y, wn_sameVerbGroupAs x y → wn_VerbSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_sameVerbGroupAs) (D := m_wn_VerbSynset) (by decide +kernel) x y h
-/-- `range(wn:seeAlso) = (wn:AdjectiveWordSense ⊔ wn:VerbWordSense)` -/
-theorem ax_wn_seeAlso_range : ∀ x y, wn_seeAlso x y → (wn_AdjectiveWordSense y ∨ wn_VerbWordSense y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_wn_seeAlso) (D := (m_wn_AdjectiveWordSense ||| m_wn_VerbWordSense)) (by decide +kernel) x y h))
-/-- `range(wn:sense) = wn:WordSense` -/
-theorem ax_wn_sense_range : ∀ x y, wn_sense x y → wn_WordSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_sense) (D := m_wn_WordSense) (by decide +kernel) x y h
-/-- `range(wn:similarTo) = wn:AdjectiveSynset` -/
-theorem ax_wn_similarTo_range : ∀ x y, wn_similarTo x y → wn_AdjectiveSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_similarTo) (D := m_wn_AdjectiveSynset) (by decide +kernel) x y h
-/-- `range(wn:substanceHolonymOf) = wn:NounSynset` -/
-theorem ax_wn_substanceHolonymOf_range : ∀ x y, wn_substanceHolonymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_substanceHolonymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:substanceMeronymOf) = wn:NounSynset` -/
-theorem ax_wn_substanceMeronymOf_range : ∀ x y, wn_substanceMeronymOf x y → wn_NounSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_substanceMeronymOf) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `range(wn:word) = wn:Word` -/
-theorem ax_wn_word_range : ∀ x y, wn_word x y → wn_Word y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_wn_word) (D := m_wn_Word) (by decide +kernel) x y h
-/-- `wn:classifiedByRegion ⊑ wn:classifiedBy` -/
-theorem ax_wn_classifiedByRegion_sub_wn_classifiedBy : ∀ x y, wn_classifiedByRegion x y → wn_classifiedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiedByRegion) (S := rl_wn_classifiedBy) (by decide +kernel)
-/-- `wn:classifiedByTopic ⊑ wn:classifiedBy` -/
-theorem ax_wn_classifiedByTopic_sub_wn_classifiedBy : ∀ x y, wn_classifiedByTopic x y → wn_classifiedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiedByTopic) (S := rl_wn_classifiedBy) (by decide +kernel)
-/-- `wn:classifiedByUsage ⊑ wn:classifiedBy` -/
-theorem ax_wn_classifiedByUsage_sub_wn_classifiedBy : ∀ x y, wn_classifiedByUsage x y → wn_classifiedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiedByUsage) (S := rl_wn_classifiedBy) (by decide +kernel)
-/-- `wn:classifiesByRegion ⊑ wn:classifies` -/
-theorem ax_wn_classifiesByRegion_sub_wn_classifies : ∀ x y, wn_classifiesByRegion x y → wn_classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiesByRegion) (S := rl_wn_classifies) (by decide +kernel)
-/-- `wn:classifiesByTopic ⊑ wn:classifies` -/
-theorem ax_wn_classifiesByTopic_sub_wn_classifies : ∀ x y, wn_classifiesByTopic x y → wn_classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiesByTopic) (S := rl_wn_classifies) (by decide +kernel)
-/-- `wn:classifiesByUsage ⊑ wn:classifies` -/
-theorem ax_wn_classifiesByUsage_sub_wn_classifies : ∀ x y, wn_classifiesByUsage x y → wn_classifies x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_classifiesByUsage) (S := rl_wn_classifies) (by decide +kernel)
 
 end Framester.Aligned.Model

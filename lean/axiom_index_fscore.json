@@ -6,10 +6,8 @@
   "bn_Sense",
   "bn_Synset",
   "fs_AbstractRole",
-  "fs_BinaryProjection",
   "fs_CoParticipationRelation",
   "fs_CompositionalFrame",
-  "fs_ConceptualFrame",
   "fs_DataFrame",
   "fs_EncyclopedicFrame",
   "fs_Frame",
@@ -23,7 +21,6 @@
   "fs_OntologyProperty",
   "fs_PerspectivalFrame",
   "fs_SchemaFrame",
-  "fs_SemanticRole",
   "fs_SemanticType",
   "fs_Sense",
   "fs_SenseFrame",
@@ -42,9 +39,6 @@
   "ontolex_LexicalSense",
   "ontolex_OntologyEntity",
   "ontolex_SenseRelation",
-  "pb_Role",
-  "pb_RoleSet",
-  "pb_RoleType",
   "po_PrepSense",
   "po_PrepSynset",
   "po_PrepTopic",
@@ -52,12 +46,9 @@
   "po_PrepWord",
   "po_TopPrepType",
   "trope_TropeRole",
-  "vn_Argument",
-  "vn_GenericArgument",
-  "vn_Predicate",
-  "vn_SelectionalRestriction",
-  "vn_VerbClass",
-  "vn_VerbSense"
+  "vnOld_VerbClass",
+  "vnOld_VerbSense",
+  "vn_GenericArgument"
  ],
  "oprops": [
   "fs_binaryProjection",
@@ -72,8 +63,6 @@
   "fs_hasPerspective",
   "fs_hasProjection",
   "fs_hasTopic",
-  "fs_hasUnaryType",
-  "fs_intensionalComponent",
   "fs_intensionalComponentOf",
   "fs_necessaryRole",
   "fs_occurrenceOf",
@@ -84,7 +73,6 @@
   "fs_projectionOf",
   "fs_semanticRole",
   "fs_semanticRoleOf",
-  "fs_subsumedUnder",
   "fs_subsumes",
   "fs_unaryProjection",
   "fs_unaryProjectionOf",
@@ -104,7 +92,6 @@
   "ontolex_reference",
   "ontolex_relates",
   "ontolex_sense",
-  "pb_hasRole",
   "po_containsPrepSense",
   "po_frfe",
   "po_mprep",
@@ -116,14 +103,8 @@
   "rdf_type",
   "sameSettingAs",
   "trope_hasTrope",
-  "vn_argumentOfVC",
-  "vn_containsVerbSense",
-  "vn_hasArgument",
-  "vn_hasNegativeSelectionalRestriction",
-  "vn_hasPredicate",
-  "vn_hasSelectionalRestriction",
-  "vn_inVerbSense",
-  "vn_subClassOfVC"
+  "vnOld_containsVerbSense",
+  "vn_inVerbSense"
  ],
  "groups": {
   "Taxonomy": [
@@ -2758,19 +2739,6 @@
     ]
    },
    {
-    "name": "vn_containsVerbSense_domain",
-    "owl": "domain(vn:containsVerbSense) = vn:VerbClass",
-    "stmt": "\u2200 x y, vn_containsVerbSense x y \u2192 vn_VerbClass x",
-    "ax": [
-     "dom",
-     "vn_containsVerbSense",
-     [
-      "name",
-      "vn_VerbClass"
-     ]
-    ]
-   },
-   {
     "name": "vn_inVerbSense_domain",
     "owl": "domain(vn:inVerbSense) = vn:Argument",
     "stmt": "\u2200 x y, vn_inVerbSense x y \u2192 vn_Argument x",
@@ -3209,19 +3177,6 @@
     ]
    },
    {
-    "name": "vn_containsVerbSense_range",
-    "owl": "range(vn:containsVerbSense) = vn:VerbSense",
-    "stmt": "\u2200 x y, vn_containsVerbSense x y \u2192 vn_VerbSense y",
-    "ax": [
-     "rng",
-     "vn_containsVerbSense",
-     [
-      "name",
-      "vn_VerbSense"
-     ]
-    ]
-   },
-   {
     "name": "vn_inVerbSense_range",
     "owl": "range(vn:inVerbSense) = vn:VerbSense",
     "stmt": "\u2200 x y, vn_inVerbSense x y \u2192 vn_VerbSense y",
@@ -3284,6 +3239,16 @@
      "pequiv",
      "poOld_oprep",
      "po_oprep"
+    ]
+   },
+   {
+    "name": "poOld_parent_equiv_po_parent",
+    "owl": "poOld:parent \u2261 po:parent",
+    "stmt": "\u2200 x y, poOld_parent x y \u2194 po_parent x y",
+    "ax": [
+     "pequiv",
+     "poOld_parent",
+     "po_parent"
     ]
    },
    {
@@ -5312,23 +5277,20 @@
    },
    {
     "name": "sameSettingAs_chain2",
-    "owl": "sit:isSettingFor \u2218 sit:hasSetting \u2291 sameSettingAs",
-    "stmt": "\u2200 x y z, sit_isSettingFor x y \u2192 sit_hasSetting y z \u2192 sameSettingAs x z",
+    "owl": "sit:hasSetting \u2218 sit:isSettingFor \u2291 sameSettingAs",
+    "stmt": "\u2200 x y z, sit_hasSetting x y \u2192 sit_isSettingFor y z \u2192 sameSettingAs x z",
     "ax": [
      "chain",
      [
-      "sit_isSettingFor",
-      "sit_hasSetting"
+      "sit_hasSetting",
+      "sit_isSettingFor"
      ],
      "sameSettingAs"
     ]
    }
   ]
  },
- "dprops": [
-  "vn_mapsToWordSenseKey",
-  "vn_offset"
- ],
+ "dprops": [],
  "untyped": [
   "agr_Agent",
   "cla_isClassifiedBy",
@@ -5393,6 +5355,7 @@
   "poOld_frfe",
   "poOld_mprep",
   "poOld_oprep",
+  "poOld_parent",
   "poOld_srtype",
   "poOld_ss",
   "poOld_sup",

@@ -7,6 +7,75 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(fn:Lexeme, fn:SemType)` -/
+theorem ax_fn_Lexeme_disj_fn_SemType : ∀ x, fn_Lexeme x → fn_SemType x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Lexeme) (B := m_fn_SemType) (by decide +kernel)
+/-- `Disjoint(fn:Lexeme, fn:Sentence)` -/
+theorem ax_fn_Lexeme_disj_fn_Sentence : ∀ x, fn_Lexeme x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Lexeme) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:Lexeme, fn:SentenceCount)` -/
+theorem ax_fn_Lexeme_disj_fn_SentenceCount : ∀ x, fn_Lexeme x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Lexeme) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:SemType, fn:Sentence)` -/
+theorem ax_fn_SemType_disj_fn_Sentence : ∀ x, fn_SemType x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_SemType) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:SemType, fn:SentenceCount)` -/
+theorem ax_fn_SemType_disj_fn_SentenceCount : ∀ x, fn_SemType x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_SemType) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:Sentence, fn:SentenceCount)` -/
+theorem ax_fn_Sentence_disj_fn_SentenceCount : ∀ x, fn_Sentence x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Sentence) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `domain(fn:FELabel) = fn:FrameElement` -/
+theorem ax_fn_FELabel_domain : ∀ x y, fn_FELabel x y → fn_FrameElement x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_FELabel) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `domain(fn:LUOfAnnotationSet) = fn:LexUnit` -/
+theorem ax_fn_LUOfAnnotationSet_domain : ∀ x y, fn_LUOfAnnotationSet x y → fn_LexUnit x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_LUOfAnnotationSet) (D := m_fn_LexUnit) (by decide +kernel) x y h
+/-- `domain(fn:annoForSentence) = fn:AnnotationSet` -/
+theorem ax_fn_annoForSentence_domain : ∀ x y, fn_annoForSentence x y → fn_AnnotationSet x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_annoForSentence) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
+/-- `domain(fn:annotationSetFrame) = fn:AnnotationSet` -/
+theorem ax_fn_annotationSetFrame_domain : ∀ x y, fn_annotationSetFrame x y → fn_AnnotationSet x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_annotationSetFrame) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
+/-- `domain(fn:annotationSetLU) = fn:AnnotationSet` -/
+theorem ax_fn_annotationSetLU_domain : ∀ x y, fn_annotationSetLU x y → fn_AnnotationSet x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_annotationSetLU) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
+/-- `domain(fn:containsSentence) = fn:Document` -/
+theorem ax_fn_containsSentence_domain : ∀ x y, fn_containsSentence x y → fn_Document x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_containsSentence) (D := m_fn_Document) (by decide +kernel) x y h
+/-- `domain(fn:corpDocHeader) = fn:CorpDoc` -/
+theorem ax_fn_corpDocHeader_domain : ∀ x y, fn_corpDocHeader x y → fn_CorpDoc x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_corpDocHeader) (D := m_fn_CorpDoc) (by decide +kernel) x y h
+/-- `domain(fn:corpDocOfSentence) = fn:CorpDoc` -/
+theorem ax_fn_corpDocOfSentence_domain : ∀ x y, fn_corpDocOfSentence x y → fn_CorpDoc x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_corpDocOfSentence) (D := m_fn_CorpDoc) (by decide +kernel) x y h
+/-- `domain(fn:excludes) = fn:FrameElement` -/
+theorem ax_fn_excludes_domain : ∀ x y, fn_excludes x y → fn_FrameElement x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_excludes) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `domain(fn:framalLexUnitOf) = fn:FramalLexUnit` -/
+theorem ax_fn_framalLexUnitOf_domain : ∀ x y, fn_framalLexUnitOf x y → fn_FramalLexUnit x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_framalLexUnitOf) (D := m_fn_FramalLexUnit) (by decide +kernel) x y h
+/-- `domain(fn:frameElementOf) = fn:FrameElement` -/
+theorem ax_fn_frameElementOf_domain : ∀ x y, fn_frameElementOf x y → fn_FrameElement x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_frameElementOf) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `domain(fn:frameHeader) = fn:Frame` -/
+theorem ax_fn_frameHeader_domain : ∀ x y, fn_frameHeader x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_frameHeader) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:frameOfAnnotationSet) = fn:Frame` -/
+theorem ax_fn_frameOfAnnotationSet_domain : ∀ x y, fn_frameOfAnnotationSet x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_frameOfAnnotationSet) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:fromCorpDoc) = fn:Document` -/
+theorem ax_fn_fromCorpDoc_domain : ∀ x y, fn_fromCorpDoc x y → fn_Document x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_fromCorpDoc) (D := m_fn_Document) (by decide +kernel) x y h
+/-- `domain(fn:genericLexUnit) = fn:FramalLexUnit` -/
+theorem ax_fn_genericLexUnit_domain : ∀ x y, fn_genericLexUnit x y → fn_FramalLexUnit x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_genericLexUnit) (D := m_fn_FramalLexUnit) (by decide +kernel) x y h
+/-- `domain(fn:hasAnnotationSet) = fn:Sentence` -/
+theorem ax_fn_hasAnnotationSet_domain : ∀ x y, fn_hasAnnotationSet x y → fn_Sentence x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_hasAnnotationSet) (D := m_fn_Sentence) (by decide +kernel) x y h
+/-- `domain(fn:hasCausative) = fn:Frame` -/
+theorem ax_fn_hasCausative_domain : ∀ x y, fn_hasCausative x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_hasCausative) (D := m_fn_Frame) (by decide +kernel) x y h
 /-- `domain(fn:hasCorpDoc) = fn:Header` -/
 theorem ax_fn_hasCorpDoc_domain : ∀ x y, fn_hasCorpDoc x y → fn_Header x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_hasCorpDoc) (D := m_fn_Header) (by decide +kernel) x y h
@@ -298,74 +367,5 @@ theorem ax_fn_inheritsFrom_range : ∀ x y, fn_inheritsFrom x y → fn_Frame y :
 /-- `range(fn:isCausativeOf) = fn:Frame` -/
 theorem ax_fn_isCausativeOf_range : ∀ x y, fn_isCausativeOf x y → fn_Frame y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isCausativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isExcludedBy) = fn:FrameElement` -/
-theorem ax_fn_isExcludedBy_range : ∀ x y, fn_isExcludedBy x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isExcludedBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:isFECoreSetOf) = fn:Frame` -/
-theorem ax_fn_isFECoreSetOf_range : ∀ x y, fn_isFECoreSetOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isFECoreSetOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isInchoativeOf) = fn:Frame` -/
-theorem ax_fn_isInchoativeOf_range : ∀ x y, fn_isInchoativeOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isInheritedBy) = fn:Frame` -/
-theorem ax_fn_isInheritedBy_range : ∀ x y, fn_isInheritedBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isPerspectivizedIn) = fn:Frame` -/
-theorem ax_fn_isPerspectivizedIn_range : ∀ x y, fn_isPerspectivizedIn x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPerspectivizedIn) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isPrecededBy) = fn:Frame` -/
-theorem ax_fn_isPrecededBy_range : ∀ x y, fn_isPrecededBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPrecededBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isRequiredBy) = fn:FrameElement` -/
-theorem ax_fn_isRequiredBy_range : ∀ x y, fn_isRequiredBy x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isRequiredBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:isSemTypeOf) = (fn:Frame ⊔ fn:FrameElement ⊔ fn:LexUnit)` -/
-theorem ax_fn_isSemTypeOf_range : ∀ x y, fn_isSemTypeOf x y → (fn_Frame y ∨ fn_FrameElement y ∨ fn_LexUnit y) :=
-  fun x y h => (DOLCE.Kit.or3.1 (DOLCE.Kit.rangeL (n := N) (R := rl_fn_isSemTypeOf) (D := (m_fn_Frame ||| (m_fn_FrameElement ||| m_fn_LexUnit))) (by decide +kernel) x y h))
-/-- `range(fn:isUsedBy) = fn:Frame` -/
-theorem ax_fn_isUsedBy_range : ∀ x y, fn_isUsedBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isUsedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:labelLayer) = fn:Layer` -/
-theorem ax_fn_labelLayer_range : ∀ x y, fn_labelLayer x y → fn_Layer y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Layer) (by decide +kernel) x y h
-/-- `range(fn:label_FE) = fn:FrameElement` -/
-theorem ax_fn_label_FE_range : ∀ x y, fn_label_FE x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_label_FE) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:layerAnnoSet) = fn:AnnotationSet` -/
-theorem ax_fn_layerAnnoSet_range : ∀ x y, fn_layerAnnoSet x y → fn_AnnotationSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
-/-- `range(fn:lexUnitFrame) = fn:Frame` -/
-theorem ax_fn_lexUnitFrame_range : ∀ x y, fn_lexUnitFrame x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexUnitFrame) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:lexemeLU) = fn:LexUnit` -/
-theorem ax_fn_lexemeLU_range : ∀ x y, fn_lexemeLU x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexemeLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:perspectiveOn) = fn:Frame` -/
-theorem ax_fn_perspectiveOn_range : ∀ x y, fn_perspectiveOn x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_perspectiveOn) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:precedes) = fn:Frame` -/
-theorem ax_fn_precedes_range : ∀ x y, fn_precedes x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_precedes) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:requires) = fn:FrameElement` -/
-theorem ax_fn_requires_range : ∀ x y, fn_requires x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_requires) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:seeAlso) = fn:Frame` -/
-theorem ax_fn_seeAlso_range : ∀ x y, fn_seeAlso x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_seeAlso) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:sentenceCountLU) = fn:LexUnit` -/
-theorem ax_fn_sentenceCountLU_range : ∀ x y, fn_sentenceCountLU x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceCountLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:sentenceFullTextAnno) = fn:FullTextAnnotation` -/
-theorem ax_fn_sentenceFullTextAnno_range : ∀ x y, fn_sentenceFullTextAnno x y → fn_FullTextAnnotation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceFullTextAnno) (D := m_fn_FullTextAnnotation) (by decide +kernel) x y h
-/-- `range(fn:sentenceInCorpDoc) = fn:CorpDoc` -/
-theorem ax_fn_sentenceInCorpDoc_range : ∀ x y, fn_sentenceInCorpDoc x y → fn_CorpDoc y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) x y h
-/-- `range(fn:sentenceInDocument) = fn:Document` -/
-theorem ax_fn_sentenceInDocument_range : ∀ x y, fn_sentenceInDocument x y → fn_Document y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInDocument) (D := m_fn_Document) (by decide +kernel) x y h
-/-- `range(fn:subframeOf) = fn:Frame` -/
-theorem ax_fn_subframeOf_range : ∀ x y, fn_subframeOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_subframeOf) (D := m_fn_Frame) (by decide +kernel) x y h
 
 end Framester.Aligned.Model

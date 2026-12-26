@@ -1,19 +1,51 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/vn/vnschema31.owl#> .
+@prefix : <https://w3id.org/framester/vn/schema/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<http://www.ontologydesignpatterns.org/ont/vn/vnschema31.owl> a owl:Ontology .
+: a owl:Ontology ;
+    rdfs:comment "A minimal ontology for VerbNet 3.1" .
+
+:argumentOfVC a owl:ObjectProperty ;
+    rdfs:domain :Argument ;
+    rdfs:range :VerbClass .
 
 :containsVerbSense a owl:ObjectProperty ;
     rdfs:domain :VerbClass ;
     rdfs:range :VerbSense .
 
+:hasArgument a owl:ObjectProperty ;
+    rdfs:domain :Predicate ;
+    rdfs:range :Argument .
+
+:hasNegativeSelectionalRestriction a owl:ObjectProperty ;
+    rdfs:domain :Argument ;
+    rdfs:range :SelectionalRestriction .
+
+:hasPredicate a owl:ObjectProperty ;
+    rdfs:domain :VerbClass ;
+    rdfs:range :Predicate .
+
+:hasSelectionalRestriction a owl:ObjectProperty ;
+    rdfs:domain :Argument ;
+    rdfs:range :SelectionalRestriction .
+
 :mapsToWordSenseKey a owl:DatatypeProperty ;
     rdfs:domain :VerbSense .
 
-<http://www.ontologydesignpatterns.org/ont/wn/wn30/schema/VerbWordSense> a owl:Class .
+:offset a owl:DatatypeProperty ;
+    rdfs:domain :VerbSense .
 
-:VerbClass a owl:Class .
+:subClassOfVC a owl:ObjectProperty ;
+    rdfs:domain :VerbClass ;
+    rdfs:range :VerbClass .
+
+:Predicate a owl:Class .
+
+:SelectionalRestriction a owl:Class .
 
 :VerbSense a owl:Class .
+
+:Argument a owl:Class .
+
+:VerbClass a owl:Class .
 

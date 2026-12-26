@@ -190,10 +190,10 @@ class TheoryPrep (E : Type u) extends Framester.Core.TheoryFs E where
 open Framester.Core in
 /-- In the finite model, all topics denote one element and all types another. -/
 def den (i : Ind) : Model.E :=
-  if isPrepTopic.testBit i.val then ⟨132, by decide⟩ else ⟨131, by decide⟩
+  if isPrepTopic.testBit i.val then ⟨150, by decide⟩ else ⟨149, by decide⟩
 
 theorem typed (i : Ind) (m : Nat) (h : (m &&& isPrepTopic == 0) = true) (hi : m.testBit i.val = true) :
-    den i = ⟨131, by decide⟩ := by
+    den i = ⟨149, by decide⟩ := by
   have : isPrepTopic.testBit i.val = false := by
     cases hb : isPrepTopic.testBit i.val
     · rfl
@@ -210,16 +210,16 @@ theorem consistent : Nonempty (Σ E : Type, TheoryPrep E) :=
     den := den
     prepType := fun i h => by
       rw [typed i _ (by decide +kernel) h]
-      exact (by decide +kernel : Framester.Core.Model.poOld_PrepType ⟨131, by decide⟩)
+      exact (by decide +kernel : Framester.Core.Model.poOld_PrepType ⟨149, by decide⟩)
     topPrepType := fun i h => by
       rw [typed i _ (by decide +kernel) h]
-      exact (by decide +kernel : Framester.Core.Model.poOld_TopPrepType ⟨131, by decide⟩)
+      exact (by decide +kernel : Framester.Core.Model.poOld_TopPrepType ⟨149, by decide⟩)
     prepTopic := fun i h => by
       simp only [den, h]
-      exact (by decide +kernel : Framester.Core.Model.poOld_PrepTopic ⟨132, by decide⟩)
+      exact (by decide +kernel : Framester.Core.Model.poOld_PrepTopic ⟨150, by decide⟩)
     parent := fun i j h => by
       have hp := parents_untopical _ h
       simp only [den, hp.1, hp.2]
-      exact (by decide +kernel : Framester.Core.Model.poOld_parent ⟨131, by decide⟩ ⟨131, by decide⟩) }⟩⟩
+      exact (by decide +kernel : Framester.Core.Model.poOld_parent ⟨149, by decide⟩ ⟨149, by decide⟩) }⟩⟩
 
 end Framester.PrepData

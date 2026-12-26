@@ -5,6 +5,40 @@
  "classes": [],
  "oprops": [],
  "groups": {
+  "Taxonomy": [
+   {
+    "name": "par_Event_sub_Event",
+    "owl": "par:Event \u2291 Event",
+    "stmt": "\u2200 x, par_Event x \u2192 Event x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "par_Event"
+     ],
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   },
+   {
+    "name": "par_Object_sub_Object",
+    "owl": "par:Object \u2291 Object",
+    "stmt": "\u2200 x, par_Object x \u2192 Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "par_Object"
+     ],
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   }
+  ],
   "Definitions": [
    {
     "name": "agr_Agent_def",
@@ -55,38 +89,6 @@
     ]
    },
    {
-    "name": "par_Event_def_2",
-    "owl": "par:Event \u2261 Event",
-    "stmt": "\u2200 x, par_Event x \u2194 Event x",
-    "ax": [
-     "equiv",
-     [
-      "name",
-      "par_Event"
-     ],
-     [
-      "name",
-      "Event"
-     ]
-    ]
-   },
-   {
-    "name": "par_Object_def",
-    "owl": "par:Object \u2261 Object",
-    "stmt": "\u2200 x, par_Object x \u2194 Object x",
-    "ax": [
-     "equiv",
-     [
-      "name",
-      "par_Object"
-     ],
-     [
-      "name",
-      "Object"
-     ]
-    ]
-   },
-   {
     "name": "sit_Situation_def",
     "owl": "sit:Situation \u2261 Situation",
     "stmt": "\u2200 x, sit_Situation x \u2194 Situation x",
@@ -122,16 +124,6 @@
      "pequiv",
      "cla_isClassifiedBy",
      "isClassifiedBy"
-    ]
-   },
-   {
-    "name": "cop_coparticipatesWith_equiv_coparticipatesWith",
-    "owl": "cop:coparticipatesWith \u2261 coparticipatesWith",
-    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2194 coparticipatesWith x y",
-    "ax": [
-     "pequiv",
-     "cop_coparticipatesWith",
-     "coparticipatesWith"
     ]
    },
    {
@@ -215,26 +207,6 @@
     ]
    },
    {
-    "name": "par_hasParticipant_equiv_hasParticipant",
-    "owl": "par:hasParticipant \u2261 hasParticipant",
-    "stmt": "\u2200 x y, par_hasParticipant x y \u2194 hasParticipant x y",
-    "ax": [
-     "pequiv",
-     "par_hasParticipant",
-     "hasParticipant"
-    ]
-   },
-   {
-    "name": "par_isParticipantIn_equiv_isParticipantIn",
-    "owl": "par:isParticipantIn \u2261 isParticipantIn",
-    "stmt": "\u2200 x y, par_isParticipantIn x y \u2194 isParticipantIn x y",
-    "ax": [
-     "pequiv",
-     "par_isParticipantIn",
-     "isParticipantIn"
-    ]
-   },
-   {
     "name": "sit_hasSetting_equiv_hasSetting",
     "owl": "sit:hasSetting \u2261 hasSetting",
     "stmt": "\u2200 x y, sit_hasSetting x y \u2194 hasSetting x y",
@@ -272,6 +244,36 @@
      "pequiv",
      "spe_specializes",
      "specializes"
+    ]
+   },
+   {
+    "name": "cop_coparticipatesWith_sub_coparticipatesWith",
+    "owl": "cop:coparticipatesWith \u2291 coparticipatesWith",
+    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2192 coparticipatesWith x y",
+    "ax": [
+     "subprop",
+     "cop_coparticipatesWith",
+     "coparticipatesWith"
+    ]
+   },
+   {
+    "name": "par_hasParticipant_sub_hasParticipant",
+    "owl": "par:hasParticipant \u2291 hasParticipant",
+    "stmt": "\u2200 x y, par_hasParticipant x y \u2192 hasParticipant x y",
+    "ax": [
+     "subprop",
+     "par_hasParticipant",
+     "hasParticipant"
+    ]
+   },
+   {
+    "name": "par_isParticipantIn_sub_isParticipantIn",
+    "owl": "par:isParticipantIn \u2291 isParticipantIn",
+    "stmt": "\u2200 x y, par_isParticipantIn x y \u2192 isParticipantIn x y",
+    "ax": [
+     "subprop",
+     "par_isParticipantIn",
+     "isParticipantIn"
     ]
    }
   ]

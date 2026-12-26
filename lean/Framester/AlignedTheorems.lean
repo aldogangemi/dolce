@@ -1,8 +1,9 @@
 /-
-  Consequences of joining Framester 1.9.3 to DUL 4.5 through the draft alignment
+  Consequences of joining Framester 1.9.4 (proposed) to DUL 4.5 and d0 through the draft alignment
   `../framester/framester-DUL-alignment.ttl`. Hand-written.
 -/
 import Framester.Aligned.Axioms
+import Framester.Aligned.Model
 import Framester.Theorems
 
 namespace Framester.AlignedTheorems
@@ -27,30 +28,27 @@ theorem unaryProjection_concept {x : E} (h : fs_UnaryProjection x) : Concept (L 
 theorem A1_semanticRole_not_role {x : E} (h : fs_SemanticRole x) (hr : Role (L := Framester.Literal) x) : False :=
   Framester.Theorems.F1_role_not_concept h ((T.cla_Concept_def_2 x).2 (T.Role_sub_Concept x hr))
 
-/-- **A2.** The co-participation pattern defines an event as something with at least two participants,
-so the alignment makes every DUL event have two distinct participants. -/
-theorem A2_event_two_participants {x : E} (h : Event (L := Framester.Literal) x) :
-    ∃ a b : E, a ≠ b ∧ hasParticipant (L := Framester.Literal) x a ∧ hasParticipant (L := Framester.Literal) x b := by
-  obtain ⟨a, ha, b, hb, ne⟩ := (T.par_Event_def x).1 ((T.par_Event_def_2 x).2 h)
-  exact ⟨a, b, fun e => ne e.symm, (T.par_hasParticipant_equiv_hasParticipant x a).1 ha.1,
-    (T.par_hasParticipant_equiv_hasParticipant x b).1 hb.1⟩
+/-- **A2, corrected.** If an event has two participants, they co-participate; nothing is required of an
+event with fewer (see `A2_solo_event`). -/
+theorem A2_coparticipation {e a b : E}
+    (ha : hasParticipant (L := Framester.Literal) e a) (hb : hasParticipant (L := Framester.Literal) e b) :
+    coparticipatesWith (L := Framester.Literal) a b :=
+  T.coparticipatesWith_chain1 a e b ((T.hasParticipant_inv_isParticipantIn e a).1 ha) hb
 
-/-- **A3.** The participation pattern makes every DUL object, frames included, take part in an event. -/
-theorem A3_object_participates {x : E} (h : Object (L := Framester.Literal) x) :
-    ∃ e : E, isParticipantIn (L := Framester.Literal) x e ∧ Event (L := Framester.Literal) e := by
-  obtain ⟨e, he, hev⟩ := T.par_Object_sub_some_par_isParticipantIn_par_Event x ((T.par_Object_def x).2 h)
-  exact ⟨e, (T.par_isParticipantIn_equiv_isParticipantIn x e).1 he, (T.par_Event_def_2 e).1 hev⟩
+/-- A DUL event with exactly one participant is possible, since the alignment places the
+(co-)participation patterns under DUL instead of equating them with it. -/
+theorem A2_solo_event :
+    ∃ (E : Type) (_ : Framester.Aligned.TheoryWithKeysFa E) (e a : E),
+      Event (L := Framester.Literal) e ∧ hasParticipant (L := Framester.Literal) e a ∧
+      ∀ b, hasParticipant (L := Framester.Literal) e b → b = a :=
+  ⟨Aligned.Model.E, Aligned.Model.model, ⟨228, by decide⟩, ⟨229, by decide⟩,
+    (by decide +kernel : Aligned.Model.Event ⟨228, by decide⟩),
+    (by decide +kernel : Aligned.Model.hasParticipant ⟨228, by decide⟩ ⟨229, by decide⟩),
+    (by decide +kernel : ∀ b, Aligned.Model.hasParticipant ⟨228, by decide⟩ b → b = ⟨229, by decide⟩)⟩
 
-/-- **A4 (from F3).** `sameSettingAs` now links entities in one situation (DUL's chain) and also
-situations that share an entity (Framester's chain). -/
-theorem A4_both_readings {s t a b : E}
-    (hsa : isSettingFor (L := Framester.Literal) s a) (hsb : isSettingFor (L := Framester.Literal) s b)
-    (hta : isSettingFor (L := Framester.Literal) t a) :
-    sameSettingAs (L := Framester.Literal) a b ∧ sameSettingAs (L := Framester.Literal) s t :=
-  ⟨T.sameSettingAs_chain1 a s b
-      ((T.sit_hasSetting_equiv_hasSetting a s).1 ((T.sit_hasSetting_inv_sit_isSettingFor a s).2
-        ((T.sit_isSettingFor_equiv_isSettingFor s a).2 hsa))) hsb,
-    T.sameSettingAs_chain2 s a t ((T.sit_isSettingFor_equiv_isSettingFor s a).2 hsa)
-      ((T.sit_hasSetting_inv_sit_isSettingFor a t).2 ((T.sit_isSettingFor_equiv_isSettingFor t a).2 hta))⟩
+/-- **A3.** The chains of Framester and of DUL now say the same thing. -/
+theorem A3_same_reading {s a b : E} (ha : sit_isSettingFor s a) (hb : isSettingFor (L := Framester.Literal) s b) :
+    sameSettingAs (L := Framester.Literal) a b :=
+  Framester.Theorems.F3_entities_sharing_situation ha ((T.sit_isSettingFor_equiv_isSettingFor s b).2 hb)
 
 end Framester.AlignedTheorems
