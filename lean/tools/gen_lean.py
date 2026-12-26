@@ -41,6 +41,46 @@ MODULES = {
                    keys_parent='DUL.D0.TheoryWithKeysD0 E L'),
 }
 
+# Framester 1.9.3 and its imports (../framester). Data values live in `Framester.Literal`.
+FR = '../framester'
+FS_SRC = {
+    'fspatterns': [f'{FR}/{x}.ttl' for x in ('situation', 'classification', 'description', 'dns', 'participation',
+                                             'copart', 'special', 'semiotics')],
+    'fsskos': [f'{FR}/skos.rdf'], 'fswordnet': [f'{FR}/wn.ttl'], 'fsframenet': [f'{FR}/fn.ttl'],
+    'fslexica': [f'{FR}/vn.ttl', f'{FR}/prep.ttl', f'{FR}/own2dul.ttl'],
+    'fscore': [f'{FR}/framester.owl'], 'fsaligned': [f'{FR}/framester-DUL-alignment.ttl'],
+}
+_parts = ['fspatterns', 'fsskos', 'fswordnet', 'fsframenet', 'fslexica']
+_mods = {
+    'fspatterns': ('Cp', 'Patterns', 'Content ontology design patterns imported by Framester', 'http://www.ontologydesignpatterns.org/cp/owl/'),
+    'fsskos': ('Sk', 'Skos', 'SKOS core', 'http://www.w3.org/2004/02/skos/core'),
+    'fswordnet': ('Wn', 'WordNet', 'Framester WordNet 3.0 schema', 'https://w3id.org/framester/wn/wn30/schema/'),
+    'fsframenet': ('Fn', 'FrameNet', 'Framester FrameNet schema (tbox)', 'https://w3id.org/framester/framenet/tbox/'),
+    'fslexica': ('Lx', 'Lexica', 'VerbNet 3.1, Preposition Project and OntoWordNet-to-DUL schemas',
+                 'https://w3id.org/framester/vn/schema/, https://w3id.org/framester/prep/prepont/, '
+                 'http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl'),
+}
+for _m, (_sfx, _d, _t, _src) in _mods.items():
+    MODULES[_m] = dict(sfx=_sfx, ns=f'Framester.{_d}', dir=f'Framester/{_d}', srcs=FS_SRC[_m], prev=[], title=_t, src=_src,
+                       sig_parent=None, th_parent=None, imports=[], data=False, framester=True, prior=['axiom_index.json'])
+MODULES['fscore'] = dict(
+    sfx='Fs', ns='Framester.Core', dir='Framester/Core', srcs=FS_SRC['fscore'], prev=sum((FS_SRC[m] for m in _parts), []),
+    title='Framester schema 1.9.3', src='https://w3id.org/framester/schema/',
+    sig_parent=', '.join(f"Framester.{_mods[m][1]}.Signature{_mods[m][0]} E" for m in _parts),
+    th_parent=', '.join(f"Framester.{_mods[m][1]}.Theory{_mods[m][0]} E" for m in _parts),
+    imports=[f"Framester.{_mods[m][1]}.Axioms" for m in _parts], data=False, framester=True,
+    prior=['axiom_index.json'] + [f'axiom_index_{m}.json' for m in _parts])
+MODULES['fsaligned'] = dict(
+    sfx='Fa', ns='Framester.Aligned', dir='Framester/Aligned', srcs=FS_SRC['fsaligned'],
+    prev=['../DUL.owl'] + MODULES['fscore']['prev'] + FS_SRC['fscore'],
+    title='Framester schema 1.9.3 + DUL 4.5 + draft alignment of the content patterns to DUL',
+    src='../framester/framester-DUL-alignment.ttl',
+    sig_parent='Framester.Core.SignatureFs E, DUL.Signature E Framester.Literal',
+    th_parent='Framester.Core.TheoryFs E, DUL.Theory E Framester.Literal',
+    imports=['Framester.Core.Axioms', 'DUL.Axioms'], data=False, framester=True,
+    keys_parent='DUL.TheoryWithKeys E Framester.Literal',
+    prior=MODULES['fscore']['prior'] + ['axiom_index_fscore.json'])
+
 
 class Fresh:
     def __init__(self): self.i = 0
@@ -67,6 +107,13 @@ def tr(ce, x, fr):
         y = fr()
         return f"(∀ {y}, {pexp(ce[1], x, y)} → {tr(ce[2], y, fr)})"
     if k == 'self': return pexp(ce[1], x, x)
+    if k == 'dsome':
+        y = fr()
+        return f"(∃ {y}, {ce[1]} {x} {y} ∧ {drange(ce[2], y)})"
+    if k == 'dexact':
+        y, a, b = fr(), fr(), fr()
+        m = lambda v: f"({ce[1]} {x} {v} ∧ {drange(ce[2], v)})"
+        return f"((∃ {y}, {ce[1]} {x} {y} ∧ {drange(ce[2], y)}) ∧ (∀ {a} {b}, {m(a)} → {m(b)} → {a} = {b}))"
     if k == 'min': return minform(ce, x, fr)
     if k == 'minq':        # DUL/d0 IR (ir.py): flat form
         n, P, c = ce[1], ce[2], ce[3]
@@ -77,6 +124,13 @@ def tr(ce, x, fr):
     if k == 'max': return maxform(ce, x, fr)
     if k == 'exact': return f"({minform(ce, x, fr)} ∧ {maxform(ce, x, fr)})"
     raise ValueError(ce)
+
+
+def drange(d, v):
+    """A data range as a predicate on `Framester.Literal`."""
+    if d[0] == 'lits':
+        return '(' + ' ∨ '.join(f'{v} = .str "{s}"' for s in d[1]) + ')'
+    return f"{'rdfs' if d[1] == 'Literal' else 'xsd'}_{d[1]} {v}"
 
 
 def member(P, c, x, y, fr):
@@ -114,6 +168,8 @@ def cename(ce):
         P = ce[1]
         p = f"inv_{P[1]}" if isinstance(P, tuple) else P
         return {'some': 'some', 'all': 'only', 'self': 'self'}[k] + f"_{p}" + ('' if k == 'self' else '_' + cename(ce[2]))
+    if k in ('dsome', 'dexact'):
+        return f"{'some' if k == 'dsome' else 'exactly1'}_{ce[1]}_{ce[2][1] if ce[2][0] == 'dt' else 'enum'}"
     P = ce[2]
     p = f"inv_{P[1]}" if isinstance(P, tuple) else P
     tag = {'min': 'atLeast', 'max': 'atMost', 'exact': 'exactly'}[k]
@@ -133,6 +189,7 @@ GDOC = {
     'Inverses': 'InverseObjectProperties axioms.',
     'PropertyCharacteristics': 'Transitive, symmetric, asymmetric, reflexive, irreflexive, functional and inverse-functional properties.',
     'Chains': 'Property chain inclusions.',
+    'DataProperties': 'Data property domains, ranges and functionality.',
     'Keys': 'HasKey axioms (first-order reading).',
 }
 
@@ -170,13 +227,16 @@ def build(mod):
     known = set(pir.classes + pir.oprops + pir.dprops) if pir else set()
     classes = [c for c in ir.classes if c not in known and c != 'Thing']
     oprops = [p for p in ir.oprops if p not in known]
-    assert not [p for p in ir.dprops if p not in known], 'no new data properties expected'
+    dprops = [p for p in ir.dprops if p not in known]
+    assert M.get('framester') or not dprops, 'no new data properties expected'
     groups = {g: [] for g in GDOC}
     used = set()
     order = list(MODULES)
     prior = [f"axiom_index_{m}.json" for m in order[:order.index(mod)]]
     if mod == 'bridge':
         prior += ['axiom_index.json', 'axiom_index_d0.json']
+    if M.get('framester'):
+        prior = M['prior']
     for f in prior:
         d = json.load(open(f))
         for items in d.get('groups', d).values():
@@ -198,8 +258,10 @@ def build(mod):
         t, fr = a[0], Fresh()
         if t == 'sub':
             C, ce = a[1], a[2]
-            assert C[0] == 'name'
             if ce == THING: continue
+            if C[0] != 'name':
+                add('Taxonomy', f"{cename(C)}_sub_{cename(ce)}", a, f"∀ x, {tr(C, 'x', fr)} → {tr(ce, 'x', fr)}")
+                continue
             add('Taxonomy', f"{C[1]}_sub_{cename(ce)}", a, f"∀ x, {C[1]} x → {tr(ce, 'x', fr)}")
         elif t == 'equiv':
             C, ce = a[1], a[2]
@@ -233,8 +295,12 @@ def build(mod):
             add('PropertyCharacteristics', f"{a[1]}_ifunc", a, f"∀ x y z, {a[1]} x z → {a[1]} y z → x = y")
         elif t == 'chain':
             ps, q = a[1], a[2]
-            assert len(ps) == 2
             chain_ct[q] = chain_ct.get(q, 0) + 1
+            if len(ps) == 3:
+                add('Chains', f"{q}_chain{chain_ct[q]}", a, f"∀ x y z w, {pexp(ps[0], 'x', 'y')} → "
+                    f"{pexp(ps[1], 'y', 'z')} → {pexp(ps[2], 'z', 'w')} → {q} x w")
+                continue
+            assert len(ps) == 2
             add('Chains', f"{q}_chain{chain_ct[q]}", a,
                 f"∀ x y z, {pexp(ps[0], 'x', 'y')} → {pexp(ps[1], 'y', 'z')} → {q} x z")
         elif t == 'key':
@@ -242,10 +308,19 @@ def build(mod):
             hyp = ' → '.join(f"{p} a v{i} → {p} b v{i}" for i, p in enumerate(ps))
             vs = ' '.join(f"v{i}" for i in range(len(ps)))
             add('Keys', f"{C}_key", a, f"∀ a b {vs}, {C} a → {C} b → {hyp} → a = b")
+        elif t == 'pequiv':
+            add('PropertyHierarchy', f"{pname(a[1])}_equiv_{pname(a[2])}", a,
+                f"∀ x y, {pexp(a[1], 'x', 'y')} ↔ {pexp(a[2], 'x', 'y')}")
+        elif t == 'ddom':
+            add('DataProperties', f"{a[1]}_domain", a, f"∀ x v, {a[1]} x v → {tr(a[2], 'x', fr)}")
+        elif t == 'drng':
+            add('DataProperties', f"{a[1]}_range", a, f"∀ x v, {a[1]} x v → {drange(('dt', a[2]), 'v')}")
+        elif t == 'dfunc':
+            add('DataProperties', f"{a[1]}_func", a, f"∀ x v w, {a[1]} x v → {a[1]} x w → v = w")
         else:
             raise ValueError(a)
     groups = {g: v for g, v in groups.items() if v}
-    return M, ir, classes, oprops, groups
+    return M, ir, classes, oprops, dprops, groups
 
 
 def docstr(ir, name):
@@ -256,7 +331,9 @@ def docstr(ir, name):
 
 
 def emit(mod):
-    M, ir, classes, oprops, groups = build(mod)
+    M, ir, classes, oprops, dprops, groups = build(mod)
+    if M.get('framester') and not M['imports']:
+        M = dict(M, imports=['Framester.Literal'])
     NS, D, X = M['ns'], M['dir'], M['sfx']
     data = M['data']
     params = "(E : Type u) (L : outParam (Type v))" if data else "(E : Type u)"
@@ -283,6 +360,11 @@ def emit(mod):
         for p in oprops:
             sig.append("\n".join(("  " + l).rstrip() for l in docstr(ir, p).split("\n")))
             sig.append(f"  {p} : E → E → Prop")
+        if dprops:
+            sig.append("  -- Data properties")
+        for p in dprops:
+            sig.append("\n".join(("  " + l).rstrip() for l in docstr(ir, p).split("\n")))
+            sig.append(f"  {p} : E → Framester.Literal → Prop")
         sig.append(f"\nend {NS}\n")
         open(os.path.join(D, 'Signature.lean'), 'w').write('\n'.join(sig))
         sigref = f"{NS}.Signature{X} {args}"
@@ -308,7 +390,9 @@ def emit(mod):
     axs.append(f"\nend {NS}\n")
     open(os.path.join(D, 'Axioms.lean'), 'w').write('\n'.join(axs))
     idx = {g: [dict(it, ax=it['ax']) for it in items] for g, items in groups.items()}
-    json.dump(dict(module=mod, ns=NS, sfx=X, classes=classes, oprops=oprops, groups=idx),
+    json.dump(dict(module=mod, ns=NS, sfx=X, classes=classes, oprops=oprops, groups=idx,
+              **({'dprops': dprops, 'untyped': sorted(ir.untyped_classes + ir.untyped_props),
+                  'trivial_top': ir.trivial_top} if M.get('framester') else {})),
               open(f"axiom_index_{mod}.json", 'w'), indent=1)
     print(mod, {g: len(v) for g, v in groups.items()}, 'classes', len(classes), 'oprops', len(oprops))
 

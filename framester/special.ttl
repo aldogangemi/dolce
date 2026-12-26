@@ -1,0 +1,61 @@
+@prefix : <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#> .
+@prefix classification: <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#> .
+@prefix cpannotationschema: <http://www.ontologydesignpatterns.org/schemas/cpannotationschema.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:isRequiredBy a owl:ObjectProperty ;
+    rdfs:label "is required by"@en ;
+    rdfs:domain classification:Concept ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl> ;
+    rdfs:range classification:Concept ;
+    owl:inverseOf :requires .
+
+:isSpecializedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "is specialized by"@en ;
+    rdfs:comment """A partial order relation that holds between Concepts. 
+It mainly represents the subsumption relation between e.g. a Concept and another Concept that is broader in extensional interpretation, but narrower in intensional interpretation. For example, the role PhDStudent specializes the role Student.""" ;
+    rdfs:domain classification:Concept ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl> ;
+    rdfs:range classification:Concept ;
+    owl:inverseOf :specializes .
+
+cpannotationschema:extractedFrom a owl:AnnotationProperty .
+
+rdfs:comment a owl:AnnotationProperty .
+
+rdfs:isDefinedBy a owl:AnnotationProperty .
+
+rdfs:label a owl:AnnotationProperty .
+
+owl:versionInfo a owl:AnnotationProperty .
+
+:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:comment """A relation that holds between Concepts. 
+Similarly to specializes, it represent the subsumption relation between e.g. a Concept and another Concept that is broader in extensional interpretation, but narrower in intensional interpretation.
+However, it represents the requisite that something classified by the first concept has to be classified by the second as well. For example, a designer might want to say that someone playing the Moderator role should be playing the Attendee role as well. This requisite is not equivalent to say e.g. that playing the Moderator role specializes playing the Mediator role. In this latter case, someone can be said a Mediator because it is a Moderator. On the contrary, in the first case someone is said to be a Moderator firstly because it is an Attendee.""" ;
+    rdfs:domain classification:Concept ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl> ;
+    rdfs:range classification:Concept .
+
+:specializes a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "specializes"@en ;
+    rdfs:comment """A partial order relation that holds between Concepts. 
+It mainly represents the subsumption relation between e.g. a Concept and another Concept that is broader in extensional interpretation, but narrower in intensional interpretation. For example, the role PhDStudent specializes the role Student.""" ;
+    rdfs:domain classification:Concept ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/cp/owl/specialization.owl> ;
+    rdfs:range classification:Concept .
+
+<http://www.ontologydesignpatterns.org/cp/owl/specialization.owl> a owl:Ontology ;
+    cpannotationschema:extractedFrom "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"^^xsd:anyURI ;
+    owl:imports <http://www.ontologydesignpatterns.org/cp/owl/classification.owl> ;
+    owl:versionInfo """0.1: Created by Aldo Gangemi
+0.2: Added object property 'requires'"""^^xsd:string,
+        "1.1 added rdfs:isDefinedBy for all named entities"^^xsd:string .
+
+classification:Concept a owl:Class .
+

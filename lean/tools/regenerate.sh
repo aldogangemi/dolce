@@ -24,3 +24,13 @@ python3 $T/gen_model2.py models/model_dolce_naryrel.json DOLCE/NaryRel/Model.lea
 I=$I,axiom_index_epistemic.json
 python3 $T/gen_model2.py models/model_dolce_epistemic.json DOLCE/Epistemic/Model.lean DOLCE.Epistemic.Model DOLCE.Epistemic.TheoryDe $I
 python3 $T/gen_model2.py models/model_bridge.json Bridge/Model.lean Bridge.Model Bridge.TheoryWithKeysBr axiom_index.json,axiom_index_d0.json,$I,axiom_index_bridge.json
+# Framester 1.9.3 and its imports (../framester), alone and joined to DUL 4.5 by a draft alignment
+python3 $T/gen_lean.py fspatterns fsskos fswordnet fsframenet fslexica fscore fsaligned
+F=../framester
+S=$F/situation.ttl,$F/classification.ttl,$F/description.ttl,$F/dns.ttl,$F/participation.ttl,$F/copart.ttl,$F/special.ttl,$F/semiotics.ttl,$F/skos.rdf,$F/wn.ttl,$F/fn.ttl,$F/vn.ttl,$F/prep.ttl,$F/own2dul.ttl,$F/framester.owl
+python3 $T/chase2.py $S models/model_framester.json --scenario models/scenario_framester.json
+python3 $T/chase2.py $S,../DUL.owl,$F/framester-DUL-alignment.ttl models/model_framester_aligned.json --universal Entity --spread
+I=axiom_index_fspatterns.json,axiom_index_fsskos.json,axiom_index_fswordnet.json,axiom_index_fsframenet.json,axiom_index_fslexica.json,axiom_index_fscore.json
+python3 $T/gen_model2.py models/model_framester.json Framester/Core/Model.lean Framester.Core.Model Framester.Core.TheoryFs $I
+python3 $T/gen_model2.py models/model_framester_aligned.json Framester/Aligned/Model.lean Framester.Aligned.Model Framester.Aligned.TheoryWithKeysFa axiom_index.json,$I,axiom_index_fsaligned.json
+python3 $T/gen_prepdata.py models/model_framester.json

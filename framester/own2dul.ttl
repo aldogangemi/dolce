@@ -1,0 +1,62 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://www.ontologydesignpatterns.org/ont/wn/wn30/schema/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl> a owl:Ontology ;
+    owl:imports schema1: ;
+    owl:versionInfo "Created with TopBraid Composer"^^xsd:string .
+
+:d0 a owl:ObjectProperty ;
+    rdfs:label "has d0+dul top mapping"^^xsd:string ;
+    rdfs:comment "A mapping property between a WordNet synset and a D0+DUL class."^^xsd:string ;
+    rdfs:domain schema1:Synset ;
+    rdfs:range owl:Class .
+
+:d0map a owl:ObjectProperty ;
+    rdfs:label "has D0+DUL top"^^xsd:string ;
+    rdfs:comment "A mapping property between a DUL class and a either a D0 or DUL top class."^^xsd:string ;
+    rdfs:domain owl:Class ;
+    rdfs:range owl:Class .
+
+:dul a owl:ObjectProperty ;
+    rdfs:label "has dul mapping"^^xsd:string ;
+    rdfs:comment "A mapping property between a WordNet synset and a DUL class."^^xsd:string ;
+    rdfs:domain schema1:Synset ;
+    rdfs:range owl:Class .
+
+:hyp a owl:ObjectProperty ;
+    rdfs:label "has maximal hypernym"^^xsd:string ;
+    rdfs:comment "A shortcut property between a WordNet concept synset and its maximal hypernym that has been aligned to DUL."^^xsd:string ;
+    rdfs:domain schema1:Synset ;
+    rdfs:range :TopMappingSynset .
+
+:ihyp a owl:ObjectProperty ;
+    rdfs:label "instance has maximal hypernym"^^xsd:string ;
+    rdfs:comment "A shortcut property between a WordNet instance synset and its maximal hypernym that has been aligned to DUL."^^xsd:string ;
+    rdfs:domain :InstanceSynset ;
+    rdfs:range :TopMappingSynset .
+
+:ins a owl:ObjectProperty ;
+    rdfs:label "instance has proximal hypernym"^^xsd:string ;
+    rdfs:comment "A shortcut property between a WordNet instance synset and its proximal concept hypernym."^^xsd:string ;
+    rdfs:domain schema1:Synset ;
+    rdfs:range schema1:Synset .
+
+:proxhyp a owl:ObjectProperty ;
+    rdfs:label "has proximal hypernym"^^xsd:string ;
+    rdfs:comment "A shortcut property between a WordNet synset and its proximal hypernym."^^xsd:string ;
+    rdfs:domain schema1:Synset ;
+    rdfs:range schema1:Synset .
+
+:InstanceSynset a owl:Class ;
+    rdfs:label "instance synset"^^xsd:string ;
+    rdfs:comment "A synset that has an instanceOf relation to another synset (some of them are instanceOf other instance synsets, so creating spurious transitive chains of instanceOf (this looks like an error in WordNet, and measures have been taken to fix this in OWN)."^^xsd:string ;
+    rdfs:subClassOf schema1:Synset .
+
+:TopMappingSynset a owl:Class ;
+    rdfs:label "top mapping synset"^^xsd:string ;
+    rdfs:comment "A most general synset that has a direct mapping to a DUL class (currently such synsets are 859)."^^xsd:string ;
+    rdfs:subClassOf schema1:Synset .
+

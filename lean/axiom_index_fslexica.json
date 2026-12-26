@@ -1,0 +1,628 @@
+{
+ "module": "fslexica",
+ "ns": "Framester.Lexica",
+ "sfx": "Lx",
+ "classes": [
+  "fnOld_FrameElement",
+  "o2d_InstanceSynset",
+  "o2d_TopMappingSynset",
+  "owl_Class",
+  "poOld_PrepSense",
+  "poOld_PrepSynset",
+  "poOld_PrepTopic",
+  "poOld_PrepType",
+  "poOld_PrepWord",
+  "poOld_TopPrepType",
+  "vnOld_VerbClass",
+  "vnOld_VerbSense",
+  "wnOld_Synset",
+  "wnOld_VerbWordSense"
+ ],
+ "oprops": [
+  "o2d_d0",
+  "o2d_d0map",
+  "o2d_dul",
+  "o2d_hyp",
+  "o2d_ihyp",
+  "o2d_ins",
+  "o2d_proxhyp",
+  "poOld_containsPrepSense",
+  "poOld_frfe",
+  "poOld_mprep",
+  "poOld_oprep",
+  "poOld_parent",
+  "poOld_srtype",
+  "poOld_ss",
+  "poOld_sup",
+  "vnOld_containsVerbSense"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "o2d_InstanceSynset_sub_wnOld_Synset",
+    "owl": "o2d:InstanceSynset \u2291 wnOld:Synset",
+    "stmt": "\u2200 x, o2d_InstanceSynset x \u2192 wnOld_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "o2d_InstanceSynset"
+     ],
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_TopMappingSynset_sub_wnOld_Synset",
+    "owl": "o2d:TopMappingSynset \u2291 wnOld:Synset",
+    "stmt": "\u2200 x, o2d_TopMappingSynset x \u2192 wnOld_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ],
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "o2d_d0_domain",
+    "owl": "domain(o2d:d0) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_d0 x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_d0",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0map_domain",
+    "owl": "domain(o2d:d0map) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0map x y \u2192 owl_Class x",
+    "ax": [
+     "dom",
+     "o2d_d0map",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_dul_domain",
+    "owl": "domain(o2d:dul) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_dul x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_dul",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_hyp_domain",
+    "owl": "domain(o2d:hyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_hyp x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_hyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ihyp_domain",
+    "owl": "domain(o2d:ihyp) = o2d:InstanceSynset",
+    "stmt": "\u2200 x y, o2d_ihyp x y \u2192 o2d_InstanceSynset x",
+    "ax": [
+     "dom",
+     "o2d_ihyp",
+     [
+      "name",
+      "o2d_InstanceSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ins_domain",
+    "owl": "domain(o2d:ins) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_ins x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_ins",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_proxhyp_domain",
+    "owl": "domain(o2d:proxhyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_proxhyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_containsPrepSense_domain",
+    "owl": "domain(poOld:containsPrepSense) = poOld:PrepSynset",
+    "stmt": "\u2200 x y, poOld_containsPrepSense x y \u2192 poOld_PrepSynset x",
+    "ax": [
+     "dom",
+     "poOld_containsPrepSense",
+     [
+      "name",
+      "poOld_PrepSynset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_frfe_domain",
+    "owl": "domain(poOld:frfe) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_frfe x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_frfe",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_mprep_domain",
+    "owl": "domain(poOld:mprep) = poOld:PrepSynset",
+    "stmt": "\u2200 x y, poOld_mprep x y \u2192 poOld_PrepSynset x",
+    "ax": [
+     "dom",
+     "poOld_mprep",
+     [
+      "name",
+      "poOld_PrepSynset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_oprep_domain",
+    "owl": "domain(poOld:oprep) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_oprep x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_oprep",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_parent_domain",
+    "owl": "domain(poOld:parent) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_parent x y \u2192 poOld_PrepType x",
+    "ax": [
+     "dom",
+     "poOld_parent",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srtype_domain",
+    "owl": "domain(poOld:srtype) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_srtype x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_srtype",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ss_domain",
+    "owl": "domain(poOld:ss) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_ss x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_ss",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_sup_domain",
+    "owl": "domain(poOld:sup) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_sup x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_sup",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "vnOld_containsVerbSense_domain",
+    "owl": "domain(vnOld:containsVerbSense) = vnOld:VerbClass",
+    "stmt": "\u2200 x y, vnOld_containsVerbSense x y \u2192 vnOld_VerbClass x",
+    "ax": [
+     "dom",
+     "vnOld_containsVerbSense",
+     [
+      "name",
+      "vnOld_VerbClass"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0_range",
+    "owl": "range(o2d:d0) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0 x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_d0",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0map_range",
+    "owl": "range(o2d:d0map) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0map x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_d0map",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_dul_range",
+    "owl": "range(o2d:dul) = owl_Class",
+    "stmt": "\u2200 x y, o2d_dul x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_dul",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_hyp_range",
+    "owl": "range(o2d:hyp) = o2d:TopMappingSynset",
+    "stmt": "\u2200 x y, o2d_hyp x y \u2192 o2d_TopMappingSynset y",
+    "ax": [
+     "rng",
+     "o2d_hyp",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ihyp_range",
+    "owl": "range(o2d:ihyp) = o2d:TopMappingSynset",
+    "stmt": "\u2200 x y, o2d_ihyp x y \u2192 o2d_TopMappingSynset y",
+    "ax": [
+     "rng",
+     "o2d_ihyp",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ins_range",
+    "owl": "range(o2d:ins) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_ins x y \u2192 wnOld_Synset y",
+    "ax": [
+     "rng",
+     "o2d_ins",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_proxhyp_range",
+    "owl": "range(o2d:proxhyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 wnOld_Synset y",
+    "ax": [
+     "rng",
+     "o2d_proxhyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_containsPrepSense_range",
+    "owl": "range(poOld:containsPrepSense) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_containsPrepSense x y \u2192 poOld_PrepSense y",
+    "ax": [
+     "rng",
+     "poOld_containsPrepSense",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_frfe_range",
+    "owl": "range(poOld:frfe) = fnOld:FrameElement",
+    "stmt": "\u2200 x y, poOld_frfe x y \u2192 fnOld_FrameElement y",
+    "ax": [
+     "rng",
+     "poOld_frfe",
+     [
+      "name",
+      "fnOld_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_mprep_range",
+    "owl": "range(poOld:mprep) = poOld:PrepWord",
+    "stmt": "\u2200 x y, poOld_mprep x y \u2192 poOld_PrepWord y",
+    "ax": [
+     "rng",
+     "poOld_mprep",
+     [
+      "name",
+      "poOld_PrepWord"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_oprep_range",
+    "owl": "range(poOld:oprep) = poOld:PrepWord",
+    "stmt": "\u2200 x y, poOld_oprep x y \u2192 poOld_PrepWord y",
+    "ax": [
+     "rng",
+     "poOld_oprep",
+     [
+      "name",
+      "poOld_PrepWord"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_parent_range",
+    "owl": "range(poOld:parent) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_parent x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_parent",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srtype_range",
+    "owl": "range(poOld:srtype) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_srtype x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_srtype",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ss_range",
+    "owl": "range(poOld:ss) = poOld:PrepTopic",
+    "stmt": "\u2200 x y, poOld_ss x y \u2192 poOld_PrepTopic y",
+    "ax": [
+     "rng",
+     "poOld_ss",
+     [
+      "name",
+      "poOld_PrepTopic"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_sup_range",
+    "owl": "range(poOld:sup) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_sup x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_sup",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "vnOld_containsVerbSense_range",
+    "owl": "range(vnOld:containsVerbSense) = vnOld:VerbSense",
+    "stmt": "\u2200 x y, vnOld_containsVerbSense x y \u2192 vnOld_VerbSense y",
+    "ax": [
+     "rng",
+     "vnOld_containsVerbSense",
+     [
+      "name",
+      "vnOld_VerbSense"
+     ]
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "poOld_aprop_domain",
+    "owl": "domain(poOld:aprop) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_aprop x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_aprop",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_cprop_domain",
+    "owl": "domain(poOld:cprop) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_cprop x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_cprop",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_df_domain",
+    "owl": "domain(poOld:df) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_df x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_df",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ex_domain",
+    "owl": "domain(poOld:ex) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_ex x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_ex",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_fepreps_domain",
+    "owl": "domain(poOld:fepreps) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_fepreps x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_fepreps",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_qsyn_domain",
+    "owl": "domain(poOld:qsyn) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_qsyn x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_qsyn",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_senseid_domain",
+    "owl": "domain(poOld:senseid) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_senseid x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_senseid",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srel_domain",
+    "owl": "domain(poOld:srel) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_srel x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_srel",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "vnOld_mapsToWordSenseKey_domain",
+    "owl": "domain(vnOld:mapsToWordSenseKey) = vnOld:VerbSense",
+    "stmt": "\u2200 x v, vnOld_mapsToWordSenseKey x v \u2192 vnOld_VerbSense x",
+    "ax": [
+     "ddom",
+     "vnOld_mapsToWordSenseKey",
+     [
+      "name",
+      "vnOld_VerbSense"
+     ]
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "poOld_aprop",
+  "poOld_cprop",
+  "poOld_df",
+  "poOld_ex",
+  "poOld_fepreps",
+  "poOld_qsyn",
+  "poOld_senseid",
+  "poOld_srel",
+  "vnOld_mapsToWordSenseKey"
+ ],
+ "untyped": [
+  "owl_Class",
+  "wnOld_Synset"
+ ],
+ "trivial_top": 0
+}
