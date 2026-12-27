@@ -154,7 +154,7 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.5 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 17 intended readings with it.
+`tools/check_intended.py` checks 15 intended readings with it, and the open one.
 
 ## How the models are checked
 
