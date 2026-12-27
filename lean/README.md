@@ -1,25 +1,26 @@
-# DUL 4.5 and DOLCE-Zero 1.7 in Lean 4
+# DUL 4.6, DOLCE-Zero 1.7 and Framester 1.9.4 (proposed) in Lean 4
 
-A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.5) and `../d0.owl` (DOLCE-Zero 1.7,
+A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.6) and `../d0.owl` (DOLCE-Zero 1.7,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
 non-entailments, and two Lean-only mereology axioms.
 
 The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. A clean `lake build`
 takes about 20 minutes, almost all of it spent checking the models. On a machine with 16 GB of
 memory or less, build the large models one at a time: `DUL.Model`, `DUL.D0.Model`, then
-`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`.
+`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`. To build only Framester, run `lake build Framester`.
 
 The same pipeline also translates three DOLCE branch modules (DOLCE-basic, n-ary relations,
 epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge](#dolce-branches-and-the-dul-dolce-bridge).
+It also translates the [Framester schema](#framester-schema-194-proposed) with its lexical vocabularies.
 
 ## What is translated
 
-| | DUL 4.5 | d0 1.7 |
+| | DUL 4.6 | d0 1.7 |
 |---|---|---|
 | Classes | 82 | 10 (prefixed `d0_`) |
-| Object properties | 123 | 2 |
+| Object properties | 125 | 2 |
 | Data properties | 5 | 0 |
-| Logical axioms | 664 | 23 |
+| Logical axioms | 662 | 23 |
 
 The translation uses the standard first-order reading of OWL 2 Direct Semantics. Each axiom is
 one named field, and its docstring gives the axiom in OWL functional syntax. Labels and comments
@@ -32,13 +33,20 @@ class DUL.D0.TheoryD0 (E : Type u) (L : outParam (Type v)) extends DUL.Theory E 
 
 So every theorem is proved for an arbitrary model, and Lean's own logic gains no axioms.
 
-**HasKey.** In OWL, `HasKey` applies only to named individuals. That covers DUL 4.5's five
-3-place keys, on `Parthood`, `BeingAt` and the three Attribution classes. Lean has no notion of "named", so its first-order
+**HasKey.** In OWL, `HasKey` applies only to named individuals. That covers DUL's six
+3-place keys, on `Parthood`, `BeingAt`, `Classification` and the three Attribution classes. Lean has no notion of "named", so its first-order
 reading applies to all elements and is strictly stronger. These keys are therefore kept apart, in
 `TheoryWithKeys` and `TheoryWithKeysD0`. All models below satisfy the keyed theories, so every
 positive result also holds for the weaker OWL reading.
 
-**DUL 4.5 (Dec 2026).** `../DUL.owl` now includes the Attribution pattern (`Attribution`,
+**DUL 4.6 (27 Dec 2026).** Two universal restrictions are gone. Without `Object ⊑ ∀isClassifiedBy.Role`, one
+concept can classify entities of any kind (`Framester.Independence.role_of_object_and_event`). Without
+`Region ⊑ ∀overlaps.Region`, a region can overlap an object (`Framester.Independence.object_overlaps_region`);
+up to 4.5 that was impossible. `Classification` now has its own properties and key (`includesEntity`,
+`includesConcept`, `includesTime`), and the chain `isEntityIncludedIn ∘ includesConcept ⊑ isClassifiedBy`
+derives the binary relation from it: `isClassifiedBy` means "classified at some time".
+
+**DUL 4.5 (Dec 2026).** `../DUL.owl` includes the Attribution pattern (`Attribution`,
 `IndividualAttribution`, `DimensionalAttribution`, `includesAttribute`), keyed on
 `includesEntity includesAttribute includesTime`. The projection properties (`includesTime`,
 `includesAttribute`, `includesEvent`, `includesObject`, `includesPlace`, `includesPart`, ...) now sit
@@ -50,10 +58,10 @@ found in the earlier draft (see `Bridge.Independence.F6_resolved`). `includesPar
 
 | Result | Where |
 |---|---|
-| DUL 4.5 is consistent, and all 82 classes are satisfiable together in one 85-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
-| DUL 4.5 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
+| DUL 4.6 is consistent, and all 82 classes are satisfiable together in one 85-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
+| DUL 4.6 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
 | HermiT-inferred subsumptions not asserted in DUL: `Entity ≡ Thing`, `Transition ⊑ TimeIndexedRelation` (now via `includesTime ⊑ includesEntity ⊑ isSettingFor`), `WorkflowExecution ⊑ PlanExecution`, `ObjectAggregate ⊑ Object` | `DUL/Theorems.lean` |
-| Other DUL entailments: objects never overlap regions, every agent participates in an event, and more | `DUL/Theorems.lean` |
+| Other DUL entailments: every agent participates in an event, and more | `DUL/Theorems.lean` |
 | d0 entailments: `Task ⊑ d0:Event`, `Situation ⊑ d0:Eventuality`, `d0:System ⊑ d0:CollectiveEntity`, `d0:CollectiveEntity ⊑ Object` | `DUL/D0/Theorems.lean` |
 | d0 polysemy: d0 classes contain members from DUL categories that DUL declares disjoint. Examples: `d0:Eventuality` ∩ `Object` and ∩ `Event`, `d0:Location` ∩ `Abstract` and ∩ `Object`, `d0:Characteristic` ∩ `Abstract` and ∩ `Quality`, `d0:Activity` ∩ `Event` and ∩ `Object`. Each is shown consistent in the DUL + d0 model. | `DUL.D0Model.*` in `DUL/D0/Theorems.lean` |
 | Not entailed by DUL: `hasProperPart` irreflexivity and `hasPart` antisymmetry (2-element countermodel) | `DUL/Independence.lean` |
@@ -90,7 +98,7 @@ and `DOLCE.Epistemic.TheoryDe`), `Bridge.TheoryWithKeysBr` (with DUL's keys).
 | Bridge entailments: DOLCE reified participation gives DUL participation; every concept that `de:constantClassification`-classifies something is a DUL `Role`; reified relationships satisfy a DUL `Description` and are never `Object`s; `dn:ReifiedTemporalisedRelationship ⊑ TimeIndexedRelation` | `Bridge/Theorems.lean` |
 | Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars; none of the five is entailed by the bridge | `Bridge/Frictions.lean`, `Bridge/Independence.lean` |
 | Attribution (DUL Dec 2026): `DimensionalAttribution` hosts DOLCE's time-indexed qualia (`dn:RRelTempQuale`); `de:Content ⊑ Abstract` and `db:temporallyLocatedAt ⊑ isObservableAt` are entailed | `Bridge/Theorems.lean` (T6–T8) |
-| DUL 4.5 keys give DOLCE an identity criterion for time-indexed qualia: same quality, region and time imply the same `dn:RRelTempQuale` | `Bridge.Theorems.T9_quale_identity` |
+| DUL keys give DOLCE an identity criterion for time-indexed qualia: same quality, region and time imply the same `dn:RRelTempQuale` | `Bridge.Theorems.T9_quale_identity` |
 | The key collapse of the earlier draft is gone: the joint model has two distinct qualia of two distinct qualities sharing region and time | `Bridge.Independence.F6_resolved` |
 | DOLCE-epistemic: `BCNProperty ⊑ ¬∃bcnProperty.⊤` | `DOLCE/Theorems.lean` |
 
@@ -109,6 +117,53 @@ property as a list of rows, walks rows with literal indices from `List.range n`,
 inverses, symmetry, asymmetry, chains and `range ⊑ ∃` over the edges only, using an edge list per
 row as a witness (`row = orAll edges`). Generated model files are split into a `Defs` module and
 chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
+
+## Framester schema 1.9.4 (proposed)
+
+`../framester/` holds the schema with the changes agreed with its author (see its README) and all its
+imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
+import closure, over DUL 4.6 and d0:
+
+| Module | Suffix, prefixes | Axioms |
+|---|---|---|
+| `Framester.Patterns` (semiotics, with the situation pattern it imports) | `Cp`: `sem_ sit_ agr_` | 56 |
+| `Framester.Skos` | `Sk`: `skos_` | 42 |
+| `Framester.WordNet` | `Wn`: `wn_` | 188 |
+| `Framester.FrameNet` | `Fn`: `fn_` | 497 |
+| `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 189 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 405 |
+| Total, besides DUL and d0: 131 classes, 257 object and 69 data properties | | 1377 |
+
+`...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
+Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
+spaces. `subPropertyOf owl:topObjectProperty` axioms say nothing and are skipped.
+`rdf:type` and `owl:Class`, which the schema uses as an ordinary property and class, become the
+ordinary predicates `rdf_type` and `owl_Class`; this use is outside OWL 2 DL. The 415 preposition
+types and topics are data over the theory (`Framester.PrepData.TheoryPrep`); the PropBank and MetaNet
+individuals are not translated.
+
+| Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
+|---|---|
+| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 223 classes satisfiable together (268 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
+| A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
+| A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
+| One role can classify an object and an event (since DUL 4.6) | `Independence.role_of_object_and_event` |
+| Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
+| All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
+| The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
+
+`Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
+
+| Result | Where |
+|---|---|
+| Projections of projections are projections (the schema does not say so: `Independence.projectionOf_not_transitive`) | `proj_proj`, `isProjection_trans` |
+| Two different frames can agree on every proper projection, so a frame is more than its roles | `frame_not_determined_by_projections` |
+| Satisfying a role's selection does not imply playing the role | `selection_need_not_play` |
+| A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
+
+HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
+`tools/check_intended.py` checks 23 intended readings with it.
 
 ## How the models are checked
 
@@ -130,7 +185,7 @@ HermiT, run through owlready2 (`tools/hermit_*.py`), finds both DUL 4.4 and the 
 d0 consistent, with no unsatisfiable classes. Lean proves every subsumption it infers that DUL
 does not assert.
 
-HermiT 1.4.5 (OWL API) finds the merge of DUL 4.5, d0, the three DOLCE modules and the bridge
+HermiT 1.4.5 (OWL API) finds the merge of DUL 4.6, d0, the three DOLCE modules and the bridge
 consistent.
 
 ## Layout
@@ -151,6 +206,7 @@ DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-chec
 Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
 Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
   Bridge/Independence.lean                   and their non-entailment
+Framester/                                 generated, except Literal, Projective, TimeIndexed, Theorems, Independence
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
 tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
   gen_model2.py, check.py

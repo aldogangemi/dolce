@@ -7,6 +7,27 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `db:Endurant ⊑ ∃db:temporallyLocatedAt.db:TimeInterval` -/
+theorem ax_db_Endurant_sub_some_db_temporallyLocatedAt_db_TimeInterval : ∀ x, db_Endurant x → (∃ y1, db_temporallyLocatedAt x y1 ∧ db_TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_db_Endurant) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `db:Event ⊑ db:Perdurant` -/
+theorem ax_db_Event_sub_db_Perdurant : ∀ x, db_Event x → db_Perdurant x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Event) (B := m_db_Perdurant) (by decide +kernel) x h
+/-- `db:Feature ⊑ db:PhysicalEndurant` -/
+theorem ax_db_Feature_sub_db_PhysicalEndurant : ∀ x, db_Feature x → db_PhysicalEndurant x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Feature) (B := m_db_PhysicalEndurant) (by decide +kernel) x h
+/-- `db:MentalObject ⊑ db:NonPhysicalObject` -/
+theorem ax_db_MentalObject_sub_db_NonPhysicalObject : ∀ x, db_MentalObject x → db_NonPhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_MentalObject) (B := m_db_NonPhysicalObject) (by decide +kernel) x h
+/-- `db:MentalObject ⊑ ∃db:specificallyDependsOn.db:AgentivePhysicalObject` -/
+theorem ax_db_MentalObject_sub_some_db_specificallyDependsOn_db_AgentivePhysicalObject : ∀ x, db_MentalObject x → (∃ y1, db_specificallyDependsOn x y1 ∧ db_AgentivePhysicalObject y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_db_MentalObject) (R := rl_db_specificallyDependsOn) (D := m_db_AgentivePhysicalObject) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `db:NonAgentivePhysicalObject ⊑ db:PhysicalObject` -/
+theorem ax_db_NonAgentivePhysicalObject_sub_db_PhysicalObject : ∀ x, db_NonAgentivePhysicalObject x → db_PhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_NonAgentivePhysicalObject) (B := m_db_PhysicalObject) (by decide +kernel) x h
+/-- `db:NonAgentiveSocialObject ⊑ db:SocialObject` -/
+theorem ax_db_NonAgentiveSocialObject_sub_db_SocialObject : ∀ x, db_NonAgentiveSocialObject x → db_SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_NonAgentiveSocialObject) (B := m_db_SocialObject) (by decide +kernel) x h
 /-- `db:NonPhysicalEndurant ⊑ ∀db:constantConstituentOf.db:NonPhysicalEndurant` -/
 theorem ax_db_NonPhysicalEndurant_sub_only_db_constantConstituentOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantConstituentOf x y1 → db_NonPhysicalEndurant y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
@@ -346,26 +367,5 @@ theorem ax_db_partOf_range : ∀ x y, db_partOf x y → (db_Abstract y ∨ db_Pe
 /-- `range(db:presentAt) = db:TimeInterval` -/
 theorem ax_db_presentAt_range : ∀ x y, db_presentAt x y → db_TimeInterval y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_presentAt) (D := m_db_TimeInterval) (by decide +kernel) x y h
-/-- `range(db:properPartOf) = (db:Abstract ⊔ db:Perdurant)` -/
-theorem ax_db_properPartOf_range : ∀ x y, db_properPartOf x y → (db_Abstract y ∨ db_Perdurant y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_properPartOf) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
-/-- `range(db:qualeOf) = db:TemporalQuality` -/
-theorem ax_db_qualeOf_range : ∀ x y, db_qualeOf x y → db_TemporalQuality y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_qualeOf) (D := m_db_TemporalQuality) (by decide +kernel) x y h
-/-- `range(db:specificallyDependsOn) = (db:Endurant ⊔ db:Perdurant ⊔ db:Quality)` -/
-theorem ax_db_specificallyDependsOn_range : ∀ x y, db_specificallyDependsOn x y → (db_Endurant y ∨ db_Perdurant y ∨ db_Quality y) :=
-  fun x y h => (DOLCE.Kit.or3.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_specificallyDependsOn) (D := (m_db_Endurant ||| (m_db_Perdurant ||| m_db_Quality))) (by decide +kernel) x y h))
-/-- `range(db:temporalPartOf) = db:Perdurant` -/
-theorem ax_db_temporalPartOf_range : ∀ x y, db_temporalPartOf x y → db_Perdurant y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_temporalPartOf) (D := m_db_Perdurant) (by decide +kernel) x y h
-/-- `range(db:temporallyLocatedAt) = db:TimeInterval` -/
-theorem ax_db_temporallyLocatedAt_range : ∀ x y, db_temporallyLocatedAt x y → db_TimeInterval y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) x y h
-/-- `db:atomicPartOf ⊑ db:partOf` -/
-theorem ax_db_atomicPartOf_sub_db_partOf : ∀ x y, db_atomicPartOf x y → db_partOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_atomicPartOf) (S := rl_db_partOf) (by decide +kernel)
-/-- `db:constantAtomicPartOf ⊑ db:constantPartOf` -/
-theorem ax_db_constantAtomicPartOf_sub_db_constantPartOf : ∀ x y, db_constantAtomicPartOf x y → db_constantPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantAtomicPartOf) (S := rl_db_constantPartOf) (by decide +kernel)
 
 end Bridge.Model

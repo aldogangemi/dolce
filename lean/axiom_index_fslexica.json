@@ -1,0 +1,2559 @@
+{
+ "module": "fslexica",
+ "ns": "Framester.Lexica",
+ "sfx": "Lx",
+ "classes": [
+  "Concept",
+  "Description",
+  "fnOld_FrameElement",
+  "fn_Frame",
+  "fn_LexUnit",
+  "fs_BinaryProjection",
+  "fs_ConceptualFrame",
+  "fs_SemanticRole",
+  "mn_Frame",
+  "mn_FrameType",
+  "mn_GenericRole",
+  "mn_Language",
+  "mn_Metaphor",
+  "mn_MetaphorLevel",
+  "mn_MetaphorProvenance",
+  "mn_MetaphorType",
+  "mn_MetaphoricRoleMapping",
+  "mn_ProvenanceMetaphor",
+  "mn_Role",
+  "o2d_InstanceSynset",
+  "o2d_TopMappingSynset",
+  "ontos_dolceclass",
+  "owl_Class",
+  "pb_AMR_RoleType",
+  "pb_Alias",
+  "pb_GenericRole",
+  "pb_LocalRole",
+  "pb_Predicate",
+  "pb_Role",
+  "pb_RoleSet",
+  "pb_RoleType",
+  "pb_TopGenericRole",
+  "poOld_PrepSense",
+  "poOld_PrepSynset",
+  "poOld_PrepTopic",
+  "poOld_PrepType",
+  "poOld_PrepWord",
+  "poOld_TopPrepType",
+  "vn_Argument",
+  "vn_Predicate",
+  "vn_SelectionalRestriction",
+  "vn_VerbClass",
+  "vn_VerbSense",
+  "wnOld_Synset",
+  "wn_NounSynset"
+ ],
+ "oprops": [
+  "fn_hasFrameRelation",
+  "fs_hasUnaryType",
+  "fs_intensionalComponent",
+  "fs_subsumedUnder",
+  "mn_composesWith",
+  "mn_frameType",
+  "mn_frequentlyInteractsWith",
+  "mn_genericRole",
+  "mn_hasAsTransitiveSubpart",
+  "mn_hasMapping",
+  "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity",
+  "mn_hasSourceFrame",
+  "mn_hasTargetFrame",
+  "mn_incorporatesAsAMapping",
+  "mn_incorporatesAsARole",
+  "mn_isAMappingWithin",
+  "mn_isAPerspectiveOn",
+  "mn_isASourceSpecialCaseOf",
+  "mn_isASourceSubcaseOf",
+  "mn_isASourceSuperordinateFor",
+  "mn_isASubprocessOf",
+  "mn_isATargetSubcaseOf",
+  "mn_isAnEntailmentOf",
+  "mn_isBothASourceAndTargetSubcaseOf",
+  "mn_isFrameRelatedTo",
+  "mn_isInADualRelationshipWith",
+  "mn_isInAScalarOppositionTo",
+  "mn_isInCausalRelationWith",
+  "mn_isInSomeSourceRelationTo",
+  "mn_isInSomeTargetRelationTo",
+  "mn_isMetaphorRelatedTo",
+  "mn_makesUseOfFrame",
+  "mn_makesUseOfMetaphor",
+  "mn_metaphorInvestigatedFor",
+  "mn_metaphorLevel",
+  "mn_metaphorProvenance",
+  "mn_metaphorType",
+  "mn_sourceRole",
+  "mn_targetRole",
+  "o2d_d0",
+  "o2d_d0map",
+  "o2d_dul",
+  "o2d_hyp",
+  "o2d_ihyp",
+  "o2d_ins",
+  "o2d_proxhyp",
+  "pb_forRoleSet",
+  "pb_hasAlias",
+  "pb_hasRole",
+  "poOld_containsPrepSense",
+  "poOld_frfe",
+  "poOld_mprep",
+  "poOld_oprep",
+  "poOld_parent",
+  "poOld_srtype",
+  "poOld_ss",
+  "poOld_sup",
+  "sem_relatedMeaning",
+  "vn_argumentOfVC",
+  "vn_containsVerbSense",
+  "vn_hasArgument",
+  "vn_hasNegativeSelectionalRestriction",
+  "vn_hasPredicate",
+  "vn_hasSelectionalRestriction",
+  "vn_subClassOfVC"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "mn_Frame_sub_fs_ConceptualFrame",
+    "owl": "mn:Frame \u2291 fs:ConceptualFrame",
+    "stmt": "\u2200 x, mn_Frame x \u2192 fs_ConceptualFrame x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_Frame"
+     ],
+     [
+      "name",
+      "fs_ConceptualFrame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_FrameType_sub_Concept",
+    "owl": "mn:FrameType \u2291 Concept",
+    "stmt": "\u2200 x, mn_FrameType x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_FrameType"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "mn_GenericRole_sub_mn_Role",
+    "owl": "mn:GenericRole \u2291 mn:Role",
+    "stmt": "\u2200 x, mn_GenericRole x \u2192 mn_Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_GenericRole"
+     ],
+     [
+      "name",
+      "mn_Role"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Metaphor_sub_Description",
+    "owl": "mn:Metaphor \u2291 Description",
+    "stmt": "\u2200 x, mn_Metaphor x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_Metaphor"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "mn_MetaphorLevel_sub_Concept",
+    "owl": "mn:MetaphorLevel \u2291 Concept",
+    "stmt": "\u2200 x, mn_MetaphorLevel x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_MetaphorLevel"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "mn_MetaphorProvenance_sub_Description",
+    "owl": "mn:MetaphorProvenance \u2291 Description",
+    "stmt": "\u2200 x, mn_MetaphorProvenance x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_MetaphorProvenance"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "mn_MetaphorType_sub_Concept",
+    "owl": "mn:MetaphorType \u2291 Concept",
+    "stmt": "\u2200 x, mn_MetaphorType x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_MetaphorType"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "mn_MetaphoricRoleMapping_sub_Description",
+    "owl": "mn:MetaphoricRoleMapping \u2291 Description",
+    "stmt": "\u2200 x, mn_MetaphoricRoleMapping x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_MetaphoricRoleMapping"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "mn_ProvenanceMetaphor_sub_Description",
+    "owl": "mn:ProvenanceMetaphor \u2291 Description",
+    "stmt": "\u2200 x, mn_ProvenanceMetaphor x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_ProvenanceMetaphor"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Role_sub_fs_BinaryProjection",
+    "owl": "mn:Role \u2291 fs:BinaryProjection",
+    "stmt": "\u2200 x, mn_Role x \u2192 fs_BinaryProjection x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "mn_Role"
+     ],
+     [
+      "name",
+      "fs_BinaryProjection"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_InstanceSynset_sub_wnOld_Synset",
+    "owl": "o2d:InstanceSynset \u2291 wnOld:Synset",
+    "stmt": "\u2200 x, o2d_InstanceSynset x \u2192 wnOld_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "o2d_InstanceSynset"
+     ],
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_TopMappingSynset_sub_wnOld_Synset",
+    "owl": "o2d:TopMappingSynset \u2291 wnOld:Synset",
+    "stmt": "\u2200 x, o2d_TopMappingSynset x \u2192 wnOld_Synset x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ],
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "pb_AMR_RoleType_sub_pb_RoleType",
+    "owl": "pb:AMR_RoleType \u2291 pb:RoleType",
+    "stmt": "\u2200 x, pb_AMR_RoleType x \u2192 pb_RoleType x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "pb_AMR_RoleType"
+     ],
+     [
+      "name",
+      "pb_RoleType"
+     ]
+    ]
+   },
+   {
+    "name": "pb_GenericRole_sub_pb_Role",
+    "owl": "pb:GenericRole \u2291 pb:Role",
+    "stmt": "\u2200 x, pb_GenericRole x \u2192 pb_Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "pb_GenericRole"
+     ],
+     [
+      "name",
+      "pb_Role"
+     ]
+    ]
+   },
+   {
+    "name": "pb_LocalRole_sub_pb_Role",
+    "owl": "pb:LocalRole \u2291 pb:Role",
+    "stmt": "\u2200 x, pb_LocalRole x \u2192 pb_Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "pb_LocalRole"
+     ],
+     [
+      "name",
+      "pb_Role"
+     ]
+    ]
+   },
+   {
+    "name": "pb_TopGenericRole_sub_pb_GenericRole",
+    "owl": "pb:TopGenericRole \u2291 pb:GenericRole",
+    "stmt": "\u2200 x, pb_TopGenericRole x \u2192 pb_GenericRole x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "pb_TopGenericRole"
+     ],
+     [
+      "name",
+      "pb_GenericRole"
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "fn_Frame_def",
+    "owl": "fn:Frame \u2261 mn:Frame",
+    "stmt": "\u2200 x, fn_Frame x \u2194 mn_Frame x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "fn_Frame"
+     ],
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "mn_Frame_disj_mn_FrameType",
+    "owl": "Disjoint(mn:Frame, mn:FrameType)",
+    "stmt": "\u2200 x, mn_Frame x \u2192 mn_FrameType x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Frame",
+      "mn_FrameType"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Frame_disj_mn_Metaphor",
+    "owl": "Disjoint(mn:Frame, mn:Metaphor)",
+    "stmt": "\u2200 x, mn_Frame x \u2192 mn_Metaphor x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Frame",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Frame_disj_mn_MetaphorProvenance",
+    "owl": "Disjoint(mn:Frame, mn:MetaphorProvenance)",
+    "stmt": "\u2200 x, mn_Frame x \u2192 mn_MetaphorProvenance x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Frame",
+      "mn_MetaphorProvenance"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Frame_disj_mn_MetaphoricRoleMapping",
+    "owl": "Disjoint(mn:Frame, mn:MetaphoricRoleMapping)",
+    "stmt": "\u2200 x, mn_Frame x \u2192 mn_MetaphoricRoleMapping x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Frame",
+      "mn_MetaphoricRoleMapping"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Frame_disj_mn_Role",
+    "owl": "Disjoint(mn:Frame, mn:Role)",
+    "stmt": "\u2200 x, mn_Frame x \u2192 mn_Role x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Frame",
+      "mn_Role"
+     ]
+    ]
+   },
+   {
+    "name": "mn_FrameType_disj_mn_Metaphor",
+    "owl": "Disjoint(mn:FrameType, mn:Metaphor)",
+    "stmt": "\u2200 x, mn_FrameType x \u2192 mn_Metaphor x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_FrameType",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Metaphor_disj_mn_MetaphoricRoleMapping",
+    "owl": "Disjoint(mn:Metaphor, mn:MetaphoricRoleMapping)",
+    "stmt": "\u2200 x, mn_Metaphor x \u2192 mn_MetaphoricRoleMapping x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Metaphor",
+      "mn_MetaphoricRoleMapping"
+     ]
+    ]
+   },
+   {
+    "name": "mn_Metaphor_disj_mn_Role",
+    "owl": "Disjoint(mn:Metaphor, mn:Role)",
+    "stmt": "\u2200 x, mn_Metaphor x \u2192 mn_Role x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "mn_Metaphor",
+      "mn_Role"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "mn_composesWith_domain",
+    "owl": "domain(mn:composesWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_composesWith x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_composesWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_frameType_domain",
+    "owl": "domain(mn:frameType) = mn:Frame",
+    "stmt": "\u2200 x y, mn_frameType x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_frameType",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_frequentlyInteractsWith_domain",
+    "owl": "domain(mn:frequentlyInteractsWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_frequentlyInteractsWith x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_frequentlyInteractsWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_genericRole_domain",
+    "owl": "domain(mn:genericRole) = mn:Role",
+    "stmt": "\u2200 x y, mn_genericRole x y \u2192 mn_Role x",
+    "ax": [
+     "dom",
+     "mn_genericRole",
+     [
+      "name",
+      "mn_Role"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasAsTransitiveSubpart_domain",
+    "owl": "domain(mn:hasAsTransitiveSubpart) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasAsTransitiveSubpart x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_hasAsTransitiveSubpart",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasMapping_domain",
+    "owl": "domain(mn:hasMapping) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasMapping x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_hasMapping",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_domain",
+    "owl": "domain(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasSourceFrame_domain",
+    "owl": "domain(mn:hasSourceFrame) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasSourceFrame x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_hasSourceFrame",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasTargetFrame_domain",
+    "owl": "domain(mn:hasTargetFrame) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasTargetFrame x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_hasTargetFrame",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsAMapping_domain",
+    "owl": "domain(mn:incorporatesAsAMapping) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_incorporatesAsAMapping x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_incorporatesAsAMapping",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsARole_domain",
+    "owl": "domain(mn:incorporatesAsARole) = mn:Frame",
+    "stmt": "\u2200 x y, mn_incorporatesAsARole x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_incorporatesAsARole",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAMappingWithin_domain",
+    "owl": "domain(mn:isAMappingWithin) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isAMappingWithin x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isAMappingWithin",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAPerspectiveOn_domain",
+    "owl": "domain(mn:isAPerspectiveOn) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isAPerspectiveOn x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_isAPerspectiveOn",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSpecialCaseOf_domain",
+    "owl": "domain(mn:isASourceSpecialCaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSpecialCaseOf x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isASourceSpecialCaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSubcaseOf_domain",
+    "owl": "domain(mn:isASourceSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSubcaseOf x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isASourceSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSuperordinateFor_domain",
+    "owl": "domain(mn:isASourceSuperordinateFor) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSuperordinateFor x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isASourceSuperordinateFor",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASubprocessOf_domain",
+    "owl": "domain(mn:isASubprocessOf) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isASubprocessOf x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_isASubprocessOf",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isATargetSubcaseOf_domain",
+    "owl": "domain(mn:isATargetSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isATargetSubcaseOf x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isATargetSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAnEntailmentOf_domain",
+    "owl": "domain(mn:isAnEntailmentOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isAnEntailmentOf x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isAnEntailmentOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isBothASourceAndTargetSubcaseOf_domain",
+    "owl": "domain(mn:isBothASourceAndTargetSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isBothASourceAndTargetSubcaseOf x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isBothASourceAndTargetSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isFrameRelatedTo_domain",
+    "owl": "domain(mn:isFrameRelatedTo) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isFrameRelatedTo x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_isFrameRelatedTo",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInADualRelationshipWith_domain",
+    "owl": "domain(mn:isInADualRelationshipWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInADualRelationshipWith x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isInADualRelationshipWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInAScalarOppositionTo_domain",
+    "owl": "domain(mn:isInAScalarOppositionTo) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isInAScalarOppositionTo x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_isInAScalarOppositionTo",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInCausalRelationWith_domain",
+    "owl": "domain(mn:isInCausalRelationWith) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isInCausalRelationWith x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_isInCausalRelationWith",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInSomeSourceRelationTo_domain",
+    "owl": "domain(mn:isInSomeSourceRelationTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInSomeSourceRelationTo x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isInSomeSourceRelationTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInSomeTargetRelationTo_domain",
+    "owl": "domain(mn:isInSomeTargetRelationTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInSomeTargetRelationTo x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isInSomeTargetRelationTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isMetaphorRelatedTo_domain",
+    "owl": "domain(mn:isMetaphorRelatedTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isMetaphorRelatedTo x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_isMetaphorRelatedTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_makesUseOfFrame_domain",
+    "owl": "domain(mn:makesUseOfFrame) = mn:Frame",
+    "stmt": "\u2200 x y, mn_makesUseOfFrame x y \u2192 mn_Frame x",
+    "ax": [
+     "dom",
+     "mn_makesUseOfFrame",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_makesUseOfMetaphor_domain",
+    "owl": "domain(mn:makesUseOfMetaphor) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_makesUseOfMetaphor x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_makesUseOfMetaphor",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorInvestigatedFor_domain",
+    "owl": "domain(mn:metaphorInvestigatedFor) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_metaphorInvestigatedFor x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_metaphorInvestigatedFor",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorLevel_domain",
+    "owl": "domain(mn:metaphorLevel) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_metaphorLevel x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_metaphorLevel",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorProvenance_domain",
+    "owl": "domain(mn:metaphorProvenance) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_metaphorProvenance x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_metaphorProvenance",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorType_domain",
+    "owl": "domain(mn:metaphorType) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_metaphorType x y \u2192 mn_Metaphor x",
+    "ax": [
+     "dom",
+     "mn_metaphorType",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_sourceRole_domain",
+    "owl": "domain(mn:sourceRole) = mn:MetaphoricRoleMapping",
+    "stmt": "\u2200 x y, mn_sourceRole x y \u2192 mn_MetaphoricRoleMapping x",
+    "ax": [
+     "dom",
+     "mn_sourceRole",
+     [
+      "name",
+      "mn_MetaphoricRoleMapping"
+     ]
+    ]
+   },
+   {
+    "name": "mn_targetRole_domain",
+    "owl": "domain(mn:targetRole) = mn:MetaphoricRoleMapping",
+    "stmt": "\u2200 x y, mn_targetRole x y \u2192 mn_MetaphoricRoleMapping x",
+    "ax": [
+     "dom",
+     "mn_targetRole",
+     [
+      "name",
+      "mn_MetaphoricRoleMapping"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0_domain",
+    "owl": "domain(o2d:d0) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_d0 x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_d0",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0map_domain",
+    "owl": "domain(o2d:d0map) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0map x y \u2192 owl_Class x",
+    "ax": [
+     "dom",
+     "o2d_d0map",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_dul_domain",
+    "owl": "domain(o2d:dul) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_dul x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_dul",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_hyp_domain",
+    "owl": "domain(o2d:hyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_hyp x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_hyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ihyp_domain",
+    "owl": "domain(o2d:ihyp) = o2d:InstanceSynset",
+    "stmt": "\u2200 x y, o2d_ihyp x y \u2192 o2d_InstanceSynset x",
+    "ax": [
+     "dom",
+     "o2d_ihyp",
+     [
+      "name",
+      "o2d_InstanceSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ins_domain",
+    "owl": "domain(o2d:ins) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_ins x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_ins",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_proxhyp_domain",
+    "owl": "domain(o2d:proxhyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 wnOld_Synset x",
+    "ax": [
+     "dom",
+     "o2d_proxhyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "pb_forRoleSet_domain",
+    "owl": "domain(pb:forRoleSet) = pb:Predicate",
+    "stmt": "\u2200 x y, pb_forRoleSet x y \u2192 pb_Predicate x",
+    "ax": [
+     "dom",
+     "pb_forRoleSet",
+     [
+      "name",
+      "pb_Predicate"
+     ]
+    ]
+   },
+   {
+    "name": "pb_hasAlias_domain",
+    "owl": "domain(pb:hasAlias) = pb:Predicate",
+    "stmt": "\u2200 x y, pb_hasAlias x y \u2192 pb_Predicate x",
+    "ax": [
+     "dom",
+     "pb_hasAlias",
+     [
+      "name",
+      "pb_Predicate"
+     ]
+    ]
+   },
+   {
+    "name": "pb_hasRole_domain",
+    "owl": "domain(pb:hasRole) = pb:RoleSet",
+    "stmt": "\u2200 x y, pb_hasRole x y \u2192 pb_RoleSet x",
+    "ax": [
+     "dom",
+     "pb_hasRole",
+     [
+      "name",
+      "pb_RoleSet"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_containsPrepSense_domain",
+    "owl": "domain(poOld:containsPrepSense) = poOld:PrepSynset",
+    "stmt": "\u2200 x y, poOld_containsPrepSense x y \u2192 poOld_PrepSynset x",
+    "ax": [
+     "dom",
+     "poOld_containsPrepSense",
+     [
+      "name",
+      "poOld_PrepSynset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_frfe_domain",
+    "owl": "domain(poOld:frfe) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_frfe x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_frfe",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_mprep_domain",
+    "owl": "domain(poOld:mprep) = poOld:PrepSynset",
+    "stmt": "\u2200 x y, poOld_mprep x y \u2192 poOld_PrepSynset x",
+    "ax": [
+     "dom",
+     "poOld_mprep",
+     [
+      "name",
+      "poOld_PrepSynset"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_oprep_domain",
+    "owl": "domain(poOld:oprep) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_oprep x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_oprep",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_parent_domain",
+    "owl": "domain(poOld:parent) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_parent x y \u2192 poOld_PrepType x",
+    "ax": [
+     "dom",
+     "poOld_parent",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srtype_domain",
+    "owl": "domain(poOld:srtype) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_srtype x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_srtype",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ss_domain",
+    "owl": "domain(poOld:ss) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_ss x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_ss",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_sup_domain",
+    "owl": "domain(poOld:sup) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_sup x y \u2192 poOld_PrepSense x",
+    "ax": [
+     "dom",
+     "poOld_sup",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "vn_argumentOfVC_domain",
+    "owl": "domain(vn:argumentOfVC) = vn:Argument",
+    "stmt": "\u2200 x y, vn_argumentOfVC x y \u2192 vn_Argument x",
+    "ax": [
+     "dom",
+     "vn_argumentOfVC",
+     [
+      "name",
+      "vn_Argument"
+     ]
+    ]
+   },
+   {
+    "name": "vn_containsVerbSense_domain",
+    "owl": "domain(vn:containsVerbSense) = vn:VerbClass",
+    "stmt": "\u2200 x y, vn_containsVerbSense x y \u2192 vn_VerbClass x",
+    "ax": [
+     "dom",
+     "vn_containsVerbSense",
+     [
+      "name",
+      "vn_VerbClass"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasArgument_domain",
+    "owl": "domain(vn:hasArgument) = vn:Predicate",
+    "stmt": "\u2200 x y, vn_hasArgument x y \u2192 vn_Predicate x",
+    "ax": [
+     "dom",
+     "vn_hasArgument",
+     [
+      "name",
+      "vn_Predicate"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasNegativeSelectionalRestriction_domain",
+    "owl": "domain(vn:hasNegativeSelectionalRestriction) = vn:Argument",
+    "stmt": "\u2200 x y, vn_hasNegativeSelectionalRestriction x y \u2192 vn_Argument x",
+    "ax": [
+     "dom",
+     "vn_hasNegativeSelectionalRestriction",
+     [
+      "name",
+      "vn_Argument"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasPredicate_domain",
+    "owl": "domain(vn:hasPredicate) = vn:VerbClass",
+    "stmt": "\u2200 x y, vn_hasPredicate x y \u2192 vn_VerbClass x",
+    "ax": [
+     "dom",
+     "vn_hasPredicate",
+     [
+      "name",
+      "vn_VerbClass"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasSelectionalRestriction_domain",
+    "owl": "domain(vn:hasSelectionalRestriction) = vn:Argument",
+    "stmt": "\u2200 x y, vn_hasSelectionalRestriction x y \u2192 vn_Argument x",
+    "ax": [
+     "dom",
+     "vn_hasSelectionalRestriction",
+     [
+      "name",
+      "vn_Argument"
+     ]
+    ]
+   },
+   {
+    "name": "vn_subClassOfVC_domain",
+    "owl": "domain(vn:subClassOfVC) = vn:VerbClass",
+    "stmt": "\u2200 x y, vn_subClassOfVC x y \u2192 vn_VerbClass x",
+    "ax": [
+     "dom",
+     "vn_subClassOfVC",
+     [
+      "name",
+      "vn_VerbClass"
+     ]
+    ]
+   },
+   {
+    "name": "mn_composesWith_range",
+    "owl": "range(mn:composesWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_composesWith x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_composesWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_frameType_range",
+    "owl": "range(mn:frameType) = mn:FrameType",
+    "stmt": "\u2200 x y, mn_frameType x y \u2192 mn_FrameType y",
+    "ax": [
+     "rng",
+     "mn_frameType",
+     [
+      "name",
+      "mn_FrameType"
+     ]
+    ]
+   },
+   {
+    "name": "mn_frequentlyInteractsWith_range",
+    "owl": "range(mn:frequentlyInteractsWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_frequentlyInteractsWith x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_frequentlyInteractsWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_genericRole_range",
+    "owl": "range(mn:genericRole) = mn:GenericRole",
+    "stmt": "\u2200 x y, mn_genericRole x y \u2192 mn_GenericRole y",
+    "ax": [
+     "rng",
+     "mn_genericRole",
+     [
+      "name",
+      "mn_GenericRole"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasAsTransitiveSubpart_range",
+    "owl": "range(mn:hasAsTransitiveSubpart) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasAsTransitiveSubpart x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_hasAsTransitiveSubpart",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasMapping_range",
+    "owl": "range(mn:hasMapping) = mn:MetaphoricRoleMapping",
+    "stmt": "\u2200 x y, mn_hasMapping x y \u2192 mn_MetaphoricRoleMapping y",
+    "ax": [
+     "rng",
+     "mn_hasMapping",
+     [
+      "name",
+      "mn_MetaphoricRoleMapping"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range",
+    "owl": "range(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasSourceFrame_range",
+    "owl": "range(mn:hasSourceFrame) = mn:Frame",
+    "stmt": "\u2200 x y, mn_hasSourceFrame x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_hasSourceFrame",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_hasTargetFrame_range",
+    "owl": "range(mn:hasTargetFrame) = mn:Frame",
+    "stmt": "\u2200 x y, mn_hasTargetFrame x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_hasTargetFrame",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsAMapping_range",
+    "owl": "range(mn:incorporatesAsAMapping) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_incorporatesAsAMapping x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_incorporatesAsAMapping",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsARole_range",
+    "owl": "range(mn:incorporatesAsARole) = mn:Frame",
+    "stmt": "\u2200 x y, mn_incorporatesAsARole x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_incorporatesAsARole",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAMappingWithin_range",
+    "owl": "range(mn:isAMappingWithin) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isAMappingWithin x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isAMappingWithin",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAPerspectiveOn_range",
+    "owl": "range(mn:isAPerspectiveOn) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isAPerspectiveOn x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_isAPerspectiveOn",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSpecialCaseOf_range",
+    "owl": "range(mn:isASourceSpecialCaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSpecialCaseOf x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isASourceSpecialCaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSubcaseOf_range",
+    "owl": "range(mn:isASourceSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSubcaseOf x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isASourceSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASourceSuperordinateFor_range",
+    "owl": "range(mn:isASourceSuperordinateFor) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isASourceSuperordinateFor x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isASourceSuperordinateFor",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isASubprocessOf_range",
+    "owl": "range(mn:isASubprocessOf) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isASubprocessOf x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_isASubprocessOf",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isATargetSubcaseOf_range",
+    "owl": "range(mn:isATargetSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isATargetSubcaseOf x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isATargetSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isAnEntailmentOf_range",
+    "owl": "range(mn:isAnEntailmentOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isAnEntailmentOf x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isAnEntailmentOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isBothASourceAndTargetSubcaseOf_range",
+    "owl": "range(mn:isBothASourceAndTargetSubcaseOf) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isBothASourceAndTargetSubcaseOf x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isBothASourceAndTargetSubcaseOf",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isFrameRelatedTo_range",
+    "owl": "range(mn:isFrameRelatedTo) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isFrameRelatedTo x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_isFrameRelatedTo",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInADualRelationshipWith_range",
+    "owl": "range(mn:isInADualRelationshipWith) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInADualRelationshipWith x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isInADualRelationshipWith",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInAScalarOppositionTo_range",
+    "owl": "range(mn:isInAScalarOppositionTo) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isInAScalarOppositionTo x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_isInAScalarOppositionTo",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInCausalRelationWith_range",
+    "owl": "range(mn:isInCausalRelationWith) = mn:Frame",
+    "stmt": "\u2200 x y, mn_isInCausalRelationWith x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_isInCausalRelationWith",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInSomeSourceRelationTo_range",
+    "owl": "range(mn:isInSomeSourceRelationTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInSomeSourceRelationTo x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isInSomeSourceRelationTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isInSomeTargetRelationTo_range",
+    "owl": "range(mn:isInSomeTargetRelationTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isInSomeTargetRelationTo x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isInSomeTargetRelationTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_isMetaphorRelatedTo_range",
+    "owl": "range(mn:isMetaphorRelatedTo) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_isMetaphorRelatedTo x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_isMetaphorRelatedTo",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_makesUseOfFrame_range",
+    "owl": "range(mn:makesUseOfFrame) = mn:Frame",
+    "stmt": "\u2200 x y, mn_makesUseOfFrame x y \u2192 mn_Frame y",
+    "ax": [
+     "rng",
+     "mn_makesUseOfFrame",
+     [
+      "name",
+      "mn_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "mn_makesUseOfMetaphor_range",
+    "owl": "range(mn:makesUseOfMetaphor) = mn:Metaphor",
+    "stmt": "\u2200 x y, mn_makesUseOfMetaphor x y \u2192 mn_Metaphor y",
+    "ax": [
+     "rng",
+     "mn_makesUseOfMetaphor",
+     [
+      "name",
+      "mn_Metaphor"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorInvestigatedFor_range",
+    "owl": "range(mn:metaphorInvestigatedFor) = mn:Language",
+    "stmt": "\u2200 x y, mn_metaphorInvestigatedFor x y \u2192 mn_Language y",
+    "ax": [
+     "rng",
+     "mn_metaphorInvestigatedFor",
+     [
+      "name",
+      "mn_Language"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorLevel_range",
+    "owl": "range(mn:metaphorLevel) = mn:MetaphorLevel",
+    "stmt": "\u2200 x y, mn_metaphorLevel x y \u2192 mn_MetaphorLevel y",
+    "ax": [
+     "rng",
+     "mn_metaphorLevel",
+     [
+      "name",
+      "mn_MetaphorLevel"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorProvenance_range",
+    "owl": "range(mn:metaphorProvenance) = mn:MetaphorProvenance",
+    "stmt": "\u2200 x y, mn_metaphorProvenance x y \u2192 mn_MetaphorProvenance y",
+    "ax": [
+     "rng",
+     "mn_metaphorProvenance",
+     [
+      "name",
+      "mn_MetaphorProvenance"
+     ]
+    ]
+   },
+   {
+    "name": "mn_metaphorType_range",
+    "owl": "range(mn:metaphorType) = mn:MetaphorType",
+    "stmt": "\u2200 x y, mn_metaphorType x y \u2192 mn_MetaphorType y",
+    "ax": [
+     "rng",
+     "mn_metaphorType",
+     [
+      "name",
+      "mn_MetaphorType"
+     ]
+    ]
+   },
+   {
+    "name": "mn_sourceRole_range",
+    "owl": "range(mn:sourceRole) = mn:Role",
+    "stmt": "\u2200 x y, mn_sourceRole x y \u2192 mn_Role y",
+    "ax": [
+     "rng",
+     "mn_sourceRole",
+     [
+      "name",
+      "mn_Role"
+     ]
+    ]
+   },
+   {
+    "name": "mn_targetRole_range",
+    "owl": "range(mn:targetRole) = mn:Role",
+    "stmt": "\u2200 x y, mn_targetRole x y \u2192 mn_Role y",
+    "ax": [
+     "rng",
+     "mn_targetRole",
+     [
+      "name",
+      "mn_Role"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0_range",
+    "owl": "range(o2d:d0) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0 x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_d0",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_d0map_range",
+    "owl": "range(o2d:d0map) = owl_Class",
+    "stmt": "\u2200 x y, o2d_d0map x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_d0map",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_dul_range",
+    "owl": "range(o2d:dul) = owl_Class",
+    "stmt": "\u2200 x y, o2d_dul x y \u2192 owl_Class y",
+    "ax": [
+     "rng",
+     "o2d_dul",
+     [
+      "name",
+      "owl_Class"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_hyp_range",
+    "owl": "range(o2d:hyp) = o2d:TopMappingSynset",
+    "stmt": "\u2200 x y, o2d_hyp x y \u2192 o2d_TopMappingSynset y",
+    "ax": [
+     "rng",
+     "o2d_hyp",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ihyp_range",
+    "owl": "range(o2d:ihyp) = o2d:TopMappingSynset",
+    "stmt": "\u2200 x y, o2d_ihyp x y \u2192 o2d_TopMappingSynset y",
+    "ax": [
+     "rng",
+     "o2d_ihyp",
+     [
+      "name",
+      "o2d_TopMappingSynset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_ins_range",
+    "owl": "range(o2d:ins) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_ins x y \u2192 wnOld_Synset y",
+    "ax": [
+     "rng",
+     "o2d_ins",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "o2d_proxhyp_range",
+    "owl": "range(o2d:proxhyp) = wnOld:Synset",
+    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 wnOld_Synset y",
+    "ax": [
+     "rng",
+     "o2d_proxhyp",
+     [
+      "name",
+      "wnOld_Synset"
+     ]
+    ]
+   },
+   {
+    "name": "pb_forRoleSet_range",
+    "owl": "range(pb:forRoleSet) = pb:RoleSet",
+    "stmt": "\u2200 x y, pb_forRoleSet x y \u2192 pb_RoleSet y",
+    "ax": [
+     "rng",
+     "pb_forRoleSet",
+     [
+      "name",
+      "pb_RoleSet"
+     ]
+    ]
+   },
+   {
+    "name": "pb_hasAlias_range",
+    "owl": "range(pb:hasAlias) = pb:Alias",
+    "stmt": "\u2200 x y, pb_hasAlias x y \u2192 pb_Alias y",
+    "ax": [
+     "rng",
+     "pb_hasAlias",
+     [
+      "name",
+      "pb_Alias"
+     ]
+    ]
+   },
+   {
+    "name": "pb_hasRole_range",
+    "owl": "range(pb:hasRole) = pb:Role",
+    "stmt": "\u2200 x y, pb_hasRole x y \u2192 pb_Role y",
+    "ax": [
+     "rng",
+     "pb_hasRole",
+     [
+      "name",
+      "pb_Role"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_containsPrepSense_range",
+    "owl": "range(poOld:containsPrepSense) = poOld:PrepSense",
+    "stmt": "\u2200 x y, poOld_containsPrepSense x y \u2192 poOld_PrepSense y",
+    "ax": [
+     "rng",
+     "poOld_containsPrepSense",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_frfe_range",
+    "owl": "range(poOld:frfe) = fnOld:FrameElement",
+    "stmt": "\u2200 x y, poOld_frfe x y \u2192 fnOld_FrameElement y",
+    "ax": [
+     "rng",
+     "poOld_frfe",
+     [
+      "name",
+      "fnOld_FrameElement"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_mprep_range",
+    "owl": "range(poOld:mprep) = poOld:PrepWord",
+    "stmt": "\u2200 x y, poOld_mprep x y \u2192 poOld_PrepWord y",
+    "ax": [
+     "rng",
+     "poOld_mprep",
+     [
+      "name",
+      "poOld_PrepWord"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_oprep_range",
+    "owl": "range(poOld:oprep) = poOld:PrepWord",
+    "stmt": "\u2200 x y, poOld_oprep x y \u2192 poOld_PrepWord y",
+    "ax": [
+     "rng",
+     "poOld_oprep",
+     [
+      "name",
+      "poOld_PrepWord"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_parent_range",
+    "owl": "range(poOld:parent) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_parent x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_parent",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srtype_range",
+    "owl": "range(poOld:srtype) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_srtype x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_srtype",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ss_range",
+    "owl": "range(poOld:ss) = poOld:PrepTopic",
+    "stmt": "\u2200 x y, poOld_ss x y \u2192 poOld_PrepTopic y",
+    "ax": [
+     "rng",
+     "poOld_ss",
+     [
+      "name",
+      "poOld_PrepTopic"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_sup_range",
+    "owl": "range(poOld:sup) = poOld:PrepType",
+    "stmt": "\u2200 x y, poOld_sup x y \u2192 poOld_PrepType y",
+    "ax": [
+     "rng",
+     "poOld_sup",
+     [
+      "name",
+      "poOld_PrepType"
+     ]
+    ]
+   },
+   {
+    "name": "vn_argumentOfVC_range",
+    "owl": "range(vn:argumentOfVC) = vn:VerbClass",
+    "stmt": "\u2200 x y, vn_argumentOfVC x y \u2192 vn_VerbClass y",
+    "ax": [
+     "rng",
+     "vn_argumentOfVC",
+     [
+      "name",
+      "vn_VerbClass"
+     ]
+    ]
+   },
+   {
+    "name": "vn_containsVerbSense_range",
+    "owl": "range(vn:containsVerbSense) = vn:VerbSense",
+    "stmt": "\u2200 x y, vn_containsVerbSense x y \u2192 vn_VerbSense y",
+    "ax": [
+     "rng",
+     "vn_containsVerbSense",
+     [
+      "name",
+      "vn_VerbSense"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasArgument_range",
+    "owl": "range(vn:hasArgument) = vn:Argument",
+    "stmt": "\u2200 x y, vn_hasArgument x y \u2192 vn_Argument y",
+    "ax": [
+     "rng",
+     "vn_hasArgument",
+     [
+      "name",
+      "vn_Argument"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasNegativeSelectionalRestriction_range",
+    "owl": "range(vn:hasNegativeSelectionalRestriction) = vn:SelectionalRestriction",
+    "stmt": "\u2200 x y, vn_hasNegativeSelectionalRestriction x y \u2192 vn_SelectionalRestriction y",
+    "ax": [
+     "rng",
+     "vn_hasNegativeSelectionalRestriction",
+     [
+      "name",
+      "vn_SelectionalRestriction"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasPredicate_range",
+    "owl": "range(vn:hasPredicate) = vn:Predicate",
+    "stmt": "\u2200 x y, vn_hasPredicate x y \u2192 vn_Predicate y",
+    "ax": [
+     "rng",
+     "vn_hasPredicate",
+     [
+      "name",
+      "vn_Predicate"
+     ]
+    ]
+   },
+   {
+    "name": "vn_hasSelectionalRestriction_range",
+    "owl": "range(vn:hasSelectionalRestriction) = vn:SelectionalRestriction",
+    "stmt": "\u2200 x y, vn_hasSelectionalRestriction x y \u2192 vn_SelectionalRestriction y",
+    "ax": [
+     "rng",
+     "vn_hasSelectionalRestriction",
+     [
+      "name",
+      "vn_SelectionalRestriction"
+     ]
+    ]
+   },
+   {
+    "name": "vn_subClassOfVC_range",
+    "owl": "range(vn:subClassOfVC) = vn:VerbClass",
+    "stmt": "\u2200 x y, vn_subClassOfVC x y \u2192 vn_VerbClass y",
+    "ax": [
+     "rng",
+     "vn_subClassOfVC",
+     [
+      "name",
+      "vn_VerbClass"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "mn_composesWith_sub_fs_intensionalComponent",
+    "owl": "mn:composesWith \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, mn_composesWith x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "mn_composesWith",
+     "fs_intensionalComponent"
+    ]
+   },
+   {
+    "name": "mn_frameType_sub_fs_hasUnaryType",
+    "owl": "mn:frameType \u2291 fs:hasUnaryType",
+    "stmt": "\u2200 x y, mn_frameType x y \u2192 fs_hasUnaryType x y",
+    "ax": [
+     "subprop",
+     "mn_frameType",
+     "fs_hasUnaryType"
+    ]
+   },
+   {
+    "name": "mn_frequentlyInteractsWith_sub_sem_relatedMeaning",
+    "owl": "mn:frequentlyInteractsWith \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_frequentlyInteractsWith x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_frequentlyInteractsWith",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_genericRole_sub_fs_subsumedUnder",
+    "owl": "mn:genericRole \u2291 fs:subsumedUnder",
+    "stmt": "\u2200 x y, mn_genericRole x y \u2192 fs_subsumedUnder x y",
+    "ax": [
+     "subprop",
+     "mn_genericRole",
+     "fs_subsumedUnder"
+    ]
+   },
+   {
+    "name": "mn_hasAsTransitiveSubpart_sub_sem_relatedMeaning",
+    "owl": "mn:hasAsTransitiveSubpart \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_hasAsTransitiveSubpart x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_hasAsTransitiveSubpart",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_hasMapping_sub_sem_relatedMeaning",
+    "owl": "mn:hasMapping \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_hasMapping x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_hasMapping",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_sub_sem_relatedMeaning",
+    "owl": "mn:hasOppositePerspectivesOnTheSameSourceDomainActivity \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_hasOppositePerspectivesOnTheSameSourceDomainActivity",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_hasSourceFrame_sub_fs_intensionalComponent",
+    "owl": "mn:hasSourceFrame \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, mn_hasSourceFrame x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "mn_hasSourceFrame",
+     "fs_intensionalComponent"
+    ]
+   },
+   {
+    "name": "mn_hasTargetFrame_sub_fs_intensionalComponent",
+    "owl": "mn:hasTargetFrame \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, mn_hasTargetFrame x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "mn_hasTargetFrame",
+     "fs_intensionalComponent"
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsAMapping_sub_sem_relatedMeaning",
+    "owl": "mn:incorporatesAsAMapping \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_incorporatesAsAMapping x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_incorporatesAsAMapping",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_incorporatesAsARole_sub_fn_hasFrameRelation",
+    "owl": "mn:incorporatesAsARole \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_incorporatesAsARole x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_incorporatesAsARole",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isAMappingWithin_sub_sem_relatedMeaning",
+    "owl": "mn:isAMappingWithin \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isAMappingWithin x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isAMappingWithin",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isAPerspectiveOn_sub_fn_hasFrameRelation",
+    "owl": "mn:isAPerspectiveOn \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_isAPerspectiveOn x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_isAPerspectiveOn",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isASourceSpecialCaseOf_sub_sem_relatedMeaning",
+    "owl": "mn:isASourceSpecialCaseOf \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isASourceSpecialCaseOf x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isASourceSpecialCaseOf",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isASourceSubcaseOf_sub_sem_relatedMeaning",
+    "owl": "mn:isASourceSubcaseOf \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isASourceSubcaseOf x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isASourceSubcaseOf",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isASourceSuperordinateFor_sub_sem_relatedMeaning",
+    "owl": "mn:isASourceSuperordinateFor \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isASourceSuperordinateFor x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isASourceSuperordinateFor",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isASubprocessOf_sub_fn_hasFrameRelation",
+    "owl": "mn:isASubprocessOf \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_isASubprocessOf x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_isASubprocessOf",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isATargetSubcaseOf_sub_sem_relatedMeaning",
+    "owl": "mn:isATargetSubcaseOf \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isATargetSubcaseOf x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isATargetSubcaseOf",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isAnEntailmentOf_sub_sem_relatedMeaning",
+    "owl": "mn:isAnEntailmentOf \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isAnEntailmentOf x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isAnEntailmentOf",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isBothASourceAndTargetSubcaseOf_sub_sem_relatedMeaning",
+    "owl": "mn:isBothASourceAndTargetSubcaseOf \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isBothASourceAndTargetSubcaseOf x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isBothASourceAndTargetSubcaseOf",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isFrameRelatedTo_sub_fn_hasFrameRelation",
+    "owl": "mn:isFrameRelatedTo \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_isFrameRelatedTo x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_isFrameRelatedTo",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isInADualRelationshipWith_sub_sem_relatedMeaning",
+    "owl": "mn:isInADualRelationshipWith \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isInADualRelationshipWith x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isInADualRelationshipWith",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isInAScalarOppositionTo_sub_fn_hasFrameRelation",
+    "owl": "mn:isInAScalarOppositionTo \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_isInAScalarOppositionTo x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_isInAScalarOppositionTo",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isInCausalRelationWith_sub_fn_hasFrameRelation",
+    "owl": "mn:isInCausalRelationWith \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_isInCausalRelationWith x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_isInCausalRelationWith",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_isInSomeSourceRelationTo_sub_sem_relatedMeaning",
+    "owl": "mn:isInSomeSourceRelationTo \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isInSomeSourceRelationTo x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isInSomeSourceRelationTo",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isInSomeTargetRelationTo_sub_sem_relatedMeaning",
+    "owl": "mn:isInSomeTargetRelationTo \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isInSomeTargetRelationTo x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isInSomeTargetRelationTo",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_isMetaphorRelatedTo_sub_sem_relatedMeaning",
+    "owl": "mn:isMetaphorRelatedTo \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_isMetaphorRelatedTo x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_isMetaphorRelatedTo",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_makesUseOfFrame_sub_fn_hasFrameRelation",
+    "owl": "mn:makesUseOfFrame \u2291 fn:hasFrameRelation",
+    "stmt": "\u2200 x y, mn_makesUseOfFrame x y \u2192 fn_hasFrameRelation x y",
+    "ax": [
+     "subprop",
+     "mn_makesUseOfFrame",
+     "fn_hasFrameRelation"
+    ]
+   },
+   {
+    "name": "mn_makesUseOfMetaphor_sub_sem_relatedMeaning",
+    "owl": "mn:makesUseOfMetaphor \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, mn_makesUseOfMetaphor x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "mn_makesUseOfMetaphor",
+     "sem_relatedMeaning"
+    ]
+   },
+   {
+    "name": "mn_metaphorType_sub_fs_hasUnaryType",
+    "owl": "mn:metaphorType \u2291 fs:hasUnaryType",
+    "stmt": "\u2200 x y, mn_metaphorType x y \u2192 fs_hasUnaryType x y",
+    "ax": [
+     "subprop",
+     "mn_metaphorType",
+     "fs_hasUnaryType"
+    ]
+   },
+   {
+    "name": "mn_sourceRole_sub_fs_intensionalComponent",
+    "owl": "mn:sourceRole \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, mn_sourceRole x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "mn_sourceRole",
+     "fs_intensionalComponent"
+    ]
+   },
+   {
+    "name": "mn_targetRole_sub_fs_intensionalComponent",
+    "owl": "mn:targetRole \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, mn_targetRole x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "mn_targetRole",
+     "fs_intensionalComponent"
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "pb_rolesetId_domain",
+    "owl": "domain(pb:rolesetId) = pb:RoleSet",
+    "stmt": "\u2200 x v, pb_rolesetId x v \u2192 pb_RoleSet x",
+    "ax": [
+     "ddom",
+     "pb_rolesetId",
+     [
+      "name",
+      "pb_RoleSet"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_aprop_domain",
+    "owl": "domain(poOld:aprop) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_aprop x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_aprop",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_cprop_domain",
+    "owl": "domain(poOld:cprop) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_cprop x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_cprop",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_df_domain",
+    "owl": "domain(poOld:df) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_df x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_df",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_ex_domain",
+    "owl": "domain(poOld:ex) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_ex x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_ex",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_fepreps_domain",
+    "owl": "domain(poOld:fepreps) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_fepreps x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_fepreps",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_qsyn_domain",
+    "owl": "domain(poOld:qsyn) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_qsyn x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_qsyn",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_senseid_domain",
+    "owl": "domain(poOld:senseid) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_senseid x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_senseid",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "poOld_srel_domain",
+    "owl": "domain(poOld:srel) = poOld:PrepSense",
+    "stmt": "\u2200 x v, poOld_srel x v \u2192 poOld_PrepSense x",
+    "ax": [
+     "ddom",
+     "poOld_srel",
+     [
+      "name",
+      "poOld_PrepSense"
+     ]
+    ]
+   },
+   {
+    "name": "vn_mapsToWordSenseKey_domain",
+    "owl": "domain(vn:mapsToWordSenseKey) = vn:VerbSense",
+    "stmt": "\u2200 x v, vn_mapsToWordSenseKey x v \u2192 vn_VerbSense x",
+    "ax": [
+     "ddom",
+     "vn_mapsToWordSenseKey",
+     [
+      "name",
+      "vn_VerbSense"
+     ]
+    ]
+   },
+   {
+    "name": "vn_offset_domain",
+    "owl": "domain(vn:offset) = vn:VerbSense",
+    "stmt": "\u2200 x v, vn_offset x v \u2192 vn_VerbSense x",
+    "ax": [
+     "ddom",
+     "vn_offset",
+     [
+      "name",
+      "vn_VerbSense"
+     ]
+    ]
+   },
+   {
+    "name": "pb_rolesetId_range",
+    "owl": "range(pb:rolesetId) = rdfs:Literal",
+    "stmt": "\u2200 x v, pb_rolesetId x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "pb_rolesetId",
+     "Literal"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "pb_rolesetId",
+  "poOld_aprop",
+  "poOld_cprop",
+  "poOld_df",
+  "poOld_ex",
+  "poOld_fepreps",
+  "poOld_qsyn",
+  "poOld_senseid",
+  "poOld_srel",
+  "vn_mapsToWordSenseKey",
+  "vn_offset"
+ ],
+ "untyped": [
+  "Concept",
+  "Description",
+  "fn_hasFrameRelation",
+  "fs_BinaryProjection",
+  "fs_hasUnaryType",
+  "fs_intensionalComponent",
+  "owl_Class",
+  "sem_relatedMeaning",
+  "wnOld_Synset"
+ ],
+ "trivial_top": 4
+}

@@ -1,0 +1,1733 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/po/prepont.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prepss: <http://www.ontologydesignpatterns.org/ont/po/preptopics/> .
+@prefix preptype: <http://www.ontologydesignpatterns.org/ont/po/preptypes/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.ontologydesignpatterns.org/ont/po/prepont.owl> a owl:Ontology ;
+    rdfs:comment """A minimal vocabulary for the Preposition Ontology (PO) as linked data.
+
+The vocabulary includes also the declaration of the values used as concepts in sup (subsumption), 
+srtype (semantic type of the range), and ss (topic) for a prepositional sense.
+
+Original data seem to follow a WordNet-like schema, with prepositional synsets containing senses, evoked by preposition words (a main word, possibly others as synonyms).
+
+The vocabulary is aligned to the Framester schema for interoperability with other lexical and factual ontologies.""" .
+
+:aprop a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:containsPrepSense a owl:ObjectProperty ;
+    rdfs:domain :PrepSynset ;
+    rdfs:range :PrepSense .
+
+:cprop a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:df a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:ex a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:fepreps a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:frfe a owl:ObjectProperty ;
+    rdfs:domain :PrepSense ;
+    rdfs:range <http://www.ontologydesignpatterns.org/ont/framenet/tbox/FrameElement> .
+
+:mprep a owl:ObjectProperty ;
+    rdfs:domain :PrepSynset ;
+    rdfs:range :PrepWord .
+
+:oprep a owl:ObjectProperty ;
+    rdfs:domain :PrepSense ;
+    rdfs:range :PrepWord .
+
+:parent a owl:ObjectProperty ;
+    rdfs:domain :PrepType ;
+    rdfs:range :PrepType .
+
+:qsyn a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:senseid a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:srel a owl:DatatypeProperty ;
+    rdfs:domain :PrepSense .
+
+:srtype a owl:ObjectProperty ;
+    rdfs:domain :PrepSense ;
+    rdfs:range :PrepType .
+
+:ss a owl:ObjectProperty ;
+    rdfs:domain :PrepSense ;
+    rdfs:range :PrepTopic .
+
+:sup a owl:ObjectProperty ;
+    rdfs:domain :PrepSense ;
+    rdfs:range :PrepType .
+
+prepss:Commerce a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Computing a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Cookery a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Gambling a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Heraldry a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Hockey a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Hunting a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Law a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Mathematics a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Meteorology a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Music a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Nautical a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Penal a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Racing a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Sex a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Soccer a :PrepTopic,
+        owl:NamedIndividual .
+
+prepss:Sport a :PrepTopic,
+        owl:NamedIndividual .
+
+preptype:Accompanier a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Accoutrement a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Possession .
+
+preptype:ActionAvoided a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ActionOmitted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ActionSignified a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ActivityAbandoned a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ActivityAnticipated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ActivityDecoy a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ActivityLimiting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ActivityProposed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ActivityReferenced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:Affectee a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:Age a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:All_Before a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_Between a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_From a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_against a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_amid a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_amongst a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_athwart a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_before a :PrepType,
+        owl:NamedIndividual .
+
+preptype:All_beneath a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_near a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_of a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_out_of a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_outside a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_over a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_through a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_towards a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_until a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_upon a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:All_without a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tributary .
+
+preptype:Amount a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:AmountAdded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:AmountOfVariance a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Antagonist a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Antagonists a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:Approximation a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:AreaBounded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Aspect a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Authority a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Cause .
+
+preptype:AuthorityFacing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:Backstop a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Basis a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:Beneficiary a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:BodyPart a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Barrier .
+
+preptype:BodyPartPermeated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Boundary a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:BoundaryMarker a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Challenge a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ChannelTransited a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Circumstances a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Classifier a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:CoParticipant a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Coexistant a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Collateral a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Colleague a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Comparator a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Comparators a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:CompetitorAhead a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Concomitant a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Concurrent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Condition a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ConditionApproached a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ConditionResulting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Constituent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Substance .
+
+preptype:Contents a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Substance .
+
+preptype:Contestant a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Contraindicator a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Contrastor a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Conveyance a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Coparticipants a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:Coresultant a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Costar a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Creator a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:Crop a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:DateOfCreation a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:DateofRecord a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Day a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Dearth a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:DebitEntry a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:DefiningQuality a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Possession .
+
+preptype:Degrees a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Destination a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:DeviceInHeraldry a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Directional a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Dish a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Disharmonizer a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Distance a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:DistanceLimit a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:DistanceTransited a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Dividend a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:DocumentReferenced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:Downside a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:DrownedSound a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Drug a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Employer a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Enthusiasm a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:EntityAdvanced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:EntityConfronting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:EntityEnclosing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:EntityLimiting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:EntitySimilar a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:EntitySubordinate a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:EntryPreceding a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:EventAfter a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:EventArising a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:EventInFuture a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:EventInTime a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:EventPreceding a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Example a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Exemplar a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Experiencer a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:Exponent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:FleshEncircled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:ForceOpposing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:FunctionAchieved a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:FunctionCompared a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:FunctionFulfilled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Gauge a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:GoalApproached a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:Grantor a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:Ground a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:GroundOfRoute a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Group a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Handle a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Harmonizer a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:HeightEqualed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Holder a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:HorsesExcepted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Exception .
+
+preptype:Hour a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Impactee a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:Intermediary a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:ItemCorrected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Journey a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:Level a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:LevelApproached a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Magnitude a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Malady a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:MannerOrMood a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:MarginSize a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:Material a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Substance .
+
+preptype:Means a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop,
+        preptype:MeansMedium .
+
+preptype:MeansToEnd a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:Medium a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:MediumOfBroadcast a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:MediumOfInformation a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:MediumOfInstruction a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:Member a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Mentation a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Model a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Modulus a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:MotionGoal a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Multiplier a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:MusicalKey a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:NameUsed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:Norm a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:NormSuperior a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:NormSurpassed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:NumberReferenced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:Object a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ObjectAttached a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ObjectInFront a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ObjectOfAffection a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ObstaclePassed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Occasion a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:OccupationAbandoned a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:OperatingSystem a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Opponent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Origin a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:OriginCleft a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:OriginOfKnowledge a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:OriginOfMeasure a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:OutcomeDesired a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:OwnerOfAttribute a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Possession .
+
+preptype:PairContrasting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:Paragon a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Parent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:Participants a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:PartiesJoined a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles .
+
+preptype:Partner a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyAccepting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyAnticipating a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PartyBordering a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PartyCaredFor a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyCommemorated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyCopulating a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyDeceased a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:PartyDisfavored a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyEnclosing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PartyFlummoxed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:PartyInvoked a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:PartyNamed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:PartyOutOfCharacter a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:PartyOwed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyPaying a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyPresent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:PartyRepresented a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyRequired a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Exception .
+
+preptype:PartyRespected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:PartyResponsible a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:PartySupported a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:PartyWorthier a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Path a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PathOfProgress a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial,
+        preptype:Temporal .
+
+preptype:Peer a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Penalty a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Consequence .
+
+preptype:PeriodBisected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodEnduring a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodLimit a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodLimiting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodOfActivity a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodRepeated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodSurveyed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PeriodTraversed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:PersonInFront a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:Place a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceAbandoned a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceAlignedTo a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceBeside a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceBisected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceCoastal a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceDownstream a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceFurtherAlong a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceOfObserver a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceOfOrigin a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlacePassed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlacePast a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceRelative a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceSaturated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceSurrounding a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:PlaceTraversed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Possessor a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Possession .
+
+preptype:Price a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:ProfessionAspect a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Purpose a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Cause .
+
+preptype:QuantityAbove a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:QuantitySurpassed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:RangeStart a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:RangeTerminus a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:RatioDenominator a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Reaction a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ReceiverOfMail a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Party .
+
+preptype:Recipient a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Referent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Repository a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Residence a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ResistantSurface a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Barrier .
+
+preptype:Roadway a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Role a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Route a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Rule a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Ruler a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:RunnerUp a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ScaleEnd a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar,
+        preptype:Temporal .
+
+preptype:ScaleEnds a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Doubles,
+        preptype:Scalar .
+
+preptype:ScaleOfReference a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:SeriesItem a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ShipPart a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Skill a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:SoundAcccompanying a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:SourceOfGoods a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Species a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:Standard a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:StandardMissed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Stimulus a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:Subject a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:SubjectAgreedWith a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:SubjectConsidered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:SubjectDisagreedWith a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:SubjectReferenced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:SubstanceAbandoned a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Subtrahend a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:Sum a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:SumBasis a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:SurfaceResisting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Barrier .
+
+preptype:SurfaceSupporting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:TargetMissed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:TargetOfAction a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfAllusion a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfAttitude a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfBehavior a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfBlow a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfDisplay a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfImitation a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfMotion a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:TargetOfPursuit a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetOfSpending a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:TargetReceptacle a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:TermInterpreted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingAbove a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingAdditional a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:ThingAdjacent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingAffected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:ThingAttainable a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingBlanketing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingBored a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingBridged a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingCamouflaging a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingCompleted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingConfronting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingConsidered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Topic .
+
+preptype:ThingContrasting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingControlled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingControlling a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingCovered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingCrowded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingDescended a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingDescendedFrom a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingDisregarded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Exception .
+
+preptype:ThingEmbodying a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Agent .
+
+preptype:ThingEncircled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingEnclosing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial,
+        preptype:Temporal .
+
+preptype:ThingEntered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingExchanged a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingExcluded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Exception .
+
+preptype:ThingFacing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingFavored a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingFollowed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingInFront a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingIncluded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ThingInfluencing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingInspected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Target .
+
+preptype:ThingIntervening a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingMastered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingMissing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Void .
+
+preptype:ThingNeeded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingNegated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingNotPreferred a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingNotPresent a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ThingNotUsed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:ThingOrchestrated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ThingOutnumbered a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingOutranked a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingPassed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingPenetrated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingPermeated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingPossessed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Possession .
+
+preptype:ThingPrevented a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ThingRelegated a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingRemoved a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingReplaced a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingReplacing a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingRepresented a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+preptype:ThingScaled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingSimilar a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingStraddled a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingSubstituting a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:ThingSupplemented a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ThingSupplmented a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Backdrop .
+
+preptype:ThingSurmounted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingSurrounded a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingSurrounding a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:ThingSurveyed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingSurvived a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Activity .
+
+preptype:ThingTransited a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingTraversed a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:ThingVisible a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:Threat a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:TimeApproached a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimeBisected a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimeBoundary a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimeLater a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimeOrigin a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimePeriod a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimePoint a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:TimeTargeted a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Timeframe a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Temporal .
+
+preptype:Transport a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:MeansMedium .
+
+preptype:UnitName a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:UnitReference a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:UnitSize a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Quantity .
+
+preptype:ValueBasis a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Tandem .
+
+preptype:VariableQuality a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Scalar .
+
+preptype:Watercourse a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Spatial .
+
+preptype:Whole a :PrepType,
+        owl:NamedIndividual ;
+    :parent preptype:Membership .
+
+<http://www.ontologydesignpatterns.org/ont/framenet/tbox/FrameElement> a owl:Class .
+
+preptype:Consequence a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Void a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+:PrepSynset a owl:Class .
+
+:PrepWord a owl:Class .
+
+preptype:Cause a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Barrier a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Substance a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Exception a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Possession a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Party a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Doubles a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Agent a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Topic a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Membership a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Activity a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Target a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+:PrepSense a owl:Class .
+
+preptype:MeansMedium a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Scalar a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+:PrepTopic a owl:Class .
+
+preptype:Tributary a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+:TopPrepType a owl:Class .
+
+preptype:Quantity a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Backdrop a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Temporal a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Spatial a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+preptype:Tandem a :PrepType,
+        :TopPrepType,
+        owl:NamedIndividual .
+
+:PrepType a owl:Class .
+

@@ -8,6 +8,7 @@ class M:
     def __init__(self, model):
         self.n = model['n']
         self.C = {c: set(xs) for c, xs in model['classes'].items()}
+        self.D = {p: set(xs) for p, xs in model.get('data', {}).items()}
         self.R = {p: {tuple(e) for e in es} for p, es in model['rels'].items()}
 
     def rel(self, P):
@@ -30,6 +31,7 @@ class M:
         if k == 'some': return any(self.sat(ce[2], y) for y in self.succ(ce[1], x))
         if k == 'all': return all(self.sat(ce[2], y) for y in self.succ(ce[1], x))
         if k == 'self': return x in self.succ(ce[1], x)
+        if k in ('dsome', 'dexact'): return x in self.D.get(ce[1], set())   # one default value each
         cnt = sum(1 for y in self.succ(ce[2], x) if self.sat(ce[3], y))
         return {'min': cnt >= ce[1], 'max': cnt <= ce[1], 'exact': cnt == ce[1]}[k]
 
@@ -43,6 +45,12 @@ def holds(m, a):
     if t == 'dom': return all(m.sat(a[2], x) for (x, y) in m.rel(a[1]))
     if t == 'rng': return all(m.sat(a[2], y) for (x, y) in m.rel(a[1]))
     if t == 'subprop': return m.rel(a[1]) <= m.rel(a[2])
+    if t == 'pequiv': return m.rel(a[1]) == m.rel(a[2])
+    if t == 'ddom': return all(m.sat(a[2], x) for x in m.D.get(a[1], set()))
+    if t == 'dsubprop': return m.D.get(a[1], set()) <= m.D.get(a[2], set())
+    if t == 'chain' and len(a[1]) == 3:
+        r1, r2, r3 = (m.rel(P) for P in a[1])
+        return all((x, w) in m.rel(a[2]) for (x, y) in r1 for (y2, z) in r2 if y == y2 for (z2, w) in r3 if z == z2)
     if t == 'inv': return m.rel(a[1]) == m.rel(('inv', a[2]))
     r = m.rel(a[1]) if t != 'chain' else None
     if t == 'trans': return all((x, z) in r for (x, y) in r for (y2, z) in r if y == y2)
@@ -58,11 +66,11 @@ def holds(m, a):
     if t == 'key':
         xs = [x for x in D if m.sat(('name', a[1]), x)]
         return not any(all(m.succ(p, u) & m.succ(p, w) for p in a[2]) for u, w in itertools.combinations(xs, 2))
-    if t in ('ddom', 'drng', 'dsubprop', 'dfunc'):
-        return True                       # data properties are empty
+    if t in ('drng', 'dfunc'):
+        return True                       # at most one, default value of the right datatype
     raise ValueError(a)
 
 
 def check(th, model):
     m = M(model)
-    return [a for a in th.ax if not holds(m, a)]
+    return [a for a in th.source if not holds(m, a)]

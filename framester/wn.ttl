@@ -1,0 +1,543 @@
+@prefix : <https://w3id.org/framester/wn/wn30/schema/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+xsd:integer a rdfs:Datatype .
+
+xsd:positiveInteger a rdfs:Datatype .
+
+owl:Thing a owl:Class .
+
+: a owl:Ontology ;
+    rdfs:label "WordNet 3.0 Datamodel" ;
+    rdfs:comment """WordNet3.0 schema, from WordNet2.0 schema, version 7. By Aldo Gangemi and Mike Uschold.
+
+The previous work had the following comment:
+
+this ontology is an attempt to encode part of the WordNet 2.0 datamodel into OWL. It is part of the work made by the WNET Task Force of the SWBPD Working Group of W3C.       First version has been edited by Guus Schreiber, then revised by Brian McBride. Current version (4) has been enlarged, commented, and       checked after the original WordNet specifications by Aldo Gangemi. V5: Minor adaptations/additions for RDFS/OWL compatibility by Mark van Assem.
+    Changes from V5 to V6 of the datamodel: added some missing inverse properties, added owl:SymmetricProperty for wn:sameVerbGroupAs, wn:derivationallyRelated.
+    Removed two nameless classes. V6 to V7: added class AdjectiveSatelliteWordSense.
+    In this version (with a different namespace), an alignment to DOLCE-Ultralte (http://www.loa-cnr.it/ontologies/DUL.owl) has been added.
+
+The 3.0 datamodel is the same as the 2.0, except for the addition of the object property: instanceOf, holding between Synset(s), and for the completion of wordnet schema with the supersense information, for which we have defined the class SuperSense and the property lexname, holding between Synset(s) and SuperSense(s).
+ {en-US}""",
+        "From WordNet documentation (http://wordnet.princeton.edu/man/wngloss.7WN):               Information in WordNet is organized around logical groupings called synsets. Each synset consists of a list of synonymous words or collocations (eg. \"fountain pen\" , \"take in\" ), and pointers that describe the relations between this synset and other synsets. A word or collocation may appear in more than one synset, and in more than one part of speech. The words in a synset are logically grouped such that they are interchangeable in some context.   Two kinds of relations are represented by pointers: lexical and semantic. Lexical relations hold between word forms; semantic relations hold between word meanings. These relations include (but are not limited to) hypernymy/hyponymy, antonymy, entailment, and meronymy/holonymy.   Nouns and verbs are organized into hierarchies based on the hypernymy/hyponymy relation between synsets. Additional pointers are be used to indicate other relations.   Adjectives are arranged in clusters containing head synsets and satellite synsets. Each cluster is organized around antonymous pairs (and occasionally antonymous triplets). The antonymous pairs (or triplets) are indicated in the head synsets of a cluster. Most head synsets have one or more satellite synsets, each of which represents a concept that is similar in meaning to the concept represented by the head synset. One way to think of the adjective cluster organization is to visualize a wheel, with a head synset as the hub and satellite synsets as the spokes. Two or more wheels are logically connected via antonymy, which can be thought of as an axle between the wheels.   Pertainyms are relational adjectives and do not follow the structure just described. Pertainyms do not have antonyms; the synset for a pertainym most often contains only one word or collocation and a lexical pointer to the noun that the adjective is \"of or pertaining to\". Participial adjectives have lexical pointers to the verbs that they are derived from.   Adverbs are often derived from adjectives, and sometimes have antonyms; therefore the synset for an adverb usually contains a lexical pointer to the adjective from which it is derived."@en-us .
+
+:Collocation a owl:Class ;
+    rdfs:label "Collocation"@en ;
+    rdfs:comment "A collocation in WordNet is a string of two or more words, connected by spaces or hyphens. Examples are: man-eating shark , blue-collar , depend on , line of products . In the database files spaces are represented as underscore (_ ) characters."@en-us ;
+    rdfs:subClassOf :Word .
+
+:adjectivePertainsTo a owl:ObjectProperty ;
+    rdfs:label "adjective pertains to"@en ;
+    rdfs:comment "It specifies an adjective word sense that pertains to either the noun or adjective second word sense."@en-us ;
+    rdfs:domain :AdjectiveWordSense ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :AdjectiveWordSense :NounWordSense ) ] .
+
+:adverbPertainsTo a owl:ObjectProperty ;
+    rdfs:label "adverb pertains to"@en ;
+    rdfs:comment "It specifies an adverb word sense that pertains to the adjective second word sense."@en-us ;
+    rdfs:domain :AdverbWordSense ;
+    rdfs:range :AdjectiveWordSense .
+
+:attribute a owl:ObjectProperty ;
+    rdfs:label "has attribute"@en ;
+    rdfs:comment "It defines the attribute relation between noun and adjective synset pairs in which the adjective is a value of the noun."@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :AdjectiveSynset ;
+    owl:inverseOf :attributeOf .
+
+:causedBy a owl:ObjectProperty ;
+    rdfs:label "caused by"@en ;
+    rdfs:comment "It specifies that the second synset is a cause of the first synset. This relation only holds for verbs."@en-us ;
+    rdfs:domain :VerbSynset ;
+    rdfs:range :VerbSynset ;
+    owl:inverseOf :causes .
+
+:classifiedByRegion a owl:ObjectProperty ;
+    rdfs:label "classified by region"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :classifiedBy ;
+    owl:inverseOf :classifiesByRegion .
+
+:classifiedByTopic a owl:ObjectProperty ;
+    rdfs:label "classified by topic"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :classifiedBy ;
+    owl:inverseOf :classifiesByTopic .
+
+:classifiedByUsage a owl:ObjectProperty ;
+    rdfs:label "classified by usage"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :classifiedBy ;
+    owl:inverseOf :classifiesByUsage .
+
+:entailedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "entailed by"@en ;
+    rdfs:domain :VerbSynset ;
+    rdfs:range :VerbSynset ;
+    owl:inverseOf :entails .
+
+:frame a owl:DatatypeProperty ;
+    rdfs:label "has frame"@en ;
+    rdfs:comment "It specifies a generic sentence frame for one or all words in a synset. The operator is defined only for verbs."@en-us ;
+    rdfs:domain :VerbWordSense ;
+    rdfs:range rdfs:Literal .
+
+:gloss a owl:DatatypeProperty ;
+    rdfs:label "has gloss"@en ;
+    rdfs:comment "It specifies the gloss for a synset."@en-us ;
+    rdfs:domain :Synset ;
+    rdfs:range rdfs:Literal .
+
+:hasInstance a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has instance"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :Synset ;
+    owl:inverseOf :instanceOf .
+
+:hypernymOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "hypernym of"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :Synset ;
+    owl:inverseOf :hyponymOf .
+
+:lexicalForm a owl:DatatypeProperty ;
+    rdfs:label "lexical form"@en ;
+    rdfs:comment "A datatype relation between Word and its lexical form."@en-us ;
+    rdfs:domain :Word ;
+    rdfs:range rdfs:Literal .
+
+:memberHolonymOf a owl:ObjectProperty ;
+    rdfs:label "member holonym of"@en ;
+    rdfs:comment "It specifies that the second synset is a member meronym of the first synset. This relation only holds for nouns."@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :holonymOf ;
+    owl:inverseOf :memberMeronymOf .
+
+:partHolonymOf a owl:ObjectProperty ;
+    rdfs:label "part holonym of"@en ;
+    rdfs:comment "It specifies that the second synset is a part meronym of the first synset. This relation only holds for nouns."@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :holonymOf ;
+    owl:inverseOf :partMeronymOf .
+
+:participle a owl:ObjectProperty ;
+    rdfs:label "participle"@en ;
+    rdfs:domain :VerbWordSense ;
+    rdfs:range :AdjectiveWordSense ;
+    owl:inverseOf :participleOf .
+
+:seeAlso a owl:ObjectProperty ;
+    rdfs:label "see also"@en ;
+    rdfs:comment """It specifies that additional information about the first word can be obtained by seeing the second word. This operator is only defined for verbs and adjectives.
+There is no symmetric relation (ie. it cannot be inferred that the additional information about the second word can be obtained from the first word)."""@en-us ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :AdjectiveWordSense :VerbWordSense ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :AdjectiveWordSense :VerbWordSense ) ] .
+
+:senseKey a owl:DatatypeProperty ;
+    rdfs:label "sense key"@en ;
+    rdfs:comment "A datatype relation between word senses and their keys, often used as output of word sense disambiguation."@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range xsd:string .
+
+:similarTo a owl:ObjectProperty ;
+    rdfs:label "similar to"@en ;
+    rdfs:comment "It specifies that the second synset is similar in meaning to the first synset. This means that the second synset is a satellite of the first synset, which is the cluster head. This relation only holds for adjective synsets contained in adjective clusters."@en-us ;
+    rdfs:domain :AdjectiveSynset ;
+    rdfs:range :AdjectiveSynset .
+
+:substanceHolonymOf a owl:ObjectProperty ;
+    rdfs:label "substance holonym of"@en ;
+    rdfs:comment "It specifies that the second synset is a substance meronym of the first synset. This relation only holds for nouns."@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :holonymOf ;
+    owl:inverseOf :substanceMeronymOf .
+
+:supersenseId a owl:DatatypeProperty ;
+    rdfs:label "supersense id"@en ;
+    rdfs:comment "A datatype relation between supersenses and their numeric identifiers. {@en-US}" ;
+    rdfs:domain :SuperSense ;
+    rdfs:range xsd:string .
+
+:tagCount a owl:DatatypeProperty ;
+    rdfs:label "tag count"@en ;
+    rdfs:comment "A datatype relation between word senses and their tags within synsets."@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:wn20synsetId a owl:DatatypeProperty ;
+    rdfs:label "wordnet 2.0 synset id"@en ;
+    rdfs:comment """A datatype relation between synsets and their integer identifiers in WordNet 2.0 version.
+In practice, this attribute encodes a relevant mapping of wn30 synsets to wn20 synsets. relevance is due to the fact that manu wordnet-based applications are built around version 2.0.
+Mapping attributes to other versions can be represented similarly. {@en-US}""" ;
+    rdfs:domain :Synset ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:antonymOf a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "antonym of"@en ;
+    rdfs:comment "It specifies antonymous word senses. This is a lexical relation that holds for all syntactic categories. For each antonymous pair, both relations are listed."@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range :WordSense ;
+    owl:inverseOf :antonymOf .
+
+:attributeOf a owl:ObjectProperty ;
+    rdfs:label "attribute of"@en ;
+    rdfs:domain :AdjectiveSynset ;
+    rdfs:range :NounSynset .
+
+:causes a owl:ObjectProperty ;
+    rdfs:label "causes"@en ;
+    rdfs:comment "inverse of causedBy"@en-us ;
+    rdfs:domain :VerbSynset ;
+    rdfs:range :VerbSynset .
+
+:classifiesByRegion a owl:ObjectProperty ;
+    rdfs:label "classifies by region"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :Synset ;
+    rdfs:subPropertyOf :classifies .
+
+:classifiesByTopic a owl:ObjectProperty ;
+    rdfs:label "classifies by topic"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :Synset ;
+    rdfs:subPropertyOf :classifies .
+
+:classifiesByUsage a owl:ObjectProperty ;
+    rdfs:label "classifies by usage"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :Synset ;
+    rdfs:subPropertyOf :classifies .
+
+:derivationallyRelated a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "derivationally related"@en ;
+    rdfs:comment """It specifies that there exists a symmetric lexical morphosemantic relation between the first and second synset terms representing derivational morphology.
+***In the WordNet database this relation extends over word senses within synsets***"""@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range :WordSense ;
+    owl:inverseOf :derivationallyRelated .
+
+:entails a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "entails"@en ;
+    rdfs:comment """A verb X entails Y if X cannot be done unless Y is, or has been, done.
+It specifies that the second synset is an entailment of first synset. This relation only holds for verbs."""@en-us ;
+    rdfs:domain :VerbSynset ;
+    rdfs:range :VerbSynset .
+
+:hyponymOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "hyponym of"@en ;
+    rdfs:comment "It specifies that the second synset is a hypernym of the first synset. This relation holds for nouns and verbs. The symmetric operator, hyponym, implies that the first synset is a hyponym of the second synset."@en-us ;
+    rdfs:domain :Synset ;
+    rdfs:range :Synset .
+
+:instanceOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "instance of"@en ;
+    rdfs:domain :Synset ;
+    rdfs:range :Synset .
+
+:lexname a owl:ObjectProperty ;
+    rdfs:label "has lexname"@en ;
+    rdfs:comment "The relation between a Synset and a SuperSense" ;
+    rdfs:domain :Synset ;
+    rdfs:range :SuperSense ;
+    owl:inverseOf :lexnameOf .
+
+:lexnameOf a owl:ObjectProperty ;
+    rdfs:label "lexname of"@en ;
+    rdfs:comment "The relation between a SuperSense and a Synset" ;
+    rdfs:domain :SuperSense ;
+    rdfs:range :Synset .
+
+:memberMeronymOf a owl:ObjectProperty ;
+    rdfs:label "member meronym of"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :meronymOf .
+
+:partMeronymOf a owl:ObjectProperty ;
+    rdfs:label "part meronym of"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :meronymOf .
+
+:participleOf a owl:ObjectProperty ;
+    rdfs:label "participle of"@en ;
+    rdfs:comment "It specifies that the adjective first word is a participle of the verb second word."@en-us ;
+    rdfs:domain :AdjectiveWordSense ;
+    rdfs:range :VerbWordSense .
+
+:sameVerbGroupAs a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "same verb group as"@en ;
+    rdfs:comment "It specifies verb synsets that are similar in meaning and should be grouped together when displayed in response to a grouped synset search."@en-us ;
+    rdfs:domain :VerbSynset ;
+    rdfs:range :VerbSynset ;
+    owl:inverseOf :sameVerbGroupAs .
+
+:sense a owl:ObjectProperty ;
+    rdfs:label "has sense"@en ;
+    rdfs:comment "****A relation added here to link words and word senses explicitly (in the WordNet db, it is implicit in the synset record)****"@en-us ;
+    rdfs:domain :Word ;
+    rdfs:range :WordSense ;
+    owl:inverseOf :word .
+
+:substanceMeronymOf a owl:ObjectProperty ;
+    rdfs:label "substance meronym of"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    rdfs:subPropertyOf :meronymOf .
+
+:synsetId a owl:DatatypeProperty ;
+    rdfs:label "synset id"@en ;
+    rdfs:comment "A datatype relation between synsets and their integer identifiers."@en-us ;
+    rdfs:domain :Synset ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:AdjectiveSatelliteSynset a owl:Class ;
+    rdfs:label "Adjective satellite synset"@en ;
+    rdfs:comment "A Synset in an adjective cluster representing a concept that is similar in meaning to the concept represented by its head synset ."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :AdjectiveSatelliteWordSense ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdjectiveSatelliteWordSense ;
+            owl:onProperty :containsWordSense ],
+        :AdjectiveSynset .
+
+:AdjectiveSatelliteWordSense a owl:Class ;
+    rdfs:label "Adjective satellite word sense"@en ;
+    rdfs:comment "A sense of an adjective satellite word."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :inSynset ;
+            owl:someValuesFrom :AdjectiveSatelliteSynset ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdjectiveSatelliteSynset ;
+            owl:onProperty :inSynset ],
+        :AdjectiveWordSense .
+
+:AdverbSynset a owl:Class ;
+    rdfs:label "Adverb synset"@en ;
+    rdfs:comment "A synset including adverb word senses."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :AdverbWordSense ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdverbWordSense ;
+            owl:onProperty :containsWordSense ],
+        :Synset .
+
+xsd:nonNegativeInteger a rdfs:Datatype .
+
+:AdverbWordSense a owl:Class ;
+    rdfs:label "Adverb word sense"@en ;
+    rdfs:comment "A meaning of an adverb word."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdverbSynset ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:onProperty :inSynset ;
+            owl:someValuesFrom :AdverbSynset ],
+        :WordSense .
+
+:NounWordSense a owl:Class ;
+    rdfs:label "Noun word sense"@en ;
+    rdfs:comment "A meaning of a noun word."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :inSynset ;
+            owl:someValuesFrom :NounSynset ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :NounSynset ;
+            owl:onProperty :inSynset ],
+        :WordSense .
+
+:classifiedBy a owl:ObjectProperty ;
+    rdfs:label "classified by"@en ;
+    rdfs:comment "It specifies that the first synset has been classified as a member of the class (either as topic or 'category', as region, or as usage) represented by the second (noun) synset."@en-us ;
+    rdfs:domain :Synset ;
+    rdfs:range :NounSynset ;
+    owl:inverseOf :classifies .
+
+:holonymOf a owl:ObjectProperty ;
+    rdfs:label "holonym of"@en ;
+    rdfs:comment "It specifies that the second synset is a meronym of the first synset. This relation only holds for nouns."@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset ;
+    owl:inverseOf :meronymOf .
+
+:word a owl:ObjectProperty ;
+    rdfs:label "has word"@en ;
+    rdfs:comment "****A relation added here to link word senses and words explicitly (in the WordNet db, it is implicit in the synset record)****"@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range :Word .
+
+:SuperSense a owl:Class ;
+    rdfs:label "Super sense"@en ;
+    rdfs:comment """A generic annotation of synsets, intended for use in NLP applications, which require a small set of general categories for e.g. tagging.
+The interpretation can be given in terms of either top-level superclasses, or topics.""" ;
+    owl:disjointWith :Synset,
+        :Word,
+        :WordSense .
+
+:classifies a owl:ObjectProperty ;
+    rdfs:label "classifies"@en ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :Synset .
+
+:meronymOf a owl:ObjectProperty ;
+    rdfs:label "meronym of"@en ;
+    rdfs:comment "noun/noun, e.g. nose/face"@en-us ;
+    rdfs:domain :NounSynset ;
+    rdfs:range :NounSynset .
+
+:AdjectiveSynset a owl:Class ;
+    rdfs:label "Adjective synset"@en ;
+    rdfs:comment "A synset including adjective word senses."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :AdjectiveWordSense ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdjectiveWordSense ;
+            owl:onProperty :containsWordSense ],
+        :Synset .
+
+:VerbWordSense a owl:Class ;
+    rdfs:label "Verb word sense"@en ;
+    rdfs:comment "A meaning of a verb word."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :inSynset ;
+            owl:someValuesFrom :VerbSynset ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :VerbSynset ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ],
+        :WordSense .
+
+:Word a owl:Class ;
+    rdfs:label "Word"@en ;
+    rdfs:comment """Any word or composed term (collocation) deputed to have a sense in WordNet.
+****For the sake of ontological clarity, here it is assumed that synsets include word senses, in order to partition the logical space of the lexicon (words as forms, which belong to different natural language lexica, words as meanings, which also can be peculiar to different natural languages, but usually exist in several of them, and synsets, which cluster word senses by abstracting out their distributional context.****"""@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :sense ;
+            owl:someValuesFrom :WordSense ] ;
+    owl:disjointWith :WordSense .
+
+:AdjectiveWordSense a owl:Class ;
+    rdfs:label "Adjective word sense"@en ;
+    rdfs:comment "A sense of an adjective word."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AdjectiveSynset ;
+            owl:onProperty :inSynset ],
+        [ a owl:Restriction ;
+            owl:onProperty :inSynset ;
+            owl:someValuesFrom :AdjectiveSynset ],
+        :WordSense .
+
+:containsWordSense a owl:ObjectProperty ;
+    rdfs:label "contains word sense"@en ;
+    rdfs:comment "****A relation added here to link synsets and word senses explicitly (in the WordNet db, it is implicit in the sense tag record)****"@en-us ;
+    rdfs:domain :Synset ;
+    rdfs:range :WordSense ;
+    owl:inverseOf :inSynset .
+
+:VerbSynset a owl:Class ;
+    rdfs:label "Verb synset"@en ;
+    rdfs:comment "A synset including verb word senses."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :VerbWordSense ;
+            owl:onProperty :containsWordSense ],
+        [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :VerbWordSense ],
+        :Synset .
+
+:inSynset a owl:ObjectProperty ;
+    rdfs:label "is in synset"@en ;
+    rdfs:comment "****A relation added here to link word senses and synsets explicitly (in the WordNet db, it is implicit in the sense tag record)****"@en-us ;
+    rdfs:domain :WordSense ;
+    rdfs:range :Synset .
+
+:WordSense a owl:Class ;
+    rdfs:label "Word sense"@en ;
+    rdfs:comment """A meaning of a word in WordNet. Each sense of a word is in a different synset. Each word sense is contained in exactly one synset.
+
+******************************
+Word and WordSenses are distinguished in this datamodel for two reasons:
+1) WordNet uses the distinction in the database, and several relations are defined for WordSenses rather than for Synsets.
+2) For the sake of ontological clarity, here it is assumed that synsets include word senses, in order to partition the logical space of the lexicon (words as forms, which belong to different natural language lexica, words as meanings, which also can be peculiar to different natural languages, but usually exist in several of them, and synsets, which cluster word senses by abstracting out their distributional context.
+******************************"""@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :word ;
+            owl:someValuesFrom :Word ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Word ;
+            owl:onProperty :word ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :inSynset ] .
+
+:NounSynset a owl:Class ;
+    rdfs:label "Noun synset"@en ;
+    rdfs:comment "A synset including noun word senses."@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :NounWordSense ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :NounWordSense ;
+            owl:onProperty :containsWordSense ],
+        :Synset .
+
+:Synset a owl:Class ;
+    rdfs:label "Synset"@en ;
+    rdfs:comment """A synonym set; a set of words that are interchangeable in some context.
+
+******************************
+Word and WordSenses are distinguished in this datamodel for two reasons:
+1) WordNet uses the distinction in the database, and several relations are defined for WordSenses rather than for Synsets.
+2) For the sake of ontological clarity, here it is assumed that Synsets include word senses, in order to partition the logical space of the lexicon (words as forms, which belong to different natural language lexica, words as meanings, which also can be peculiar to different natural languages, but usually exist in several of them, and synsets, which cluster word senses by abstracting out their distributional context.
+******************************"""@en-us ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :lexname ;
+            owl:someValuesFrom :SuperSense ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty :synsetId ],
+        [ a owl:Restriction ;
+            owl:onProperty :containsWordSense ;
+            owl:someValuesFrom :WordSense ] ;
+    owl:disjointWith :Word,
+        :WordSense .
+

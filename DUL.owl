@@ -98,6 +98,7 @@ In 4.5, fixes on setting roles for situation classes.
 In 4.6, revision of some universal restrictions.
 - Deleted Object subClassOf [isClassifiedBy only Role], because it might generate inconsistencies in ontologies that use classification in a more tolerant way (as in Framester semantics for semantic roles).
 - Deleted Region subClassOf [overlaps only Region], because it may produce inconsistencies when overlap is used polymorphically for individuals from disjoint classes (e.g. when a space region overlaps an object). In this way, DUL adopts intuitive overlapping, which may happen across physical, abstract, social, eventive, qualitative spaces, without restricting the generic universe of the overlaps property. A similar permissive move is not available for hasPart, because mereology is better kept categorically monomorphic (see an alternative with mDnS: http://www.ontologydesignpatterns.org/ont/mdns/mdns.owl).
+- Added includesConcept and isConceptIncludedIn, so that Classification has its own properties and a key (as Attribution, BeingAt and Parthood do), and isClassifiedBy follows from a Classification by a property chain.
 </owl:versionInfo>
     </owl:Ontology>
     
@@ -1008,6 +1009,21 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
     
 
 
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept -->
+
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
+        <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConceptIncludedIn"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Classification"/>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
+        <rdfs:comment>A relation between a time-indexed classification and the concept that classifies the included entity, e.g. the concept &apos;flower pot&apos; in &apos;my old cradle is a flower pot in 8June2007&apos;.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+        <rdfs:label xml:lang="it">include il concetto</rdfs:label>
+        <rdfs:label xml:lang="en">includes concept</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent -->
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent">
@@ -1270,6 +1286,10 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isEntityIncludedIn"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept"/>
+        </owl:propertyChainAxiom>
         <rdfs:comment>A relation between a Concept and an Entity, e.g. &apos;John is considered a typical rude man&apos;; your last concert constitutes the achievement of a lifetime; &apos;20-year-old means she&apos;s mature enough&apos;.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is classified by</rdfs:label>
@@ -1303,6 +1323,20 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is concept expressed by</rdfs:label>
         <rdfs:label xml:lang="it">è un concetto espresso da</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConceptIncludedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConceptIncludedIn">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Classification"/>
+        <rdfs:comment>A relation between a concept and a time-indexed classification in which it classifies the included entity, e.g. the concept &apos;flower pot&apos; in &apos;my old cradle is a flower pot in 8June2007&apos;.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+        <rdfs:label xml:lang="it">è un concetto nel contesto di</rdfs:label>
+        <rdfs:label xml:lang="en">is concept included in</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2500,24 +2534,31 @@ A key is also added to ensure identification constraints of being at.</rdfs:comm
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeIndexedRelation"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept"/>
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
+                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesTime"/>
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <owl:hasKey rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEntity"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesTime"/>
+        </owl:hasKey>
         <rdfs:comment>A special kind of Situation that allows to include time indexing for the classifies relation in situations. For example, if a Situation s &apos;my old cradle is used in these days as a flower pot&apos; isSettingFor the entity &apos;my old cradle&apos; and the TimeIntervals &apos;8June2007&apos; and &apos;10June2007&apos;, and we know that s satisfies a functional Description for aesthetic objects, which defines the Concepts &apos;flower pot&apos; and &apos;flower&apos;, then we also need to know what concept classifies &apos;my old cradle&apos; at what time.
-In order to solve this issue, we need to create a sub-situation s&apos; for the classification time: &apos;my old cradle is a flower pot in 8June2007&apos;. Such sub-situation s&apos; isPartOf s.</rdfs:comment>
+In order to solve this issue, we need to create a sub-situation s&apos; for the classification time: &apos;my old cradle is a flower pot in 8June2007&apos;. Such sub-situation s&apos; isPartOf s.
+With Classification, we use includesEntity, includesConcept and includesTime properties. The binary relation isClassifiedBy holds when an entity is included in some Classification with a concept, i.e. it means &apos;classified at some time&apos;. Each Classification should include one entity and one concept, because every included entity is classified by every included concept.
+A key is also added to ensure identification constraints of time-indexed classification.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Classification</rdfs:label>
         <rdfs:label xml:lang="it">Classificazione</rdfs:label>

@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `ObjectPropertyRange(introduces SocialAgent)` -/
+theorem ax_introduces_range : ∀ x y, introduces x y → SocialAgent y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_introduces) (D := m_SocialAgent) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(involvesAgent Agent)` -/
 theorem ax_involvesAgent_range : ∀ x y, involvesAgent x y → Agent y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_involvesAgent) (D := m_Agent) (by decide +kernel) x y h
@@ -37,6 +40,9 @@ theorem ax_isComponentOf_range : ∀ x y, isComponentOf x y → Entity y :=
 /-- `ObjectPropertyRange(isConceptExpressedBy InformationObject)` -/
 theorem ax_isConceptExpressedBy_range : ∀ x y, isConceptExpressedBy x y → InformationObject y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptExpressedBy) (D := m_InformationObject) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(isConceptIncludedIn Classification)` -/
+theorem ax_isConceptIncludedIn_range : ∀ x y, isConceptIncludedIn x y → Classification y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptIncludedIn) (D := m_Classification) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(isConceptUsedIn Description)` -/
 theorem ax_isConceptUsedIn_range : ∀ x y, isConceptUsedIn x y → Description y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isConceptUsedIn) (D := m_Description) (by decide +kernel) x y h
@@ -343,6 +349,9 @@ theorem ax_includesAgent_sub_isSettingFor : ∀ x y, includesAgent x y → isSet
 /-- `SubObjectPropertyOf(includesAttribute isSettingFor)` -/
 theorem ax_includesAttribute_sub_isSettingFor : ∀ x y, includesAttribute x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesAttribute) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesConcept isSettingFor)` -/
+theorem ax_includesConcept_sub_isSettingFor : ∀ x y, includesConcept x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesConcept) (S := rl_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesEntity) (S := rl_isSettingFor) (by decide +kernel)
@@ -358,14 +367,5 @@ theorem ax_includesPart_sub_isSettingFor : ∀ x y, includesPart x y → isSetti
 /-- `SubObjectPropertyOf(includesPlace isSettingFor)` -/
 theorem ax_includesPlace_sub_isSettingFor : ∀ x y, includesPlace x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_includesPlace) (S := rl_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesTime isSettingFor)` -/
-theorem ax_includesTime_sub_isSettingFor : ∀ x y, includesTime x y → isSettingFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesTime) (S := rl_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(includesWhole isSettingFor)` -/
-theorem ax_includesWhole_sub_isSettingFor : ∀ x y, includesWhole x y → isSettingFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_includesWhole) (S := rl_isSettingFor) (by decide +kernel)
-/-- `SubObjectPropertyOf(introduces associatedWith)` -/
-theorem ax_introduces_sub_associatedWith : ∀ x y, introduces x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_introduces) (S := rl_associatedWith) (by decide +kernel)
 
 end Bridge.Model

@@ -7,6 +7,27 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Functional(dn:constantSumAddend2)` -/
+theorem ax_dn_constantSumAddend2_func : ∀ x y z, dn_constantSumAddend2 x y → dn_constantSumAddend2 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend2) (by decide +kernel)
+/-- `Functional(dn:constantSumResult)` -/
+theorem ax_dn_constantSumResult_func : ∀ x y z, dn_constantSumResult x y → dn_constantSumResult x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumResult) (by decide +kernel)
+/-- `Functional(dn:rRelTime)` -/
+theorem ax_dn_rRelTime_func : ∀ x y z, dn_rRelTime x y → dn_rRelTime x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_rRelTime) (by decide +kernel)
+/-- `Functional(dn:sumAddend1)` -/
+theorem ax_dn_sumAddend1_func : ∀ x y z, dn_sumAddend1 x y → dn_sumAddend1 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumAddend1) (by decide +kernel)
+/-- `Functional(dn:sumAddend2)` -/
+theorem ax_dn_sumAddend2_func : ∀ x y z, dn_sumAddend2 x y → dn_sumAddend2 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumAddend2) (by decide +kernel)
+/-- `Functional(dn:sumResult)` -/
+theorem ax_dn_sumResult_func : ∀ x y z, dn_sumResult x y → dn_sumResult x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumResult) (by decide +kernel)
+/-- `Functional(dn:tempAtomicPart)` -/
+theorem ax_dn_tempAtomicPart_func : ∀ x y z, dn_tempAtomicPart x y → dn_tempAtomicPart x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicPart) (by decide +kernel)
 /-- `Functional(dn:tempAtomicWhole)` -/
 theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
@@ -346,26 +367,5 @@ theorem ax_de_ccnSupporting_func : ∀ x y z, de_ccnSupporting x y → de_ccnSup
 /-- `Functional(de:obsContent)` -/
 theorem ax_de_obsContent_func : ∀ x y z, de_obsContent x y → de_obsContent x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_de_obsContent) (by decide +kernel)
-/-- `Functional(de:obsSource)` -/
-theorem ax_de_obsSource_func : ∀ x y z, de_obsSource x y → de_obsSource x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_de_obsSource) (by decide +kernel)
-/-- `Functional(de:tempClassificationConcept)` -/
-theorem ax_de_tempClassificationConcept_func : ∀ x y z, de_tempClassificationConcept x y → de_tempClassificationConcept x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_de_tempClassificationConcept) (by decide +kernel)
-/-- `Functional(de:tempClassifiedParticular)` -/
-theorem ax_de_tempClassifiedParticular_func : ∀ x y z, de_tempClassifiedParticular x y → de_tempClassifiedParticular x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_de_tempClassifiedParticular) (by decide +kernel)
-/-- `Irreflexive(de:constantClassification)` -/
-theorem ax_de_constantClassification_irrefl : ∀ x, ¬ de_constantClassification x x :=
-  DOLCE.Kit.irreflL (n := N) (R := rl_de_constantClassification) (by decide +kernel)
-/-- `de:tempClassifiedParticular⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
-theorem ax_db_presentAt_chain20 : ∀ x y z, de_tempClassifiedParticular y x → dn_rRelTime y z → db_presentAt x z :=
-  DOLCE.Kit.chainInv1E (n := N) (R := rl_de_tempClassifiedParticular) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_de_tempClassifiedParticular) (by decide +kernel)
-/-- `db:Society ⊑ CollectiveAgent` -/
-theorem ax_db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAgent x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Society) (B := m_CollectiveAgent) (by decide +kernel) x h
-/-- `de:Observation ⊑ Description` -/
-theorem ax_de_Observation_sub_Description : ∀ x, de_Observation x → Description x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Observation) (B := m_Description) (by decide +kernel) x h
 
 end Bridge.Model

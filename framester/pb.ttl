@@ -1,0 +1,741 @@
+@prefix : <https://w3id.org/framester/schema/propbank/> .
+@prefix fschema: <https://w3id.org/framester/schema/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/framester/ontos/dolceclass> a owl:Class .
+
+fschema:ConceptualFrame a owl:Class .
+
+fschema:SemanticRole a owl:Class .
+
+: a owl:Ontology ;
+    rdfs:comment "A simple schema for linked data design for the PropBank role sets (verbal frames), roles and role types." ;
+    owl:versionIRI <https://w3id.org/framester/schema/propbank/3.4/> ;
+    owl:versionInfo """
+      2.2, updated on May 2024 for better role support.
+      2.1, updated on May 15th 2023 by reengineering PropBank release 3.4.0.
+      2.0, updated on April 15th 2022 by reengineering the latest PropBank release.
+      1.1 was created by Aldo Gangemi on February 16th, 2017""" .
+
+:ARG-ADJ a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-ADV a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-ADV .
+
+:ARG-CAU a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-COM a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-COM .
+
+:ARG-DIR a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-DIR .
+
+:ARG-EXT a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-EXT .
+
+:ARG-GOL a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-LOC a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-LOC .
+
+:ARG-M a owl:NamedIndividual,
+        :RoleType ;
+    owl:sameAs :ARGM-MOD .
+
+:ARG-MNR a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-MNR .
+
+:ARG-PAG a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-PPT a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-PRD a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-PRP a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-REC a owl:NamedIndividual,
+        :RoleType .
+
+:ARG-TMP a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-TMP .
+
+:ARG-VSP a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    owl:sameAs :ARGM-VSP .
+
+:ARG0-by a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG0 .
+
+:ARG0-in a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG0 .
+
+:ARG0-on a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG0 .
+
+:ARG0-with a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG0 .
+
+:ARG1-about a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-against a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-as a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-at a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-by a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-for a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-from a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-in a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-of a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-on a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-through a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-to a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-toward a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-upon a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG1-with a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG1 .
+
+:ARG2-about a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-against a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-as a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-at a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-between a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-beyond a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-by a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-for a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-from a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-in a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-into a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-of a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-off a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-on a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-out a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-over a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-through a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-to a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-toward a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-under a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-until a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG2-with a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG2 .
+
+:ARG3-about a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-above a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-against a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-as a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-at a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-below a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-by a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-for a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-from a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-in a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-into a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-of a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-on a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-out a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-to a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-under a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-with a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG3-within a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG3 .
+
+:ARG4-about a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-above a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-at a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-below a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-beyond a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-for a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-from a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-into a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-of a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-outside a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-over a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-past a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-to a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG4-with a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG4 .
+
+:ARG5-between a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG5 .
+
+:ARG5-beyond a owl:NamedIndividual,
+        :RoleType ;
+    fschema:subsumedUnder :ARG5 .
+
+:ARG6 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG7 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG8 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG9 a owl:NamedIndividual,
+        :RoleType .
+
+:ARGM-ADJ a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ADJ" ;
+    rdfs:comment "adjectival"@en .
+
+:ARGM-ANC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ANC" ;
+    rdfs:comment "anchor"@en .
+
+:ARGM-ANC1 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ANC1" ;
+    rdfs:comment "first anchor"@en .
+
+:ARGM-ANC2 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ANC2" ;
+    rdfs:comment "second anchor"@en .
+
+:ARGM-ANG a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ANG" ;
+    rdfs:comment "angle"@en .
+
+:ARGM-AXS a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-AXS" ;
+    rdfs:comment "axis"@en .
+
+:ARGM-AXS1 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-AXS1" ;
+    rdfs:comment "axis of spatial entity 1"@en .
+
+:ARGM-AXS2 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-AXS2" ;
+    rdfs:comment "axis of spatial entity 2"@en .
+
+:ARGM-AXSC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-AXSC" ;
+    rdfs:comment "central axis"@en .
+
+:ARGM-AXSP a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-AXSP" ;
+    rdfs:comment "perpendicular axis"@en .
+
+:ARGM-CAU a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-CAU" ;
+    rdfs:comment "cause"@en .
+
+:ARGM-CXN a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-CXN" ;
+    rdfs:comment "constructional pattern (adjectival comparative marker)"@en .
+
+:ARGM-DIS a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-DIS" ;
+    rdfs:comment "discourse"@en .
+
+:ARGM-DOM a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-DOM" ;
+    rdfs:comment "domain"@en .
+
+:ARGM-DSP a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-DSP" ;
+    rdfs:comment "direct speech"@en .
+
+:ARGM-GOL a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-GOL" ;
+    rdfs:comment "goal"@en .
+
+:ARGM-LVB a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-LVB" ;
+    rdfs:comment "light verb"@en .
+
+:ARGM-NEG a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-NEG" ;
+    rdfs:comment "negation"@en .
+
+:ARGM-ORT a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-ORT" .
+
+:ARGM-PAG a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PAG" ;
+    rdfs:comment "prototypical agent"@en .
+
+:ARGM-PLN a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PLN" .
+
+:ARGM-PNC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PNC" ;
+    rdfs:comment "purpose no cause"@en .
+
+:ARGM-PPT a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PPT" ;
+    rdfs:comment "prototypical patient"@en .
+
+:ARGM-PRD a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PRD" ;
+    rdfs:comment "secondary predication"@en .
+
+:ARGM-PRP a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PRP" ;
+    rdfs:comment "purpose"@en .
+
+:ARGM-PRT a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PRT" .
+
+:ARGM-PRT1 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PRT1" .
+
+:ARGM-PRT2 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PRT2" .
+
+:ARGM-PRX a owl:NamedIndividual,
+        :RoleType .
+
+:ARGM-PSN a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-PSN" ;
+    rdfs:comment "position"@en .
+
+:ARGM-RCL a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-RCL" ;
+    rdfs:comment "relative clause"@en .
+
+:ARGM-REC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-REC" ;
+    rdfs:comment "reciprocal (e.g., herself, etc.)"@en .
+
+:ARGM-SCL a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SCL" ;
+    rdfs:comment "scale"@en .
+
+:ARGM-SE1 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE1" ;
+    rdfs:comment "first thing"@en .
+
+:ARGM-SE2 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE2" ;
+    rdfs:comment "second thing"@en .
+
+:ARGM-SE3 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE3" ;
+    rdfs:comment "third thing"@en .
+
+:ARGM-SE4 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE4" ;
+    rdfs:comment "fourth thing"@en .
+
+:ARGM-SE5 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE5" ;
+    rdfs:comment "fifth thing"@en .
+
+:ARGM-SE6 a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SE6" ;
+    rdfs:comment "sixth thing"@en .
+
+:ARGM-SEQ a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SEQ" ;
+    rdfs:comment "sequence"@en .
+
+:ARGM-SET a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SET" .
+
+:ARGM-SLC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SLC" ;
+    rdfs:comment "selectional constraint link"@en .
+
+:ARGM-SRC a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-SRC" ;
+    rdfs:comment "source"@en .
+
+:ARGM-TM a owl:NamedIndividual,
+        :RoleType .
+
+:ARGM-WHL a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-WHL" ;
+    rdfs:comment "whole spatial entity"@en .
+
+:LocalRole a owl:Class ;
+    rdfs:comment """A PropBank's role label given the specific role set it is used in.
+Ex.: 'agent' in 'accelerate_01':
+ https://w3id.org/framester/pb/data/role/accelerate-01/agent""" ;
+    rdfs:subClassOf :Role .
+
+:TopGenericRole a owl:Class ;
+    rdfs:comment "A PropBank's role label used as a generalisation of generic roles, and aligned to DOLCE, Framester, and WordNet." ;
+    rdfs:subClassOf :GenericRole .
+
+:forRoleSet a owl:ObjectProperty ;
+    rdfs:domain :Predicate ;
+    rdfs:range :RoleSet .
+
+:hasAlias a owl:ObjectProperty ;
+    rdfs:domain :Predicate ;
+    rdfs:range :Alias .
+
+:hasRole a owl:ObjectProperty ;
+    rdfs:domain :RoleSet ;
+    rdfs:range :Role .
+
+:rolesetId a owl:DatatypeProperty ;
+    rdfs:domain :RoleSet ;
+    rdfs:range rdfs:Literal .
+
+fschema:subsumedUnder a owl:ObjectProperty .
+
+<https://w3id.org/framester/wn/wn30/schema/NounSynset> a owl:Class .
+
+:ARGM-ADV a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-ADV" ;
+    rdfs:comment "adverbial modification"@en .
+
+:ARGM-COM a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-COM" ;
+    rdfs:comment "comitative"@en .
+
+:ARGM-DIR a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-DIR" ;
+    rdfs:comment "direction"@en .
+
+:ARGM-EXT a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-EXT" ;
+    rdfs:comment "extent"@en .
+
+:ARGM-LOC a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-LOC" ;
+    rdfs:comment "location"@en .
+
+:ARGM-MNR a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-MNR" ;
+    rdfs:comment "manner"@en .
+
+:ARGM-MOD a owl:NamedIndividual,
+        :RoleType ;
+    rdfs:label "ARGM-MOD" ;
+    rdfs:comment "general modification"@en .
+
+:ARGM-TMP a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-TMP" ;
+    rdfs:comment "temporal"@en .
+
+:ARGM-VSP a owl:NamedIndividual,
+        :AMR-RoleType,
+        :RoleType ;
+    rdfs:label "ARGM-VSP" ;
+    rdfs:comment "verb specific"@en .
+
+:Alias a owl:Class ;
+    rdfs:comment "A lexical unit associated with its meaning, corresponding to a role set (cf. hasAlias property)." .
+
+:GenericRole a owl:Class ;
+    rdfs:comment """A PropBank's role label generalised from the specific role set it is used in.
+Ex.: 'agent' in:
+https://w3id.org/framester/pb/data/role/agent""" ;
+    rdfs:subClassOf :Role .
+
+:ARG5 a owl:NamedIndividual,
+        :RoleType .
+
+:Predicate a owl:Class ;
+    rdfs:comment "A lexical unit associated with its meaning, corresponding to a role set (cf. forRoleSet property)." .
+
+:Role a owl:Class ;
+    rdfs:comment "A semantic role as used in a specific PropBank role set." .
+
+:RoleSet a owl:Class ;
+    rdfs:comment "A PropBank role set is a lexical (verbal) frame, basically defined as a set of roles." .
+
+:ARG0 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG4 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG1 a owl:NamedIndividual,
+        :RoleType .
+
+:AMR-RoleType a owl:Class ;
+    rdfs:comment "A PropBank modifier semantic role type (e.g. ARGM-MNR), used in AMR PropBank adaptation." ;
+    rdfs:subClassOf :RoleType .
+
+:ARG3 a owl:NamedIndividual,
+        :RoleType .
+
+:ARG2 a owl:NamedIndividual,
+        :RoleType .
+
+:RoleType a owl:Class ;
+    rdfs:comment "A PropBank semantic role type (e.g. ARG0, ARG1, etc.), instantiated by individual roles in specific PropBank role sets." .
+

@@ -1,5 +1,5 @@
 name = "dul"
-defaultTargets = ["DUL", "DOLCE", "Bridge"]
+defaultTargets = ["DUL", "DOLCE", "Bridge", "Framester"]
 
 [[lean_lib]]
 name = "DUL"
@@ -9,3 +9,6 @@ name = "DOLCE"
 
 [[lean_lib]]
 name = "Bridge"
+
+[[lean_lib]]
+name = "Framester"

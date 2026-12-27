@@ -1,0 +1,518 @@
+{
+ "module": "fsskos",
+ "ns": "Framester.Skos",
+ "sfx": "Sk",
+ "classes": [
+  "rdf_List",
+  "skos_Collection",
+  "skos_Concept",
+  "skos_ConceptScheme",
+  "skos_OrderedCollection"
+ ],
+ "oprops": [
+  "skos_broadMatch",
+  "skos_broader",
+  "skos_broaderTransitive",
+  "skos_closeMatch",
+  "skos_exactMatch",
+  "skos_hasTopConcept",
+  "skos_inScheme",
+  "skos_mappingRelation",
+  "skos_member",
+  "skos_memberList",
+  "skos_narrowMatch",
+  "skos_narrower",
+  "skos_narrowerTransitive",
+  "skos_related",
+  "skos_relatedMatch",
+  "skos_semanticRelation",
+  "skos_topConceptOf"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "skos_OrderedCollection_sub_skos_Collection",
+    "owl": "skos:OrderedCollection \u2291 skos:Collection",
+    "stmt": "\u2200 x, skos_OrderedCollection x \u2192 skos_Collection x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "skos_OrderedCollection"
+     ],
+     [
+      "name",
+      "skos_Collection"
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "skos_Collection_disj_skos_Concept",
+    "owl": "Disjoint(skos:Collection, skos:Concept)",
+    "stmt": "\u2200 x, skos_Collection x \u2192 skos_Concept x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "skos_Collection",
+      "skos_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "skos_Collection_disj_skos_ConceptScheme",
+    "owl": "Disjoint(skos:Collection, skos:ConceptScheme)",
+    "stmt": "\u2200 x, skos_Collection x \u2192 skos_ConceptScheme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "skos_Collection",
+      "skos_ConceptScheme"
+     ]
+    ]
+   },
+   {
+    "name": "skos_Concept_disj_skos_ConceptScheme",
+    "owl": "Disjoint(skos:Concept, skos:ConceptScheme)",
+    "stmt": "\u2200 x, skos_Concept x \u2192 skos_ConceptScheme x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "skos_Concept",
+      "skos_ConceptScheme"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "skos_hasTopConcept_domain",
+    "owl": "domain(skos:hasTopConcept) = skos:ConceptScheme",
+    "stmt": "\u2200 x y, skos_hasTopConcept x y \u2192 skos_ConceptScheme x",
+    "ax": [
+     "dom",
+     "skos_hasTopConcept",
+     [
+      "name",
+      "skos_ConceptScheme"
+     ]
+    ]
+   },
+   {
+    "name": "skos_member_domain",
+    "owl": "domain(skos:member) = skos:Collection",
+    "stmt": "\u2200 x y, skos_member x y \u2192 skos_Collection x",
+    "ax": [
+     "dom",
+     "skos_member",
+     [
+      "name",
+      "skos_Collection"
+     ]
+    ]
+   },
+   {
+    "name": "skos_memberList_domain",
+    "owl": "domain(skos:memberList) = skos:OrderedCollection",
+    "stmt": "\u2200 x y, skos_memberList x y \u2192 skos_OrderedCollection x",
+    "ax": [
+     "dom",
+     "skos_memberList",
+     [
+      "name",
+      "skos_OrderedCollection"
+     ]
+    ]
+   },
+   {
+    "name": "skos_semanticRelation_domain",
+    "owl": "domain(skos:semanticRelation) = skos:Concept",
+    "stmt": "\u2200 x y, skos_semanticRelation x y \u2192 skos_Concept x",
+    "ax": [
+     "dom",
+     "skos_semanticRelation",
+     [
+      "name",
+      "skos_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "skos_topConceptOf_domain",
+    "owl": "domain(skos:topConceptOf) = skos:Concept",
+    "stmt": "\u2200 x y, skos_topConceptOf x y \u2192 skos_Concept x",
+    "ax": [
+     "dom",
+     "skos_topConceptOf",
+     [
+      "name",
+      "skos_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "skos_hasTopConcept_range",
+    "owl": "range(skos:hasTopConcept) = skos:Concept",
+    "stmt": "\u2200 x y, skos_hasTopConcept x y \u2192 skos_Concept y",
+    "ax": [
+     "rng",
+     "skos_hasTopConcept",
+     [
+      "name",
+      "skos_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "skos_inScheme_range",
+    "owl": "range(skos:inScheme) = skos:ConceptScheme",
+    "stmt": "\u2200 x y, skos_inScheme x y \u2192 skos_ConceptScheme y",
+    "ax": [
+     "rng",
+     "skos_inScheme",
+     [
+      "name",
+      "skos_ConceptScheme"
+     ]
+    ]
+   },
+   {
+    "name": "skos_member_range",
+    "owl": "range(skos:member) = (skos:Concept \u2294 skos:Collection)",
+    "stmt": "\u2200 x y, skos_member x y \u2192 (skos_Concept y \u2228 skos_Collection y)",
+    "ax": [
+     "rng",
+     "skos_member",
+     [
+      "or",
+      [
+       [
+        "name",
+        "skos_Concept"
+       ],
+       [
+        "name",
+        "skos_Collection"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "skos_memberList_range",
+    "owl": "range(skos:memberList) = rdf_List",
+    "stmt": "\u2200 x y, skos_memberList x y \u2192 rdf_List y",
+    "ax": [
+     "rng",
+     "skos_memberList",
+     [
+      "name",
+      "rdf_List"
+     ]
+    ]
+   },
+   {
+    "name": "skos_semanticRelation_range",
+    "owl": "range(skos:semanticRelation) = skos:Concept",
+    "stmt": "\u2200 x y, skos_semanticRelation x y \u2192 skos_Concept y",
+    "ax": [
+     "rng",
+     "skos_semanticRelation",
+     [
+      "name",
+      "skos_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "skos_topConceptOf_range",
+    "owl": "range(skos:topConceptOf) = skos:ConceptScheme",
+    "stmt": "\u2200 x y, skos_topConceptOf x y \u2192 skos_ConceptScheme y",
+    "ax": [
+     "rng",
+     "skos_topConceptOf",
+     [
+      "name",
+      "skos_ConceptScheme"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "skos_broadMatch_sub_skos_broader",
+    "owl": "skos:broadMatch \u2291 skos:broader",
+    "stmt": "\u2200 x y, skos_broadMatch x y \u2192 skos_broader x y",
+    "ax": [
+     "subprop",
+     "skos_broadMatch",
+     "skos_broader"
+    ]
+   },
+   {
+    "name": "skos_broadMatch_sub_skos_mappingRelation",
+    "owl": "skos:broadMatch \u2291 skos:mappingRelation",
+    "stmt": "\u2200 x y, skos_broadMatch x y \u2192 skos_mappingRelation x y",
+    "ax": [
+     "subprop",
+     "skos_broadMatch",
+     "skos_mappingRelation"
+    ]
+   },
+   {
+    "name": "skos_broader_sub_skos_broaderTransitive",
+    "owl": "skos:broader \u2291 skos:broaderTransitive",
+    "stmt": "\u2200 x y, skos_broader x y \u2192 skos_broaderTransitive x y",
+    "ax": [
+     "subprop",
+     "skos_broader",
+     "skos_broaderTransitive"
+    ]
+   },
+   {
+    "name": "skos_broaderTransitive_sub_skos_semanticRelation",
+    "owl": "skos:broaderTransitive \u2291 skos:semanticRelation",
+    "stmt": "\u2200 x y, skos_broaderTransitive x y \u2192 skos_semanticRelation x y",
+    "ax": [
+     "subprop",
+     "skos_broaderTransitive",
+     "skos_semanticRelation"
+    ]
+   },
+   {
+    "name": "skos_closeMatch_sub_skos_mappingRelation",
+    "owl": "skos:closeMatch \u2291 skos:mappingRelation",
+    "stmt": "\u2200 x y, skos_closeMatch x y \u2192 skos_mappingRelation x y",
+    "ax": [
+     "subprop",
+     "skos_closeMatch",
+     "skos_mappingRelation"
+    ]
+   },
+   {
+    "name": "skos_exactMatch_sub_skos_closeMatch",
+    "owl": "skos:exactMatch \u2291 skos:closeMatch",
+    "stmt": "\u2200 x y, skos_exactMatch x y \u2192 skos_closeMatch x y",
+    "ax": [
+     "subprop",
+     "skos_exactMatch",
+     "skos_closeMatch"
+    ]
+   },
+   {
+    "name": "skos_mappingRelation_sub_skos_semanticRelation",
+    "owl": "skos:mappingRelation \u2291 skos:semanticRelation",
+    "stmt": "\u2200 x y, skos_mappingRelation x y \u2192 skos_semanticRelation x y",
+    "ax": [
+     "subprop",
+     "skos_mappingRelation",
+     "skos_semanticRelation"
+    ]
+   },
+   {
+    "name": "skos_narrowMatch_sub_skos_mappingRelation",
+    "owl": "skos:narrowMatch \u2291 skos:mappingRelation",
+    "stmt": "\u2200 x y, skos_narrowMatch x y \u2192 skos_mappingRelation x y",
+    "ax": [
+     "subprop",
+     "skos_narrowMatch",
+     "skos_mappingRelation"
+    ]
+   },
+   {
+    "name": "skos_narrowMatch_sub_skos_narrower",
+    "owl": "skos:narrowMatch \u2291 skos:narrower",
+    "stmt": "\u2200 x y, skos_narrowMatch x y \u2192 skos_narrower x y",
+    "ax": [
+     "subprop",
+     "skos_narrowMatch",
+     "skos_narrower"
+    ]
+   },
+   {
+    "name": "skos_narrower_sub_skos_narrowerTransitive",
+    "owl": "skos:narrower \u2291 skos:narrowerTransitive",
+    "stmt": "\u2200 x y, skos_narrower x y \u2192 skos_narrowerTransitive x y",
+    "ax": [
+     "subprop",
+     "skos_narrower",
+     "skos_narrowerTransitive"
+    ]
+   },
+   {
+    "name": "skos_narrowerTransitive_sub_skos_semanticRelation",
+    "owl": "skos:narrowerTransitive \u2291 skos:semanticRelation",
+    "stmt": "\u2200 x y, skos_narrowerTransitive x y \u2192 skos_semanticRelation x y",
+    "ax": [
+     "subprop",
+     "skos_narrowerTransitive",
+     "skos_semanticRelation"
+    ]
+   },
+   {
+    "name": "skos_related_sub_skos_semanticRelation",
+    "owl": "skos:related \u2291 skos:semanticRelation",
+    "stmt": "\u2200 x y, skos_related x y \u2192 skos_semanticRelation x y",
+    "ax": [
+     "subprop",
+     "skos_related",
+     "skos_semanticRelation"
+    ]
+   },
+   {
+    "name": "skos_relatedMatch_sub_skos_mappingRelation",
+    "owl": "skos:relatedMatch \u2291 skos:mappingRelation",
+    "stmt": "\u2200 x y, skos_relatedMatch x y \u2192 skos_mappingRelation x y",
+    "ax": [
+     "subprop",
+     "skos_relatedMatch",
+     "skos_mappingRelation"
+    ]
+   },
+   {
+    "name": "skos_relatedMatch_sub_skos_related",
+    "owl": "skos:relatedMatch \u2291 skos:related",
+    "stmt": "\u2200 x y, skos_relatedMatch x y \u2192 skos_related x y",
+    "ax": [
+     "subprop",
+     "skos_relatedMatch",
+     "skos_related"
+    ]
+   },
+   {
+    "name": "skos_topConceptOf_sub_skos_inScheme",
+    "owl": "skos:topConceptOf \u2291 skos:inScheme",
+    "stmt": "\u2200 x y, skos_topConceptOf x y \u2192 skos_inScheme x y",
+    "ax": [
+     "subprop",
+     "skos_topConceptOf",
+     "skos_inScheme"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "skos_broadMatch_inv_skos_narrowMatch",
+    "owl": "skos:broadMatch \u2261 skos:narrowMatch\u207b",
+    "stmt": "\u2200 x y, skos_broadMatch x y \u2194 skos_narrowMatch y x",
+    "ax": [
+     "inv",
+     "skos_broadMatch",
+     "skos_narrowMatch"
+    ]
+   },
+   {
+    "name": "skos_broader_inv_skos_narrower",
+    "owl": "skos:broader \u2261 skos:narrower\u207b",
+    "stmt": "\u2200 x y, skos_broader x y \u2194 skos_narrower y x",
+    "ax": [
+     "inv",
+     "skos_broader",
+     "skos_narrower"
+    ]
+   },
+   {
+    "name": "skos_broaderTransitive_inv_skos_narrowerTransitive",
+    "owl": "skos:broaderTransitive \u2261 skos:narrowerTransitive\u207b",
+    "stmt": "\u2200 x y, skos_broaderTransitive x y \u2194 skos_narrowerTransitive y x",
+    "ax": [
+     "inv",
+     "skos_broaderTransitive",
+     "skos_narrowerTransitive"
+    ]
+   },
+   {
+    "name": "skos_hasTopConcept_inv_skos_topConceptOf",
+    "owl": "skos:hasTopConcept \u2261 skos:topConceptOf\u207b",
+    "stmt": "\u2200 x y, skos_hasTopConcept x y \u2194 skos_topConceptOf y x",
+    "ax": [
+     "inv",
+     "skos_hasTopConcept",
+     "skos_topConceptOf"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "skos_memberList_func",
+    "owl": "Functional(skos:memberList)",
+    "stmt": "\u2200 x y z, skos_memberList x y \u2192 skos_memberList x z \u2192 y = z",
+    "ax": [
+     "func",
+     "skos_memberList"
+    ]
+   },
+   {
+    "name": "skos_closeMatch_symm",
+    "owl": "Symmetric(skos:closeMatch)",
+    "stmt": "\u2200 x y, skos_closeMatch x y \u2192 skos_closeMatch y x",
+    "ax": [
+     "sym",
+     "skos_closeMatch"
+    ]
+   },
+   {
+    "name": "skos_exactMatch_symm",
+    "owl": "Symmetric(skos:exactMatch)",
+    "stmt": "\u2200 x y, skos_exactMatch x y \u2192 skos_exactMatch y x",
+    "ax": [
+     "sym",
+     "skos_exactMatch"
+    ]
+   },
+   {
+    "name": "skos_related_symm",
+    "owl": "Symmetric(skos:related)",
+    "stmt": "\u2200 x y, skos_related x y \u2192 skos_related y x",
+    "ax": [
+     "sym",
+     "skos_related"
+    ]
+   },
+   {
+    "name": "skos_relatedMatch_symm",
+    "owl": "Symmetric(skos:relatedMatch)",
+    "stmt": "\u2200 x y, skos_relatedMatch x y \u2192 skos_relatedMatch y x",
+    "ax": [
+     "sym",
+     "skos_relatedMatch"
+    ]
+   },
+   {
+    "name": "skos_broaderTransitive_trans",
+    "owl": "Transitive(skos:broaderTransitive)",
+    "stmt": "\u2200 x y z, skos_broaderTransitive x y \u2192 skos_broaderTransitive y z \u2192 skos_broaderTransitive x z",
+    "ax": [
+     "trans",
+     "skos_broaderTransitive"
+    ]
+   },
+   {
+    "name": "skos_exactMatch_trans",
+    "owl": "Transitive(skos:exactMatch)",
+    "stmt": "\u2200 x y z, skos_exactMatch x y \u2192 skos_exactMatch y z \u2192 skos_exactMatch x z",
+    "ax": [
+     "trans",
+     "skos_exactMatch"
+    ]
+   },
+   {
+    "name": "skos_narrowerTransitive_trans",
+    "owl": "Transitive(skos:narrowerTransitive)",
+    "stmt": "\u2200 x y z, skos_narrowerTransitive x y \u2192 skos_narrowerTransitive y z \u2192 skos_narrowerTransitive x z",
+    "ax": [
+     "trans",
+     "skos_narrowerTransitive"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "skos_notation"
+ ],
+ "untyped": [
+  "rdf_List"
+ ],
+ "trivial_top": 0
+}

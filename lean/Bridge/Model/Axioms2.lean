@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `SubClassOf(Right ∃definesTask.Task)` -/
-theorem ax_Right_sub_some_definesTask_Task : ∀ x, Right x → (∃ y1, definesTask x y1 ∧ Task y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(Role ∀classifies.Object)` -/
-theorem ax_Role_sub_only_classifies_Object : ∀ x, Role x → (∀ y1, classifies x y1 → Object y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_classifies) (D := m_Object) (by decide +kernel) x hx y hy
 /-- `SubClassOf(Role ∀hasPart.Role)` -/
 theorem ax_Role_sub_only_hasPart_Role : ∀ x, Role x → (∀ y1, hasPart x y1 → Role y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_hasPart) (D := m_Role) (by decide +kernel) x hx y hy
@@ -343,6 +337,9 @@ theorem ax_includesAgent_domain : ∀ x y, includesAgent x y → Situation x :=
 /-- `ObjectPropertyDomain(includesAttribute Situation)` -/
 theorem ax_includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesAttribute) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(includesConcept Classification)` -/
+theorem ax_includesConcept_domain : ∀ x y, includesConcept x y → Classification x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesConcept) (D := m_Classification) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(includesEntity Situation)` -/
 theorem ax_includesEntity_domain : ∀ x y, includesEntity x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesEntity) (D := m_Situation) (by decide +kernel) x y h
@@ -367,5 +364,8 @@ theorem ax_includesWhole_domain : ∀ x y, includesWhole x y → Situation x :=
 /-- `ObjectPropertyDomain(introduces Description)` -/
 theorem ax_introduces_domain : ∀ x y, introduces x y → Description x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_introduces) (D := m_Description) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(involvesAgent Event)` -/
+theorem ax_involvesAgent_domain : ∀ x y, involvesAgent x y → Event x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_involvesAgent) (D := m_Event) (by decide +kernel) x y h
 
 end Bridge.Model
