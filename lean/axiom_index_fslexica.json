@@ -3,8 +3,8 @@
  "ns": "Framester.Lexica",
  "sfx": "Lx",
  "classes": [
-  "cla_Concept",
-  "des_Description",
+  "Concept",
+  "Description",
   "fnOld_FrameElement",
   "fn_Frame",
   "fn_LexUnit",
@@ -135,9 +135,9 @@
     ]
    },
    {
-    "name": "mn_FrameType_sub_cla_Concept",
-    "owl": "mn:FrameType \u2291 cla:Concept",
-    "stmt": "\u2200 x, mn_FrameType x \u2192 cla_Concept x",
+    "name": "mn_FrameType_sub_Concept",
+    "owl": "mn:FrameType \u2291 Concept",
+    "stmt": "\u2200 x, mn_FrameType x \u2192 Concept x",
     "ax": [
      "sub",
      [
@@ -146,7 +146,7 @@
      ],
      [
       "name",
-      "cla_Concept"
+      "Concept"
      ]
     ]
    },
@@ -167,9 +167,9 @@
     ]
    },
    {
-    "name": "mn_Metaphor_sub_des_Description",
-    "owl": "mn:Metaphor \u2291 des:Description",
-    "stmt": "\u2200 x, mn_Metaphor x \u2192 des_Description x",
+    "name": "mn_Metaphor_sub_Description",
+    "owl": "mn:Metaphor \u2291 Description",
+    "stmt": "\u2200 x, mn_Metaphor x \u2192 Description x",
     "ax": [
      "sub",
      [
@@ -178,14 +178,14 @@
      ],
      [
       "name",
-      "des_Description"
+      "Description"
      ]
     ]
    },
    {
-    "name": "mn_MetaphorLevel_sub_cla_Concept",
-    "owl": "mn:MetaphorLevel \u2291 cla:Concept",
-    "stmt": "\u2200 x, mn_MetaphorLevel x \u2192 cla_Concept x",
+    "name": "mn_MetaphorLevel_sub_Concept",
+    "owl": "mn:MetaphorLevel \u2291 Concept",
+    "stmt": "\u2200 x, mn_MetaphorLevel x \u2192 Concept x",
     "ax": [
      "sub",
      [
@@ -194,14 +194,14 @@
      ],
      [
       "name",
-      "cla_Concept"
+      "Concept"
      ]
     ]
    },
    {
-    "name": "mn_MetaphorProvenance_sub_des_Description",
-    "owl": "mn:MetaphorProvenance \u2291 des:Description",
-    "stmt": "\u2200 x, mn_MetaphorProvenance x \u2192 des_Description x",
+    "name": "mn_MetaphorProvenance_sub_Description",
+    "owl": "mn:MetaphorProvenance \u2291 Description",
+    "stmt": "\u2200 x, mn_MetaphorProvenance x \u2192 Description x",
     "ax": [
      "sub",
      [
@@ -210,14 +210,14 @@
      ],
      [
       "name",
-      "des_Description"
+      "Description"
      ]
     ]
    },
    {
-    "name": "mn_MetaphorType_sub_cla_Concept",
-    "owl": "mn:MetaphorType \u2291 cla:Concept",
-    "stmt": "\u2200 x, mn_MetaphorType x \u2192 cla_Concept x",
+    "name": "mn_MetaphorType_sub_Concept",
+    "owl": "mn:MetaphorType \u2291 Concept",
+    "stmt": "\u2200 x, mn_MetaphorType x \u2192 Concept x",
     "ax": [
      "sub",
      [
@@ -226,14 +226,14 @@
      ],
      [
       "name",
-      "cla_Concept"
+      "Concept"
      ]
     ]
    },
    {
-    "name": "mn_MetaphoricRoleMapping_sub_des_Description",
-    "owl": "mn:MetaphoricRoleMapping \u2291 des:Description",
-    "stmt": "\u2200 x, mn_MetaphoricRoleMapping x \u2192 des_Description x",
+    "name": "mn_MetaphoricRoleMapping_sub_Description",
+    "owl": "mn:MetaphoricRoleMapping \u2291 Description",
+    "stmt": "\u2200 x, mn_MetaphoricRoleMapping x \u2192 Description x",
     "ax": [
      "sub",
      [
@@ -242,14 +242,14 @@
      ],
      [
       "name",
-      "des_Description"
+      "Description"
      ]
     ]
    },
    {
-    "name": "mn_ProvenanceMetaphor_sub_des_Description",
-    "owl": "mn:ProvenanceMetaphor \u2291 des:Description",
-    "stmt": "\u2200 x, mn_ProvenanceMetaphor x \u2192 des_Description x",
+    "name": "mn_ProvenanceMetaphor_sub_Description",
+    "owl": "mn:ProvenanceMetaphor \u2291 Description",
+    "stmt": "\u2200 x, mn_ProvenanceMetaphor x \u2192 Description x",
     "ax": [
      "sub",
      [
@@ -258,7 +258,7 @@
      ],
      [
       "name",
-      "des_Description"
+      "Description"
      ]
     ]
    },
@@ -2545,8 +2545,8 @@
   "vn_offset"
  ],
  "untyped": [
-  "cla_Concept",
-  "des_Description",
+  "Concept",
+  "Description",
   "fn_hasFrameRelation",
   "fs_BinaryProjection",
   "fs_hasUnaryType",

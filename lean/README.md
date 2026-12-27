@@ -113,20 +113,19 @@ chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
 ## Framester schema 1.9.4 (proposed)
 
-`../framester/` holds the schema 1.9.3 with three changes agreed with its author (see its README) and
-all its imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is
-the import closure without DUL and d0, and `Framester.Aligned.TheoryFa E` adds those two and a draft
-alignment:
+`../framester/` holds the schema with the changes agreed with its author (see its README) and all its
+imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
+import closure, over DUL 4.5 and d0:
 
-| Module | Suffix, prefixes | Classes | Object / data properties | Axioms |
-|---|---|---|---|---|
-| `Framester.Patterns` (situation, classification, description, D&S, participation, coparticipation, specialization, semiotics) | `Cp`: `sit_ cla_ des_ das_ par_ cop_ spe_ sem_ agr_` | 13 | 30 / 0 | 117 |
-| `Framester.Skos` | `Sk`: `skos_` | 5 | 17 / 1 | 42 |
-| `Framester.WordNet` | `Wn`: `wn_` | 15 | 41 / 8 | 188 |
-| `Framester.FrameNet` | `Fn`: `fn_` | 17 | 69 / 49 | 497 |
-| `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 45 | 65 / 11 | 189 |
-| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 46 | 54 / 0 | 407 |
-| Total (terms shared by two modules counted once) | | 136 | 274 / 69 | 1440 |
+| Module | Suffix, prefixes | Axioms |
+|---|---|---|
+| `Framester.Patterns` (semiotics, with the situation pattern it imports) | `Cp`: `sem_ sit_ agr_` | 56 |
+| `Framester.Skos` | `Sk`: `skos_` | 42 |
+| `Framester.WordNet` | `Wn`: `wn_` | 188 |
+| `Framester.FrameNet` | `Fn`: `fn_` | 497 |
+| `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 189 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 405 |
+| Total, besides DUL and d0: 131 classes, 257 object and 69 data properties | | 1377 |
 
 `...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
 Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
@@ -136,35 +135,26 @@ ordinary predicates `rdf_type` and `owl_Class`; this use is outside OWL 2 DL. Th
 types and topics are data over the theory (`Framester.PrepData.TheoryPrep`); the PropBank and MetaNet
 individuals are not translated.
 
-The draft `../framester/framester-DUL-alignment.ttl` equates the content patterns' terms with the DUL
-terms they were cloned from (4 classes, 14 properties) and places the participation patterns under DUL
-(2 classes, 3 properties). Without it, importing DUL adds nothing to the patterns: they have their own
-IRIs, so for instance `situation:isSettingFor` is unrelated to `dul:isSettingFor`.
-
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports is consistent, all 136 classes satisfiable together (167 elements), including a Commerce_buy-style scenario | `Framester.Core.consistent`, `satisfiable_*`, `Independence.scenario_consistent` |
+| The schema with its imports, DUL 4.5 (with keys) and d0 is consistent, all 223 classes satisfiable together (262 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
-| Framester + DUL 4.5 with keys + d0 + draft alignment is consistent, all 228 classes satisfiable together (255 elements) | `Framester.Aligned.consistent`, `satisfiable_*` |
-| **F1** Every `SemanticRole` is a `Description`, so none is a `Concept` (`unarySelection ⊑ unaryProjection ⊑ usesConcept`) | `F1_role_not_concept` |
-| **F2** Nothing can have a `Frame` as its `rdf:type` (`rdf:type ⊑ hasUnaryType`, range `UnaryProjection ⊑ Concept`) | `F2_no_instance_of_frame` |
-| **F3**, corrected in 1.9.4: `dul:sameSettingAs` relates the entities in one situation, and no longer the situations that share an entity | `F3_entities_sharing_situation`, `F3_situations_not_entailed` |
-| **F4** A synset's `own2dul:d0` and `own2dul:dul` classes must be identical (both under the functional `ontolex:reference`) | `F4_d0_eq_dul` |
-| **F5** FrameNet's `excludes`, `requires` and `hasSubFE` make the two frame elements subsume each other | `F5_excludes_mutual`, `F5_subFE_mutual` |
-| **F6** Frames and lexical units with a semantic type become binary projections, with at most two semantic types | `F6_semType_binaryProjection`, `F6_at_most_two_semTypes` |
-| **F7** A role whose selectional type classifies anything becomes a `Frame` | `F7_role_becomes_frame` |
-| **F8** Two words attached to one preposition sense by `oprep` are the same word | `F8_one_preposition` |
-| **F9**, corrected in 1.9.4: the preposition data's `parent` links are subsumptions | `F9_parent_subsumed` |
-| With the alignment: no semantic role is a DUL `Role` (from F1); two participants of an event co-participate, and an event with one participant is possible | `Framester/AlignedTheorems.lean` |
+| A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
+| A role's selections are projections of it; whatever satisfies one "plays a role in" the role | `selection_projection`, `selection_plays` |
+| **Open:** DUL's `Object ⊑ ∀ isClassifiedBy.Role` stops one role from classifying an object and an event | `no_role_for_object_and_event` |
+| The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
 
-HermiT 1.4.5 also finds the closure, and its plain merge with DUL 4.5 and d0, consistent with no
-unsatisfiable class.
+`Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
 
-`../framester/proposed-repairs.ru` is a SPARQL Update, not applied to the schema, that removes the
-causes of F1, F2 and F4–F8: it deletes seven sub-property axioms and adds `SemanticRole ⊑ dul:Role`.
-`tools/check_repairs.py` states each intended situation as facts. HermiT rejects them with the current
-schema and accepts them with the repaired one, separately and all together with DUL, d0 and the
-alignment; four entailments that must survive do. This part is checked by HermiT, not in Lean.
+| Result | Where |
+|---|---|
+| Projections of projections are projections (the schema does not say so: `Independence.projectionOf_not_transitive`) | `proj_proj`, `isProjection_trans` |
+| Two different frames can agree on every proper projection, so a frame is more than its roles | `frame_not_determined_by_projections` |
+| Satisfying a role's selection does not imply playing the role | `selection_need_not_play` |
+| A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
+
+HermiT 1.4.5 also finds the closure with DUL 4.5 and d0 consistent, with no unsatisfiable class, and
+`tools/check_intended.py` checks 17 intended readings with it.
 
 ## How the models are checked
 
@@ -207,7 +197,7 @@ DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-chec
 Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
 Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
   Bridge/Independence.lean                   and their non-entailment
-Framester/                                 generated, except Literal, Theorems, Independence, AlignedTheorems
+Framester/                                 generated, except Literal, Projective, Theorems, Independence
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
 tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
   gen_model2.py, check.py

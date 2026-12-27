@@ -7,365 +7,380 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `range(fn:frameOfAnnotationSet) = fn:AnnotationSet` -/
-theorem ax_fn_frameOfAnnotationSet_range : ∀ x y, fn_frameOfAnnotationSet x y → fn_AnnotationSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_frameOfAnnotationSet) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
-/-- `range(fn:fromCorpDoc) = fn:CorpDoc` -/
-theorem ax_fn_fromCorpDoc_range : ∀ x y, fn_fromCorpDoc x y → fn_CorpDoc y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_fromCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) x y h
-/-- `range(fn:genericLexUnit) = fn:LexUnit` -/
-theorem ax_fn_genericLexUnit_range : ∀ x y, fn_genericLexUnit x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_genericLexUnit) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:hasAnnotationSet) = fn:AnnotationSet` -/
-theorem ax_fn_hasAnnotationSet_range : ∀ x y, fn_hasAnnotationSet x y → fn_AnnotationSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasAnnotationSet) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
-/-- `range(fn:hasCausative) = fn:Frame` -/
-theorem ax_fn_hasCausative_range : ∀ x y, fn_hasCausative x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasCausative) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:hasCorpDoc) = fn:CorpDoc` -/
-theorem ax_fn_hasCorpDoc_range : ∀ x y, fn_hasCorpDoc x y → fn_CorpDoc y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) x y h
-/-- `range(fn:hasDocument) = fn:Document` -/
-theorem ax_fn_hasDocument_range : ∀ x y, fn_hasDocument x y → fn_Document y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasDocument) (D := m_fn_Document) (by decide +kernel) x y h
-/-- `range(fn:hasFERelation) = fn:FrameElement` -/
-theorem ax_fn_hasFERelation_range : ∀ x y, fn_hasFERelation x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasFERelation) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:hasFEcoreSet) = fn:FECoreSet` -/
-theorem ax_fn_hasFEcoreSet_range : ∀ x y, fn_hasFEcoreSet x y → fn_FECoreSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasFEcoreSet) (D := m_fn_FECoreSet) (by decide +kernel) x y h
-/-- `range(fn:hasFrame) = fn:Frame` -/
-theorem ax_fn_hasFrame_range : ∀ x y, fn_hasFrame x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasFrame) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:hasFrameElement) = fn:FrameElement` -/
-theorem ax_fn_hasFrameElement_range : ∀ x y, fn_hasFrameElement x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasFrameElement) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:hasFrameRelation) = fn:Frame` -/
-theorem ax_fn_hasFrameRelation_range : ∀ x y, fn_hasFrameRelation x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasFrameRelation) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:hasHeader) = fn:Header` -/
-theorem ax_fn_hasHeader_range : ∀ x y, fn_hasHeader x y → fn_Header y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasHeader) (D := m_fn_Header) (by decide +kernel) x y h
-/-- `range(fn:hasInchoative) = fn:Frame` -/
-theorem ax_fn_hasInchoative_range : ∀ x y, fn_hasInchoative x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasInchoative) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:hasLabel) = fn:Label` -/
-theorem ax_fn_hasLabel_range : ∀ x y, fn_hasLabel x y → fn_Label y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasLabel) (D := m_fn_Label) (by decide +kernel) x y h
-/-- `range(fn:hasLayer) = fn:Layer` -/
-theorem ax_fn_hasLayer_range : ∀ x y, fn_hasLayer x y → fn_Layer y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasLayer) (D := m_fn_Layer) (by decide +kernel) x y h
-/-- `range(fn:hasLexUnit) = fn:LexUnit` -/
-theorem ax_fn_hasLexUnit_range : ∀ x y, fn_hasLexUnit x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasLexUnit) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:hasLexeme) = fn:Lexeme` -/
-theorem ax_fn_hasLexeme_range : ∀ x y, fn_hasLexeme x y → fn_Lexeme y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasLexeme) (D := m_fn_Lexeme) (by decide +kernel) x y h
-/-- `range(fn:hasMember) = fn:FrameElement` -/
-theorem ax_fn_hasMember_range : ∀ x y, fn_hasMember x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasMember) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:hasSemType) = fn:SemType` -/
-theorem ax_fn_hasSemType_range : ∀ x y, fn_hasSemType x y → fn_SemType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSemType) (D := m_fn_SemType) (by decide +kernel) x y h
-/-- `range(fn:hasSentence) = fn:Sentence` -/
-theorem ax_fn_hasSentence_range : ∀ x y, fn_hasSentence x y → fn_Sentence y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSentence) (D := m_fn_Sentence) (by decide +kernel) x y h
-/-- `range(fn:hasSentenceCount) = fn:SentenceCount` -/
-theorem ax_fn_hasSentenceCount_range : ∀ x y, fn_hasSentenceCount x y → fn_SentenceCount y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSentenceCount) (D := m_fn_SentenceCount) (by decide +kernel) x y h
-/-- `range(fn:hasSubFE) = fn:FrameElement` -/
-theorem ax_fn_hasSubFE_range : ∀ x y, fn_hasSubFE x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSubFE) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:hasSubType) = fn:SemType` -/
-theorem ax_fn_hasSubType_range : ∀ x y, fn_hasSubType x y → fn_SemType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSubType) (D := m_fn_SemType) (by decide +kernel) x y h
-/-- `range(fn:hasSubframe) = fn:Frame` -/
-theorem ax_fn_hasSubframe_range : ∀ x y, fn_hasSubframe x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSubframe) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:hasSuperFE) = fn:FrameElement` -/
-theorem ax_fn_hasSuperFE_range : ∀ x y, fn_hasSuperFE x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSuperFE) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:hasSuperType) = fn:SemType` -/
-theorem ax_fn_hasSuperType_range : ∀ x y, fn_hasSuperType x y → fn_SemType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_hasSuperType) (D := m_fn_SemType) (by decide +kernel) x y h
-/-- `range(fn:headerFullTextAnno) = fn:FullTextAnnotation` -/
-theorem ax_fn_headerFullTextAnno_range : ∀ x y, fn_headerFullTextAnno x y → fn_FullTextAnnotation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_headerFullTextAnno) (D := m_fn_FullTextAnnotation) (by decide +kernel) x y h
-/-- `range(fn:inCoreSet) = fn:FECoreSet` -/
-theorem ax_fn_inCoreSet_range : ∀ x y, fn_inCoreSet x y → fn_FECoreSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_inCoreSet) (D := m_fn_FECoreSet) (by decide +kernel) x y h
-/-- `range(fn:incorporatedFE) = fn:FrameElement` -/
-theorem ax_fn_incorporatedFE_range : ∀ x y, fn_incorporatedFE x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_incorporatedFE) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:incorporatedInLU) = fn:LexUnit` -/
-theorem ax_fn_incorporatedInLU_range : ∀ x y, fn_incorporatedInLU x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_incorporatedInLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:inheritsFrom) = fn:Frame` -/
-theorem ax_fn_inheritsFrom_range : ∀ x y, fn_inheritsFrom x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_inheritsFrom) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isCausativeOf) = fn:Frame` -/
-theorem ax_fn_isCausativeOf_range : ∀ x y, fn_isCausativeOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isCausativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isExcludedBy) = fn:FrameElement` -/
-theorem ax_fn_isExcludedBy_range : ∀ x y, fn_isExcludedBy x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isExcludedBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:isFECoreSetOf) = fn:Frame` -/
-theorem ax_fn_isFECoreSetOf_range : ∀ x y, fn_isFECoreSetOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isFECoreSetOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isInchoativeOf) = fn:Frame` -/
-theorem ax_fn_isInchoativeOf_range : ∀ x y, fn_isInchoativeOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isInheritedBy) = fn:Frame` -/
-theorem ax_fn_isInheritedBy_range : ∀ x y, fn_isInheritedBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isPerspectivizedIn) = fn:Frame` -/
-theorem ax_fn_isPerspectivizedIn_range : ∀ x y, fn_isPerspectivizedIn x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPerspectivizedIn) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isPrecededBy) = fn:Frame` -/
-theorem ax_fn_isPrecededBy_range : ∀ x y, fn_isPrecededBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isPrecededBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:isRequiredBy) = fn:FrameElement` -/
-theorem ax_fn_isRequiredBy_range : ∀ x y, fn_isRequiredBy x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isRequiredBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:isSemTypeOf) = (fn:Frame ⊔ fn:FrameElement ⊔ fn:LexUnit)` -/
-theorem ax_fn_isSemTypeOf_range : ∀ x y, fn_isSemTypeOf x y → (fn_Frame y ∨ fn_FrameElement y ∨ fn_LexUnit y) :=
-  fun x y h => (DOLCE.Kit.or3.1 (DOLCE.Kit.rangeL (n := N) (R := rl_fn_isSemTypeOf) (D := (m_fn_Frame ||| (m_fn_FrameElement ||| m_fn_LexUnit))) (by decide +kernel) x y h))
-/-- `range(fn:isUsedBy) = fn:Frame` -/
-theorem ax_fn_isUsedBy_range : ∀ x y, fn_isUsedBy x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_isUsedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:labelLayer) = fn:Layer` -/
-theorem ax_fn_labelLayer_range : ∀ x y, fn_labelLayer x y → fn_Layer y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Layer) (by decide +kernel) x y h
-/-- `range(fn:label_FE) = fn:FrameElement` -/
-theorem ax_fn_label_FE_range : ∀ x y, fn_label_FE x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_label_FE) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:layerAnnoSet) = fn:AnnotationSet` -/
-theorem ax_fn_layerAnnoSet_range : ∀ x y, fn_layerAnnoSet x y → fn_AnnotationSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_AnnotationSet) (by decide +kernel) x y h
-/-- `range(fn:lexUnitFrame) = fn:Frame` -/
-theorem ax_fn_lexUnitFrame_range : ∀ x y, fn_lexUnitFrame x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexUnitFrame) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:lexemeLU) = fn:LexUnit` -/
-theorem ax_fn_lexemeLU_range : ∀ x y, fn_lexemeLU x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_lexemeLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:perspectiveOn) = fn:Frame` -/
-theorem ax_fn_perspectiveOn_range : ∀ x y, fn_perspectiveOn x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_perspectiveOn) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:precedes) = fn:Frame` -/
-theorem ax_fn_precedes_range : ∀ x y, fn_precedes x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_precedes) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:requires) = fn:FrameElement` -/
-theorem ax_fn_requires_range : ∀ x y, fn_requires x y → fn_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_requires) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `range(fn:seeAlso) = fn:Frame` -/
-theorem ax_fn_seeAlso_range : ∀ x y, fn_seeAlso x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_seeAlso) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:sentenceCountLU) = fn:LexUnit` -/
-theorem ax_fn_sentenceCountLU_range : ∀ x y, fn_sentenceCountLU x y → fn_LexUnit y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceCountLU) (D := m_fn_LexUnit) (by decide +kernel) x y h
-/-- `range(fn:sentenceFullTextAnno) = fn:FullTextAnnotation` -/
-theorem ax_fn_sentenceFullTextAnno_range : ∀ x y, fn_sentenceFullTextAnno x y → fn_FullTextAnnotation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceFullTextAnno) (D := m_fn_FullTextAnnotation) (by decide +kernel) x y h
-/-- `range(fn:sentenceInCorpDoc) = fn:CorpDoc` -/
-theorem ax_fn_sentenceInCorpDoc_range : ∀ x y, fn_sentenceInCorpDoc x y → fn_CorpDoc y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) x y h
-/-- `range(fn:sentenceInDocument) = fn:Document` -/
-theorem ax_fn_sentenceInDocument_range : ∀ x y, fn_sentenceInDocument x y → fn_Document y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_sentenceInDocument) (D := m_fn_Document) (by decide +kernel) x y h
-/-- `range(fn:subframeOf) = fn:Frame` -/
-theorem ax_fn_subframeOf_range : ∀ x y, fn_subframeOf x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_subframeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `range(fn:uses) = fn:Frame` -/
-theorem ax_fn_uses_range : ∀ x y, fn_uses x y → fn_Frame y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_fn_uses) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `fn:excludes ⊑ fn:hasFERelation` -/
-theorem ax_fn_excludes_sub_fn_hasFERelation : ∀ x y, fn_excludes x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_excludes) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:hasCausative ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_hasCausative_sub_fn_hasFrameRelation : ∀ x y, fn_hasCausative x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_hasCausative) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:hasInchoative ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_hasInchoative_sub_fn_hasFrameRelation : ∀ x y, fn_hasInchoative x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:hasSubFE ⊑ fn:hasFERelation` -/
-theorem ax_fn_hasSubFE_sub_fn_hasFERelation : ∀ x y, fn_hasSubFE x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_hasSubFE) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:hasSubframe ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_hasSubframe_sub_fn_hasFrameRelation : ∀ x y, fn_hasSubframe x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_hasSubframe) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:hasSuperFE ⊑ fn:hasFERelation` -/
-theorem ax_fn_hasSuperFE_sub_fn_hasFERelation : ∀ x y, fn_hasSuperFE x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_hasSuperFE) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:inheritsFrom ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_inheritsFrom_sub_fn_hasFrameRelation : ∀ x y, fn_inheritsFrom x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_inheritsFrom) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isCausativeOf ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isCausativeOf_sub_fn_hasFrameRelation : ∀ x y, fn_isCausativeOf x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isCausativeOf) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isExcludedBy ⊑ fn:hasFERelation` -/
-theorem ax_fn_isExcludedBy_sub_fn_hasFERelation : ∀ x y, fn_isExcludedBy x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isExcludedBy) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:isInchoativeOf ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isInchoativeOf_sub_fn_hasFrameRelation : ∀ x y, fn_isInchoativeOf x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isInchoativeOf) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isInheritedBy ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isInheritedBy_sub_fn_hasFrameRelation : ∀ x y, fn_isInheritedBy x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isInheritedBy) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isPerspectivizedIn ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isPerspectivizedIn_sub_fn_hasFrameRelation : ∀ x y, fn_isPerspectivizedIn x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isPerspectivizedIn) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isPrecededBy ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isPrecededBy_sub_fn_hasFrameRelation : ∀ x y, fn_isPrecededBy x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isPrecededBy) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:isRequiredBy ⊑ fn:hasFERelation` -/
-theorem ax_fn_isRequiredBy_sub_fn_hasFERelation : ∀ x y, fn_isRequiredBy x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isRequiredBy) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:isUsedBy ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_isUsedBy_sub_fn_hasFrameRelation : ∀ x y, fn_isUsedBy x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isUsedBy) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:perspectiveOn ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_perspectiveOn_sub_fn_hasFrameRelation : ∀ x y, fn_perspectiveOn x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_perspectiveOn) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:precedes ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_precedes_sub_fn_hasFrameRelation : ∀ x y, fn_precedes x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_precedes) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:requires ⊑ fn:hasFERelation` -/
-theorem ax_fn_requires_sub_fn_hasFERelation : ∀ x y, fn_requires x y → fn_hasFERelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_requires) (S := rl_fn_hasFERelation) (by decide +kernel)
-/-- `fn:seeAlso ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_seeAlso_sub_fn_hasFrameRelation : ∀ x y, fn_seeAlso x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_seeAlso) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:subframeOf ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_subframeOf_sub_fn_hasFrameRelation : ∀ x y, fn_subframeOf x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_subframeOf) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:uses ⊑ fn:hasFrameRelation` -/
-theorem ax_fn_uses_sub_fn_hasFrameRelation : ∀ x y, fn_uses x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_uses) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `fn:FELabel ≡ fn:label_FE⁻` -/
-theorem ax_fn_FELabel_inv_fn_label_FE : ∀ x y, fn_FELabel x y ↔ fn_label_FE y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_FELabel) (S := rl_fn_label_FE) (ER := el_rl_fn_FELabel) (ES := el_rl_fn_label_FE) (by decide +kernel) (by decide +kernel)
-/-- `fn:LUOfAnnotationSet ≡ fn:annotationSetLU⁻` -/
-theorem ax_fn_LUOfAnnotationSet_inv_fn_annotationSetLU : ∀ x y, fn_LUOfAnnotationSet x y ↔ fn_annotationSetLU y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_LUOfAnnotationSet) (S := rl_fn_annotationSetLU) (ER := el_rl_fn_LUOfAnnotationSet) (ES := el_rl_fn_annotationSetLU) (by decide +kernel) (by decide +kernel)
-/-- `fn:annoForSentence ≡ fn:hasAnnotationSet⁻` -/
-theorem ax_fn_annoForSentence_inv_fn_hasAnnotationSet : ∀ x y, fn_annoForSentence x y ↔ fn_hasAnnotationSet y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_annoForSentence) (S := rl_fn_hasAnnotationSet) (ER := el_rl_fn_annoForSentence) (ES := el_rl_fn_hasAnnotationSet) (by decide +kernel) (by decide +kernel)
-/-- `fn:annotationSetFrame ≡ fn:frameOfAnnotationSet⁻` -/
-theorem ax_fn_annotationSetFrame_inv_fn_frameOfAnnotationSet : ∀ x y, fn_annotationSetFrame x y ↔ fn_frameOfAnnotationSet y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_annotationSetFrame) (S := rl_fn_frameOfAnnotationSet) (ER := el_rl_fn_annotationSetFrame) (ES := el_rl_fn_frameOfAnnotationSet) (by decide +kernel) (by decide +kernel)
-/-- `fn:containsSentence ≡ fn:sentenceInDocument⁻` -/
-theorem ax_fn_containsSentence_inv_fn_sentenceInDocument : ∀ x y, fn_containsSentence x y ↔ fn_sentenceInDocument y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_containsSentence) (S := rl_fn_sentenceInDocument) (ER := el_rl_fn_containsSentence) (ES := el_rl_fn_sentenceInDocument) (by decide +kernel) (by decide +kernel)
-/-- `fn:corpDocHeader ≡ fn:hasCorpDoc⁻` -/
-theorem ax_fn_corpDocHeader_inv_fn_hasCorpDoc : ∀ x y, fn_corpDocHeader x y ↔ fn_hasCorpDoc y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_corpDocHeader) (S := rl_fn_hasCorpDoc) (ER := el_rl_fn_corpDocHeader) (ES := el_rl_fn_hasCorpDoc) (by decide +kernel) (by decide +kernel)
-/-- `fn:corpDocOfSentence ≡ fn:sentenceInCorpDoc⁻` -/
-theorem ax_fn_corpDocOfSentence_inv_fn_sentenceInCorpDoc : ∀ x y, fn_corpDocOfSentence x y ↔ fn_sentenceInCorpDoc y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_corpDocOfSentence) (S := rl_fn_sentenceInCorpDoc) (ER := el_rl_fn_corpDocOfSentence) (ES := el_rl_fn_sentenceInCorpDoc) (by decide +kernel) (by decide +kernel)
-/-- `fn:excludes ≡ fn:isExcludedBy⁻` -/
-theorem ax_fn_excludes_inv_fn_isExcludedBy : ∀ x y, fn_excludes x y ↔ fn_isExcludedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_excludes) (S := rl_fn_isExcludedBy) (ER := el_rl_fn_excludes) (ES := el_rl_fn_isExcludedBy) (by decide +kernel) (by decide +kernel)
-/-- `fn:frameElementOf ≡ fn:hasFrameElement⁻` -/
-theorem ax_fn_frameElementOf_inv_fn_hasFrameElement : ∀ x y, fn_frameElementOf x y ↔ fn_hasFrameElement y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameElementOf) (S := rl_fn_hasFrameElement) (ER := el_rl_fn_frameElementOf) (ES := el_rl_fn_hasFrameElement) (by decide +kernel) (by decide +kernel)
-/-- `fn:frameHeader ≡ fn:hasFrame⁻` -/
-theorem ax_fn_frameHeader_inv_fn_hasFrame : ∀ x y, fn_frameHeader x y ↔ fn_hasFrame y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameHeader) (S := rl_fn_hasFrame) (ER := el_rl_fn_frameHeader) (ES := el_rl_fn_hasFrame) (by decide +kernel) (by decide +kernel)
-/-- `fn:fromCorpDoc ≡ fn:hasDocument⁻` -/
-theorem ax_fn_fromCorpDoc_inv_fn_hasDocument : ∀ x y, fn_fromCorpDoc x y ↔ fn_hasDocument y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_fromCorpDoc) (S := rl_fn_hasDocument) (ER := el_rl_fn_fromCorpDoc) (ES := el_rl_fn_hasDocument) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasCausative ≡ fn:isCausativeOf⁻` -/
-theorem ax_fn_hasCausative_inv_fn_isCausativeOf : ∀ x y, fn_hasCausative x y ↔ fn_isCausativeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasCausative) (S := rl_fn_isCausativeOf) (ER := el_rl_fn_hasCausative) (ES := el_rl_fn_isCausativeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFERelation ≡ fn:hasFERelation⁻` -/
-theorem ax_fn_hasFERelation_inv_fn_hasFERelation : ∀ x y, fn_hasFERelation x y ↔ fn_hasFERelation y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFERelation) (S := rl_fn_hasFERelation) (ER := el_rl_fn_hasFERelation) (ES := el_rl_fn_hasFERelation) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFEcoreSet ≡ fn:isFECoreSetOf⁻` -/
-theorem ax_fn_hasFEcoreSet_inv_fn_isFECoreSetOf : ∀ x y, fn_hasFEcoreSet x y ↔ fn_isFECoreSetOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFEcoreSet) (S := rl_fn_isFECoreSetOf) (ER := el_rl_fn_hasFEcoreSet) (ES := el_rl_fn_isFECoreSetOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFrameRelation ≡ fn:hasFrameRelation⁻` -/
-theorem ax_fn_hasFrameRelation_inv_fn_hasFrameRelation : ∀ x y, fn_hasFrameRelation x y ↔ fn_hasFrameRelation y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFrameRelation) (S := rl_fn_hasFrameRelation) (ER := el_rl_fn_hasFrameRelation) (ES := el_rl_fn_hasFrameRelation) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasHeader ≡ fn:headerFullTextAnno⁻` -/
-theorem ax_fn_hasHeader_inv_fn_headerFullTextAnno : ∀ x y, fn_hasHeader x y ↔ fn_headerFullTextAnno y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasHeader) (S := rl_fn_headerFullTextAnno) (ER := el_rl_fn_hasHeader) (ES := el_rl_fn_headerFullTextAnno) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasInchoative ≡ fn:isInchoativeOf⁻` -/
-theorem ax_fn_hasInchoative_inv_fn_isInchoativeOf : ∀ x y, fn_hasInchoative x y ↔ fn_isInchoativeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_isInchoativeOf) (ER := el_rl_fn_hasInchoative) (ES := el_rl_fn_isInchoativeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLabel ≡ fn:labelLayer⁻` -/
-theorem ax_fn_hasLabel_inv_fn_labelLayer : ∀ x y, fn_hasLabel x y ↔ fn_labelLayer y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLabel) (S := rl_fn_labelLayer) (ER := el_rl_fn_hasLabel) (ES := el_rl_fn_labelLayer) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLayer ≡ fn:layerAnnoSet⁻` -/
-theorem ax_fn_hasLayer_inv_fn_layerAnnoSet : ∀ x y, fn_hasLayer x y ↔ fn_layerAnnoSet y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLayer) (S := rl_fn_layerAnnoSet) (ER := el_rl_fn_hasLayer) (ES := el_rl_fn_layerAnnoSet) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLexUnit ≡ fn:lexUnitFrame⁻` -/
-theorem ax_fn_hasLexUnit_inv_fn_lexUnitFrame : ∀ x y, fn_hasLexUnit x y ↔ fn_lexUnitFrame y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLexUnit) (S := rl_fn_lexUnitFrame) (ER := el_rl_fn_hasLexUnit) (ES := el_rl_fn_lexUnitFrame) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLexeme ≡ fn:lexemeLU⁻` -/
-theorem ax_fn_hasLexeme_inv_fn_lexemeLU : ∀ x y, fn_hasLexeme x y ↔ fn_lexemeLU y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLexeme) (S := rl_fn_lexemeLU) (ER := el_rl_fn_hasLexeme) (ES := el_rl_fn_lexemeLU) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasMember ≡ fn:inCoreSet⁻` -/
-theorem ax_fn_hasMember_inv_fn_inCoreSet : ∀ x y, fn_hasMember x y ↔ fn_inCoreSet y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasMember) (S := rl_fn_inCoreSet) (ER := el_rl_fn_hasMember) (ES := el_rl_fn_inCoreSet) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSemType ≡ fn:isSemTypeOf⁻` -/
-theorem ax_fn_hasSemType_inv_fn_isSemTypeOf : ∀ x y, fn_hasSemType x y ↔ fn_isSemTypeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSemType) (S := rl_fn_isSemTypeOf) (ER := el_rl_fn_hasSemType) (ES := el_rl_fn_isSemTypeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSentence ≡ fn:sentenceFullTextAnno⁻` -/
-theorem ax_fn_hasSentence_inv_fn_sentenceFullTextAnno : ∀ x y, fn_hasSentence x y ↔ fn_sentenceFullTextAnno y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSentence) (S := rl_fn_sentenceFullTextAnno) (ER := el_rl_fn_hasSentence) (ES := el_rl_fn_sentenceFullTextAnno) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSentenceCount ≡ fn:sentenceCountLU⁻` -/
-theorem ax_fn_hasSentenceCount_inv_fn_sentenceCountLU : ∀ x y, fn_hasSentenceCount x y ↔ fn_sentenceCountLU y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSentenceCount) (S := rl_fn_sentenceCountLU) (ER := el_rl_fn_hasSentenceCount) (ES := el_rl_fn_sentenceCountLU) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSubFE ≡ fn:hasSuperFE⁻` -/
-theorem ax_fn_hasSubFE_inv_fn_hasSuperFE : ∀ x y, fn_hasSubFE x y ↔ fn_hasSuperFE y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSubFE) (S := rl_fn_hasSuperFE) (ER := el_rl_fn_hasSubFE) (ES := el_rl_fn_hasSuperFE) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSubType ≡ fn:hasSuperType⁻` -/
-theorem ax_fn_hasSubType_inv_fn_hasSuperType : ∀ x y, fn_hasSubType x y ↔ fn_hasSuperType y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSubType) (S := rl_fn_hasSuperType) (ER := el_rl_fn_hasSubType) (ES := el_rl_fn_hasSuperType) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasSubframe ≡ fn:subframeOf⁻` -/
-theorem ax_fn_hasSubframe_inv_fn_subframeOf : ∀ x y, fn_hasSubframe x y ↔ fn_subframeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasSubframe) (S := rl_fn_subframeOf) (ER := el_rl_fn_hasSubframe) (ES := el_rl_fn_subframeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:incorporatedFE ≡ fn:incorporatedInLU⁻` -/
-theorem ax_fn_incorporatedFE_inv_fn_incorporatedInLU : ∀ x y, fn_incorporatedFE x y ↔ fn_incorporatedInLU y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_incorporatedFE) (S := rl_fn_incorporatedInLU) (ER := el_rl_fn_incorporatedFE) (ES := el_rl_fn_incorporatedInLU) (by decide +kernel) (by decide +kernel)
-/-- `fn:inheritsFrom ≡ fn:isInheritedBy⁻` -/
-theorem ax_fn_inheritsFrom_inv_fn_isInheritedBy : ∀ x y, fn_inheritsFrom x y ↔ fn_isInheritedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_inheritsFrom) (S := rl_fn_isInheritedBy) (ER := el_rl_fn_inheritsFrom) (ES := el_rl_fn_isInheritedBy) (by decide +kernel) (by decide +kernel)
-/-- `fn:isPerspectivizedIn ≡ fn:perspectiveOn⁻` -/
-theorem ax_fn_isPerspectivizedIn_inv_fn_perspectiveOn : ∀ x y, fn_isPerspectivizedIn x y ↔ fn_perspectiveOn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_isPerspectivizedIn) (S := rl_fn_perspectiveOn) (ER := el_rl_fn_isPerspectivizedIn) (ES := el_rl_fn_perspectiveOn) (by decide +kernel) (by decide +kernel)
-/-- `fn:isPrecededBy ≡ fn:precedes⁻` -/
-theorem ax_fn_isPrecededBy_inv_fn_precedes : ∀ x y, fn_isPrecededBy x y ↔ fn_precedes y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_isPrecededBy) (S := rl_fn_precedes) (ER := el_rl_fn_isPrecededBy) (ES := el_rl_fn_precedes) (by decide +kernel) (by decide +kernel)
-/-- `fn:isRequiredBy ≡ fn:requires⁻` -/
-theorem ax_fn_isRequiredBy_inv_fn_requires : ∀ x y, fn_isRequiredBy x y ↔ fn_requires y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_isRequiredBy) (S := rl_fn_requires) (ER := el_rl_fn_isRequiredBy) (ES := el_rl_fn_requires) (by decide +kernel) (by decide +kernel)
-/-- `fn:isUsedBy ≡ fn:uses⁻` -/
-theorem ax_fn_isUsedBy_inv_fn_uses : ∀ x y, fn_isUsedBy x y ↔ fn_uses y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_isUsedBy) (S := rl_fn_uses) (ER := el_rl_fn_isUsedBy) (ES := el_rl_fn_uses) (by decide +kernel) (by decide +kernel)
-/-- `Functional(fn:isFECoreSetOf)` -/
-theorem ax_fn_isFECoreSetOf_func : ∀ x y z, fn_isFECoreSetOf x y → fn_isFECoreSetOf x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_fn_isFECoreSetOf) (by decide +kernel)
-/-- `InverseFunctional(fn:hasFEcoreSet)` -/
-theorem ax_fn_hasFEcoreSet_ifunc : ∀ x y z, fn_hasFEcoreSet x z → fn_hasFEcoreSet y z → x = y :=
-  fun x y z h1 h2 => DOLCE.Kit.funcL (n := N) (R := tl_fn_hasFEcoreSet) (by decide +kernel) z x y ((tinv_fn_hasFEcoreSet z x).mpr h1) ((tinv_fn_hasFEcoreSet z y).mpr h2)
-/-- `Symmetric(fn:hasFERelation)` -/
-theorem ax_fn_hasFERelation_symm : ∀ x y, fn_hasFERelation x y → fn_hasFERelation y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_fn_hasFERelation) (S := rl_fn_hasFERelation) (ER := el_rl_fn_hasFERelation) (by decide +kernel)
-/-- `Symmetric(fn:hasFrameRelation)` -/
-theorem ax_fn_hasFrameRelation_symm : ∀ x y, fn_hasFrameRelation x y → fn_hasFrameRelation y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_fn_hasFrameRelation) (S := rl_fn_hasFrameRelation) (ER := el_rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `domain(fn:FE_ID) = fn:FrameElement` -/
-theorem ax_fn_FE_ID_domain : ∀ x v, fn_FE_ID x v → fn_FrameElement x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_FE_ID) (B := m_fn_FrameElement) (by decide +kernel) x h.1
-/-- `domain(fn:FE_abbrev) = fn:FrameElement` -/
-theorem ax_fn_FE_abbrev_domain : ∀ x v, fn_FE_abbrev x v → fn_FrameElement x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_FE_abbrev) (B := m_fn_FrameElement) (by decide +kernel) x h.1
-/-- `domain(fn:FE_cBy) = fn:FrameElement` -/
-theorem ax_fn_FE_cBy_domain : ∀ x v, fn_FE_cBy x v → fn_FrameElement x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_FE_cBy) (B := m_fn_FrameElement) (by decide +kernel) x h.1
-/-- `domain(fn:FE_cDate) = fn:FrameElement` -/
-theorem ax_fn_FE_cDate_domain : ∀ x v, fn_FE_cDate x v → fn_FrameElement x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_fn_FE_cDate) (B := m_fn_FrameElement) (by decide +kernel) x h.1
+/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
+theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
+theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(involvesAgent isAgentInvolvedIn)` -/
+theorem ax_involvesAgent_inv_isAgentInvolvedIn : ∀ x y, involvesAgent x y ↔ isAgentInvolvedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_involvesAgent) (S := rl_isAgentInvolvedIn) (ER := el_rl_involvesAgent) (ES := el_rl_isAgentInvolvedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isAbout isReferenceOf)` -/
+theorem ax_isAbout_inv_isReferenceOf : ∀ x y, isAbout x y ↔ isReferenceOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isAbout) (S := rl_isReferenceOf) (ER := el_rl_isAbout) (ES := el_rl_isReferenceOf) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isConceptUsedIn usesConcept)` -/
+theorem ax_isConceptUsedIn_inv_usesConcept : ∀ x y, isConceptUsedIn x y ↔ usesConcept y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isConceptUsedIn) (S := rl_usesConcept) (ER := el_rl_isConceptUsedIn) (ES := el_rl_usesConcept) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isObservableAt isTimeOfObservationOf)` -/
+theorem ax_isObservableAt_inv_isTimeOfObservationOf : ∀ x y, isObservableAt x y ↔ isTimeOfObservationOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isObservableAt) (S := rl_isTimeOfObservationOf) (ER := el_rl_isObservableAt) (ES := el_rl_isTimeOfObservationOf) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isParametrizedBy parametrizes)` -/
+theorem ax_isParametrizedBy_inv_parametrizes : ∀ x y, isParametrizedBy x y ↔ parametrizes y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isParametrizedBy) (S := rl_parametrizes) (ER := el_rl_isParametrizedBy) (ES := el_rl_parametrizes) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isRealizedBy realizes)` -/
+theorem ax_isRealizedBy_inv_realizes : ∀ x y, isRealizedBy x y ↔ realizes y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isRealizedBy) (S := rl_realizes) (ER := el_rl_isRealizedBy) (ES := el_rl_realizes) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isReferenceOfInformationRealizedBy realizesInformationAbout)` -/
+theorem ax_isReferenceOfInformationRealizedBy_inv_realizesInformationAbout : ∀ x y, isReferenceOfInformationRealizedBy x y ↔ realizesInformationAbout y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isReferenceOfInformationRealizedBy) (S := rl_realizesInformationAbout) (ER := el_rl_isReferenceOfInformationRealizedBy) (ES := el_rl_realizesInformationAbout) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isRelatedToConcept isRelatedToConcept)` -/
+theorem ax_isRelatedToConcept_inv_isRelatedToConcept : ∀ x y, isRelatedToConcept x y ↔ isRelatedToConcept y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isRelatedToConcept) (S := rl_isRelatedToConcept) (ER := el_rl_isRelatedToConcept) (ES := el_rl_isRelatedToConcept) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isRelatedToDescription isRelatedToDescription)` -/
+theorem ax_isRelatedToDescription_inv_isRelatedToDescription : ∀ x y, isRelatedToDescription x y ↔ isRelatedToDescription y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isRelatedToDescription) (S := rl_isRelatedToDescription) (ER := el_rl_isRelatedToDescription) (ES := el_rl_isRelatedToDescription) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isSatisfiedBy satisfies)` -/
+theorem ax_isSatisfiedBy_inv_satisfies : ∀ x y, isSatisfiedBy x y ↔ satisfies y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isSatisfiedBy) (S := rl_satisfies) (ER := el_rl_isSatisfiedBy) (ES := el_rl_satisfies) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isSpecializedBy specializes)` -/
+theorem ax_isSpecializedBy_inv_specializes : ∀ x y, isSpecializedBy x y ↔ specializes y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isSpecializedBy) (S := rl_specializes) (ER := el_rl_isSpecializedBy) (ES := el_rl_specializes) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isSubordinatedTo isSuperordinatedTo)` -/
+theorem ax_isSubordinatedTo_inv_isSuperordinatedTo : ∀ x y, isSubordinatedTo x y ↔ isSuperordinatedTo y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isSubordinatedTo) (S := rl_isSuperordinatedTo) (ER := el_rl_isSubordinatedTo) (ES := el_rl_isSuperordinatedTo) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(isUnifiedBy unifies)` -/
+theorem ax_isUnifiedBy_inv_unifies : ∀ x y, isUnifiedBy x y ↔ unifies y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_isUnifiedBy) (S := rl_unifies) (ER := el_rl_isUnifiedBy) (ES := el_rl_unifies) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(nearTo nearTo)` -/
+theorem ax_nearTo_inv_nearTo : ∀ x y, nearTo x y ↔ nearTo y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_nearTo) (S := rl_nearTo) (ER := el_rl_nearTo) (ES := el_rl_nearTo) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(overlaps overlaps)` -/
+theorem ax_overlaps_inv_overlaps : ∀ x y, overlaps x y ↔ overlaps y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_overlaps) (S := rl_overlaps) (ER := el_rl_overlaps) (ES := el_rl_overlaps) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(sameSettingAs sameSettingAs)` -/
+theorem ax_sameSettingAs_inv_sameSettingAs : ∀ x y, sameSettingAs x y ↔ sameSettingAs y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_sameSettingAs) (S := rl_sameSettingAs) (ER := el_rl_sameSettingAs) (ES := el_rl_sameSettingAs) (by decide +kernel) (by decide +kernel)
+/-- `AsymmetricObjectProperty(hasComponent)` -/
+theorem ax_hasComponent_asymm : ∀ x y, hasComponent x y → ¬ hasComponent y x :=
+  DOLCE.Kit.asymmE (n := N) (R := rl_hasComponent) (ER := el_rl_hasComponent) (by decide +kernel)
+/-- `AsymmetricObjectProperty(isComponentOf)` -/
+theorem ax_isComponentOf_asymm : ∀ x y, isComponentOf x y → ¬ isComponentOf y x :=
+  DOLCE.Kit.asymmE (n := N) (R := rl_isComponentOf) (ER := el_rl_isComponentOf) (by decide +kernel)
+/-- `ReflexiveObjectProperty(hasPart)` -/
+theorem ax_hasPart_refl : ∀ x, hasPart x x :=
+  DOLCE.Kit.reflL (n := N) (R := rl_hasPart) (by decide +kernel)
+/-- `ReflexiveObjectProperty(isPartOf)` -/
+theorem ax_isPartOf_refl : ∀ x, isPartOf x x :=
+  DOLCE.Kit.reflL (n := N) (R := rl_isPartOf) (by decide +kernel)
+/-- `SymmetricObjectProperty(closeTo)` -/
+theorem ax_closeTo_symm : ∀ x y, closeTo x y → closeTo y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_closeTo) (S := rl_closeTo) (ER := el_rl_closeTo) (by decide +kernel)
+/-- `SymmetricObjectProperty(coparticipatesWith)` -/
+theorem ax_coparticipatesWith_symm : ∀ x y, coparticipatesWith x y → coparticipatesWith y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_coparticipatesWith) (S := rl_coparticipatesWith) (ER := el_rl_coparticipatesWith) (by decide +kernel)
+/-- `SymmetricObjectProperty(farFrom)` -/
+theorem ax_farFrom_symm : ∀ x y, farFrom x y → farFrom y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_farFrom) (S := rl_farFrom) (ER := el_rl_farFrom) (by decide +kernel)
+/-- `SymmetricObjectProperty(hasCommonBoundary)` -/
+theorem ax_hasCommonBoundary_symm : ∀ x y, hasCommonBoundary x y → hasCommonBoundary y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_hasCommonBoundary) (S := rl_hasCommonBoundary) (ER := el_rl_hasCommonBoundary) (by decide +kernel)
+/-- `SymmetricObjectProperty(isRelatedToConcept)` -/
+theorem ax_isRelatedToConcept_symm : ∀ x y, isRelatedToConcept x y → isRelatedToConcept y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_isRelatedToConcept) (S := rl_isRelatedToConcept) (ER := el_rl_isRelatedToConcept) (by decide +kernel)
+/-- `SymmetricObjectProperty(isRelatedToDescription)` -/
+theorem ax_isRelatedToDescription_symm : ∀ x y, isRelatedToDescription x y → isRelatedToDescription y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_isRelatedToDescription) (S := rl_isRelatedToDescription) (ER := el_rl_isRelatedToDescription) (by decide +kernel)
+/-- `SymmetricObjectProperty(nearTo)` -/
+theorem ax_nearTo_symm : ∀ x y, nearTo x y → nearTo y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_nearTo) (S := rl_nearTo) (ER := el_rl_nearTo) (by decide +kernel)
+/-- `SymmetricObjectProperty(overlaps)` -/
+theorem ax_overlaps_symm : ∀ x y, overlaps x y → overlaps y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_overlaps) (S := rl_overlaps) (ER := el_rl_overlaps) (by decide +kernel)
+/-- `SymmetricObjectProperty(sameSettingAs)` -/
+theorem ax_sameSettingAs_symm : ∀ x y, sameSettingAs x y → sameSettingAs y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_sameSettingAs) (S := rl_sameSettingAs) (ER := el_rl_sameSettingAs) (by decide +kernel)
+/-- `TransitiveObjectProperty(follows)` -/
+theorem ax_follows_trans : ∀ x y z, follows x y → follows y z → follows x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_follows) (S := rl_follows) (T := rl_follows) (ER := el_rl_follows) (by decide +kernel)
+/-- `TransitiveObjectProperty(hasPart)` -/
+theorem ax_hasPart_trans : ∀ x y z, hasPart x y → hasPart y z → hasPart x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_hasPart) (S := rl_hasPart) (T := rl_hasPart) (ER := el_rl_hasPart) (by decide +kernel)
+/-- `TransitiveObjectProperty(hasProperPart)` -/
+theorem ax_hasProperPart_trans : ∀ x y z, hasProperPart x y → hasProperPart y z → hasProperPart x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_hasProperPart) (S := rl_hasProperPart) (T := rl_hasProperPart) (ER := el_rl_hasProperPart) (by decide +kernel)
+/-- `TransitiveObjectProperty(isPartOf)` -/
+theorem ax_isPartOf_trans : ∀ x y z, isPartOf x y → isPartOf y z → isPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isPartOf) (S := rl_isPartOf) (T := rl_isPartOf) (ER := el_rl_isPartOf) (by decide +kernel)
+/-- `TransitiveObjectProperty(isPropertPartOf)` -/
+theorem ax_isPropertPartOf_trans : ∀ x y z, isPropertPartOf x y → isPropertPartOf y z → isPropertPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isPropertPartOf) (S := rl_isPropertPartOf) (T := rl_isPropertPartOf) (ER := el_rl_isPropertPartOf) (by decide +kernel)
+/-- `TransitiveObjectProperty(isSpecializedBy)` -/
+theorem ax_isSpecializedBy_trans : ∀ x y z, isSpecializedBy x y → isSpecializedBy y z → isSpecializedBy x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isSpecializedBy) (S := rl_isSpecializedBy) (T := rl_isSpecializedBy) (ER := el_rl_isSpecializedBy) (by decide +kernel)
+/-- `TransitiveObjectProperty(precedes)` -/
+theorem ax_precedes_trans : ∀ x y z, precedes x y → precedes y z → precedes x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_precedes) (S := rl_precedes) (T := rl_precedes) (ER := el_rl_precedes) (by decide +kernel)
+/-- `TransitiveObjectProperty(specializes)` -/
+theorem ax_specializes_trans : ∀ x y z, specializes x y → specializes y z → specializes x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_specializes) (S := rl_specializes) (T := rl_specializes) (ER := el_rl_specializes) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(defines classifies) describes)` -/
+theorem ax_describes_chain1 : ∀ x y z, defines x y → classifies y z → describes x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_defines) (S := rl_classifies) (T := rl_describes) (ER := el_rl_defines) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(hasPart expresses) expresses)` -/
+theorem ax_expresses_chain1 : ∀ x y z, hasPart x y → expresses y z → expresses x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_hasPart) (S := rl_expresses) (T := rl_expresses) (ER := el_rl_hasPart) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(hasSetting isSettingFor) sameSettingAs)` -/
+theorem ax_sameSettingAs_chain1 : ∀ x y z, hasSetting x y → isSettingFor y z → sameSettingAs x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_hasSetting) (S := rl_isSettingFor) (T := rl_sameSettingAs) (ER := el_rl_hasSetting) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)` -/
+theorem ax_coparticipatesWith_chain1 : ∀ x y z, isParticipantIn x y → hasParticipant y z → coparticipatesWith x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isParticipantIn) (S := rl_hasParticipant) (T := rl_coparticipatesWith) (ER := el_rl_isParticipantIn) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(isSettingFor isSatisfiedBy) hasInScope)` -/
+theorem ax_hasInScope_chain1 : ∀ x y z, isSettingFor x y → isSatisfiedBy y z → hasInScope x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isSettingFor) (S := rl_isSatisfiedBy) (T := rl_hasInScope) (ER := el_rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(realizes isAbout) realizesInformationAbout)` -/
+theorem ax_realizesInformationAbout_chain1 : ∀ x y z, realizes x y → isAbout y z → realizesInformationAbout x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_realizes) (S := rl_isAbout) (T := rl_realizesInformationAbout) (ER := el_rl_realizes) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(satisfies hasSetting) isInScopeOf)` -/
+theorem ax_isInScopeOf_chain1 : ∀ x y z, satisfies x y → hasSetting y z → isInScopeOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_satisfies) (S := rl_hasSetting) (T := rl_isInScopeOf) (ER := el_rl_satisfies) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(usesConcept classifies) describes)` -/
+theorem ax_describes_chain2 : ∀ x y z, usesConcept x y → classifies y z → describes x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_usesConcept) (S := rl_classifies) (T := rl_describes) (ER := el_rl_usesConcept) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(inv(includesWhole) includesPart) hasPart)` -/
+theorem ax_hasPart_chain1 : ∀ x y z, includesWhole y x → includesPart y z → hasPart x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_includesWhole) (S := rl_includesPart) (T := rl_hasPart) (ER := el_rl_includesWhole) (by decide +kernel)
+/-- `DataPropertyDomain(hasDataValue Entity)` -/
+theorem ax_hasDataValue_domain : ∀ x v, hasDataValue x v → Entity x :=
+  fun _ _ h => h.elim
+/-- `DataPropertyDomain(hasEventDate Event)` -/
+theorem ax_hasEventDate_domain : ∀ x v, hasEventDate x v → Event x :=
+  fun _ _ h => h.elim
+/-- `DataPropertyDomain(hasIntervalDate TimeInterval)` -/
+theorem ax_hasIntervalDate_domain : ∀ x v, hasIntervalDate x v → TimeInterval x :=
+  fun _ _ h => h.elim
+/-- `DataPropertyDomain(hasParameterDataValue Parameter)` -/
+theorem ax_hasParameterDataValue_domain : ∀ x v, hasParameterDataValue x v → Parameter x :=
+  fun _ _ h => h.elim
+/-- `DataPropertyDomain(hasRegionDataValue Region)` -/
+theorem ax_hasRegionDataValue_domain : ∀ x v, hasRegionDataValue x v → Region x :=
+  fun _ _ h => h.elim
+/-- `DataPropertyRange(hasEventDate xsd:dateTime)` -/
+theorem ax_hasEventDate_range : ∀ x v, hasEventDate x v → dateTime v :=
+  fun _ _ h => h.elim
+/-- `DataPropertyRange(hasIntervalDate xsd:dateTime)` -/
+theorem ax_hasIntervalDate_range : ∀ x v, hasIntervalDate x v → dateTime v :=
+  fun _ _ h => h.elim
+/-- `SubDataPropertyOf(hasEventDate hasDataValue)` -/
+theorem ax_hasEventDate_sub_hasDataValue : ∀ x v, hasEventDate x v → hasDataValue x v :=
+  fun _ _ h => h
+/-- `SubDataPropertyOf(hasIntervalDate hasRegionDataValue)` -/
+theorem ax_hasIntervalDate_sub_hasRegionDataValue : ∀ x v, hasIntervalDate x v → hasRegionDataValue x v :=
+  fun _ _ h => h
+/-- `SubDataPropertyOf(hasParameterDataValue hasDataValue)` -/
+theorem ax_hasParameterDataValue_sub_hasDataValue : ∀ x v, hasParameterDataValue x v → hasDataValue x v :=
+  fun _ _ h => h
+/-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
+theorem ax_hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v :=
+  fun _ _ h => h
+/-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_Attribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
+theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_BeingAt) (P := rl_includesEntity) (Q := rl_includesPlace) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_DimensionalAttribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(IndividualAttribution () (includesEntity includesAttribute includesTime))` -/
+theorem ax_IndividualAttribution_key : ∀ a b v0 v1 v2, IndividualAttribution a → IndividualAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_IndividualAttribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(Parthood () (includesPart includesWhole includesTime))` -/
+theorem ax_Parthood_key : ∀ a b v0 v1 v2, Parthood a → Parthood b → includesPart a v0 → includesPart b v0 → includesWhole a v1 → includesWhole b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_Parthood) (P := rl_includesPart) (Q := rl_includesWhole) (R := rl_includesTime) (by decide +kernel)
+/-- `SubClassOf(Action d0_Activity)` -/
+theorem ax_Action_sub_d0_Activity : ∀ x, Action x → d0_Activity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Action) (B := m_d0_Activity) (by decide +kernel) x h
+/-- `SubClassOf(Parameter d0_Characteristic)` -/
+theorem ax_Parameter_sub_d0_Characteristic : ∀ x, Parameter x → d0_Characteristic x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Parameter) (B := m_d0_Characteristic) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalPlace d0_Location)` -/
+theorem ax_PhysicalPlace_sub_d0_Location : ∀ x, PhysicalPlace x → d0_Location x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalPlace) (B := m_d0_Location) (by decide +kernel) x h
+/-- `SubClassOf(Place d0_Location)` -/
+theorem ax_Place_sub_d0_Location : ∀ x, Place x → d0_Location x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Place) (B := m_d0_Location) (by decide +kernel) x h
+/-- `SubClassOf(Quality d0_Characteristic)` -/
+theorem ax_Quality_sub_d0_Characteristic : ∀ x, Quality x → d0_Characteristic x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Quality) (B := m_d0_Characteristic) (by decide +kernel) x h
+/-- `SubClassOf(Region d0_Characteristic)` -/
+theorem ax_Region_sub_d0_Characteristic : ∀ x, Region x → d0_Characteristic x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Region) (B := m_d0_Characteristic) (by decide +kernel) x h
+/-- `SubClassOf(SpaceRegion d0_Location)` -/
+theorem ax_SpaceRegion_sub_d0_Location : ∀ x, SpaceRegion x → d0_Location x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_SpaceRegion) (B := m_d0_Location) (by decide +kernel) x h
+/-- `SubClassOf(Task d0_Activity)` -/
+theorem ax_Task_sub_d0_Activity : ∀ x, Task x → d0_Activity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Task) (B := m_d0_Activity) (by decide +kernel) x h
+/-- `SubClassOf(d0_CognitiveEntity (Event ⊔ Object ⊔ Quality))` -/
+theorem ax_d0_CognitiveEntity_sub_Event_or_Object_or_Quality : ∀ x, d0_CognitiveEntity x → (Event x ∨ Object x ∨ Quality x) :=
+  fun x h => (DOLCE.Kit.or3.1 (DUL.Kit.sub_named (n := N) (A := m_d0_CognitiveEntity) (B := (m_Event ||| (m_Object ||| m_Quality))) (by decide +kernel) x h))
+/-- `SubClassOf(d0_CognitiveEntity ∃hasLocation.PhysicalAgent)` -/
+theorem ax_d0_CognitiveEntity_sub_some_hasLocation_PhysicalAgent : ∀ x, d0_CognitiveEntity x → (∃ y1, hasLocation x y1 ∧ PhysicalAgent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_d0_CognitiveEntity) (R := rl_hasLocation) (D := m_PhysicalAgent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(d0_Domain (d0_System ⊓ (≥ 2 hasComponent.SocialObject)))` -/
+theorem ax_d0_Domain_sub_d0_System_and_atLeast2_hasComponent_SocialObject : ∀ x, d0_Domain x → (d0_System x ∧ (∃ y1 y2, y1 ≠ y2 ∧ hasComponent x y1 ∧ SocialObject y1 ∧ hasComponent x y2 ∧ SocialObject y2)) :=
+  fun x hx => ⟨(show ∀ x, d0_Domain x → d0_System x from fun x h => DUL.Kit.sub_named (n := N) (A := m_d0_Domain) (B := m_d0_System) (by decide +kernel) x h) x hx, (show ∀ x, d0_Domain x → (∃ y1 y2, y1 ≠ y2 ∧ hasComponent x y1 ∧ SocialObject y1 ∧ hasComponent x y2 ∧ SocialObject y2) from DOLCE.Kit.min2FlatL (n := N) (A := m_d0_Domain) (R := rl_hasComponent) (D := m_SocialObject) (by decide +kernel)) x hx⟩
+/-- `SubClassOf(d0_Domain d0_Subject)` -/
+theorem ax_d0_Domain_sub_d0_Subject : ∀ x, d0_Domain x → d0_Subject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_d0_Domain) (B := m_d0_Subject) (by decide +kernel) x h
+/-- `SubClassOf(d0_System (ObjectAggregate ⊓ (≥ 2 hasComponent.Object)))` -/
+theorem ax_d0_System_sub_ObjectAggregate_and_atLeast2_hasComponent_Object : ∀ x, d0_System x → (ObjectAggregate x ∧ (∃ y1 y2, y1 ≠ y2 ∧ hasComponent x y1 ∧ Object y1 ∧ hasComponent x y2 ∧ Object y2)) :=
+  fun x hx => ⟨(show ∀ x, d0_System x → ObjectAggregate x from fun x h => DUL.Kit.sub_named (n := N) (A := m_d0_System) (B := m_ObjectAggregate) (by decide +kernel) x h) x hx, (show ∀ x, d0_System x → (∃ y1 y2, y1 ≠ y2 ∧ hasComponent x y1 ∧ Object y1 ∧ hasComponent x y2 ∧ Object y2) from DOLCE.Kit.min2FlatL (n := N) (A := m_d0_System) (R := rl_hasComponent) (D := m_Object) (by decide +kernel)) x hx⟩
+/-- `EquivalentClasses(d0_Activity (Action ⊔ Task))` -/
+theorem ax_d0_Activity_def : ∀ x, d0_Activity x ↔ (Action x ∨ Task x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_Activity) (U := (m_Action ||| m_Task)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `EquivalentClasses(d0_Characteristic (Parameter ⊔ Quality ⊔ Region))` -/
+theorem ax_d0_Characteristic_def : ∀ x, d0_Characteristic x ↔ (Parameter x ∨ Quality x ∨ Region x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_Characteristic) (U := (m_Parameter ||| (m_Quality ||| m_Region))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `EquivalentClasses(d0_CollectiveEntity (Collection ⊔ ObjectAggregate))` -/
+theorem ax_d0_CollectiveEntity_def : ∀ x, d0_CollectiveEntity x ↔ (Collection x ∨ ObjectAggregate x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_CollectiveEntity) (U := (m_Collection ||| m_ObjectAggregate)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `EquivalentClasses(d0_Event (Event ⊔ EventType))` -/
+theorem ax_d0_Event_def : ∀ x, d0_Event x ↔ (Event x ∨ EventType x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_Event) (U := (m_Event ||| m_EventType)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `EquivalentClasses(d0_Eventuality (Event ⊔ EventType ⊔ Situation))` -/
+theorem ax_d0_Eventuality_def : ∀ x, d0_Eventuality x ↔ (Event x ∨ EventType x ∨ Situation x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_Eventuality) (U := (m_Event ||| (m_EventType ||| m_Situation))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `EquivalentClasses(d0_Location (PhysicalPlace ⊔ Place ⊔ SpaceRegion))` -/
+theorem ax_d0_Location_def : ∀ x, d0_Location x ↔ (PhysicalPlace x ∨ Place x ∨ SpaceRegion x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_d0_Location) (U := (m_PhysicalPlace ||| (m_Place ||| m_SpaceRegion))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `EquivalentClasses(d0_Subject ∃d0_isFocusOf.InformationEntity)` -/
+theorem ax_d0_Subject_def : ∀ x, d0_Subject x ↔ (∃ y1, d0_isFocusOf x y1 ∧ InformationEntity y1) :=
+  fun x => ⟨(show ∀ x, d0_Subject x → (∃ y1, d0_isFocusOf x y1 ∧ InformationEntity y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_d0_Subject) (R := rl_d0_isFocusOf) (D := m_InformationEntity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_d0_Subject) (R := rl_d0_isFocusOf) (D := m_InformationEntity) (by decide +kernel) x⟩
+/-- `SubObjectPropertyOf(d0_hasFocus isAbout)` -/
+theorem ax_d0_hasFocus_sub_isAbout : ∀ x y, d0_hasFocus x y → isAbout x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_d0_hasFocus) (S := rl_isAbout) (by decide +kernel)
+/-- `SubObjectPropertyOf(d0_isFocusOf isReferenceOf)` -/
+theorem ax_d0_isFocusOf_sub_isReferenceOf : ∀ x y, d0_isFocusOf x y → isReferenceOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_d0_isFocusOf) (S := rl_isReferenceOf) (by decide +kernel)
+/-- `InverseObjectProperties(d0_hasFocus d0_isFocusOf)` -/
+theorem ax_d0_hasFocus_inv_d0_isFocusOf : ∀ x y, d0_hasFocus x y ↔ d0_isFocusOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_d0_hasFocus) (S := rl_d0_isFocusOf) (ER := el_rl_d0_hasFocus) (ES := el_rl_d0_isFocusOf) (by decide +kernel) (by decide +kernel)
+/-- `sem:Expression ⊑ sem:InformationEntity` -/
+theorem ax_sem_Expression_sub_sem_InformationEntity : ∀ x, sem_Expression x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_Expression) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `sem:Expression ⊑ ∃sem:hasManifestation.sem:Manifestation` -/
+theorem ax_sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation : ∀ x, sem_Expression x → (∃ y1, sem_hasManifestation x y1 ∧ sem_Manifestation y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Expression) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:LinguisticAct ⊑ sit:Situation` -/
+theorem ax_sem_LinguisticAct_sub_sit_Situation : ∀ x, sem_LinguisticAct x → sit_Situation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_LinguisticAct) (B := m_sit_Situation) (by decide +kernel) x h
+/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.agr:Agent` -/
+theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_agr_Agent : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ agr_Agent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_agr_Agent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Expression` -/
+theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Expression : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Expression y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Expression) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Manifestation` -/
+theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Manifestation : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Manifestation y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Manifestation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Meaning` -/
+theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Meaning : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Meaning y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Reference` -/
+theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Reference : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Reference y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `sem:Manifestation ⊑ sem:InformationEntity` -/
+theorem ax_sem_Manifestation_sub_sem_InformationEntity : ∀ x, sem_Manifestation x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_Manifestation) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `sit:Situation ⊑ (≥ 1 sit:isSettingFor)` -/
+theorem ax_sit_Situation_sub_atLeast1_sit_isSettingFor : ∀ x, sit_Situation x → (∃ y1, sit_isSettingFor x y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sit_Situation) (R := rl_sit_isSettingFor) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1
+/-- `sem:Expression ≡ ∃sem:expresses.sem:Meaning` -/
+theorem ax_sem_Expression_def : ∀ x, sem_Expression x ↔ (∃ y1, sem_expresses x y1 ∧ sem_Meaning y1) :=
+  fun x => ⟨(show ∀ x, sem_Expression x → (∃ y1, sem_expresses x y1 ∧ sem_Meaning y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Expression) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_sem_Expression) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x⟩
+/-- `sem:InformationEntity ≡ (sem:Expression ⊔ sem:Manifestation)` -/
+theorem ax_sem_InformationEntity_def : ∀ x, sem_InformationEntity x ↔ (sem_Expression x ∨ sem_Manifestation x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_sem_InformationEntity) (U := (m_sem_Expression ||| m_sem_Manifestation)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `sem:InformationEntity ≡ (∃sem:denotes.sem:Reference ⊔ ∃sem:hasInterpretant.sem:Meaning)` -/
+theorem ax_sem_InformationEntity_def_2 : ∀ x, sem_InformationEntity x ↔ ((∃ y1, sem_denotes x y1 ∧ sem_Reference y1) ∨ (∃ y2, sem_hasInterpretant x y2 ∧ sem_Meaning y2)) :=
+  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_InformationEntity) (B := (m_sem_InformationEntity_part1 ||| m_sem_InformationEntity_part2)) (by decide +kernel) x h)).imp
+      (DOLCE.Kit.someL (n := N) (A := m_sem_InformationEntity_part1) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x)
+      (DOLCE.Kit.someL (n := N) (A := m_sem_InformationEntity_part2) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x),
+    fun h => h.elim
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_InformationEntity) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x)
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_InformationEntity) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x)⟩
+/-- `sem:Manifestation ≡ ∃sem:isManifestationOf.sem:InformationEntity` -/
+theorem ax_sem_Manifestation_def : ∀ x, sem_Manifestation x ↔ (∃ y1, sem_isManifestationOf x y1 ∧ sem_InformationEntity y1) :=
+  fun x => ⟨(show ∀ x, sem_Manifestation x → (∃ y1, sem_isManifestationOf x y1 ∧ sem_InformationEntity y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Manifestation) (R := rl_sem_isManifestationOf) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_sem_Manifestation) (R := rl_sem_isManifestationOf) (D := m_sem_InformationEntity) (by decide +kernel) x⟩
+/-- `sem:Meaning ≡ (∃sem:isConceptualizationOf.sem:Reference ⊔ ∃sem:isInterpretantFor.sem:InformationEntity)` -/
+theorem ax_sem_Meaning_def : ∀ x, sem_Meaning x ↔ ((∃ y1, sem_isConceptualizationOf x y1 ∧ sem_Reference y1) ∨ (∃ y2, sem_isInterpretantFor x y2 ∧ sem_InformationEntity y2)) :=
+  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_Meaning) (B := (m_sem_Meaning_part1 ||| m_sem_Meaning_part2)) (by decide +kernel) x h)).imp
+      (DOLCE.Kit.someL (n := N) (A := m_sem_Meaning_part1) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x)
+      (DOLCE.Kit.someL (n := N) (A := m_sem_Meaning_part2) (R := rl_sem_isInterpretantFor) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x),
+    fun h => h.elim
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Meaning) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x)
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Meaning) (R := rl_sem_isInterpretantFor) (D := m_sem_InformationEntity) (by decide +kernel) x)⟩
+/-- `sem:Reference ≡ (∃sem:hasConceptualization.sem:Meaning ⊔ ∃sem:isDenotedBy.sem:InformationEntity)` -/
+theorem ax_sem_Reference_def : ∀ x, sem_Reference x ↔ ((∃ y1, sem_hasConceptualization x y1 ∧ sem_Meaning y1) ∨ (∃ y2, sem_isDenotedBy x y2 ∧ sem_InformationEntity y2)) :=
+  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_Reference) (B := (m_sem_Reference_part1 ||| m_sem_Reference_part2)) (by decide +kernel) x h)).imp
+      (DOLCE.Kit.someL (n := N) (A := m_sem_Reference_part1) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x)
+      (DOLCE.Kit.someL (n := N) (A := m_sem_Reference_part2) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x),
+    fun h => h.elim
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Reference) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x)
+      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Reference) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) x)⟩
+/-- `domain(sem:denotes) = sem:InformationEntity` -/
+theorem ax_sem_denotes_domain : ∀ x y, sem_denotes x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_denotes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:expresses) = sem:Expression` -/
+theorem ax_sem_expresses_domain : ∀ x y, sem_expresses x y → sem_Expression x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_expresses) (D := m_sem_Expression) (by decide +kernel) x y h
+/-- `domain(sem:hasConceptualization) = sem:Reference` -/
+theorem ax_sem_hasConceptualization_domain : ∀ x y, sem_hasConceptualization x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `domain(sem:hasInterpretant) = sem:InformationEntity` -/
+theorem ax_sem_hasInterpretant_domain : ∀ x y, sem_hasInterpretant x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:hasManifestation) = sem:InformationEntity` -/
+theorem ax_sem_hasManifestation_domain : ∀ x y, sem_hasManifestation x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(sem:isConceptualizationOf) = sem:Meaning` -/
+theorem ax_sem_isConceptualizationOf_domain : ∀ x y, sem_isConceptualizationOf x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isDenotedBy) = sem:Reference` -/
+theorem ax_sem_isDenotedBy_domain : ∀ x y, sem_isDenotedBy x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `domain(sem:isExpressedBy) = sem:Meaning` -/
+theorem ax_sem_isExpressedBy_domain : ∀ x y, sem_isExpressedBy x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isExpressedBy) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isInterpretantFor) = sem:Meaning` -/
+theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
+theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
+/-- `domain(sem:relatedMeaning) = sem:Meaning` -/
+theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sit:hasSetting) = Thing` -/
+theorem ax_sit_hasSetting_domain : ∀ x y, sit_hasSetting x y → True :=
+  fun _ _ _ => trivial
+/-- `domain(sit:isSettingFor) = sit:Situation` -/
+theorem ax_sit_isSettingFor_domain : ∀ x y, sit_isSettingFor x y → sit_Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sit_isSettingFor) (D := m_sit_Situation) (by decide +kernel) x y h
+/-- `range(sem:denotes) = sem:Reference` -/
+theorem ax_sem_denotes_range : ∀ x y, sem_denotes x y → sem_Reference y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `range(sem:expresses) = sem:Meaning` -/
+theorem ax_sem_expresses_range : ∀ x y, sem_expresses x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasConceptualization) = sem:Meaning` -/
+theorem ax_sem_hasConceptualization_range : ∀ x y, sem_hasConceptualization x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasInterpretant) = sem:Meaning` -/
+theorem ax_sem_hasInterpretant_range : ∀ x y, sem_hasInterpretant x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x y h
 
 end Framester.Core.Model

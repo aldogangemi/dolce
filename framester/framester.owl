@@ -2,7 +2,7 @@
 <rdf:RDF xmlns="https://w3id.org/framester/schema/"
      xml:base="https://w3id.org/framester/schema/"
      xmlns:dc="http://purl.org/dc/elements/1.1/"
-     xmlns:cop="http://www.ontologydesignpatterns.org/cp/owl/coparticipation.owl#"
+     xmlns:cop="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
      xmlns:dul="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -26,10 +26,7 @@
     <owl:Ontology rdf:about="https://w3id.org/framester/schema/">
         <owl:versionIRI rdf:resource="https://w3id.org/framester/schema/1.9"/>
         <owl:imports rdf:resource="http://babelnet.org/rdf/"/>
-        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/coparticipation.owl"/>
-        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl"/>
-        <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/d0.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/metanet/metanetschema.ttl"/>
@@ -41,7 +38,7 @@
         <owl:imports rdf:resource="https://w3id.org/framester/vn/schema/"/>
         <owl:imports rdf:resource="https://w3id.org/framester/wn/wn30/schema/"/>
         <rdfs:comment>The schema for Framester data. It provides a foundational OWL ontology for the schemas from WordNet, VerbNet, FrameNet, BabelNet, Propbank, Preposition Project, etc., using the descriptionandsituation.owl and semiotics.owl ontology design patterns. It is also compatible (and aligned) to SKOS, Lemon and Ontolex-Lemon.</rdfs:comment>
-        <owl:versionInfo>1.9.4 (proposed), 12-27-2026. Imports DUL 4.5 and DOLCE-Zero. Corrected the order of the property chain for dul:sameSettingAs, which now relates the entities in the setting of one situation, as in DUL. Added the equivalence for the old IRI of the parent property of the Preposition Project ontology.
+        <owl:versionInfo>1.9.4 (proposed), 12-27-2026. Imports DUL 4.5 and DOLCE-Zero, and uses their terms directly instead of the content patterns cloned from DUL (descriptionandsituation, coparticipation, specialization), whose disjointness between concepts and descriptions DUL does not have; only semiotics.owl is still imported, with the terms it takes from situation.owl and agentrole.owl equated to DUL. Removed the property chain of dul:sameSettingAs, which DUL provides. Semantic roles are DUL concepts; binary projections may have any number of unary selections (alternatives, read as a union). Added selectionalSemType for the semantic types of frame elements, in place of the axiom that made every fn:hasSemType a unary selection. Removed the subproperty axioms fn:hasFERelation under subsumes, po:oprep under ontolex:isSenseOf, and own2dul:d0 under ontolex:reference. Added the equivalence for the old IRI of the parent property of the Preposition Project ontology.
 1.9.3, 05-19-2025. Fixed inconsistencies due to a rogue property chain for semanticRole, and a subproperty axiom for sameSettingAs. Added equivalences for double IRIs of WordNet, VerbNet, PrepOnto and other vocabularies&apos; classes and properties (to be fixed in data!).
 1.9.2, 05-25-2023. Added disjointness axioms between Frame, FrameOccurrence, and WordExpression.
 1.9.1, 05-24-2023 by Aldo Gangemi. Added some classes (WordExpression, Synset, Sense), properties, restrictions, and comments for the Framester Core schema.
@@ -101,26 +98,42 @@
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/classification.owl#isClassifiedBy -->
+    <!-- http://www.ontologydesignpatterns.org/cp/owl/situation.owl#hasSetting -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/classification.owl#isClassifiedBy">
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#hasSetting">
+        <owl:equivalentProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor">
+        <owl:equivalentProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy -->
+
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#hasConceptualization"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/coparticipation.owl#coparticipatesWith -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#coparticipatesWith -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/coparticipation.owl#coparticipatesWith">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#coparticipatesWith">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/description.owl#usesConcept -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#usesConcept -->
 
-    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/description.owl#usesConcept">
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#usesConcept">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/intensionalComponent"/>
@@ -172,45 +185,21 @@
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#isSpecializedBy -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSpecializedBy -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#isSpecializedBy">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSpecializedBy">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumes"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#requires -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes -->
 
-    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#requires">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes -->
-
-    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes">
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs -->
-
-    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#sameSettingAs">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
-        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-        <owl:propertyChainAxiom rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#hasSetting"/>
-            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor"/>
-        </owl:propertyChainAxiom>
     </owl:ObjectProperty>
     
 
@@ -219,7 +208,6 @@
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#d0">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/lemon/ontolex#reference"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
         <rdfs:range rdf:resource="https://w3id.org/framester/schema/OntologyClass"/>
     </owl:ObjectProperty>
@@ -249,7 +237,7 @@
     <!-- http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#hyp -->
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#hyp">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
     </owl:ObjectProperty>
     
@@ -276,7 +264,7 @@
     <!-- http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#proxhyp -->
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#proxhyp">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
     </owl:ObjectProperty>
     
@@ -601,7 +589,6 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/framenet/tbox/hasFERelation">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumes"/>
     </owl:ObjectProperty>
     
 
@@ -679,7 +666,6 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/framenet/tbox/hasSemType">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/unarySelection"/>
     </owl:ObjectProperty>
     
 
@@ -728,7 +714,7 @@
     <!-- https://w3id.org/framester/framenet/tbox/hasSuperType -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/framenet/tbox/hasSuperType">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
     </owl:ObjectProperty>
     
@@ -935,7 +921,6 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/prep/prepont/oprep">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#isExpressedBy"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/lemon/ontolex#isSenseOf"/>
     </owl:ObjectProperty>
     
 
@@ -1071,7 +1056,7 @@ It is inspired by Fillmore&apos;s evocation from frame semantics.</rdfs:comment>
     <!-- https://w3id.org/framester/schema/frameFor -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/frameFor">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl#isSatisfiedBy"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSatisfiedBy"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <owl:inverseOf rdf:resource="https://w3id.org/framester/schema/occurrenceOf"/>
         <rdfs:domain rdf:resource="https://w3id.org/framester/schema/Frame"/>
@@ -1132,7 +1117,7 @@ In Framester, this holds in particular for frames and their aspects (roles, type
     <!-- https://w3id.org/framester/schema/hasUnaryType -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/hasUnaryType">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/classification.owl#isClassifiedBy"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#hasConceptualization"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
@@ -1190,7 +1175,7 @@ For those reasons, this relation is mainly a placeholder for more specific theor
     <!-- https://w3id.org/framester/schema/occurrenceOf -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/occurrenceOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl#satisfies"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#satisfies"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#hasConceptualization"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/framester/schema/FrameOccurrence"/>
@@ -1235,12 +1220,12 @@ For those reasons, this relation is mainly a placeholder for more specific theor
     <!-- https://w3id.org/framester/schema/playsRoleIn -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/playsRoleIn">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/descriptionandsituation.owl#isDescribedBy"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDescribedBy"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
         <rdfs:range rdf:resource="https://w3id.org/framester/schema/Frame"/>
         <owl:propertyChainAxiom rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/classification.owl#isClassifiedBy"/>
+            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
             <rdf:Description rdf:about="https://w3id.org/framester/schema/projectionOf"/>
         </owl:propertyChainAxiom>
         <rdfs:comment>A shortcut relation for expressing that an individual classified by a type, which is a unary projection of a frame, plays a role in that frame. E.g. a specific soccer player can evoke the Soccer frame, since (s)he plays a role that is a projection in the Soccer frame.
@@ -1323,7 +1308,7 @@ It also applies to the sense/synset relations.</rdfs:comment>
     <!-- https://w3id.org/framester/schema/unaryProjection -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/unaryProjection">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/description.owl#usesConcept"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#usesConcept"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#relatedMeaning"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/hasProjection"/>
@@ -1345,10 +1330,22 @@ It also applies to the sense/synset relations.</rdfs:comment>
     <!-- https://w3id.org/framester/schema/unaryProjectionOf -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/unaryProjectionOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/description.owl#isConceptUsedIn"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isConceptUsedIn"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/projectionOf"/>
         <dc:creator>Aldo Gangemi</dc:creator>
         <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-01-30T12:05:54Z</dc:date>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/framester/schema/selectionalSemType -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/framester/schema/selectionalSemType">
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/framenet/tbox/hasSemType"/>
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/unarySelection"/>
+        <rdfs:domain rdf:resource="https://w3id.org/framester/framenet/tbox/FrameElement"/>
+        <rdfs:range rdf:resource="https://w3id.org/framester/framenet/tbox/SemType"/>
+        <rdfs:comment>The FrameNet semantic type of a frame element, which selects the type of its values. FrameNet also gives semantic types to frames and lexical units, where they are not selections: for those, only fn:hasSemType holds.</rdfs:comment>
     </owl:ObjectProperty>
     
 
@@ -1580,7 +1577,7 @@ It is currently deprecated because of new criteria to design Framester core role
     <!-- https://w3id.org/framester/wn/wn30/schema/hypernymOf -->
 
     <rdf:Description rdf:about="https://w3id.org/framester/wn/wn30/schema/hypernymOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#isSpecializedBy"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSpecializedBy"/>
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
     </rdf:Description>
     
@@ -1589,7 +1586,7 @@ It is currently deprecated because of new criteria to design Framester core role
     <!-- https://w3id.org/framester/wn/wn30/schema/hyponymOf -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/framester/wn/wn30/schema/hyponymOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/specialization.owl#specializes"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#specializes"/>
         <rdfs:subPropertyOf rdf:resource="https://w3id.org/framester/schema/subsumedUnder"/>
     </owl:ObjectProperty>
     
@@ -1720,6 +1717,22 @@ It is currently deprecated because of new criteria to design Framester core role
     
 
 
+    <!-- http://www.ontologydesignpatterns.org/cp/owl/agentrole.owl#Agent -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/agentrole.owl#Agent">
+        <owl:equivalentClass rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation -->
+
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation">
+        <owl:equivalentClass rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+    </owl:Class>
+    
+
+
     <!-- http://babelnet.org/model/babelnet#Sense -->
 
     <owl:Class rdf:about="http://babelnet.org/model/babelnet#Sense">
@@ -1750,51 +1763,51 @@ It is currently deprecated because of new criteria to design Framester core role
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/agentrole.owl#Agent -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/agentrole.owl#Agent">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept -->
 
-    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept">
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning"/>
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
     </owl:Class>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/description.owl#Concept -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/description.owl#Concept">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description -->
 
-    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description">
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning"/>
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
     </owl:Class>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/participation.owl#Event -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/participation.owl#Event">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
     </rdf:Description>
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/participation.owl#Object -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object -->
 
-    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/cp/owl/participation.owl#Object">
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
     </rdf:Description>
     
@@ -1820,9 +1833,9 @@ It is currently deprecated because of new criteria to design Framester core role
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation -->
 
-    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation">
+    <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
     </owl:Class>
     
@@ -2190,12 +2203,6 @@ It is currently deprecated because of new criteria to design Framester core role
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/BinaryProjection">
         <rdfs:subClassOf rdf:resource="https://w3id.org/framester/schema/FrameProjection"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/framester/schema/unarySelection"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:cardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:comment>Any binary projection of a frame relation: properties, roles, tropes, etc.
 Assuming frame semantics, each meaning consists of activated frames, whose formal counterparts are multigrade relations.
 When only a relation between two arguments of the multigrade predicate is considered, it can be formalized as a binary projection of a frame relation.</rdfs:comment>
@@ -2267,7 +2274,7 @@ When framesd are considered as multigrade predicates (n-ary relations, with role
     <!-- https://w3id.org/framester/schema/Frame -->
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/Frame">
-        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description"/>
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description"/>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning"/>
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
         <rdfs:subClassOf>
@@ -2285,7 +2292,7 @@ In the dual frame semantics implemented here by means of OWL2 punning, each fram
     <!-- https://w3id.org/framester/schema/FrameOccurrence -->
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/FrameOccurrence">
-        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation"/>
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -2406,6 +2413,7 @@ For example, the Buying frame is a perspective on the CommercialTransaction fram
     <!-- https://w3id.org/framester/schema/SemanticRole -->
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/SemanticRole">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/framester/schema/BinaryProjection"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/framester/schema/OntologyProperty"/>
         <rdfs:subClassOf>
@@ -2496,7 +2504,7 @@ For this reason, the Ontolex-Lemon notion of LexicalConcept cannot be reused, be
     <!-- https://w3id.org/framester/schema/Trope -->
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/Trope">
-        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation"/>
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
         <rdfs:comment>Any reification of an instance of a frame projection, e.g. Barack_Obama career station from 2012 to 2016 (as applied in DBPedia), Barack_Obama as President of US, etc. 
 It is typical of trope-based approaches to n-ary relation representation, such as fluent representation of (Welty and Fikes, 2006).
 They can be considered as (perspectivised) situations, but also known as qua-entities, fluents, etc.
@@ -2520,7 +2528,7 @@ A TropeType can be instatiated by a situation (Trope), encompassing actual entit
     <!-- https://w3id.org/framester/schema/UnaryProjection -->
 
     <owl:Class rdf:about="https://w3id.org/framester/schema/UnaryProjection">
-        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept"/>
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/framester/schema/FrameProjection"/>
         <rdfs:comment>Any unary projection of a frame relation: senses, synsets, types, classes, kinds, concepts, sorts, etc.
 Assuming frame semantics, each meaning consists of activated frames, whose formal counterparts are multigrade predicates.

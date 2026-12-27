@@ -14,10 +14,10 @@ universe u v
 predicate per object property, over the domain `E`. -/
 class SignatureLx (E : Type u) where
   -- Classes
-  /-- **cla_Concept** -/
-  cla_Concept : E → Prop
-  /-- **des_Description** -/
-  des_Description : E → Prop
+  /-- **Concept** -/
+  Concept : E → Prop
+  /-- **Description** -/
+  Description : E → Prop
   /-- **FrameElement** -/
   fnOld_FrameElement : E → Prop
   /-- **Frame** -/

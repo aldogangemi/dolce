@@ -44,16 +44,15 @@ MODULES = {
 # Framester 1.9.4 (proposed) and its imports (../framester). Data values live in `Framester.Literal`.
 FR = '../framester'
 FS_SRC = {
-    'fspatterns': [f'{FR}/{x}.ttl' for x in ('situation', 'classification', 'description', 'dns', 'participation',
-                                             'copart', 'special', 'semiotics')],
+    'fspatterns': [f'{FR}/{x}.ttl' for x in ('situation', 'semiotics')],
     'fsskos': [f'{FR}/skos.rdf'], 'fswordnet': [f'{FR}/wn.ttl'], 'fsframenet': [f'{FR}/fn.ttl'],
     'fslexica': [f'{FR}/vn.ttl', f'{FR}/prep.ttl', f'{FR}/own2dul.ttl', f'{FR}/pb.ttl',
                  f'{FR}/metanet.ttl'],
-    'fscore': [f'{FR}/framester.owl'], 'fsaligned': [f'{FR}/framester-DUL-alignment.ttl'],
+    'fscore': [f'{FR}/framester.owl'],
 }
 _parts = ['fspatterns', 'fsskos', 'fswordnet', 'fsframenet', 'fslexica']
 _mods = {
-    'fspatterns': ('Cp', 'Patterns', 'Content ontology design patterns imported by Framester', 'http://www.ontologydesignpatterns.org/cp/owl/'),
+    'fspatterns': ('Cp', 'Patterns', 'The semiotics pattern, with the situation pattern it imports', 'http://www.ontologydesignpatterns.org/cp/owl/'),
     'fsskos': ('Sk', 'Skos', 'SKOS core', 'http://www.w3.org/2004/02/skos/core'),
     'fswordnet': ('Wn', 'WordNet', 'Framester WordNet 3.0 schema', 'https://w3id.org/framester/wn/wn30/schema/'),
     'fsframenet': ('Fn', 'FrameNet', 'Framester FrameNet schema (tbox)', 'https://w3id.org/framester/framenet/tbox/'),
@@ -66,22 +65,16 @@ for _m, (_sfx, _d, _t, _src) in _mods.items():
     MODULES[_m] = dict(sfx=_sfx, ns=f'Framester.{_d}', dir=f'Framester/{_d}', srcs=FS_SRC[_m], prev=[], title=_t, src=_src,
                        sig_parent=None, th_parent=None, imports=[], data=False, framester=True, prior=['axiom_index.json'])
 MODULES['fscore'] = dict(
-    sfx='Fs', ns='Framester.Core', dir='Framester/Core', srcs=FS_SRC['fscore'], prev=sum((FS_SRC[m] for m in _parts), []),
-    title='Framester schema 1.9.4 (proposed)', src='https://w3id.org/framester/schema/',
-    sig_parent=', '.join(f"Framester.{_mods[m][1]}.Signature{_mods[m][0]} E" for m in _parts),
-    th_parent=', '.join(f"Framester.{_mods[m][1]}.Theory{_mods[m][0]} E" for m in _parts),
-    imports=[f"Framester.{_mods[m][1]}.Axioms" for m in _parts], data=False, framester=True,
-    prior=['axiom_index.json'] + [f'axiom_index_{m}.json' for m in _parts])
-MODULES['fsaligned'] = dict(
-    sfx='Fa', ns='Framester.Aligned', dir='Framester/Aligned', srcs=FS_SRC['fsaligned'],
-    prev=['../DUL.owl', '../d0.owl'] + MODULES['fscore']['prev'] + FS_SRC['fscore'],
-    title='Framester schema 1.9.4 + DUL 4.5 + d0 1.7 + draft alignment of the content patterns to DUL',
-    src='../framester/framester-DUL-alignment.ttl',
-    sig_parent='Framester.Core.SignatureFs E, DUL.D0.SignatureD0 E Framester.Literal',
-    th_parent='Framester.Core.TheoryFs E, DUL.D0.TheoryD0 E Framester.Literal',
-    imports=['Framester.Core.Axioms', 'DUL.D0.Axioms'], data=False, framester=True,
+    sfx='Fs', ns='Framester.Core', dir='Framester/Core', srcs=FS_SRC['fscore'],
+    prev=['../DUL.owl', '../d0.owl'] + sum((FS_SRC[m] for m in _parts), []),
+    title='Framester schema 1.9.4 (proposed), with DUL 4.5 and d0 1.7', src='https://w3id.org/framester/schema/',
+    sig_parent=', '.join(f"Framester.{_mods[m][1]}.Signature{_mods[m][0]} E" for m in _parts)
+    + ', DUL.D0.SignatureD0 E Framester.Literal',
+    th_parent=', '.join(f"Framester.{_mods[m][1]}.Theory{_mods[m][0]} E" for m in _parts)
+    + ', DUL.D0.TheoryD0 E Framester.Literal',
+    imports=[f"Framester.{_mods[m][1]}.Axioms" for m in _parts] + ['DUL.D0.Axioms'], data=False, framester=True,
     keys_parent='DUL.D0.TheoryWithKeysD0 E Framester.Literal',
-    prior=MODULES['fscore']['prior'] + ['axiom_index_fscore.json'])
+    prior=['axiom_index.json', 'axiom_index_d0.json'] + [f'axiom_index_{m}.json' for m in _parts])
 
 
 class Fresh:

@@ -7,366 +7,365 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `range(mn:metaphorProvenance) = mn:MetaphorProvenance` -/
-theorem ax_mn_metaphorProvenance_range : ∀ x y, mn_metaphorProvenance x y → mn_MetaphorProvenance y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_metaphorProvenance) (D := m_mn_MetaphorProvenance) (by decide +kernel) x y h
-/-- `range(mn:metaphorType) = mn:MetaphorType` -/
-theorem ax_mn_metaphorType_range : ∀ x y, mn_metaphorType x y → mn_MetaphorType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_metaphorType) (D := m_mn_MetaphorType) (by decide +kernel) x y h
-/-- `range(mn:sourceRole) = mn:Role` -/
-theorem ax_mn_sourceRole_range : ∀ x y, mn_sourceRole x y → mn_Role y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_sourceRole) (D := m_mn_Role) (by decide +kernel) x y h
-/-- `range(mn:targetRole) = mn:Role` -/
-theorem ax_mn_targetRole_range : ∀ x y, mn_targetRole x y → mn_Role y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_targetRole) (D := m_mn_Role) (by decide +kernel) x y h
-/-- `range(o2d:d0) = owl_Class` -/
-theorem ax_o2d_d0_range : ∀ x y, o2d_d0 x y → owl_Class y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_d0) (D := m_owl_Class) (by decide +kernel) x y h
-/-- `range(o2d:d0map) = owl_Class` -/
-theorem ax_o2d_d0map_range : ∀ x y, o2d_d0map x y → owl_Class y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_d0map) (D := m_owl_Class) (by decide +kernel) x y h
-/-- `range(o2d:dul) = owl_Class` -/
-theorem ax_o2d_dul_range : ∀ x y, o2d_dul x y → owl_Class y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_dul) (D := m_owl_Class) (by decide +kernel) x y h
-/-- `range(o2d:hyp) = o2d:TopMappingSynset` -/
-theorem ax_o2d_hyp_range : ∀ x y, o2d_hyp x y → o2d_TopMappingSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_hyp) (D := m_o2d_TopMappingSynset) (by decide +kernel) x y h
-/-- `range(o2d:ihyp) = o2d:TopMappingSynset` -/
-theorem ax_o2d_ihyp_range : ∀ x y, o2d_ihyp x y → o2d_TopMappingSynset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_ihyp) (D := m_o2d_TopMappingSynset) (by decide +kernel) x y h
-/-- `range(o2d:ins) = wnOld:Synset` -/
-theorem ax_o2d_ins_range : ∀ x y, o2d_ins x y → wnOld_Synset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_ins) (D := m_wnOld_Synset) (by decide +kernel) x y h
-/-- `range(o2d:proxhyp) = wnOld:Synset` -/
-theorem ax_o2d_proxhyp_range : ∀ x y, o2d_proxhyp x y → wnOld_Synset y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_o2d_proxhyp) (D := m_wnOld_Synset) (by decide +kernel) x y h
-/-- `range(pb:forRoleSet) = pb:RoleSet` -/
-theorem ax_pb_forRoleSet_range : ∀ x y, pb_forRoleSet x y → pb_RoleSet y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_forRoleSet) (D := m_pb_RoleSet) (by decide +kernel) x y h
-/-- `range(pb:hasAlias) = pb:Alias` -/
-theorem ax_pb_hasAlias_range : ∀ x y, pb_hasAlias x y → pb_Alias y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_hasAlias) (D := m_pb_Alias) (by decide +kernel) x y h
-/-- `range(pb:hasRole) = pb:Role` -/
-theorem ax_pb_hasRole_range : ∀ x y, pb_hasRole x y → pb_Role y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_pb_hasRole) (D := m_pb_Role) (by decide +kernel) x y h
-/-- `range(poOld:containsPrepSense) = poOld:PrepSense` -/
-theorem ax_poOld_containsPrepSense_range : ∀ x y, poOld_containsPrepSense x y → poOld_PrepSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_containsPrepSense) (D := m_poOld_PrepSense) (by decide +kernel) x y h
-/-- `range(poOld:frfe) = fnOld:FrameElement` -/
-theorem ax_poOld_frfe_range : ∀ x y, poOld_frfe x y → fnOld_FrameElement y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_frfe) (D := m_fnOld_FrameElement) (by decide +kernel) x y h
-/-- `range(poOld:mprep) = poOld:PrepWord` -/
-theorem ax_poOld_mprep_range : ∀ x y, poOld_mprep x y → poOld_PrepWord y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_mprep) (D := m_poOld_PrepWord) (by decide +kernel) x y h
-/-- `range(poOld:oprep) = poOld:PrepWord` -/
-theorem ax_poOld_oprep_range : ∀ x y, poOld_oprep x y → poOld_PrepWord y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_oprep) (D := m_poOld_PrepWord) (by decide +kernel) x y h
-/-- `range(poOld:parent) = poOld:PrepType` -/
-theorem ax_poOld_parent_range : ∀ x y, poOld_parent x y → poOld_PrepType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_parent) (D := m_poOld_PrepType) (by decide +kernel) x y h
-/-- `range(poOld:srtype) = poOld:PrepType` -/
-theorem ax_poOld_srtype_range : ∀ x y, poOld_srtype x y → poOld_PrepType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_srtype) (D := m_poOld_PrepType) (by decide +kernel) x y h
-/-- `range(poOld:ss) = poOld:PrepTopic` -/
-theorem ax_poOld_ss_range : ∀ x y, poOld_ss x y → poOld_PrepTopic y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_ss) (D := m_poOld_PrepTopic) (by decide +kernel) x y h
-/-- `range(poOld:sup) = poOld:PrepType` -/
-theorem ax_poOld_sup_range : ∀ x y, poOld_sup x y → poOld_PrepType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_poOld_sup) (D := m_poOld_PrepType) (by decide +kernel) x y h
-/-- `range(vn:argumentOfVC) = vn:VerbClass` -/
-theorem ax_vn_argumentOfVC_range : ∀ x y, vn_argumentOfVC x y → vn_VerbClass y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_argumentOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
-/-- `range(vn:containsVerbSense) = vn:VerbSense` -/
-theorem ax_vn_containsVerbSense_range : ∀ x y, vn_containsVerbSense x y → vn_VerbSense y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_containsVerbSense) (D := m_vn_VerbSense) (by decide +kernel) x y h
-/-- `range(vn:hasArgument) = vn:Argument` -/
-theorem ax_vn_hasArgument_range : ∀ x y, vn_hasArgument x y → vn_Argument y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasArgument) (D := m_vn_Argument) (by decide +kernel) x y h
-/-- `range(vn:hasNegativeSelectionalRestriction) = vn:SelectionalRestriction` -/
-theorem ax_vn_hasNegativeSelectionalRestriction_range : ∀ x y, vn_hasNegativeSelectionalRestriction x y → vn_SelectionalRestriction y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasNegativeSelectionalRestriction) (D := m_vn_SelectionalRestriction) (by decide +kernel) x y h
-/-- `range(vn:hasPredicate) = vn:Predicate` -/
-theorem ax_vn_hasPredicate_range : ∀ x y, vn_hasPredicate x y → vn_Predicate y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasPredicate) (D := m_vn_Predicate) (by decide +kernel) x y h
-/-- `range(vn:hasSelectionalRestriction) = vn:SelectionalRestriction` -/
-theorem ax_vn_hasSelectionalRestriction_range : ∀ x y, vn_hasSelectionalRestriction x y → vn_SelectionalRestriction y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_hasSelectionalRestriction) (D := m_vn_SelectionalRestriction) (by decide +kernel) x y h
-/-- `range(vn:subClassOfVC) = vn:VerbClass` -/
-theorem ax_vn_subClassOfVC_range : ∀ x y, vn_subClassOfVC x y → vn_VerbClass y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_vn_subClassOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
-/-- `mn:composesWith ⊑ fs:intensionalComponent` -/
-theorem ax_mn_composesWith_sub_fs_intensionalComponent : ∀ x y, mn_composesWith x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_composesWith) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `mn:frameType ⊑ fs:hasUnaryType` -/
-theorem ax_mn_frameType_sub_fs_hasUnaryType : ∀ x y, mn_frameType x y → fs_hasUnaryType x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_frameType) (S := rl_fs_hasUnaryType) (by decide +kernel)
-/-- `mn:frequentlyInteractsWith ⊑ sem:relatedMeaning` -/
-theorem ax_mn_frequentlyInteractsWith_sub_sem_relatedMeaning : ∀ x y, mn_frequentlyInteractsWith x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_frequentlyInteractsWith) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:genericRole ⊑ fs:subsumedUnder` -/
-theorem ax_mn_genericRole_sub_fs_subsumedUnder : ∀ x y, mn_genericRole x y → fs_subsumedUnder x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_genericRole) (S := rl_fs_subsumedUnder) (by decide +kernel)
-/-- `mn:hasAsTransitiveSubpart ⊑ sem:relatedMeaning` -/
-theorem ax_mn_hasAsTransitiveSubpart_sub_sem_relatedMeaning : ∀ x y, mn_hasAsTransitiveSubpart x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasAsTransitiveSubpart) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:hasMapping ⊑ sem:relatedMeaning` -/
-theorem ax_mn_hasMapping_sub_sem_relatedMeaning : ∀ x y, mn_hasMapping x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasMapping) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:hasOppositePerspectivesOnTheSameSourceDomainActivity ⊑ sem:relatedMeaning` -/
-theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_sub_sem_relatedMeaning : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:hasSourceFrame ⊑ fs:intensionalComponent` -/
-theorem ax_mn_hasSourceFrame_sub_fs_intensionalComponent : ∀ x y, mn_hasSourceFrame x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasSourceFrame) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `mn:hasTargetFrame ⊑ fs:intensionalComponent` -/
-theorem ax_mn_hasTargetFrame_sub_fs_intensionalComponent : ∀ x y, mn_hasTargetFrame x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_hasTargetFrame) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `mn:incorporatesAsAMapping ⊑ sem:relatedMeaning` -/
-theorem ax_mn_incorporatesAsAMapping_sub_sem_relatedMeaning : ∀ x y, mn_incorporatesAsAMapping x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_incorporatesAsAMapping) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:incorporatesAsARole ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_incorporatesAsARole_sub_fn_hasFrameRelation : ∀ x y, mn_incorporatesAsARole x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_incorporatesAsARole) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isAMappingWithin ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isAMappingWithin_sub_sem_relatedMeaning : ∀ x y, mn_isAMappingWithin x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAMappingWithin) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isAPerspectiveOn ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_isAPerspectiveOn_sub_fn_hasFrameRelation : ∀ x y, mn_isAPerspectiveOn x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAPerspectiveOn) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isASourceSpecialCaseOf ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isASourceSpecialCaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSpecialCaseOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSpecialCaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isASourceSubcaseOf ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isASourceSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSubcaseOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isASourceSuperordinateFor ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isASourceSuperordinateFor_sub_sem_relatedMeaning : ∀ x y, mn_isASourceSuperordinateFor x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASourceSuperordinateFor) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isASubprocessOf ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_isASubprocessOf_sub_fn_hasFrameRelation : ∀ x y, mn_isASubprocessOf x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isASubprocessOf) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isATargetSubcaseOf ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isATargetSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isATargetSubcaseOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isATargetSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isAnEntailmentOf ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isAnEntailmentOf_sub_sem_relatedMeaning : ∀ x y, mn_isAnEntailmentOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isAnEntailmentOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isBothASourceAndTargetSubcaseOf ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isBothASourceAndTargetSubcaseOf_sub_sem_relatedMeaning : ∀ x y, mn_isBothASourceAndTargetSubcaseOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isBothASourceAndTargetSubcaseOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isFrameRelatedTo ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_isFrameRelatedTo_sub_fn_hasFrameRelation : ∀ x y, mn_isFrameRelatedTo x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isFrameRelatedTo) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isInADualRelationshipWith ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isInADualRelationshipWith_sub_sem_relatedMeaning : ∀ x y, mn_isInADualRelationshipWith x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInADualRelationshipWith) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isInAScalarOppositionTo ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_isInAScalarOppositionTo_sub_fn_hasFrameRelation : ∀ x y, mn_isInAScalarOppositionTo x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInAScalarOppositionTo) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isInCausalRelationWith ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_isInCausalRelationWith_sub_fn_hasFrameRelation : ∀ x y, mn_isInCausalRelationWith x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInCausalRelationWith) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:isInSomeSourceRelationTo ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isInSomeSourceRelationTo_sub_sem_relatedMeaning : ∀ x y, mn_isInSomeSourceRelationTo x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInSomeSourceRelationTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isInSomeTargetRelationTo ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isInSomeTargetRelationTo_sub_sem_relatedMeaning : ∀ x y, mn_isInSomeTargetRelationTo x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isInSomeTargetRelationTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:isMetaphorRelatedTo ⊑ sem:relatedMeaning` -/
-theorem ax_mn_isMetaphorRelatedTo_sub_sem_relatedMeaning : ∀ x y, mn_isMetaphorRelatedTo x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_isMetaphorRelatedTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:makesUseOfFrame ⊑ fn:hasFrameRelation` -/
-theorem ax_mn_makesUseOfFrame_sub_fn_hasFrameRelation : ∀ x y, mn_makesUseOfFrame x y → fn_hasFrameRelation x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_makesUseOfFrame) (S := rl_fn_hasFrameRelation) (by decide +kernel)
-/-- `mn:makesUseOfMetaphor ⊑ sem:relatedMeaning` -/
-theorem ax_mn_makesUseOfMetaphor_sub_sem_relatedMeaning : ∀ x y, mn_makesUseOfMetaphor x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_makesUseOfMetaphor) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `mn:metaphorType ⊑ fs:hasUnaryType` -/
-theorem ax_mn_metaphorType_sub_fs_hasUnaryType : ∀ x y, mn_metaphorType x y → fs_hasUnaryType x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_metaphorType) (S := rl_fs_hasUnaryType) (by decide +kernel)
-/-- `mn:sourceRole ⊑ fs:intensionalComponent` -/
-theorem ax_mn_sourceRole_sub_fs_intensionalComponent : ∀ x y, mn_sourceRole x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_sourceRole) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `mn:targetRole ⊑ fs:intensionalComponent` -/
-theorem ax_mn_targetRole_sub_fs_intensionalComponent : ∀ x y, mn_targetRole x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_mn_targetRole) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `domain(pb:rolesetId) = pb:RoleSet` -/
-theorem ax_pb_rolesetId_domain : ∀ x v, pb_rolesetId x v → pb_RoleSet x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_pb_rolesetId) (B := m_pb_RoleSet) (by decide +kernel) x h.1
-/-- `domain(poOld:aprop) = poOld:PrepSense` -/
-theorem ax_poOld_aprop_domain : ∀ x v, poOld_aprop x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_aprop) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:cprop) = poOld:PrepSense` -/
-theorem ax_poOld_cprop_domain : ∀ x v, poOld_cprop x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_cprop) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:df) = poOld:PrepSense` -/
-theorem ax_poOld_df_domain : ∀ x v, poOld_df x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_df) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:ex) = poOld:PrepSense` -/
-theorem ax_poOld_ex_domain : ∀ x v, poOld_ex x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_ex) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:fepreps) = poOld:PrepSense` -/
-theorem ax_poOld_fepreps_domain : ∀ x v, poOld_fepreps x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_fepreps) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:qsyn) = poOld:PrepSense` -/
-theorem ax_poOld_qsyn_domain : ∀ x v, poOld_qsyn x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_qsyn) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:senseid) = poOld:PrepSense` -/
-theorem ax_poOld_senseid_domain : ∀ x v, poOld_senseid x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_senseid) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(poOld:srel) = poOld:PrepSense` -/
-theorem ax_poOld_srel_domain : ∀ x v, poOld_srel x v → poOld_PrepSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_poOld_srel) (B := m_poOld_PrepSense) (by decide +kernel) x h.1
-/-- `domain(vn:mapsToWordSenseKey) = vn:VerbSense` -/
-theorem ax_vn_mapsToWordSenseKey_domain : ∀ x v, vn_mapsToWordSenseKey x v → vn_VerbSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_vn_mapsToWordSenseKey) (B := m_vn_VerbSense) (by decide +kernel) x h.1
-/-- `domain(vn:offset) = vn:VerbSense` -/
-theorem ax_vn_offset_domain : ∀ x v, vn_offset x v → vn_VerbSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_vn_offset) (B := m_vn_VerbSense) (by decide +kernel) x h.1
-/-- `range(pb:rolesetId) = rdfs:Literal` -/
-theorem ax_pb_rolesetId_range : ∀ x v, pb_rolesetId x v → rdfs_Literal v :=
+/-- `domain(wn:senseKey) = wn:WordSense` -/
+theorem ax_wn_senseKey_domain : ∀ x v, wn_senseKey x v → wn_WordSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_senseKey) (B := m_wn_WordSense) (by decide +kernel) x h.1
+/-- `domain(wn:supersenseId) = wn:SuperSense` -/
+theorem ax_wn_supersenseId_domain : ∀ x v, wn_supersenseId x v → wn_SuperSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_supersenseId) (B := m_wn_SuperSense) (by decide +kernel) x h.1
+/-- `domain(wn:synsetId) = wn:Synset` -/
+theorem ax_wn_synsetId_domain : ∀ x v, wn_synsetId x v → wn_Synset x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_synsetId) (B := m_wn_Synset) (by decide +kernel) x h.1
+/-- `domain(wn:tagCount) = wn:WordSense` -/
+theorem ax_wn_tagCount_domain : ∀ x v, wn_tagCount x v → wn_WordSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_tagCount) (B := m_wn_WordSense) (by decide +kernel) x h.1
+/-- `domain(wn:wn20synsetId) = wn:Synset` -/
+theorem ax_wn_wn20synsetId_domain : ∀ x v, wn_wn20synsetId x v → wn_Synset x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_wn20synsetId) (B := m_wn_Synset) (by decide +kernel) x h.1
+/-- `range(wn:frame) = rdfs:Literal` -/
+theorem ax_wn_frame_range : ∀ x v, wn_frame x v → rdfs_Literal v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `(fn:FrameElement ⊓ ∃fn:hasSemType.fn:SemType) ⊑ ∃fs:unarySelection.fn:SemType` -/
-theorem ax_fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType : ∀ x, (fn_FrameElement x ∧ (∃ y1, fn_hasSemType x y1 ∧ fn_SemType y1)) → (∃ y2, fs_unarySelection x y2 ∧ fn_SemType y2) :=
-  fun x h => DOLCE.Kit.someL (n := N) (A := m_lhs_fn_FrameElement_fn_hasSemType) (R := rl_fs_unarySelection) (D := m_fn_SemType) (by decide +kernel) (by decide +kernel) x
-    (DOLCE.Kit.andSomeRevL (n := N) (A := m_fn_FrameElement) (C := m_lhs_fn_FrameElement_fn_hasSemType) (R := rl_fn_hasSemType) (D := m_fn_SemType) (by decide +kernel) x h.1 h.2)
-/-- `agr:Agent ⊑ sem:Reference` -/
-theorem ax_agr_Agent_sub_sem_Reference : ∀ x, agr_Agent x → sem_Reference x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_agr_Agent) (B := m_sem_Reference) (by decide +kernel) x h
-/-- `bn:Sense ⊑ fs:Sense` -/
-theorem ax_bn_Sense_sub_fs_Sense : ∀ x, bn_Sense x → fs_Sense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_fs_Sense) (by decide +kernel) x h
-/-- `bn:Sense ⊑ lemon:LexicalSense` -/
-theorem ax_bn_Sense_sub_lemon_LexicalSense : ∀ x, bn_Sense x → lemon_LexicalSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_lemon_LexicalSense) (by decide +kernel) x h
-/-- `bn:Sense ⊑ ontolex:LexicalSense` -/
-theorem ax_bn_Sense_sub_ontolex_LexicalSense : ∀ x, bn_Sense x → ontolex_LexicalSense x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Sense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
-/-- `bn:Synset ⊑ fs:Synset` -/
-theorem ax_bn_Synset_sub_fs_Synset : ∀ x, bn_Synset x → fs_Synset x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_fs_Synset) (by decide +kernel) x h
-/-- `bn:Synset ⊑ ontolex:LexicalConcept` -/
-theorem ax_bn_Synset_sub_ontolex_LexicalConcept : ∀ x, bn_Synset x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `bn:Synset ⊑ skos:Concept` -/
-theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
-/-- `cla:Concept ⊑ sem:Meaning` -/
-theorem ax_cla_Concept_sub_sem_Meaning : ∀ x, cla_Concept x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_cla_Concept) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `des:Concept ⊑ sem:Meaning` -/
-theorem ax_des_Concept_sub_sem_Meaning : ∀ x, des_Concept x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_des_Concept) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `des:Description ⊑ sem:Meaning` -/
-theorem ax_des_Description_sub_sem_Meaning : ∀ x, des_Description x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_des_Description) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:AnnotationSet ⊑ sem:Meaning` -/
-theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:CorpDoc ⊑ sem:InformationEntity` -/
-theorem ax_fn_CorpDoc_sub_sem_InformationEntity : ∀ x, fn_CorpDoc x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:Document ⊑ sem:InformationEntity` -/
-theorem ax_fn_Document_sub_sem_InformationEntity : ∀ x, fn_Document x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:FECoreSet ⊑ fs:FrameProjection` -/
-theorem ax_fn_FECoreSet_sub_fs_FrameProjection : ∀ x, fn_FECoreSet x → fs_FrameProjection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FECoreSet) (B := m_fs_FrameProjection) (by decide +kernel) x h
-/-- `fn:FramalLexUnit ⊑ fn:LexUnit` -/
-theorem ax_fn_FramalLexUnit_sub_fn_LexUnit : ∀ x, fn_FramalLexUnit x → fn_LexUnit x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fn_LexUnit) (by decide +kernel) x h
-/-- `fn:FramalLexUnit ⊑ fs:SenseFrame` -/
-theorem ax_fn_FramalLexUnit_sub_fs_SenseFrame : ∀ x, fn_FramalLexUnit x → fs_SenseFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fs_SenseFrame) (by decide +kernel) x h
-/-- `fn:Frame ⊑ fs:ConceptualFrame` -/
-theorem ax_fn_Frame_sub_fs_ConceptualFrame : ∀ x, fn_Frame x → fs_ConceptualFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_fs_ConceptualFrame) (by decide +kernel) x h
-/-- `fn:Frame ⊑ ontolex:LexicalConcept` -/
-theorem ax_fn_Frame_sub_ontolex_LexicalConcept : ∀ x, fn_Frame x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `fn:Frame ⊑ sem:Meaning` -/
-theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
-theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `fn:FullTextAnnotation ⊑ sem:Meaning` -/
-theorem ax_fn_FullTextAnnotation_sub_sem_Meaning : ∀ x, fn_FullTextAnnotation x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FullTextAnnotation) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:GenericFE ⊑ fs:SemanticRole` -/
-theorem ax_fn_GenericFE_sub_fs_SemanticRole : ∀ x, fn_GenericFE x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_GenericFE) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `fn:Header ⊑ sem:InformationEntity` -/
-theorem ax_fn_Header_sub_sem_InformationEntity : ∀ x, fn_Header x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Header) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:Label ⊑ sem:Expression` -/
-theorem ax_fn_Label_sub_sem_Expression : ∀ x, fn_Label x → sem_Expression x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := m_sem_Expression) (by decide +kernel) x h
-/-- `fn:Layer ⊑ sem:Meaning` -/
-theorem ax_fn_Layer_sub_sem_Meaning : ∀ x, fn_Layer x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Layer) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:LexUnit ⊑ sem:Meaning` -/
-theorem ax_fn_LexUnit_sub_sem_Meaning : ∀ x, fn_LexUnit x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:Lexeme ⊑ ontolex:LexicalEntry` -/
-theorem ax_fn_Lexeme_sub_ontolex_LexicalEntry : ∀ x, fn_Lexeme x → ontolex_LexicalEntry x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := m_ontolex_LexicalEntry) (by decide +kernel) x h
-/-- `fn:SemType ⊑ fs:SemanticType` -/
-theorem ax_fn_SemType_sub_fs_SemanticType : ∀ x, fn_SemType x → fs_SemanticType x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_SemType) (B := m_fs_SemanticType) (by decide +kernel) x h
-/-- `fn:Sentence ⊑ sem:InformationEntity` -/
-theorem ax_fn_Sentence_sub_sem_InformationEntity : ∀ x, fn_Sentence x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:SentenceCount ⊑ sem:Reference` -/
-theorem ax_fn_SentenceCount_sub_sem_Reference : ∀ x, fn_SentenceCount x → sem_Reference x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_SentenceCount) (B := m_sem_Reference) (by decide +kernel) x h
-/-- `fs:AbstractRole ⊑ fs:SemanticRole` -/
-theorem ax_fs_AbstractRole_sub_fs_SemanticRole : ∀ x, fs_AbstractRole x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_AbstractRole) (B := m_fs_SemanticRole) (by decide +kernel) x h
-/-- `fs:BinaryProjection ⊑ (= 2 fs:unarySelection)` -/
-theorem ax_fs_BinaryProjection_sub_exactly2_fs_unarySelection : ∀ x, fs_BinaryProjection x → ((∃ y1, fs_unarySelection x y1 ∧ ∃ y2, fs_unarySelection x y2 ∧ y2 ≠ y1) ∧ (∀ y3 y4 y5, fs_unarySelection x y3 → fs_unarySelection x y4 → fs_unarySelection x y5 → (y3 = y4 ∨ y3 = y5 ∨ y4 = y5))) :=
-  fun x hx => ⟨(show ∀ x, fs_BinaryProjection x → (∃ y1, fs_unarySelection x y1 ∧ ∃ y2, fs_unarySelection x y2 ∧ y2 ≠ y1) from fun x hx => let ⟨y1, h1, y2, h2, ne⟩ := DOLCE.Kit.min2L (n := N) (A := m_fs_BinaryProjection) (R := rl_fs_unarySelection) (D := m_Top) (by decide +kernel) x hx; ⟨y1, h1.1, y2, h2.1, ne⟩) x hx, DOLCE.Kit.fol2 (DOLCE.Kit.maxuL (n := N) (A := m_fs_BinaryProjection) (R := rl_fs_unarySelection) (k := 2) (by decide +kernel) x hx)⟩
-/-- `fs:BinaryProjection ⊑ fs:FrameProjection` -/
-theorem ax_fs_BinaryProjection_sub_fs_FrameProjection : ∀ x, fs_BinaryProjection x → fs_FrameProjection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_BinaryProjection) (B := m_fs_FrameProjection) (by decide +kernel) x h
-/-- `fs:CoParticipationRelation ⊑ fs:BinaryProjection` -/
-theorem ax_fs_CoParticipationRelation_sub_fs_BinaryProjection : ∀ x, fs_CoParticipationRelation x → fs_BinaryProjection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CoParticipationRelation) (B := m_fs_BinaryProjection) (by decide +kernel) x h
-/-- `fs:CoParticipationRelation ⊑ fs:OntologyProperty` -/
-theorem ax_fs_CoParticipationRelation_sub_fs_OntologyProperty : ∀ x, fs_CoParticipationRelation x → fs_OntologyProperty x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CoParticipationRelation) (B := m_fs_OntologyProperty) (by decide +kernel) x h
-/-- `fs:CompositionalFrame ⊑ fs:Frame` -/
-theorem ax_fs_CompositionalFrame_sub_fs_Frame : ∀ x, fs_CompositionalFrame x → fs_Frame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_CompositionalFrame) (B := m_fs_Frame) (by decide +kernel) x h
-/-- `fs:ConceptualFrame ⊑ fs:Frame` -/
-theorem ax_fs_ConceptualFrame_sub_fs_Frame : ∀ x, fs_ConceptualFrame x → fs_Frame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_ConceptualFrame) (B := m_fs_Frame) (by decide +kernel) x h
-/-- `fs:DataFrame ⊑ fs:Frame` -/
-theorem ax_fs_DataFrame_sub_fs_Frame : ∀ x, fs_DataFrame x → fs_Frame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_DataFrame) (B := m_fs_Frame) (by decide +kernel) x h
-/-- `fs:EncyclopedicFrame ⊑ fs:Frame` -/
-theorem ax_fs_EncyclopedicFrame_sub_fs_Frame : ∀ x, fs_EncyclopedicFrame x → fs_Frame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_EncyclopedicFrame) (B := m_fs_Frame) (by decide +kernel) x h
-/-- `fs:Frame ⊑ des:Description` -/
-theorem ax_fs_Frame_sub_des_Description : ∀ x, fs_Frame x → des_Description x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_Frame) (B := m_des_Description) (by decide +kernel) x h
-/-- `fs:Frame ⊑ sem:Meaning` -/
-theorem ax_fs_Frame_sub_sem_Meaning : ∀ x, fs_Frame x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fs:Frame ⊑ ∃fs:semanticRole.fs:SemanticRole` -/
-theorem ax_fs_Frame_sub_some_fs_semanticRole_fs_SemanticRole : ∀ x, fs_Frame x → (∃ y1, fs_semanticRole x y1 ∧ fs_SemanticRole y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_Frame) (R := rl_fs_semanticRole) (D := m_fs_SemanticRole) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `fs:FrameOccurrence ⊑ sit:Situation` -/
-theorem ax_fs_FrameOccurrence_sub_sit_Situation : ∀ x, fs_FrameOccurrence x → sit_Situation x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_FrameOccurrence) (B := m_sit_Situation) (by decide +kernel) x h
-/-- `fs:FrameOccurrence ⊑ ∃fs:occurrenceOf.fs:Frame` -/
-theorem ax_fs_FrameOccurrence_sub_some_fs_occurrenceOf_fs_Frame : ∀ x, fs_FrameOccurrence x → (∃ y1, fs_occurrenceOf x y1 ∧ fs_Frame y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_FrameOccurrence) (R := rl_fs_occurrenceOf) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `fs:FrameProjection ⊑ sem:Meaning` -/
-theorem ax_fs_FrameProjection_sub_sem_Meaning : ∀ x, fs_FrameProjection x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fs_FrameProjection) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fs:FrameProjection ⊑ ∃fs:projectionOf.fs:Frame` -/
-theorem ax_fs_FrameProjection_sub_some_fs_projectionOf_fs_Frame : ∀ x, fs_FrameProjection x → (∃ y1, fs_projectionOf x y1 ∧ fs_Frame y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fs_FrameProjection) (R := rl_fs_projectionOf) (D := m_fs_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `range(wn:gloss) = rdfs:Literal` -/
+theorem ax_wn_gloss_range : ∀ x v, wn_gloss x v → rdfs_Literal v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:lexicalForm) = rdfs:Literal` -/
+theorem ax_wn_lexicalForm_range : ∀ x v, wn_lexicalForm x v → rdfs_Literal v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:senseKey) = xsd:string` -/
+theorem ax_wn_senseKey_range : ∀ x v, wn_senseKey x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:supersenseId) = xsd:string` -/
+theorem ax_wn_supersenseId_range : ∀ x v, wn_supersenseId x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:synsetId) = xsd:nonNegativeInteger` -/
+theorem ax_wn_synsetId_range : ∀ x v, wn_synsetId x v → xsd_nonNegativeInteger v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:tagCount) = xsd:nonNegativeInteger` -/
+theorem ax_wn_tagCount_range : ∀ x v, wn_tagCount x v → xsd_nonNegativeInteger v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(wn:wn20synsetId) = xsd:nonNegativeInteger` -/
+theorem ax_wn_wn20synsetId_range : ∀ x v, wn_wn20synsetId x v → xsd_nonNegativeInteger v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `fn:AnnotationSet ⊑ (= 1 fn:annotationSet_ID.xsd:int)` -/
+theorem ax_fn_AnnotationSet_sub_exactly1_fn_annotationSet_ID_int : ∀ x, fn_AnnotationSet x → ((∃ y1, fn_annotationSet_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_annotationSet_ID x y2 ∧ xsd_int y2) → (fn_annotationSet_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_annotationSet_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := md_fn_annotationSet_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:AnnotationSet ⊑ (= 1 fn:annotationSet_cDate.xsd:string)` -/
+theorem ax_fn_AnnotationSet_sub_exactly1_fn_annotationSet_cDate_string : ∀ x, fn_AnnotationSet x → ((∃ y1, fn_annotationSet_cDate x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_annotationSet_cDate x y2 ∧ xsd_string y2) → (fn_annotationSet_cDate x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_annotationSet_cDate, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := md_fn_annotationSet_cDate) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:annotationSet_cxnID.xsd:int` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_annotationSet_cxnID_int : ∀ x, fn_AnnotationSet x → (∃ y1, fn_annotationSet_cxnID x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_annotationSet_cxnID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := md_fn_annotationSet_cxnID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:annotationSet_cxnName.xsd:string` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_annotationSet_cxnName_string : ∀ x, fn_AnnotationSet x → (∃ y1, fn_annotationSet_cxnName x y1 ∧ xsd_string y1) :=
+  fun x hx => ⟨v_fn_annotationSet_cxnName, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := md_fn_annotationSet_cxnName) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:annotationSet_status.xsd:string` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_annotationSet_status_string : ∀ x, fn_AnnotationSet x → (∃ y1, fn_annotationSet_status x y1 ∧ xsd_string y1) :=
+  fun x hx => ⟨v_fn_annotationSet_status, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := md_fn_annotationSet_status) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:annotationSetFrame.fn:Frame` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_annotationSetFrame_fn_Frame : ∀ x, fn_AnnotationSet x → (∃ y1, fn_annotationSetFrame x y1 ∧ fn_Frame y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_AnnotationSet) (R := rl_fn_annotationSetFrame) (D := m_fn_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:annotationSetLU.fn:LexUnit` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_annotationSetLU_fn_LexUnit : ∀ x, fn_AnnotationSet x → (∃ y1, fn_annotationSetLU x y1 ∧ fn_LexUnit y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_AnnotationSet) (R := rl_fn_annotationSetLU) (D := m_fn_LexUnit) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:AnnotationSet ⊑ ∃fn:hasLayer.fn:Layer` -/
+theorem ax_fn_AnnotationSet_sub_some_fn_hasLayer_fn_Layer : ∀ x, fn_AnnotationSet x → (∃ y1, fn_hasLayer x y1 ∧ fn_Layer y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_AnnotationSet) (R := rl_fn_hasLayer) (D := m_fn_Layer) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:CorpDoc ⊑ (= 1 fn:corpDoc_ID.xsd:int)` -/
+theorem ax_fn_CorpDoc_sub_exactly1_fn_corpDoc_ID_int : ∀ x, fn_CorpDoc x → ((∃ y1, fn_corpDoc_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_corpDoc_ID x y2 ∧ xsd_int y2) → (fn_corpDoc_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_corpDoc_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := md_fn_corpDoc_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:CorpDoc ⊑ (= 1 fn:corpDoc_name.xsd:string)` -/
+theorem ax_fn_CorpDoc_sub_exactly1_fn_corpDoc_name_string : ∀ x, fn_CorpDoc x → ((∃ y1, fn_corpDoc_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_corpDoc_name x y2 ∧ xsd_string y2) → (fn_corpDoc_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_corpDoc_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := md_fn_corpDoc_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:CorpDoc ⊑ ∃fn:hasDocument.fn:Document` -/
+theorem ax_fn_CorpDoc_sub_some_fn_hasDocument_fn_Document : ∀ x, fn_CorpDoc x → (∃ y1, fn_hasDocument x y1 ∧ fn_Document y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_CorpDoc) (R := rl_fn_hasDocument) (D := m_fn_Document) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Document ⊑ (= 1 fn:document_ID.xsd:int)` -/
+theorem ax_fn_Document_sub_exactly1_fn_document_ID_int : ∀ x, fn_Document x → ((∃ y1, fn_document_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_document_ID x y2 ∧ xsd_int y2) → (fn_document_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_document_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := md_fn_document_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Document ⊑ (= 1 fn:document_description.xsd:string)` -/
+theorem ax_fn_Document_sub_exactly1_fn_document_description_string : ∀ x, fn_Document x → ((∃ y1, fn_document_description x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_document_description x y2 ∧ xsd_string y2) → (fn_document_description x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_document_description, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := md_fn_document_description) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FECoreSet ⊑ (= 1 fn:isFECoreSetOf.fn:Frame)` -/
+theorem ax_fn_FECoreSet_sub_exactly1_fn_isFECoreSetOf_fn_Frame : ∀ x, fn_FECoreSet x → ((∃ y1, (fn_isFECoreSetOf x y1 ∧ fn_Frame y1)) ∧ (∀ y2 y3, (fn_isFECoreSetOf x y2 ∧ fn_Frame y2) → (fn_isFECoreSetOf x y3 ∧ fn_Frame y3) → (y2 = y3))) :=
+  fun x hx => ⟨(show ∀ x, fn_FECoreSet x → (∃ y1, (fn_isFECoreSetOf x y1 ∧ fn_Frame y1)) from DOLCE.Kit.someL (n := N) (A := m_fn_FECoreSet) (R := rl_fn_isFECoreSetOf) (D := m_fn_Frame) (by decide +kernel) (by decide +kernel)) x hx, DOLCE.Kit.fol1 (DOLCE.Kit.maxqL (n := N) (A := m_fn_FECoreSet) (R := rl_fn_isFECoreSetOf) (D := m_fn_Frame) (k := 1) (by decide +kernel) x hx)⟩
+/-- `fn:FECoreSet ⊑ ∃fn:hasMember.fn:FrameElement` -/
+theorem ax_fn_FECoreSet_sub_some_fn_hasMember_fn_FrameElement : ∀ x, fn_FECoreSet x → (∃ y1, fn_hasMember x y1 ∧ fn_FrameElement y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_FECoreSet) (R := rl_fn_hasMember) (D := m_fn_FrameElement) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Frame ⊑ (= 1 fn:frame_ID.xsd:int)` -/
+theorem ax_fn_Frame_sub_exactly1_fn_frame_ID_int : ∀ x, fn_Frame x → ((∃ y1, fn_frame_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_frame_ID x y2 ∧ xsd_int y2) → (fn_frame_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_frame_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := md_fn_frame_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Frame ⊑ (= 1 fn:frame_cBy.xsd:string)` -/
+theorem ax_fn_Frame_sub_exactly1_fn_frame_cBy_string : ∀ x, fn_Frame x → ((∃ y1, fn_frame_cBy x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_frame_cBy x y2 ∧ xsd_string y2) → (fn_frame_cBy x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_frame_cBy, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := md_fn_frame_cBy) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Frame ⊑ (= 1 fn:frame_cDate.xsd:string)` -/
+theorem ax_fn_Frame_sub_exactly1_fn_frame_cDate_string : ∀ x, fn_Frame x → ((∃ y1, fn_frame_cDate x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_frame_cDate x y2 ∧ xsd_string y2) → (fn_frame_cDate x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_frame_cDate, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := md_fn_frame_cDate) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Frame ⊑ (= 1 fn:frame_name.xsd:string)` -/
+theorem ax_fn_Frame_sub_exactly1_fn_frame_name_string : ∀ x, fn_Frame x → ((∃ y1, fn_frame_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_frame_name x y2 ∧ xsd_string y2) → (fn_frame_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_frame_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := md_fn_frame_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Frame ⊑ ∃fn:hasFrameElement.fn:FrameElement` -/
+theorem ax_fn_Frame_sub_some_fn_hasFrameElement_fn_FrameElement : ∀ x, fn_Frame x → (∃ y1, fn_hasFrameElement x y1 ∧ fn_FrameElement y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Frame) (R := rl_fn_hasFrameElement) (D := m_fn_FrameElement) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Frame ⊑ ∃fn:hasLexUnit.fn:LexUnit` -/
+theorem ax_fn_Frame_sub_some_fn_hasLexUnit_fn_LexUnit : ∀ x, fn_Frame x → (∃ y1, fn_hasLexUnit x y1 ∧ fn_LexUnit y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Frame) (R := rl_fn_hasLexUnit) (D := m_fn_LexUnit) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_ID.xsd:int)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_ID_int : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_FE_ID x y2 ∧ xsd_int y2) → (fn_FE_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_abbrev.xsd:string)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_abbrev_string : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_abbrev x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_FE_abbrev x y2 ∧ xsd_string y2) → (fn_FE_abbrev x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_abbrev, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_abbrev) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_cBy.xsd:string)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_cBy_string : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_cBy x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_FE_cBy x y2 ∧ xsd_string y2) → (fn_FE_cBy x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_cBy, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_cBy) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_cDate.xsd:string)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_cDate_string : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_cDate x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_FE_cDate x y2 ∧ xsd_string y2) → (fn_FE_cDate x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_cDate, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_cDate) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_coreType.xsd:string)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_coreType_string : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_coreType x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_FE_coreType x y2 ∧ xsd_string y2) → (fn_FE_coreType x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_coreType, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_coreType) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_coreType.{"Core", "Core-Unexpressed", "Extra-Thematic", "Peripheral"})` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_coreType_enum : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_coreType x y1 ∧ (y1 = .str "Core" ∨ y1 = .str "Core-Unexpressed" ∨ y1 = .str "Extra-Thematic" ∨ y1 = .str "Peripheral")) ∧ (∀ y2 y3, (fn_FE_coreType x y2 ∧ (y2 = .str "Core" ∨ y2 = .str "Core-Unexpressed" ∨ y2 = .str "Extra-Thematic" ∨ y2 = .str "Peripheral")) → (fn_FE_coreType x y3 ∧ (y3 = .str "Core" ∨ y3 = .str "Core-Unexpressed" ∨ y3 = .str "Extra-Thematic" ∨ y3 = .str "Peripheral")) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_coreType, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_coreType) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FrameElement ⊑ (= 1 fn:FE_name.xsd:string)` -/
+theorem ax_fn_FrameElement_sub_exactly1_fn_FE_name_string : ∀ x, fn_FrameElement x → ((∃ y1, fn_FE_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_FE_name x y2 ∧ xsd_string y2) → (fn_FE_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_FE_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := md_fn_FE_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:FullTextAnnotation ⊑ ∃fn:hasHeader.fn:Header` -/
+theorem ax_fn_FullTextAnnotation_sub_some_fn_hasHeader_fn_Header : ∀ x, fn_FullTextAnnotation x → (∃ y1, fn_hasHeader x y1 ∧ fn_Header y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_FullTextAnnotation) (R := rl_fn_hasHeader) (D := m_fn_Header) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:FullTextAnnotation ⊑ ∃fn:hasSentence.fn:Sentence` -/
+theorem ax_fn_FullTextAnnotation_sub_some_fn_hasSentence_fn_Sentence : ∀ x, fn_FullTextAnnotation x → (∃ y1, fn_hasSentence x y1 ∧ fn_Sentence y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_FullTextAnnotation) (R := rl_fn_hasSentence) (D := m_fn_Sentence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Header ⊑ ∃fn:hasCorpDoc.fn:CorpDoc` -/
+theorem ax_fn_Header_sub_some_fn_hasCorpDoc_fn_CorpDoc : ∀ x, fn_Header x → (∃ y1, fn_hasCorpDoc x y1 ∧ fn_CorpDoc y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Header) (R := rl_fn_hasCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Header ⊑ ∃fn:hasFrame.fn:Frame` -/
+theorem ax_fn_Header_sub_some_fn_hasFrame_fn_Frame : ∀ x, fn_Header x → (∃ y1, fn_hasFrame x y1 ∧ fn_Frame y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Header) (R := rl_fn_hasFrame) (D := m_fn_Frame) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Label ⊑ (= 1 fn:label_cBy.xsd:string)` -/
+theorem ax_fn_Label_sub_exactly1_fn_label_cBy_string : ∀ x, fn_Label x → ((∃ y1, fn_label_cBy x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_label_cBy x y2 ∧ xsd_string y2) → (fn_label_cBy x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_label_cBy, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := md_fn_label_cBy) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Label ⊑ (= 1 fn:label_itype.xsd:string)` -/
+theorem ax_fn_Label_sub_exactly1_fn_label_itype_string : ∀ x, fn_Label x → ((∃ y1, fn_label_itype x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_label_itype x y2 ∧ xsd_string y2) → (fn_label_itype x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_label_itype, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := md_fn_label_itype) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Label ⊑ (= 1 fn:label_name.xsd:string)` -/
+theorem ax_fn_Label_sub_exactly1_fn_label_name_string : ∀ x, fn_Label x → ((∃ y1, fn_label_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_label_name x y2 ∧ xsd_string y2) → (fn_label_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_label_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := md_fn_label_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Label ⊑ (= 1 fn:label_start.xsd:int)` -/
+theorem ax_fn_Label_sub_exactly1_fn_label_start_int : ∀ x, fn_Label x → ((∃ y1, fn_label_start x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_label_start x y2 ∧ xsd_int y2) → (fn_label_start x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_label_start, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := md_fn_label_start) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Label ⊑ ∃fn:label_end.xsd:int` -/
+theorem ax_fn_Label_sub_some_fn_label_end_int : ∀ x, fn_Label x → (∃ y1, fn_label_end x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_label_end, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Label) (B := md_fn_label_end) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:Label ⊑ ∃fn:label_FE.fn:FrameElement` -/
+theorem ax_fn_Label_sub_some_fn_label_FE_fn_FrameElement : ∀ x, fn_Label x → (∃ y1, fn_label_FE x y1 ∧ fn_FrameElement y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Label) (R := rl_fn_label_FE) (D := m_fn_FrameElement) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Layer ⊑ (= 1 fn:layer_name.xsd:string)` -/
+theorem ax_fn_Layer_sub_exactly1_fn_layer_name_string : ∀ x, fn_Layer x → ((∃ y1, fn_layer_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_layer_name x y2 ∧ xsd_string y2) → (fn_layer_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_layer_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Layer) (B := md_fn_layer_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Layer ⊑ (= 1 fn:layer_rank.xsd:int)` -/
+theorem ax_fn_Layer_sub_exactly1_fn_layer_rank_int : ∀ x, fn_Layer x → ((∃ y1, fn_layer_rank x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_layer_rank x y2 ∧ xsd_int y2) → (fn_layer_rank x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_layer_rank, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Layer) (B := md_fn_layer_rank) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Layer ⊑ ∃fn:hasLabel.fn:Label` -/
+theorem ax_fn_Layer_sub_some_fn_hasLabel_fn_Label : ∀ x, fn_Layer x → (∃ y1, fn_hasLabel x y1 ∧ fn_Label y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Layer) (R := rl_fn_hasLabel) (D := m_fn_Label) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_ID.xsd:int)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_ID_int : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_LU_ID x y2 ∧ xsd_int y2) → (fn_LU_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_POS.xsd:string)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_POS_string : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_POS x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_LU_POS x y2 ∧ xsd_string y2) → (fn_LU_POS x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_POS, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_POS) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_cBy.xsd:string)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_cBy_string : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_cBy x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_LU_cBy x y2 ∧ xsd_string y2) → (fn_LU_cBy x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_cBy, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_cBy) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_cDate.xsd:string)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_cDate_string : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_cDate x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_LU_cDate x y2 ∧ xsd_string y2) → (fn_LU_cDate x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_cDate, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_cDate) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_lemmaID.xsd:int)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_lemmaID_int : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_lemmaID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_LU_lemmaID x y2 ∧ xsd_int y2) → (fn_LU_lemmaID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_lemmaID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_lemmaID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ (= 1 fn:LU_name.xsd:string)` -/
+theorem ax_fn_LexUnit_sub_exactly1_fn_LU_name_string : ∀ x, fn_LexUnit x → ((∃ y1, fn_LU_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_LU_name x y2 ∧ xsd_string y2) → (fn_LU_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_LU_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:LexUnit ⊑ ∃fn:LU_status.xsd:string` -/
+theorem ax_fn_LexUnit_sub_some_fn_LU_status_string : ∀ x, fn_LexUnit x → (∃ y1, fn_LU_status x y1 ∧ xsd_string y1) :=
+  fun x hx => ⟨v_fn_LU_status, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_LexUnit) (B := md_fn_LU_status) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:LexUnit ⊑ ∃fn:hasLexeme.fn:Lexeme` -/
+theorem ax_fn_LexUnit_sub_some_fn_hasLexeme_fn_Lexeme : ∀ x, fn_LexUnit x → (∃ y1, fn_hasLexeme x y1 ∧ fn_Lexeme y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_LexUnit) (R := rl_fn_hasLexeme) (D := m_fn_Lexeme) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:LexUnit ⊑ ∃fn:hasSentenceCount.fn:SentenceCount` -/
+theorem ax_fn_LexUnit_sub_some_fn_hasSentenceCount_fn_SentenceCount : ∀ x, fn_LexUnit x → (∃ y1, fn_hasSentenceCount x y1 ∧ fn_SentenceCount y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_LexUnit) (R := rl_fn_hasSentenceCount) (D := m_fn_SentenceCount) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Lexeme ⊑ (= 1 fn:lexeme_POS.xsd:string)` -/
+theorem ax_fn_Lexeme_sub_exactly1_fn_lexeme_POS_string : ∀ x, fn_Lexeme x → ((∃ y1, fn_lexeme_POS x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_lexeme_POS x y2 ∧ xsd_string y2) → (fn_lexeme_POS x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_lexeme_POS, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := md_fn_lexeme_POS) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Lexeme ⊑ (= 1 fn:lexeme_breakBefore.xsd:boolean)` -/
+theorem ax_fn_Lexeme_sub_exactly1_fn_lexeme_breakBefore_boolean : ∀ x, fn_Lexeme x → ((∃ y1, fn_lexeme_breakBefore x y1 ∧ xsd_boolean y1) ∧ (∀ y2 y3, (fn_lexeme_breakBefore x y2 ∧ xsd_boolean y2) → (fn_lexeme_breakBefore x y3 ∧ xsd_boolean y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_lexeme_breakBefore, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := md_fn_lexeme_breakBefore) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Lexeme ⊑ (= 1 fn:lexeme_headword.xsd:boolean)` -/
+theorem ax_fn_Lexeme_sub_exactly1_fn_lexeme_headword_boolean : ∀ x, fn_Lexeme x → ((∃ y1, fn_lexeme_headword x y1 ∧ xsd_boolean y1) ∧ (∀ y2 y3, (fn_lexeme_headword x y2 ∧ xsd_boolean y2) → (fn_lexeme_headword x y3 ∧ xsd_boolean y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_lexeme_headword, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := md_fn_lexeme_headword) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Lexeme ⊑ (= 1 fn:lexeme_name.xsd:string)` -/
+theorem ax_fn_Lexeme_sub_exactly1_fn_lexeme_name_string : ∀ x, fn_Lexeme x → ((∃ y1, fn_lexeme_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_lexeme_name x y2 ∧ xsd_string y2) → (fn_lexeme_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_lexeme_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := md_fn_lexeme_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Lexeme ⊑ (= 1 fn:lexeme_order.xsd:int)` -/
+theorem ax_fn_Lexeme_sub_exactly1_fn_lexeme_order_int : ∀ x, fn_Lexeme x → ((∃ y1, fn_lexeme_order x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_lexeme_order x y2 ∧ xsd_int y2) → (fn_lexeme_order x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_lexeme_order, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Lexeme) (B := md_fn_lexeme_order) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:SemType ⊑ (= 1 fn:semType_ID.xsd:int)` -/
+theorem ax_fn_SemType_sub_exactly1_fn_semType_ID_int : ∀ x, fn_SemType x → ((∃ y1, fn_semType_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_semType_ID x y2 ∧ xsd_int y2) → (fn_semType_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_semType_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_SemType) (B := md_fn_semType_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:SemType ⊑ (= 1 fn:semType_abbrev.xsd:string)` -/
+theorem ax_fn_SemType_sub_exactly1_fn_semType_abbrev_string : ∀ x, fn_SemType x → ((∃ y1, fn_semType_abbrev x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_semType_abbrev x y2 ∧ xsd_string y2) → (fn_semType_abbrev x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_semType_abbrev, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_SemType) (B := md_fn_semType_abbrev) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:SemType ⊑ (= 1 fn:semType_name.xsd:string)` -/
+theorem ax_fn_SemType_sub_exactly1_fn_semType_name_string : ∀ x, fn_SemType x → ((∃ y1, fn_semType_name x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_semType_name x y2 ∧ xsd_string y2) → (fn_semType_name x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_semType_name, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_SemType) (B := md_fn_semType_name) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Sentence ⊑ (= 1 fn:sentence_ID.xsd:int)` -/
+theorem ax_fn_Sentence_sub_exactly1_fn_sentence_ID_int : ∀ x, fn_Sentence x → ((∃ y1, fn_sentence_ID x y1 ∧ xsd_int y1) ∧ (∀ y2 y3, (fn_sentence_ID x y2 ∧ xsd_int y2) → (fn_sentence_ID x y3 ∧ xsd_int y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_sentence_ID, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := md_fn_sentence_ID) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Sentence ⊑ (= 1 fn:sentence_aPos.xsd:string)` -/
+theorem ax_fn_Sentence_sub_exactly1_fn_sentence_aPos_string : ∀ x, fn_Sentence x → ((∃ y1, fn_sentence_aPos x y1 ∧ xsd_string y1) ∧ (∀ y2 y3, (fn_sentence_aPos x y2 ∧ xsd_string y2) → (fn_sentence_aPos x y3 ∧ xsd_string y3) → y2 = y3)) :=
+  fun x hx => ⟨⟨v_fn_sentence_aPos, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := md_fn_sentence_aPos) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩, fun _ _ h1 h2 => h1.1.2.trans h2.1.2.symm⟩
+/-- `fn:Sentence ⊑ ∃fn:sentence_paragNo.xsd:int` -/
+theorem ax_fn_Sentence_sub_some_fn_sentence_paragNo_int : ∀ x, fn_Sentence x → (∃ y1, fn_sentence_paragNo x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_sentence_paragNo, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := md_fn_sentence_paragNo) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:Sentence ⊑ ∃fn:sentence_sentNo.xsd:int` -/
+theorem ax_fn_Sentence_sub_some_fn_sentence_sentNo_int : ∀ x, fn_Sentence x → (∃ y1, fn_sentence_sentNo x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_sentence_sentNo, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := md_fn_sentence_sentNo) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:Sentence ⊑ ∃fn:text.xsd:string` -/
+theorem ax_fn_Sentence_sub_some_fn_text_string : ∀ x, fn_Sentence x → (∃ y1, fn_text x y1 ∧ xsd_string y1) :=
+  fun x hx => ⟨v_fn_text, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_Sentence) (B := md_fn_text) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:Sentence ⊑ ∃fn:sentenceInCorpDoc.fn:CorpDoc` -/
+theorem ax_fn_Sentence_sub_some_fn_sentenceInCorpDoc_fn_CorpDoc : ∀ x, fn_Sentence x → (∃ y1, fn_sentenceInCorpDoc x y1 ∧ fn_CorpDoc y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Sentence) (R := rl_fn_sentenceInCorpDoc) (D := m_fn_CorpDoc) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:Sentence ⊑ ∃fn:sentenceInDocument.fn:Document` -/
+theorem ax_fn_Sentence_sub_some_fn_sentenceInDocument_fn_Document : ∀ x, fn_Sentence x → (∃ y1, fn_sentenceInDocument x y1 ∧ fn_Document y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_fn_Sentence) (R := rl_fn_sentenceInDocument) (D := m_fn_Document) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `fn:SentenceCount ⊑ ∃fn:sentenceCount_annotated.xsd:int` -/
+theorem ax_fn_SentenceCount_sub_some_fn_sentenceCount_annotated_int : ∀ x, fn_SentenceCount x → (∃ y1, fn_sentenceCount_annotated x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_sentenceCount_annotated, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_SentenceCount) (B := md_fn_sentenceCount_annotated) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `fn:SentenceCount ⊑ ∃fn:sentenceCount_total.xsd:int` -/
+theorem ax_fn_SentenceCount_sub_some_fn_sentenceCount_total_int : ∀ x, fn_SentenceCount x → (∃ y1, fn_sentenceCount_total x y1 ∧ xsd_int y1) :=
+  fun x hx => ⟨v_fn_sentenceCount_total, ⟨DUL.Kit.sub_named (n := N) (A := m_fn_SentenceCount) (B := md_fn_sentenceCount_total) (by decide +kernel) x hx, rfl⟩, (by first | trivial | exact Or.inl rfl | decide)⟩
+/-- `Disjoint(fn:AnnotationSet, fn:CorpDoc)` -/
+theorem ax_fn_AnnotationSet_disj_fn_CorpDoc : ∀ x, fn_AnnotationSet x → fn_CorpDoc x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_CorpDoc) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Document)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Document : ∀ x, fn_AnnotationSet x → fn_Document x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Document) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:FECoreSet)` -/
+theorem ax_fn_AnnotationSet_disj_fn_FECoreSet : ∀ x, fn_AnnotationSet x → fn_FECoreSet x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_FECoreSet) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Frame)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Frame : ∀ x, fn_AnnotationSet x → fn_Frame x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Frame) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:FrameElement)` -/
+theorem ax_fn_AnnotationSet_disj_fn_FrameElement : ∀ x, fn_AnnotationSet x → fn_FrameElement x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_FrameElement) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:FullTextAnnotation)` -/
+theorem ax_fn_AnnotationSet_disj_fn_FullTextAnnotation : ∀ x, fn_AnnotationSet x → fn_FullTextAnnotation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_FullTextAnnotation) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Header)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Header : ∀ x, fn_AnnotationSet x → fn_Header x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Header) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Label)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Label : ∀ x, fn_AnnotationSet x → fn_Label x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Label) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Layer)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Layer : ∀ x, fn_AnnotationSet x → fn_Layer x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Layer) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:LexUnit)` -/
+theorem ax_fn_AnnotationSet_disj_fn_LexUnit : ∀ x, fn_AnnotationSet x → fn_LexUnit x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_LexUnit) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Lexeme)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Lexeme : ∀ x, fn_AnnotationSet x → fn_Lexeme x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Lexeme) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:SemType)` -/
+theorem ax_fn_AnnotationSet_disj_fn_SemType : ∀ x, fn_AnnotationSet x → fn_SemType x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_SemType) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:Sentence)` -/
+theorem ax_fn_AnnotationSet_disj_fn_Sentence : ∀ x, fn_AnnotationSet x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:AnnotationSet, fn:SentenceCount)` -/
+theorem ax_fn_AnnotationSet_disj_fn_SentenceCount : ∀ x, fn_AnnotationSet x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_AnnotationSet) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Document)` -/
+theorem ax_fn_CorpDoc_disj_fn_Document : ∀ x, fn_CorpDoc x → fn_Document x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Document) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:FECoreSet)` -/
+theorem ax_fn_CorpDoc_disj_fn_FECoreSet : ∀ x, fn_CorpDoc x → fn_FECoreSet x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_FECoreSet) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Frame)` -/
+theorem ax_fn_CorpDoc_disj_fn_Frame : ∀ x, fn_CorpDoc x → fn_Frame x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Frame) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:FrameElement)` -/
+theorem ax_fn_CorpDoc_disj_fn_FrameElement : ∀ x, fn_CorpDoc x → fn_FrameElement x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_FrameElement) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:FullTextAnnotation)` -/
+theorem ax_fn_CorpDoc_disj_fn_FullTextAnnotation : ∀ x, fn_CorpDoc x → fn_FullTextAnnotation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_FullTextAnnotation) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Header)` -/
+theorem ax_fn_CorpDoc_disj_fn_Header : ∀ x, fn_CorpDoc x → fn_Header x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Header) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Label)` -/
+theorem ax_fn_CorpDoc_disj_fn_Label : ∀ x, fn_CorpDoc x → fn_Label x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Label) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Layer)` -/
+theorem ax_fn_CorpDoc_disj_fn_Layer : ∀ x, fn_CorpDoc x → fn_Layer x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Layer) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:LexUnit)` -/
+theorem ax_fn_CorpDoc_disj_fn_LexUnit : ∀ x, fn_CorpDoc x → fn_LexUnit x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_LexUnit) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Lexeme)` -/
+theorem ax_fn_CorpDoc_disj_fn_Lexeme : ∀ x, fn_CorpDoc x → fn_Lexeme x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Lexeme) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:SemType)` -/
+theorem ax_fn_CorpDoc_disj_fn_SemType : ∀ x, fn_CorpDoc x → fn_SemType x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_SemType) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:Sentence)` -/
+theorem ax_fn_CorpDoc_disj_fn_Sentence : ∀ x, fn_CorpDoc x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:CorpDoc, fn:SentenceCount)` -/
+theorem ax_fn_CorpDoc_disj_fn_SentenceCount : ∀ x, fn_CorpDoc x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_CorpDoc) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:FECoreSet)` -/
+theorem ax_fn_Document_disj_fn_FECoreSet : ∀ x, fn_Document x → fn_FECoreSet x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_FECoreSet) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Frame)` -/
+theorem ax_fn_Document_disj_fn_Frame : ∀ x, fn_Document x → fn_Frame x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Frame) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:FrameElement)` -/
+theorem ax_fn_Document_disj_fn_FrameElement : ∀ x, fn_Document x → fn_FrameElement x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_FrameElement) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:FullTextAnnotation)` -/
+theorem ax_fn_Document_disj_fn_FullTextAnnotation : ∀ x, fn_Document x → fn_FullTextAnnotation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_FullTextAnnotation) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Header)` -/
+theorem ax_fn_Document_disj_fn_Header : ∀ x, fn_Document x → fn_Header x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Header) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Label)` -/
+theorem ax_fn_Document_disj_fn_Label : ∀ x, fn_Document x → fn_Label x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Label) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Layer)` -/
+theorem ax_fn_Document_disj_fn_Layer : ∀ x, fn_Document x → fn_Layer x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Layer) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:LexUnit)` -/
+theorem ax_fn_Document_disj_fn_LexUnit : ∀ x, fn_Document x → fn_LexUnit x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_LexUnit) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Lexeme)` -/
+theorem ax_fn_Document_disj_fn_Lexeme : ∀ x, fn_Document x → fn_Lexeme x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Lexeme) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:SemType)` -/
+theorem ax_fn_Document_disj_fn_SemType : ∀ x, fn_Document x → fn_SemType x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SemType) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Sentence)` -/
+theorem ax_fn_Document_disj_fn_Sentence : ∀ x, fn_Document x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:SentenceCount)` -/
+theorem ax_fn_Document_disj_fn_SentenceCount : ∀ x, fn_Document x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:Frame)` -/
+theorem ax_fn_FECoreSet_disj_fn_Frame : ∀ x, fn_FECoreSet x → fn_Frame x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Frame) (by decide +kernel)
 
 end Framester.Core.Model

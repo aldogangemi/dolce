@@ -1,3 +1,4 @@
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix fn15schema: <https://w3id.org/framester/framenet/tbox/> .
 @prefix fschema: <https://w3id.org/framester/schema/> .
@@ -37,7 +38,7 @@ metanet:Primary a owl:NamedIndividual,
         metanet:MetaphorType .
 
 metanet:ProvenanceMetaphor a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+    rdfs:subClassOf dul:Description .
 
 metanet:Simple a owl:NamedIndividual,
         metanet:FrameType .
@@ -251,19 +252,19 @@ From a compositional Framester perspective, it can be considered as a compositio
     rdfs:subPropertyOf fschema:intensionalComponent .
 
 metanet:MetaphorProvenance a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+    rdfs:subClassOf dul:Description .
 
 metanet:MetaphorLevel a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> .
+    rdfs:subClassOf dul:Concept .
 
 metanet:MetaphorType a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> .
+    rdfs:subClassOf dul:Concept .
 
 metanet:MetaphoricRoleMapping a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> .
+    rdfs:subClassOf dul:Description .
 
 metanet:FrameType a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/classification.owl#Concept> ;
+    rdfs:subClassOf dul:Concept ;
     owl:disjointWith metanet:Metaphor .
 
 metanet:Role a owl:Class ;
@@ -278,7 +279,7 @@ metanet:Frame a owl:Class ;
         metanet:Role .
 
 metanet:Metaphor a owl:Class ;
-    rdfs:subClassOf <http://www.ontologydesignpatterns.org/cp/owl/description.owl#Description> ;
+    rdfs:subClassOf dul:Description ;
     owl:disjointWith metanet:MetaphoricRoleMapping,
         metanet:Role .
 

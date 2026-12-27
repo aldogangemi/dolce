@@ -71,6 +71,7 @@
   "fs_perspectiveOn",
   "fs_playsRoleIn",
   "fs_projectionOf",
+  "fs_selectionalSemType",
   "fs_semanticRole",
   "fs_semanticRoleOf",
   "fs_subsumes",
@@ -101,7 +102,6 @@
   "po_ss",
   "po_sup",
   "rdf_type",
-  "sameSettingAs",
   "trope_hasTrope",
   "vnOld_containsVerbSense",
   "vn_inVerbSense"
@@ -142,14 +142,94 @@
     ]
    },
    {
-    "name": "agr_Agent_sub_sem_Reference",
-    "owl": "agr:Agent \u2291 sem:Reference",
-    "stmt": "\u2200 x, agr_Agent x \u2192 sem_Reference x",
+    "name": "Agent_sub_sem_Reference",
+    "owl": "Agent \u2291 sem:Reference",
+    "stmt": "\u2200 x, Agent x \u2192 sem_Reference x",
     "ax": [
      "sub",
      [
       "name",
-      "agr_Agent"
+      "Agent"
+     ],
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "Concept_sub_sem_Meaning",
+    "owl": "Concept \u2291 sem:Meaning",
+    "stmt": "\u2200 x, Concept x \u2192 sem_Meaning x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "Concept"
+     ],
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "Description_sub_sem_Meaning",
+    "owl": "Description \u2291 sem:Meaning",
+    "stmt": "\u2200 x, Description x \u2192 sem_Meaning x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "Description"
+     ],
+     [
+      "name",
+      "sem_Meaning"
+     ]
+    ]
+   },
+   {
+    "name": "Event_sub_sem_Reference",
+    "owl": "Event \u2291 sem:Reference",
+    "stmt": "\u2200 x, Event x \u2192 sem_Reference x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "Event"
+     ],
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "Object_sub_sem_Reference",
+    "owl": "Object \u2291 sem:Reference",
+    "stmt": "\u2200 x, Object x \u2192 sem_Reference x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "Object"
+     ],
+     [
+      "name",
+      "sem_Reference"
+     ]
+    ]
+   },
+   {
+    "name": "Situation_sub_sem_Reference",
+    "owl": "Situation \u2291 sem:Reference",
+    "stmt": "\u2200 x, Situation x \u2192 sem_Reference x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "Situation"
      ],
      [
       "name",
@@ -250,54 +330,6 @@
      [
       "name",
       "skos_Concept"
-     ]
-    ]
-   },
-   {
-    "name": "cla_Concept_sub_sem_Meaning",
-    "owl": "cla:Concept \u2291 sem:Meaning",
-    "stmt": "\u2200 x, cla_Concept x \u2192 sem_Meaning x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "cla_Concept"
-     ],
-     [
-      "name",
-      "sem_Meaning"
-     ]
-    ]
-   },
-   {
-    "name": "des_Concept_sub_sem_Meaning",
-    "owl": "des:Concept \u2291 sem:Meaning",
-    "stmt": "\u2200 x, des_Concept x \u2192 sem_Meaning x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "des_Concept"
-     ],
-     [
-      "name",
-      "sem_Meaning"
-     ]
-    ]
-   },
-   {
-    "name": "des_Description_sub_sem_Meaning",
-    "owl": "des:Description \u2291 sem:Meaning",
-    "stmt": "\u2200 x, des_Description x \u2192 sem_Meaning x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "des_Description"
-     ],
-     [
-      "name",
-      "sem_Meaning"
      ]
     ]
    },
@@ -638,27 +670,6 @@
     ]
    },
    {
-    "name": "fs_BinaryProjection_sub_exactly2_fs_unarySelection",
-    "owl": "fs:BinaryProjection \u2291 (= 2 fs:unarySelection)",
-    "stmt": "\u2200 x, fs_BinaryProjection x \u2192 ((\u2203 y1, fs_unarySelection x y1 \u2227 \u2203 y2, fs_unarySelection x y2 \u2227 y2 \u2260 y1) \u2227 (\u2200 y3 y4 y5, fs_unarySelection x y3 \u2192 fs_unarySelection x y4 \u2192 fs_unarySelection x y5 \u2192 (y3 = y4 \u2228 y3 = y5 \u2228 y4 = y5)))",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "fs_BinaryProjection"
-     ],
-     [
-      "exact",
-      2,
-      "fs_unarySelection",
-      [
-       "name",
-       "Thing"
-      ]
-     ]
-    ]
-   },
-   {
     "name": "fs_BinaryProjection_sub_fs_FrameProjection",
     "owl": "fs:BinaryProjection \u2291 fs:FrameProjection",
     "stmt": "\u2200 x, fs_BinaryProjection x \u2192 fs_FrameProjection x",
@@ -771,9 +782,9 @@
     ]
    },
    {
-    "name": "fs_Frame_sub_des_Description",
-    "owl": "fs:Frame \u2291 des:Description",
-    "stmt": "\u2200 x, fs_Frame x \u2192 des_Description x",
+    "name": "fs_Frame_sub_Description",
+    "owl": "fs:Frame \u2291 Description",
+    "stmt": "\u2200 x, fs_Frame x \u2192 Description x",
     "ax": [
      "sub",
      [
@@ -782,7 +793,7 @@
      ],
      [
       "name",
-      "des_Description"
+      "Description"
      ]
     ]
    },
@@ -823,9 +834,9 @@
     ]
    },
    {
-    "name": "fs_FrameOccurrence_sub_sit_Situation",
-    "owl": "fs:FrameOccurrence \u2291 sit:Situation",
-    "stmt": "\u2200 x, fs_FrameOccurrence x \u2192 sit_Situation x",
+    "name": "fs_FrameOccurrence_sub_Situation",
+    "owl": "fs:FrameOccurrence \u2291 Situation",
+    "stmt": "\u2200 x, fs_FrameOccurrence x \u2192 Situation x",
     "ax": [
      "sub",
      [
@@ -834,7 +845,7 @@
      ],
      [
       "name",
-      "sit_Situation"
+      "Situation"
      ]
     ]
    },
@@ -1019,6 +1030,22 @@
      [
       "name",
       "fs_Frame"
+     ]
+    ]
+   },
+   {
+    "name": "fs_SemanticRole_sub_Concept",
+    "owl": "fs:SemanticRole \u2291 Concept",
+    "stmt": "\u2200 x, fs_SemanticRole x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "fs_SemanticRole"
+     ],
+     [
+      "name",
+      "Concept"
      ]
     ]
    },
@@ -1227,9 +1254,9 @@
     ]
    },
    {
-    "name": "fs_Trope_sub_sit_Situation",
-    "owl": "fs:Trope \u2291 sit:Situation",
-    "stmt": "\u2200 x, fs_Trope x \u2192 sit_Situation x",
+    "name": "fs_Trope_sub_Situation",
+    "owl": "fs:Trope \u2291 Situation",
+    "stmt": "\u2200 x, fs_Trope x \u2192 Situation x",
     "ax": [
      "sub",
      [
@@ -1238,7 +1265,7 @@
      ],
      [
       "name",
-      "sit_Situation"
+      "Situation"
      ]
     ]
    },
@@ -1275,9 +1302,9 @@
     ]
    },
    {
-    "name": "fs_UnaryProjection_sub_cla_Concept",
-    "owl": "fs:UnaryProjection \u2291 cla:Concept",
-    "stmt": "\u2200 x, fs_UnaryProjection x \u2192 cla_Concept x",
+    "name": "fs_UnaryProjection_sub_Concept",
+    "owl": "fs:UnaryProjection \u2291 Concept",
+    "stmt": "\u2200 x, fs_UnaryProjection x \u2192 Concept x",
     "ax": [
      "sub",
      [
@@ -1286,7 +1313,7 @@
      ],
      [
       "name",
-      "cla_Concept"
+      "Concept"
      ]
     ]
    },
@@ -1540,38 +1567,6 @@
     ]
    },
    {
-    "name": "par_Event_sub_sem_Reference",
-    "owl": "par:Event \u2291 sem:Reference",
-    "stmt": "\u2200 x, par_Event x \u2192 sem_Reference x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "par_Event"
-     ],
-     [
-      "name",
-      "sem_Reference"
-     ]
-    ]
-   },
-   {
-    "name": "par_Object_sub_sem_Reference",
-    "owl": "par:Object \u2291 sem:Reference",
-    "stmt": "\u2200 x, par_Object x \u2192 sem_Reference x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "par_Object"
-     ],
-     [
-      "name",
-      "sem_Reference"
-     ]
-    ]
-   },
-   {
     "name": "pb_Role_sub_fs_SemanticRole",
     "owl": "pb:Role \u2291 fs:SemanticRole",
     "stmt": "\u2200 x, pb_Role x \u2192 fs_SemanticRole x",
@@ -1744,22 +1739,6 @@
      [
       "name",
       "fs_SemanticType"
-     ]
-    ]
-   },
-   {
-    "name": "sit_Situation_sub_sem_Reference",
-    "owl": "sit:Situation \u2291 sem:Reference",
-    "stmt": "\u2200 x, sit_Situation x \u2192 sem_Reference x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "sit_Situation"
-     ],
-     [
-      "name",
-      "sem_Reference"
      ]
     ]
    },
@@ -2062,6 +2041,22 @@
   ],
   "Definitions": [
    {
+    "name": "agr_Agent_def",
+    "owl": "agr:Agent \u2261 Agent",
+    "stmt": "\u2200 x, agr_Agent x \u2194 Agent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "agr_Agent"
+     ],
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
     "name": "fnOld_FrameElement_def",
     "owl": "fnOld:FrameElement \u2261 fn:FrameElement",
     "stmt": "\u2200 x, fnOld_FrameElement x \u2194 fn_FrameElement x",
@@ -2226,6 +2221,22 @@
      [
       "name",
       "po_TopPrepType"
+     ]
+    ]
+   },
+   {
+    "name": "sit_Situation_def",
+    "owl": "sit:Situation \u2261 Situation",
+    "stmt": "\u2200 x, sit_Situation x \u2194 Situation x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sit_Situation"
+     ],
+     [
+      "name",
+      "Situation"
      ]
     ]
    },
@@ -2509,6 +2520,19 @@
     ]
    },
    {
+    "name": "fs_selectionalSemType_domain",
+    "owl": "domain(fs:selectionalSemType) = fn:FrameElement",
+    "stmt": "\u2200 x y, fs_selectionalSemType x y \u2192 fn_FrameElement x",
+    "ax": [
+     "dom",
+     "fs_selectionalSemType",
+     [
+      "name",
+      "fn_FrameElement"
+     ]
+    ]
+   },
+   {
     "name": "fs_semanticRole_domain",
     "owl": "domain(fs:semanticRole) = fs:Frame",
     "stmt": "\u2200 x y, fs_semanticRole x y \u2192 fs_Frame x",
@@ -2726,19 +2750,6 @@
     ]
    },
    {
-    "name": "sameSettingAs_domain_2",
-    "owl": "domain(sameSettingAs) = Thing",
-    "stmt": "\u2200 x y, sameSettingAs x y \u2192 True",
-    "ax": [
-     "dom",
-     "sameSettingAs",
-     [
-      "name",
-      "Thing"
-     ]
-    ]
-   },
-   {
     "name": "vn_inVerbSense_domain",
     "owl": "domain(vn:inVerbSense) = vn:Argument",
     "stmt": "\u2200 x y, vn_inVerbSense x y \u2192 vn_Argument x",
@@ -2926,6 +2937,19 @@
         "fs_Frame"
        ]
       ]
+     ]
+    ]
+   },
+   {
+    "name": "fs_selectionalSemType_range",
+    "owl": "range(fs:selectionalSemType) = fn:SemType",
+    "stmt": "\u2200 x y, fs_selectionalSemType x y \u2192 fn_SemType y",
+    "ax": [
+     "rng",
+     "fs_selectionalSemType",
+     [
+      "name",
+      "fn_SemType"
      ]
     ]
    },
@@ -3164,19 +3188,6 @@
     ]
    },
    {
-    "name": "sameSettingAs_range_2",
-    "owl": "range(sameSettingAs) = Thing",
-    "stmt": "\u2200 x y, sameSettingAs x y \u2192 True",
-    "ax": [
-     "rng",
-     "sameSettingAs",
-     [
-      "name",
-      "Thing"
-     ]
-    ]
-   },
-   {
     "name": "vn_inVerbSense_range",
     "owl": "range(vn:inVerbSense) = vn:VerbSense",
     "stmt": "\u2200 x y, vn_inVerbSense x y \u2192 vn_VerbSense y",
@@ -3282,6 +3293,26 @@
     ]
    },
    {
+    "name": "sit_hasSetting_equiv_hasSetting",
+    "owl": "sit:hasSetting \u2261 hasSetting",
+    "stmt": "\u2200 x y, sit_hasSetting x y \u2194 hasSetting x y",
+    "ax": [
+     "pequiv",
+     "sit_hasSetting",
+     "hasSetting"
+    ]
+   },
+   {
+    "name": "sit_isSettingFor_equiv_isSettingFor",
+    "owl": "sit:isSettingFor \u2261 isSettingFor",
+    "stmt": "\u2200 x y, sit_isSettingFor x y \u2194 isSettingFor x y",
+    "ax": [
+     "pequiv",
+     "sit_isSettingFor",
+     "isSettingFor"
+    ]
+   },
+   {
     "name": "vnOld_containsVerbSense_equiv_vn_containsVerbSense",
     "owl": "vnOld:containsVerbSense \u2261 vn:containsVerbSense",
     "stmt": "\u2200 x y, vnOld_containsVerbSense x y \u2194 vn_containsVerbSense x y",
@@ -3292,43 +3323,13 @@
     ]
    },
    {
-    "name": "cla_isClassifiedBy_sub_sem_hasConceptualization",
-    "owl": "cla:isClassifiedBy \u2291 sem:hasConceptualization",
-    "stmt": "\u2200 x y, cla_isClassifiedBy x y \u2192 sem_hasConceptualization x y",
+    "name": "coparticipatesWith_sub_sameSettingAs",
+    "owl": "coparticipatesWith \u2291 sameSettingAs",
+    "stmt": "\u2200 x y, coparticipatesWith x y \u2192 sameSettingAs x y",
     "ax": [
      "subprop",
-     "cla_isClassifiedBy",
-     "sem_hasConceptualization"
-    ]
-   },
-   {
-    "name": "cop_coparticipatesWith_sub_sameSettingAs",
-    "owl": "cop:coparticipatesWith \u2291 sameSettingAs",
-    "stmt": "\u2200 x y, cop_coparticipatesWith x y \u2192 sameSettingAs x y",
-    "ax": [
-     "subprop",
-     "cop_coparticipatesWith",
+     "coparticipatesWith",
      "sameSettingAs"
-    ]
-   },
-   {
-    "name": "des_usesConcept_sub_fs_intensionalComponent",
-    "owl": "des:usesConcept \u2291 fs:intensionalComponent",
-    "stmt": "\u2200 x y, des_usesConcept x y \u2192 fs_intensionalComponent x y",
-    "ax": [
-     "subprop",
-     "des_usesConcept",
-     "fs_intensionalComponent"
-    ]
-   },
-   {
-    "name": "des_usesConcept_sub_sem_relatedMeaning",
-    "owl": "des:usesConcept \u2291 sem:relatedMeaning",
-    "stmt": "\u2200 x y, des_usesConcept x y \u2192 sem_relatedMeaning x y",
-    "ax": [
-     "subprop",
-     "des_usesConcept",
-     "sem_relatedMeaning"
     ]
    },
    {
@@ -3419,16 +3420,6 @@
      "subprop",
      "fn_hasAnnotationSet",
      "sem_hasInterpretant"
-    ]
-   },
-   {
-    "name": "fn_hasFERelation_sub_fs_subsumes",
-    "owl": "fn:hasFERelation \u2291 fs:subsumes",
-    "stmt": "\u2200 x y, fn_hasFERelation x y \u2192 fs_subsumes x y",
-    "ax": [
-     "subprop",
-     "fn_hasFERelation",
-     "fs_subsumes"
     ]
    },
    {
@@ -3532,16 +3523,6 @@
     ]
    },
    {
-    "name": "fn_hasSemType_sub_fs_unarySelection",
-    "owl": "fn:hasSemType \u2291 fs:unarySelection",
-    "stmt": "\u2200 x y, fn_hasSemType x y \u2192 fs_unarySelection x y",
-    "ax": [
-     "subprop",
-     "fn_hasSemType",
-     "fs_unarySelection"
-    ]
-   },
-   {
     "name": "fn_hasSemType_sub_sem_relatedMeaning",
     "owl": "fn:hasSemType \u2291 sem:relatedMeaning",
     "stmt": "\u2200 x y, fn_hasSemType x y \u2192 sem_relatedMeaning x y",
@@ -3612,13 +3593,13 @@
     ]
    },
    {
-    "name": "fn_hasSuperType_sub_spe_specializes",
-    "owl": "fn:hasSuperType \u2291 spe:specializes",
-    "stmt": "\u2200 x y, fn_hasSuperType x y \u2192 spe_specializes x y",
+    "name": "fn_hasSuperType_sub_specializes",
+    "owl": "fn:hasSuperType \u2291 specializes",
+    "stmt": "\u2200 x y, fn_hasSuperType x y \u2192 specializes x y",
     "ax": [
      "subprop",
      "fn_hasSuperType",
-     "spe_specializes"
+     "specializes"
     ]
    },
    {
@@ -3902,13 +3883,13 @@
     ]
    },
    {
-    "name": "fs_frameFor_sub_das_isSatisfiedBy",
-    "owl": "fs:frameFor \u2291 das:isSatisfiedBy",
-    "stmt": "\u2200 x y, fs_frameFor x y \u2192 das_isSatisfiedBy x y",
+    "name": "fs_frameFor_sub_isSatisfiedBy",
+    "owl": "fs:frameFor \u2291 isSatisfiedBy",
+    "stmt": "\u2200 x y, fs_frameFor x y \u2192 isSatisfiedBy x y",
     "ax": [
      "subprop",
      "fs_frameFor",
-     "das_isSatisfiedBy"
+     "isSatisfiedBy"
     ]
    },
    {
@@ -3932,13 +3913,13 @@
     ]
    },
    {
-    "name": "fs_hasUnaryType_sub_cla_isClassifiedBy",
-    "owl": "fs:hasUnaryType \u2291 cla:isClassifiedBy",
-    "stmt": "\u2200 x y, fs_hasUnaryType x y \u2192 cla_isClassifiedBy x y",
+    "name": "fs_hasUnaryType_sub_isClassifiedBy",
+    "owl": "fs:hasUnaryType \u2291 isClassifiedBy",
+    "stmt": "\u2200 x y, fs_hasUnaryType x y \u2192 isClassifiedBy x y",
     "ax": [
      "subprop",
      "fs_hasUnaryType",
-     "cla_isClassifiedBy"
+     "isClassifiedBy"
     ]
    },
    {
@@ -3982,13 +3963,13 @@
     ]
    },
    {
-    "name": "fs_occurrenceOf_sub_das_satisfies",
-    "owl": "fs:occurrenceOf \u2291 das:satisfies",
-    "stmt": "\u2200 x y, fs_occurrenceOf x y \u2192 das_satisfies x y",
+    "name": "fs_occurrenceOf_sub_satisfies",
+    "owl": "fs:occurrenceOf \u2291 satisfies",
+    "stmt": "\u2200 x y, fs_occurrenceOf x y \u2192 satisfies x y",
     "ax": [
      "subprop",
      "fs_occurrenceOf",
-     "das_satisfies"
+     "satisfies"
     ]
    },
    {
@@ -4042,13 +4023,13 @@
     ]
    },
    {
-    "name": "fs_playsRoleIn_sub_das_isDescribedBy",
-    "owl": "fs:playsRoleIn \u2291 das:isDescribedBy",
-    "stmt": "\u2200 x y, fs_playsRoleIn x y \u2192 das_isDescribedBy x y",
+    "name": "fs_playsRoleIn_sub_isDescribedBy",
+    "owl": "fs:playsRoleIn \u2291 isDescribedBy",
+    "stmt": "\u2200 x y, fs_playsRoleIn x y \u2192 isDescribedBy x y",
     "ax": [
      "subprop",
      "fs_playsRoleIn",
-     "das_isDescribedBy"
+     "isDescribedBy"
     ]
    },
    {
@@ -4059,6 +4040,26 @@
      "subprop",
      "fs_projectionOf",
      "fs_intensionalComponentOf"
+    ]
+   },
+   {
+    "name": "fs_selectionalSemType_sub_fn_hasSemType",
+    "owl": "fs:selectionalSemType \u2291 fn:hasSemType",
+    "stmt": "\u2200 x y, fs_selectionalSemType x y \u2192 fn_hasSemType x y",
+    "ax": [
+     "subprop",
+     "fs_selectionalSemType",
+     "fn_hasSemType"
+    ]
+   },
+   {
+    "name": "fs_selectionalSemType_sub_fs_unarySelection",
+    "owl": "fs:selectionalSemType \u2291 fs:unarySelection",
+    "stmt": "\u2200 x y, fs_selectionalSemType x y \u2192 fs_unarySelection x y",
+    "ax": [
+     "subprop",
+     "fs_selectionalSemType",
+     "fs_unarySelection"
     ]
    },
    {
@@ -4112,16 +4113,6 @@
     ]
    },
    {
-    "name": "fs_unaryProjection_sub_des_usesConcept",
-    "owl": "fs:unaryProjection \u2291 des:usesConcept",
-    "stmt": "\u2200 x y, fs_unaryProjection x y \u2192 des_usesConcept x y",
-    "ax": [
-     "subprop",
-     "fs_unaryProjection",
-     "des_usesConcept"
-    ]
-   },
-   {
     "name": "fs_unaryProjection_sub_fs_hasProjection",
     "owl": "fs:unaryProjection \u2291 fs:hasProjection",
     "stmt": "\u2200 x y, fs_unaryProjection x y \u2192 fs_hasProjection x y",
@@ -4142,13 +4133,13 @@
     ]
    },
    {
-    "name": "fs_unaryProjectionOf_sub_des_isConceptUsedIn",
-    "owl": "fs:unaryProjectionOf \u2291 des:isConceptUsedIn",
-    "stmt": "\u2200 x y, fs_unaryProjectionOf x y \u2192 des_isConceptUsedIn x y",
+    "name": "fs_unaryProjection_sub_usesConcept",
+    "owl": "fs:unaryProjection \u2291 usesConcept",
+    "stmt": "\u2200 x y, fs_unaryProjection x y \u2192 usesConcept x y",
     "ax": [
      "subprop",
-     "fs_unaryProjectionOf",
-     "des_isConceptUsedIn"
+     "fs_unaryProjection",
+     "usesConcept"
     ]
    },
    {
@@ -4159,6 +4150,16 @@
      "subprop",
      "fs_unaryProjectionOf",
      "fs_projectionOf"
+    ]
+   },
+   {
+    "name": "fs_unaryProjectionOf_sub_isConceptUsedIn",
+    "owl": "fs:unaryProjectionOf \u2291 isConceptUsedIn",
+    "stmt": "\u2200 x y, fs_unaryProjectionOf x y \u2192 isConceptUsedIn x y",
+    "ax": [
+     "subprop",
+     "fs_unaryProjectionOf",
+     "isConceptUsedIn"
     ]
    },
    {
@@ -4192,6 +4193,26 @@
     ]
    },
    {
+    "name": "isClassifiedBy_sub_sem_hasConceptualization",
+    "owl": "isClassifiedBy \u2291 sem:hasConceptualization",
+    "stmt": "\u2200 x y, isClassifiedBy x y \u2192 sem_hasConceptualization x y",
+    "ax": [
+     "subprop",
+     "isClassifiedBy",
+     "sem_hasConceptualization"
+    ]
+   },
+   {
+    "name": "isSpecializedBy_sub_fs_subsumes",
+    "owl": "isSpecializedBy \u2291 fs:subsumes",
+    "stmt": "\u2200 x y, isSpecializedBy x y \u2192 fs_subsumes x y",
+    "ax": [
+     "subprop",
+     "isSpecializedBy",
+     "fs_subsumes"
+    ]
+   },
+   {
     "name": "o2d_d0_sub_fs_subsumedUnder",
     "owl": "o2d:d0 \u2291 fs:subsumedUnder",
     "stmt": "\u2200 x y, o2d_d0 x y \u2192 fs_subsumedUnder x y",
@@ -4199,16 +4220,6 @@
      "subprop",
      "o2d_d0",
      "fs_subsumedUnder"
-    ]
-   },
-   {
-    "name": "o2d_d0_sub_ontolex_reference",
-    "owl": "o2d:d0 \u2291 ontolex:reference",
-    "stmt": "\u2200 x y, o2d_d0 x y \u2192 ontolex_reference x y",
-    "ax": [
-     "subprop",
-     "o2d_d0",
-     "ontolex_reference"
     ]
    },
    {
@@ -4252,13 +4263,13 @@
     ]
    },
    {
-    "name": "o2d_hyp_sub_spe_specializes",
-    "owl": "o2d:hyp \u2291 spe:specializes",
-    "stmt": "\u2200 x y, o2d_hyp x y \u2192 spe_specializes x y",
+    "name": "o2d_hyp_sub_specializes",
+    "owl": "o2d:hyp \u2291 specializes",
+    "stmt": "\u2200 x y, o2d_hyp x y \u2192 specializes x y",
     "ax": [
      "subprop",
      "o2d_hyp",
-     "spe_specializes"
+     "specializes"
     ]
    },
    {
@@ -4292,13 +4303,13 @@
     ]
    },
    {
-    "name": "o2d_proxhyp_sub_spe_specializes",
-    "owl": "o2d:proxhyp \u2291 spe:specializes",
-    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 spe_specializes x y",
+    "name": "o2d_proxhyp_sub_specializes",
+    "owl": "o2d:proxhyp \u2291 specializes",
+    "stmt": "\u2200 x y, o2d_proxhyp x y \u2192 specializes x y",
     "ax": [
      "subprop",
      "o2d_proxhyp",
-     "spe_specializes"
+     "specializes"
     ]
    },
    {
@@ -4462,16 +4473,6 @@
     ]
    },
    {
-    "name": "po_oprep_sub_ontolex_isSenseOf",
-    "owl": "po:oprep \u2291 ontolex:isSenseOf",
-    "stmt": "\u2200 x y, po_oprep x y \u2192 ontolex_isSenseOf x y",
-    "ax": [
-     "subprop",
-     "po_oprep",
-     "ontolex_isSenseOf"
-    ]
-   },
-   {
     "name": "po_oprep_sub_sem_isExpressedBy",
     "owl": "po:oprep \u2291 sem:isExpressedBy",
     "stmt": "\u2200 x y, po_oprep x y \u2192 sem_isExpressedBy x y",
@@ -4552,42 +4553,22 @@
     ]
    },
    {
-    "name": "spe_isSpecializedBy_sub_fs_subsumes",
-    "owl": "spe:isSpecializedBy \u2291 fs:subsumes",
-    "stmt": "\u2200 x y, spe_isSpecializedBy x y \u2192 fs_subsumes x y",
+    "name": "specializes_sub_fs_subsumedUnder",
+    "owl": "specializes \u2291 fs:subsumedUnder",
+    "stmt": "\u2200 x y, specializes x y \u2192 fs_subsumedUnder x y",
     "ax": [
      "subprop",
-     "spe_isSpecializedBy",
-     "fs_subsumes"
-    ]
-   },
-   {
-    "name": "spe_requires_sub_sem_relatedMeaning",
-    "owl": "spe:requires \u2291 sem:relatedMeaning",
-    "stmt": "\u2200 x y, spe_requires x y \u2192 sem_relatedMeaning x y",
-    "ax": [
-     "subprop",
-     "spe_requires",
-     "sem_relatedMeaning"
-    ]
-   },
-   {
-    "name": "spe_specializes_sub_fs_subsumedUnder",
-    "owl": "spe:specializes \u2291 fs:subsumedUnder",
-    "stmt": "\u2200 x y, spe_specializes x y \u2192 fs_subsumedUnder x y",
-    "ax": [
-     "subprop",
-     "spe_specializes",
+     "specializes",
      "fs_subsumedUnder"
     ]
    },
    {
-    "name": "spe_specializes_sub_sem_relatedMeaning",
-    "owl": "spe:specializes \u2291 sem:relatedMeaning",
-    "stmt": "\u2200 x y, spe_specializes x y \u2192 sem_relatedMeaning x y",
+    "name": "specializes_sub_sem_relatedMeaning",
+    "owl": "specializes \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, specializes x y \u2192 sem_relatedMeaning x y",
     "ax": [
      "subprop",
-     "spe_specializes",
+     "specializes",
      "sem_relatedMeaning"
     ]
    },
@@ -4599,6 +4580,26 @@
      "subprop",
      "trope_hasTrope",
      "fs_unaryProjection"
+    ]
+   },
+   {
+    "name": "usesConcept_sub_fs_intensionalComponent",
+    "owl": "usesConcept \u2291 fs:intensionalComponent",
+    "stmt": "\u2200 x y, usesConcept x y \u2192 fs_intensionalComponent x y",
+    "ax": [
+     "subprop",
+     "usesConcept",
+     "fs_intensionalComponent"
+    ]
+   },
+   {
+    "name": "usesConcept_sub_sem_relatedMeaning",
+    "owl": "usesConcept \u2291 sem:relatedMeaning",
+    "stmt": "\u2200 x y, usesConcept x y \u2192 sem_relatedMeaning x y",
+    "ax": [
+     "subprop",
+     "usesConcept",
+     "sem_relatedMeaning"
     ]
    },
    {
@@ -4892,13 +4893,13 @@
     ]
    },
    {
-    "name": "wn_hypernymOf_sub_spe_isSpecializedBy",
-    "owl": "wn:hypernymOf \u2291 spe:isSpecializedBy",
-    "stmt": "\u2200 x y, wn_hypernymOf x y \u2192 spe_isSpecializedBy x y",
+    "name": "wn_hypernymOf_sub_isSpecializedBy",
+    "owl": "wn:hypernymOf \u2291 isSpecializedBy",
+    "stmt": "\u2200 x y, wn_hypernymOf x y \u2192 isSpecializedBy x y",
     "ax": [
      "subprop",
      "wn_hypernymOf",
-     "spe_isSpecializedBy"
+     "isSpecializedBy"
     ]
    },
    {
@@ -4912,13 +4913,13 @@
     ]
    },
    {
-    "name": "wn_hyponymOf_sub_spe_specializes",
-    "owl": "wn:hyponymOf \u2291 spe:specializes",
-    "stmt": "\u2200 x y, wn_hyponymOf x y \u2192 spe_specializes x y",
+    "name": "wn_hyponymOf_sub_specializes",
+    "owl": "wn:hyponymOf \u2291 specializes",
+    "stmt": "\u2200 x y, wn_hyponymOf x y \u2192 specializes x y",
     "ax": [
      "subprop",
      "wn_hyponymOf",
-     "spe_specializes"
+     "specializes"
     ]
    },
    {
@@ -5194,15 +5195,6 @@
     ]
    },
    {
-    "name": "sameSettingAs_symm_2",
-    "owl": "Symmetric(sameSettingAs)",
-    "stmt": "\u2200 x y, sameSettingAs x y \u2192 sameSettingAs y x",
-    "ax": [
-     "sym",
-     "sameSettingAs"
-    ]
-   },
-   {
     "name": "fs_subsumedUnder_trans",
     "owl": "Transitive(fs:subsumedUnder)",
     "stmt": "\u2200 x y z, fs_subsumedUnder x y \u2192 fs_subsumedUnder y z \u2192 fs_subsumedUnder x z",
@@ -5224,12 +5216,12 @@
   "Chains": [
    {
     "name": "fs_playsRoleIn_chain1",
-    "owl": "cla:isClassifiedBy \u2218 fs:projectionOf \u2291 fs:playsRoleIn",
-    "stmt": "\u2200 x y z, cla_isClassifiedBy x y \u2192 fs_projectionOf y z \u2192 fs_playsRoleIn x z",
+    "owl": "isClassifiedBy \u2218 fs:projectionOf \u2291 fs:playsRoleIn",
+    "stmt": "\u2200 x y z, isClassifiedBy x y \u2192 fs_projectionOf y z \u2192 fs_playsRoleIn x z",
     "ax": [
      "chain",
      [
-      "cla_isClassifiedBy",
+      "isClassifiedBy",
       "fs_projectionOf"
      ],
      "fs_playsRoleIn"
@@ -5274,32 +5266,15 @@
      ],
      "fs_evokes"
     ]
-   },
-   {
-    "name": "sameSettingAs_chain2",
-    "owl": "sit:hasSetting \u2218 sit:isSettingFor \u2291 sameSettingAs",
-    "stmt": "\u2200 x y z, sit_hasSetting x y \u2192 sit_isSettingFor y z \u2192 sameSettingAs x z",
-    "ax": [
-     "chain",
-     [
-      "sit_hasSetting",
-      "sit_isSettingFor"
-     ],
-     "sameSettingAs"
-    ]
    }
   ]
  },
  "dprops": [],
  "untyped": [
-  "agr_Agent",
-  "cla_isClassifiedBy",
-  "cop_coparticipatesWith",
-  "das_isDescribedBy",
-  "das_isSatisfiedBy",
-  "das_satisfies",
-  "des_Concept",
-  "des_isConceptUsedIn",
+  "Agent",
+  "Event",
+  "Object",
+  "coparticipatesWith",
   "fnOld_FrameElement",
   "fn_AnnotationSet",
   "fn_FELabel",
@@ -5341,10 +5316,15 @@
   "fn_sentenceFullTextAnno",
   "fn_subframeOf",
   "fn_uses",
+  "hasSetting",
+  "isClassifiedBy",
+  "isConceptUsedIn",
+  "isDescribedBy",
+  "isSatisfiedBy",
+  "isSettingFor",
+  "isSpecializedBy",
   "o2d_d0map",
   "o2d_ins",
-  "par_Event",
-  "par_Object",
   "poOld_PrepSense",
   "poOld_PrepSynset",
   "poOld_PrepTopic",
@@ -5359,15 +5339,14 @@
   "poOld_srtype",
   "poOld_ss",
   "poOld_sup",
+  "sameSettingAs",
+  "satisfies",
   "sem_Expression",
   "sem_hasInterpretant",
   "sem_isDenotedBy",
   "sem_isExpressedBy",
   "sem_isInterpretantFor",
-  "sit_hasSetting",
-  "sit_isSettingFor",
   "skos_semanticRelation",
-  "spe_isSpecializedBy",
   "vnOld_VerbClass",
   "vnOld_VerbSense",
   "vnOld_containsVerbSense",
@@ -5375,5 +5354,5 @@
   "wn_classifiedByTopic",
   "wn_hypernymOf"
  ],
- "trivial_top": 91
+ "trivial_top": 89
 }

@@ -14,22 +14,22 @@ universe u v
 class TaxonomyLx (E : Type u) extends Framester.Lexica.SignatureLx E where
   /-- `mn:Frame ⊑ fs:ConceptualFrame` -/
   mn_Frame_sub_fs_ConceptualFrame : ∀ x, mn_Frame x → fs_ConceptualFrame x
-  /-- `mn:FrameType ⊑ cla:Concept` -/
-  mn_FrameType_sub_cla_Concept : ∀ x, mn_FrameType x → cla_Concept x
+  /-- `mn:FrameType ⊑ Concept` -/
+  mn_FrameType_sub_Concept : ∀ x, mn_FrameType x → Concept x
   /-- `mn:GenericRole ⊑ mn:Role` -/
   mn_GenericRole_sub_mn_Role : ∀ x, mn_GenericRole x → mn_Role x
-  /-- `mn:Metaphor ⊑ des:Description` -/
-  mn_Metaphor_sub_des_Description : ∀ x, mn_Metaphor x → des_Description x
-  /-- `mn:MetaphorLevel ⊑ cla:Concept` -/
-  mn_MetaphorLevel_sub_cla_Concept : ∀ x, mn_MetaphorLevel x → cla_Concept x
-  /-- `mn:MetaphorProvenance ⊑ des:Description` -/
-  mn_MetaphorProvenance_sub_des_Description : ∀ x, mn_MetaphorProvenance x → des_Description x
-  /-- `mn:MetaphorType ⊑ cla:Concept` -/
-  mn_MetaphorType_sub_cla_Concept : ∀ x, mn_MetaphorType x → cla_Concept x
-  /-- `mn:MetaphoricRoleMapping ⊑ des:Description` -/
-  mn_MetaphoricRoleMapping_sub_des_Description : ∀ x, mn_MetaphoricRoleMapping x → des_Description x
-  /-- `mn:ProvenanceMetaphor ⊑ des:Description` -/
-  mn_ProvenanceMetaphor_sub_des_Description : ∀ x, mn_ProvenanceMetaphor x → des_Description x
+  /-- `mn:Metaphor ⊑ Description` -/
+  mn_Metaphor_sub_Description : ∀ x, mn_Metaphor x → Description x
+  /-- `mn:MetaphorLevel ⊑ Concept` -/
+  mn_MetaphorLevel_sub_Concept : ∀ x, mn_MetaphorLevel x → Concept x
+  /-- `mn:MetaphorProvenance ⊑ Description` -/
+  mn_MetaphorProvenance_sub_Description : ∀ x, mn_MetaphorProvenance x → Description x
+  /-- `mn:MetaphorType ⊑ Concept` -/
+  mn_MetaphorType_sub_Concept : ∀ x, mn_MetaphorType x → Concept x
+  /-- `mn:MetaphoricRoleMapping ⊑ Description` -/
+  mn_MetaphoricRoleMapping_sub_Description : ∀ x, mn_MetaphoricRoleMapping x → Description x
+  /-- `mn:ProvenanceMetaphor ⊑ Description` -/
+  mn_ProvenanceMetaphor_sub_Description : ∀ x, mn_ProvenanceMetaphor x → Description x
   /-- `mn:Role ⊑ fs:BinaryProjection` -/
   mn_Role_sub_fs_BinaryProjection : ∀ x, mn_Role x → fs_BinaryProjection x
   /-- `o2d:InstanceSynset ⊑ wnOld:Synset` -/

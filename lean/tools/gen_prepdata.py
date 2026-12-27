@@ -67,7 +67,7 @@ theorem parents_untopical : ∀ p ∈ parents,
 
 /-- The Framester theory is consistent with the preposition data. -/
 theorem consistent : Nonempty (Σ E : Type, TheoryPrep E) :=
-  ⟨⟨Framester.Core.Model.E, {{ Framester.Core.Model.model with
+  ⟨⟨Framester.Core.Model.E, {{ (Framester.Core.Model.model).toTheoryFs with
     den := den
     prepType := fun i h => by
       rw [typed i _ (by decide +kernel) h]

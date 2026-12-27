@@ -7,382 +7,365 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `cla:Concept ⊑ (≥ 1 des:isDefinedIn)` -/
-theorem ax_cla_Concept_sub_atLeast1_des_isDefinedIn : ∀ x, cla_Concept x → (∃ y1, des_isDefinedIn x y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_cla_Concept) (R := rl_des_isDefinedIn) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1
-/-- `des:Concept ⊑ (≥ 1 des:isConceptUsedIn)` -/
-theorem ax_des_Concept_sub_atLeast1_des_isConceptUsedIn : ∀ x, des_Concept x → (∃ y1, des_isConceptUsedIn x y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_des_Concept) (R := rl_des_isConceptUsedIn) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1
-/-- `par:Event ⊑ ∃par:hasParticipant.par:Object` -/
-theorem ax_par_Event_sub_some_par_hasParticipant_par_Object : ∀ x, par_Event x → (∃ y1, par_hasParticipant x y1 ∧ par_Object y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_par_Event) (R := rl_par_hasParticipant) (D := m_par_Object) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `par:Object ⊑ ∃cop:coparticipatesWith.par:Object` -/
-theorem ax_par_Object_sub_some_cop_coparticipatesWith_par_Object : ∀ x, par_Object x → (∃ y1, cop_coparticipatesWith x y1 ∧ par_Object y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_par_Object) (R := rl_cop_coparticipatesWith) (D := m_par_Object) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `par:Object ⊑ ∃par:isParticipantIn.par:Event` -/
-theorem ax_par_Object_sub_some_par_isParticipantIn_par_Event : ∀ x, par_Object x → (∃ y1, par_isParticipantIn x y1 ∧ par_Event y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_par_Object) (R := rl_par_isParticipantIn) (D := m_par_Event) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:Expression ⊑ sem:InformationEntity` -/
-theorem ax_sem_Expression_sub_sem_InformationEntity : ∀ x, sem_Expression x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_Expression) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `sem:Expression ⊑ ∃sem:hasManifestation.sem:Manifestation` -/
-theorem ax_sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation : ∀ x, sem_Expression x → (∃ y1, sem_hasManifestation x y1 ∧ sem_Manifestation y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Expression) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:LinguisticAct ⊑ sit:Situation` -/
-theorem ax_sem_LinguisticAct_sub_sit_Situation : ∀ x, sem_LinguisticAct x → sit_Situation x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_LinguisticAct) (B := m_sit_Situation) (by decide +kernel) x h
-/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.agr:Agent` -/
-theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_agr_Agent : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ agr_Agent y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_agr_Agent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Expression` -/
-theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Expression : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Expression y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Expression) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Manifestation` -/
-theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Manifestation : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Manifestation y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Manifestation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Meaning` -/
-theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Meaning : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Meaning y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:LinguisticAct ⊑ ∃sit:isSettingFor.sem:Reference` -/
-theorem ax_sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Reference : ∀ x, sem_LinguisticAct x → (∃ y1, sit_isSettingFor x y1 ∧ sem_Reference y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_LinguisticAct) (R := rl_sit_isSettingFor) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `sem:Manifestation ⊑ sem:InformationEntity` -/
-theorem ax_sem_Manifestation_sub_sem_InformationEntity : ∀ x, sem_Manifestation x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_sem_Manifestation) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `sit:Situation ⊑ (≥ 1 das:satisfies)` -/
-theorem ax_sit_Situation_sub_atLeast1_das_satisfies : ∀ x, sit_Situation x → (∃ y1, das_satisfies x y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sit_Situation) (R := rl_das_satisfies) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1
-/-- `sit:Situation ⊑ (≥ 1 sit:isSettingFor)` -/
-theorem ax_sit_Situation_sub_atLeast1_sit_isSettingFor : ∀ x, sit_Situation x → (∃ y1, sit_isSettingFor x y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sit_Situation) (R := rl_sit_isSettingFor) (D := m_Top) (by decide +kernel) (by decide +kernel) x hx).imp fun _ h => h.1
-/-- `cla:Concept ≡ des:Concept` -/
-theorem ax_cla_Concept_def : ∀ x, cla_Concept x ↔ des_Concept x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_cla_Concept) (U := m_des_Concept) (by decide +kernel)
-/-- `par:Event ≡ (≥ 2 par:hasParticipant.par:Object)` -/
-theorem ax_par_Event_def : ∀ x, par_Event x ↔ (∃ y1, (par_hasParticipant x y1 ∧ par_Object y1) ∧ ∃ y2, (par_hasParticipant x y2 ∧ par_Object y2) ∧ y2 ≠ y1) :=
-  fun x => ⟨(show ∀ x, par_Event x → (∃ y1, (par_hasParticipant x y1 ∧ par_Object y1) ∧ ∃ y2, (par_hasParticipant x y2 ∧ par_Object y2) ∧ y2 ≠ y1) from DOLCE.Kit.min2L (n := N) (A := m_par_Event) (R := rl_par_hasParticipant) (D := m_par_Object) (by decide +kernel)) x, fun ⟨y1, h1, y2, h2, ne⟩ =>
-    ((by decide +kernel : ∀ x : E, m_par_Event.testBit x.val = true ∨ m_par_Event_co.testBit x.val = true) x).elim id fun hn =>
-      absurd (DOLCE.Kit.fol1 (DOLCE.Kit.maxqL (n := N) (A := m_par_Event_co) (R := rl_par_hasParticipant) (D := m_par_Object) (k := 1) (by decide +kernel) x hn) y2 y1 h2 h1) ne⟩
-/-- `sem:Expression ≡ ∃sem:expresses.sem:Meaning` -/
-theorem ax_sem_Expression_def : ∀ x, sem_Expression x ↔ (∃ y1, sem_expresses x y1 ∧ sem_Meaning y1) :=
-  fun x => ⟨(show ∀ x, sem_Expression x → (∃ y1, sem_expresses x y1 ∧ sem_Meaning y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Expression) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_sem_Expression) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x⟩
-/-- `sem:InformationEntity ≡ (sem:Expression ⊔ sem:Manifestation)` -/
-theorem ax_sem_InformationEntity_def : ∀ x, sem_InformationEntity x ↔ (sem_Expression x ∨ sem_Manifestation x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_sem_InformationEntity) (U := (m_sem_Expression ||| m_sem_Manifestation)) (by decide +kernel) x).trans DOLCE.Kit.or2
-/-- `sem:InformationEntity ≡ (∃sem:denotes.sem:Reference ⊔ ∃sem:hasInterpretant.sem:Meaning)` -/
-theorem ax_sem_InformationEntity_def_2 : ∀ x, sem_InformationEntity x ↔ ((∃ y1, sem_denotes x y1 ∧ sem_Reference y1) ∨ (∃ y2, sem_hasInterpretant x y2 ∧ sem_Meaning y2)) :=
-  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_InformationEntity) (B := (m_sem_InformationEntity_part1 ||| m_sem_InformationEntity_part2)) (by decide +kernel) x h)).imp
-      (DOLCE.Kit.someL (n := N) (A := m_sem_InformationEntity_part1) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x)
-      (DOLCE.Kit.someL (n := N) (A := m_sem_InformationEntity_part2) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x),
-    fun h => h.elim
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_InformationEntity) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x)
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_InformationEntity) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x)⟩
-/-- `sem:Manifestation ≡ ∃sem:isManifestationOf.sem:InformationEntity` -/
-theorem ax_sem_Manifestation_def : ∀ x, sem_Manifestation x ↔ (∃ y1, sem_isManifestationOf x y1 ∧ sem_InformationEntity y1) :=
-  fun x => ⟨(show ∀ x, sem_Manifestation x → (∃ y1, sem_isManifestationOf x y1 ∧ sem_InformationEntity y1) from fun x hx => (DOLCE.Kit.someL (n := N) (A := m_sem_Manifestation) (R := rl_sem_isManifestationOf) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩) x, DOLCE.Kit.someRevL (n := N) (C := m_sem_Manifestation) (R := rl_sem_isManifestationOf) (D := m_sem_InformationEntity) (by decide +kernel) x⟩
-/-- `sem:Meaning ≡ (∃sem:isConceptualizationOf.sem:Reference ⊔ ∃sem:isInterpretantFor.sem:InformationEntity)` -/
-theorem ax_sem_Meaning_def : ∀ x, sem_Meaning x ↔ ((∃ y1, sem_isConceptualizationOf x y1 ∧ sem_Reference y1) ∨ (∃ y2, sem_isInterpretantFor x y2 ∧ sem_InformationEntity y2)) :=
-  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_Meaning) (B := (m_sem_Meaning_part1 ||| m_sem_Meaning_part2)) (by decide +kernel) x h)).imp
-      (DOLCE.Kit.someL (n := N) (A := m_sem_Meaning_part1) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) (by decide +kernel) x)
-      (DOLCE.Kit.someL (n := N) (A := m_sem_Meaning_part2) (R := rl_sem_isInterpretantFor) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x),
-    fun h => h.elim
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Meaning) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x)
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Meaning) (R := rl_sem_isInterpretantFor) (D := m_sem_InformationEntity) (by decide +kernel) x)⟩
-/-- `sem:Reference ≡ (∃sem:hasConceptualization.sem:Meaning ⊔ ∃sem:isDenotedBy.sem:InformationEntity)` -/
-theorem ax_sem_Reference_def : ∀ x, sem_Reference x ↔ ((∃ y1, sem_hasConceptualization x y1 ∧ sem_Meaning y1) ∨ (∃ y2, sem_isDenotedBy x y2 ∧ sem_InformationEntity y2)) :=
-  fun x => ⟨fun h => (DOLCE.Kit.or2.1 (DUL.Kit.sub_named (n := N) (A := m_sem_Reference) (B := (m_sem_Reference_part1 ||| m_sem_Reference_part2)) (by decide +kernel) x h)).imp
-      (DOLCE.Kit.someL (n := N) (A := m_sem_Reference_part1) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) (by decide +kernel) x)
-      (DOLCE.Kit.someL (n := N) (A := m_sem_Reference_part2) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) (by decide +kernel) x),
-    fun h => h.elim
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Reference) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x)
-      (DOLCE.Kit.someRevL (n := N) (C := m_sem_Reference) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) x)⟩
-/-- `Disjoint(des:Concept, des:Description)` -/
-theorem ax_des_Concept_disj_des_Description : ∀ x, des_Concept x → des_Description x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_des_Concept) (B := m_des_Description) (by decide +kernel)
-/-- `Disjoint(des:Concept, sit:Situation)` -/
-theorem ax_des_Concept_disj_sit_Situation : ∀ x, des_Concept x → sit_Situation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_des_Concept) (B := m_sit_Situation) (by decide +kernel)
-/-- `Disjoint(des:Description, sit:Situation)` -/
-theorem ax_des_Description_disj_sit_Situation : ∀ x, des_Description x → sit_Situation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_des_Description) (B := m_sit_Situation) (by decide +kernel)
-/-- `Disjoint(par:Event, par:Object)` -/
-theorem ax_par_Event_disj_par_Object : ∀ x, par_Event x → par_Object x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_par_Event) (B := m_par_Object) (by decide +kernel)
-/-- `domain(cla:classifies) = cla:Concept` -/
-theorem ax_cla_classifies_domain : ∀ x y, cla_classifies x y → cla_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_cla_classifies) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `domain(cla:isClassifiedBy) = Thing` -/
-theorem ax_cla_isClassifiedBy_domain : ∀ x y, cla_isClassifiedBy x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(cop:coparticipatesWith) = par:Object` -/
-theorem ax_cop_coparticipatesWith_domain : ∀ x y, cop_coparticipatesWith x y → par_Object x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_cop_coparticipatesWith) (D := m_par_Object) (by decide +kernel) x y h
-/-- `domain(das:describes) = des:Description` -/
-theorem ax_das_describes_domain : ∀ x y, das_describes x y → des_Description x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_das_describes) (D := m_des_Description) (by decide +kernel) x y h
-/-- `domain(das:isDescribedBy) = Thing` -/
-theorem ax_das_isDescribedBy_domain : ∀ x y, das_isDescribedBy x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(das:isSatisfiedBy) = des:Description` -/
-theorem ax_das_isSatisfiedBy_domain : ∀ x y, das_isSatisfiedBy x y → des_Description x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_das_isSatisfiedBy) (D := m_des_Description) (by decide +kernel) x y h
-/-- `domain(das:satisfies) = sit:Situation` -/
-theorem ax_das_satisfies_domain : ∀ x y, das_satisfies x y → sit_Situation x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_das_satisfies) (D := m_sit_Situation) (by decide +kernel) x y h
-/-- `domain(des:defines) = des:Description` -/
-theorem ax_des_defines_domain : ∀ x y, des_defines x y → des_Description x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_defines) (D := m_des_Description) (by decide +kernel) x y h
-/-- `domain(des:isConceptUsedIn) = des:Concept` -/
-theorem ax_des_isConceptUsedIn_domain : ∀ x y, des_isConceptUsedIn x y → des_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_isConceptUsedIn) (D := m_des_Concept) (by decide +kernel) x y h
-/-- `domain(des:isDefinedIn) = des:Concept` -/
-theorem ax_des_isDefinedIn_domain : ∀ x y, des_isDefinedIn x y → des_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_isDefinedIn) (D := m_des_Concept) (by decide +kernel) x y h
-/-- `domain(des:usesConcept) = des:Description` -/
-theorem ax_des_usesConcept_domain : ∀ x y, des_usesConcept x y → des_Description x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_des_usesConcept) (D := m_des_Description) (by decide +kernel) x y h
-/-- `domain(par:hasParticipant) = par:Event` -/
-theorem ax_par_hasParticipant_domain : ∀ x y, par_hasParticipant x y → par_Event x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_par_hasParticipant) (D := m_par_Event) (by decide +kernel) x y h
-/-- `domain(par:isParticipantIn) = par:Object` -/
-theorem ax_par_isParticipantIn_domain : ∀ x y, par_isParticipantIn x y → par_Object x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_par_isParticipantIn) (D := m_par_Object) (by decide +kernel) x y h
-/-- `domain(sem:denotes) = sem:InformationEntity` -/
-theorem ax_sem_denotes_domain : ∀ x y, sem_denotes x y → sem_InformationEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_denotes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `domain(sem:expresses) = sem:Expression` -/
-theorem ax_sem_expresses_domain : ∀ x y, sem_expresses x y → sem_Expression x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_expresses) (D := m_sem_Expression) (by decide +kernel) x y h
-/-- `domain(sem:hasConceptualization) = sem:Reference` -/
-theorem ax_sem_hasConceptualization_domain : ∀ x y, sem_hasConceptualization x y → sem_Reference x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `domain(sem:hasInterpretant) = sem:InformationEntity` -/
-theorem ax_sem_hasInterpretant_domain : ∀ x y, sem_hasInterpretant x y → sem_InformationEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `domain(sem:hasManifestation) = sem:InformationEntity` -/
-theorem ax_sem_hasManifestation_domain : ∀ x y, sem_hasManifestation x y → sem_InformationEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `domain(sem:isConceptualizationOf) = sem:Meaning` -/
-theorem ax_sem_isConceptualizationOf_domain : ∀ x y, sem_isConceptualizationOf x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sem:isDenotedBy) = sem:Reference` -/
-theorem ax_sem_isDenotedBy_domain : ∀ x y, sem_isDenotedBy x y → sem_Reference x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `domain(sem:isExpressedBy) = sem:Meaning` -/
-theorem ax_sem_isExpressedBy_domain : ∀ x y, sem_isExpressedBy x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isExpressedBy) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sem:isInterpretantFor) = sem:Meaning` -/
-theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
-theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
-/-- `domain(sem:relatedMeaning) = sem:Meaning` -/
-theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sit:hasSetting) = Thing` -/
-theorem ax_sit_hasSetting_domain : ∀ x y, sit_hasSetting x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(sit:isSettingFor) = sit:Situation` -/
-theorem ax_sit_isSettingFor_domain : ∀ x y, sit_isSettingFor x y → sit_Situation x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sit_isSettingFor) (D := m_sit_Situation) (by decide +kernel) x y h
-/-- `domain(spe:isRequiredBy) = cla:Concept` -/
-theorem ax_spe_isRequiredBy_domain : ∀ x y, spe_isRequiredBy x y → cla_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_isRequiredBy) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `domain(spe:isSpecializedBy) = cla:Concept` -/
-theorem ax_spe_isSpecializedBy_domain : ∀ x y, spe_isSpecializedBy x y → cla_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_isSpecializedBy) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `domain(spe:requires) = cla:Concept` -/
-theorem ax_spe_requires_domain : ∀ x y, spe_requires x y → cla_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_requires) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `domain(spe:specializes) = cla:Concept` -/
-theorem ax_spe_specializes_domain : ∀ x y, spe_specializes x y → cla_Concept x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_spe_specializes) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `range(cla:classifies) = Thing` -/
-theorem ax_cla_classifies_range : ∀ x y, cla_classifies x y → True :=
-  fun _ _ _ => trivial
-/-- `range(cla:isClassifiedBy) = cla:Concept` -/
-theorem ax_cla_isClassifiedBy_range : ∀ x y, cla_isClassifiedBy x y → cla_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_cla_isClassifiedBy) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `range(cop:coparticipatesWith) = par:Object` -/
-theorem ax_cop_coparticipatesWith_range : ∀ x y, cop_coparticipatesWith x y → par_Object y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_cop_coparticipatesWith) (D := m_par_Object) (by decide +kernel) x y h
-/-- `range(das:describes) = Thing` -/
-theorem ax_das_describes_range : ∀ x y, das_describes x y → True :=
-  fun _ _ _ => trivial
-/-- `range(das:isDescribedBy) = des:Description` -/
-theorem ax_das_isDescribedBy_range : ∀ x y, das_isDescribedBy x y → des_Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_das_isDescribedBy) (D := m_des_Description) (by decide +kernel) x y h
-/-- `range(das:isSatisfiedBy) = sit:Situation` -/
-theorem ax_das_isSatisfiedBy_range : ∀ x y, das_isSatisfiedBy x y → sit_Situation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_das_isSatisfiedBy) (D := m_sit_Situation) (by decide +kernel) x y h
-/-- `range(das:satisfies) = des:Description` -/
-theorem ax_das_satisfies_range : ∀ x y, das_satisfies x y → des_Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_das_satisfies) (D := m_des_Description) (by decide +kernel) x y h
-/-- `range(des:defines) = des:Concept` -/
-theorem ax_des_defines_range : ∀ x y, des_defines x y → des_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_des_defines) (D := m_des_Concept) (by decide +kernel) x y h
-/-- `range(des:isConceptUsedIn) = des:Description` -/
-theorem ax_des_isConceptUsedIn_range : ∀ x y, des_isConceptUsedIn x y → des_Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_des_isConceptUsedIn) (D := m_des_Description) (by decide +kernel) x y h
-/-- `range(des:isDefinedIn) = des:Description` -/
-theorem ax_des_isDefinedIn_range : ∀ x y, des_isDefinedIn x y → des_Description y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_des_isDefinedIn) (D := m_des_Description) (by decide +kernel) x y h
-/-- `range(des:usesConcept) = des:Concept` -/
-theorem ax_des_usesConcept_range : ∀ x y, des_usesConcept x y → des_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_des_usesConcept) (D := m_des_Concept) (by decide +kernel) x y h
-/-- `range(par:hasParticipant) = par:Object` -/
-theorem ax_par_hasParticipant_range : ∀ x y, par_hasParticipant x y → par_Object y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_par_hasParticipant) (D := m_par_Object) (by decide +kernel) x y h
-/-- `range(par:isParticipantIn) = par:Event` -/
-theorem ax_par_isParticipantIn_range : ∀ x y, par_isParticipantIn x y → par_Event y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_par_isParticipantIn) (D := m_par_Event) (by decide +kernel) x y h
-/-- `range(sem:denotes) = sem:Reference` -/
-theorem ax_sem_denotes_range : ∀ x y, sem_denotes x y → sem_Reference y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `range(sem:expresses) = sem:Meaning` -/
-theorem ax_sem_expresses_range : ∀ x y, sem_expresses x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasConceptualization) = sem:Meaning` -/
-theorem ax_sem_hasConceptualization_range : ∀ x y, sem_hasConceptualization x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasInterpretant) = sem:Meaning` -/
-theorem ax_sem_hasInterpretant_range : ∀ x y, sem_hasInterpretant x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasManifestation) = sem:Manifestation` -/
-theorem ax_sem_hasManifestation_range : ∀ x y, sem_hasManifestation x y → sem_Manifestation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) x y h
-/-- `range(sem:isConceptualizationOf) = sem:Reference` -/
-theorem ax_sem_isConceptualizationOf_range : ∀ x y, sem_isConceptualizationOf x y → sem_Reference y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `range(sem:isDenotedBy) = sem:InformationEntity` -/
-theorem ax_sem_isDenotedBy_range : ∀ x y, sem_isDenotedBy x y → sem_InformationEntity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `range(sem:isExpressedBy) = sem:Expression` -/
-theorem ax_sem_isExpressedBy_range : ∀ x y, sem_isExpressedBy x y → sem_Expression y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isExpressedBy) (D := m_sem_Expression) (by decide +kernel) x y h
-/-- `range(sem:isInterpretantFor) = sem:InformationEntity` -/
-theorem ax_sem_isInterpretantFor_range : ∀ x y, sem_isInterpretantFor x y → sem_InformationEntity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `range(sem:isManifestationOf) = sem:InformationEntity` -/
-theorem ax_sem_isManifestationOf_range : ∀ x y, sem_isManifestationOf x y → sem_InformationEntity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `range(sem:relatedMeaning) = sem:Meaning` -/
-theorem ax_sem_relatedMeaning_range : ∀ x y, sem_relatedMeaning x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sit:hasSetting) = sit:Situation` -/
-theorem ax_sit_hasSetting_range : ∀ x y, sit_hasSetting x y → sit_Situation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sit_hasSetting) (D := m_sit_Situation) (by decide +kernel) x y h
-/-- `range(sit:isSettingFor) = Thing` -/
-theorem ax_sit_isSettingFor_range : ∀ x y, sit_isSettingFor x y → True :=
-  fun _ _ _ => trivial
-/-- `range(spe:isRequiredBy) = cla:Concept` -/
-theorem ax_spe_isRequiredBy_range : ∀ x y, spe_isRequiredBy x y → cla_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_spe_isRequiredBy) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `range(spe:isSpecializedBy) = cla:Concept` -/
-theorem ax_spe_isSpecializedBy_range : ∀ x y, spe_isSpecializedBy x y → cla_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_spe_isSpecializedBy) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `range(spe:requires) = cla:Concept` -/
-theorem ax_spe_requires_range : ∀ x y, spe_requires x y → cla_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_spe_requires) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `range(spe:specializes) = cla:Concept` -/
-theorem ax_spe_specializes_range : ∀ x y, spe_specializes x y → cla_Concept y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_spe_specializes) (D := m_cla_Concept) (by decide +kernel) x y h
-/-- `des:defines ⊑ des:usesConcept` -/
-theorem ax_des_defines_sub_des_usesConcept : ∀ x y, des_defines x y → des_usesConcept x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_des_defines) (S := rl_des_usesConcept) (by decide +kernel)
-/-- `des:isDefinedIn ⊑ des:isConceptUsedIn` -/
-theorem ax_des_isDefinedIn_sub_des_isConceptUsedIn : ∀ x y, des_isDefinedIn x y → des_isConceptUsedIn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_des_isDefinedIn) (S := rl_des_isConceptUsedIn) (by decide +kernel)
-/-- `sem:expresses ⊑ sem:hasInterpretant` -/
-theorem ax_sem_expresses_sub_sem_hasInterpretant : ∀ x y, sem_expresses x y → sem_hasInterpretant x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_sem_expresses) (S := rl_sem_hasInterpretant) (by decide +kernel)
-/-- `sem:isExpressedBy ⊑ sem:isInterpretantFor` -/
-theorem ax_sem_isExpressedBy_sub_sem_isInterpretantFor : ∀ x y, sem_isExpressedBy x y → sem_isInterpretantFor x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_sem_isExpressedBy) (S := rl_sem_isInterpretantFor) (by decide +kernel)
-/-- `cla:classifies ≡ cla:isClassifiedBy⁻` -/
-theorem ax_cla_classifies_inv_cla_isClassifiedBy : ∀ x y, cla_classifies x y ↔ cla_isClassifiedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_cla_classifies) (S := rl_cla_isClassifiedBy) (ER := el_rl_cla_classifies) (ES := el_rl_cla_isClassifiedBy) (by decide +kernel) (by decide +kernel)
-/-- `cop:coparticipatesWith ≡ cop:coparticipatesWith⁻` -/
-theorem ax_cop_coparticipatesWith_inv_cop_coparticipatesWith : ∀ x y, cop_coparticipatesWith x y ↔ cop_coparticipatesWith y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_cop_coparticipatesWith) (S := rl_cop_coparticipatesWith) (ER := el_rl_cop_coparticipatesWith) (ES := el_rl_cop_coparticipatesWith) (by decide +kernel) (by decide +kernel)
-/-- `das:describes ≡ das:isDescribedBy⁻` -/
-theorem ax_das_describes_inv_das_isDescribedBy : ∀ x y, das_describes x y ↔ das_isDescribedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_das_describes) (S := rl_das_isDescribedBy) (ER := el_rl_das_describes) (ES := el_rl_das_isDescribedBy) (by decide +kernel) (by decide +kernel)
-/-- `das:isSatisfiedBy ≡ das:satisfies⁻` -/
-theorem ax_das_isSatisfiedBy_inv_das_satisfies : ∀ x y, das_isSatisfiedBy x y ↔ das_satisfies y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_das_isSatisfiedBy) (S := rl_das_satisfies) (ER := el_rl_das_isSatisfiedBy) (ES := el_rl_das_satisfies) (by decide +kernel) (by decide +kernel)
-/-- `des:defines ≡ des:isDefinedIn⁻` -/
-theorem ax_des_defines_inv_des_isDefinedIn : ∀ x y, des_defines x y ↔ des_isDefinedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_des_defines) (S := rl_des_isDefinedIn) (ER := el_rl_des_defines) (ES := el_rl_des_isDefinedIn) (by decide +kernel) (by decide +kernel)
-/-- `des:isConceptUsedIn ≡ des:usesConcept⁻` -/
-theorem ax_des_isConceptUsedIn_inv_des_usesConcept : ∀ x y, des_isConceptUsedIn x y ↔ des_usesConcept y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_des_isConceptUsedIn) (S := rl_des_usesConcept) (ER := el_rl_des_isConceptUsedIn) (ES := el_rl_des_usesConcept) (by decide +kernel) (by decide +kernel)
-/-- `par:hasParticipant ≡ par:isParticipantIn⁻` -/
-theorem ax_par_hasParticipant_inv_par_isParticipantIn : ∀ x y, par_hasParticipant x y ↔ par_isParticipantIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_par_hasParticipant) (S := rl_par_isParticipantIn) (ER := el_rl_par_hasParticipant) (ES := el_rl_par_isParticipantIn) (by decide +kernel) (by decide +kernel)
-/-- `sem:denotes ≡ sem:isDenotedBy⁻` -/
-theorem ax_sem_denotes_inv_sem_isDenotedBy : ∀ x y, sem_denotes x y ↔ sem_isDenotedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_denotes) (S := rl_sem_isDenotedBy) (ER := el_rl_sem_denotes) (ES := el_rl_sem_isDenotedBy) (by decide +kernel) (by decide +kernel)
-/-- `sem:expresses ≡ sem:isExpressedBy⁻` -/
-theorem ax_sem_expresses_inv_sem_isExpressedBy : ∀ x y, sem_expresses x y ↔ sem_isExpressedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_expresses) (S := rl_sem_isExpressedBy) (ER := el_rl_sem_expresses) (ES := el_rl_sem_isExpressedBy) (by decide +kernel) (by decide +kernel)
-/-- `sem:hasConceptualization ≡ sem:isConceptualizationOf⁻` -/
-theorem ax_sem_hasConceptualization_inv_sem_isConceptualizationOf : ∀ x y, sem_hasConceptualization x y ↔ sem_isConceptualizationOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_hasConceptualization) (S := rl_sem_isConceptualizationOf) (ER := el_rl_sem_hasConceptualization) (ES := el_rl_sem_isConceptualizationOf) (by decide +kernel) (by decide +kernel)
-/-- `sem:hasInterpretant ≡ sem:isInterpretantFor⁻` -/
-theorem ax_sem_hasInterpretant_inv_sem_isInterpretantFor : ∀ x y, sem_hasInterpretant x y ↔ sem_isInterpretantFor y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_hasInterpretant) (S := rl_sem_isInterpretantFor) (ER := el_rl_sem_hasInterpretant) (ES := el_rl_sem_isInterpretantFor) (by decide +kernel) (by decide +kernel)
-/-- `sem:hasManifestation ≡ sem:isManifestationOf⁻` -/
-theorem ax_sem_hasManifestation_inv_sem_isManifestationOf : ∀ x y, sem_hasManifestation x y ↔ sem_isManifestationOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_hasManifestation) (S := rl_sem_isManifestationOf) (ER := el_rl_sem_hasManifestation) (ES := el_rl_sem_isManifestationOf) (by decide +kernel) (by decide +kernel)
-/-- `sem:relatedMeaning ≡ sem:relatedMeaning⁻` -/
-theorem ax_sem_relatedMeaning_inv_sem_relatedMeaning : ∀ x y, sem_relatedMeaning x y ↔ sem_relatedMeaning y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sem_relatedMeaning) (S := rl_sem_relatedMeaning) (ER := el_rl_sem_relatedMeaning) (ES := el_rl_sem_relatedMeaning) (by decide +kernel) (by decide +kernel)
-/-- `sit:hasSetting ≡ sit:isSettingFor⁻` -/
-theorem ax_sit_hasSetting_inv_sit_isSettingFor : ∀ x y, sit_hasSetting x y ↔ sit_isSettingFor y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_sit_hasSetting) (S := rl_sit_isSettingFor) (ER := el_rl_sit_hasSetting) (ES := el_rl_sit_isSettingFor) (by decide +kernel) (by decide +kernel)
-/-- `spe:isRequiredBy ≡ spe:requires⁻` -/
-theorem ax_spe_isRequiredBy_inv_spe_requires : ∀ x y, spe_isRequiredBy x y ↔ spe_requires y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_spe_isRequiredBy) (S := rl_spe_requires) (ER := el_rl_spe_isRequiredBy) (ES := el_rl_spe_requires) (by decide +kernel) (by decide +kernel)
-/-- `spe:isSpecializedBy ≡ spe:specializes⁻` -/
-theorem ax_spe_isSpecializedBy_inv_spe_specializes : ∀ x y, spe_isSpecializedBy x y ↔ spe_specializes y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_spe_isSpecializedBy) (S := rl_spe_specializes) (ER := el_rl_spe_isSpecializedBy) (ES := el_rl_spe_specializes) (by decide +kernel) (by decide +kernel)
-/-- `Symmetric(cop:coparticipatesWith)` -/
-theorem ax_cop_coparticipatesWith_symm : ∀ x y, cop_coparticipatesWith x y → cop_coparticipatesWith y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_cop_coparticipatesWith) (S := rl_cop_coparticipatesWith) (ER := el_rl_cop_coparticipatesWith) (by decide +kernel)
-/-- `Symmetric(sem:relatedMeaning)` -/
-theorem ax_sem_relatedMeaning_symm : ∀ x y, sem_relatedMeaning x y → sem_relatedMeaning y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_sem_relatedMeaning) (S := rl_sem_relatedMeaning) (ER := el_rl_sem_relatedMeaning) (by decide +kernel)
-/-- `Transitive(spe:isSpecializedBy)` -/
-theorem ax_spe_isSpecializedBy_trans : ∀ x y z, spe_isSpecializedBy x y → spe_isSpecializedBy y z → spe_isSpecializedBy x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_spe_isSpecializedBy) (S := rl_spe_isSpecializedBy) (T := rl_spe_isSpecializedBy) (ER := el_rl_spe_isSpecializedBy) (by decide +kernel)
-/-- `Transitive(spe:specializes)` -/
-theorem ax_spe_specializes_trans : ∀ x y z, spe_specializes x y → spe_specializes y z → spe_specializes x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_spe_specializes) (S := rl_spe_specializes) (T := rl_spe_specializes) (ER := el_rl_spe_specializes) (by decide +kernel)
-/-- `par:isParticipantIn ∘ par:hasParticipant ⊑ cop:coparticipatesWith` -/
-theorem ax_cop_coparticipatesWith_chain1 : ∀ x y z, par_isParticipantIn x y → par_hasParticipant y z → cop_coparticipatesWith x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_par_isParticipantIn) (S := rl_par_hasParticipant) (T := rl_cop_coparticipatesWith) (ER := el_rl_par_isParticipantIn) (by decide +kernel)
-/-- `sem:isDenotedBy ∘ sem:hasManifestation ⊑ sem:isDenotedBy` -/
-theorem ax_sem_isDenotedBy_chain1 : ∀ x y z, sem_isDenotedBy x y → sem_hasManifestation y z → sem_isDenotedBy x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_sem_isDenotedBy) (S := rl_sem_hasManifestation) (T := rl_sem_isDenotedBy) (ER := el_rl_sem_isDenotedBy) (by decide +kernel)
-/-- `sem:isInterpretantFor ∘ sem:hasManifestation ⊑ sem:isInterpretantFor` -/
-theorem ax_sem_isInterpretantFor_chain1 : ∀ x y z, sem_isInterpretantFor x y → sem_hasManifestation y z → sem_isInterpretantFor x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_sem_isInterpretantFor) (S := rl_sem_hasManifestation) (T := rl_sem_isInterpretantFor) (ER := el_rl_sem_isInterpretantFor) (by decide +kernel)
-/-- `sem:isManifestationOf ∘ sem:denotes ⊑ sem:denotes` -/
-theorem ax_sem_denotes_chain1 : ∀ x y z, sem_isManifestationOf x y → sem_denotes y z → sem_denotes x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_sem_isManifestationOf) (S := rl_sem_denotes) (T := rl_sem_denotes) (ER := el_rl_sem_isManifestationOf) (by decide +kernel)
-/-- `sem:isManifestationOf ∘ sem:hasInterpretant ⊑ sem:hasInterpretant` -/
-theorem ax_sem_hasInterpretant_chain1 : ∀ x y z, sem_isManifestationOf x y → sem_hasInterpretant y z → sem_hasInterpretant x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_sem_isManifestationOf) (S := rl_sem_hasInterpretant) (T := rl_sem_hasInterpretant) (ER := el_rl_sem_isManifestationOf) (by decide +kernel)
-/-- `skos:OrderedCollection ⊑ skos:Collection` -/
-theorem ax_skos_OrderedCollection_sub_skos_Collection : ∀ x, skos_OrderedCollection x → skos_Collection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_skos_OrderedCollection) (B := m_skos_Collection) (by decide +kernel) x h
-/-- `Disjoint(skos:Collection, skos:Concept)` -/
-theorem ax_skos_Collection_disj_skos_Concept : ∀ x, skos_Collection x → skos_Concept x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_skos_Collection) (B := m_skos_Concept) (by decide +kernel)
-/-- `Disjoint(skos:Collection, skos:ConceptScheme)` -/
-theorem ax_skos_Collection_disj_skos_ConceptScheme : ∀ x, skos_Collection x → skos_ConceptScheme x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_skos_Collection) (B := m_skos_ConceptScheme) (by decide +kernel)
+/-- `SubClassOf(Abstract Entity)` -/
+theorem ax_Abstract_sub_Entity : ∀ x, Abstract x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Abstract) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(Action Event)` -/
+theorem ax_Action_sub_Event : ∀ x, Action x → Event x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Action) (B := m_Event) (by decide +kernel) x h
+/-- `SubClassOf(Action ∃executesTask.Task)` -/
+theorem ax_Action_sub_some_executesTask_Task : ∀ x, Action x → (∃ y1, executesTask x y1 ∧ Task y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Action) (R := rl_executesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Action ∃hasParticipant.Agent)` -/
+theorem ax_Action_sub_some_hasParticipant_Agent : ∀ x, Action x → (∃ y1, hasParticipant x y1 ∧ Agent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Action) (R := rl_hasParticipant) (D := m_Agent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Agent Object)` -/
+theorem ax_Agent_sub_Object : ∀ x, Agent x → Object x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Agent) (B := m_Object) (by decide +kernel) x h
+/-- `SubClassOf(Amount Region)` -/
+theorem ax_Amount_sub_Region : ∀ x, Amount x → Region x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Amount) (B := m_Region) (by decide +kernel) x h
+/-- `SubClassOf(Attribution TimeIndexedRelation)` -/
+theorem ax_Attribution_sub_TimeIndexedRelation : ∀ x, Attribution x → TimeIndexedRelation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Attribution) (B := m_TimeIndexedRelation) (by decide +kernel) x h
+/-- `SubClassOf(Attribution ∃includesAttribute.(Quality ⊔ Region))` -/
+theorem ax_Attribution_sub_some_includesAttribute_Quality_or_Region : ∀ x, Attribution x → (∃ y1, includesAttribute x y1 ∧ (Quality y1 ∨ Region y1)) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Attribution) (R := rl_includesAttribute) (D := (m_Quality ||| m_Region)) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, (DOLCE.Kit.or2.1 (hy.2))⟩
+/-- `SubClassOf(Attribution ∃includesEntity.Entity)` -/
+theorem ax_Attribution_sub_some_includesEntity_Entity : ∀ x, Attribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Attribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(BeingAt TimeIndexedRelation)` -/
+theorem ax_BeingAt_sub_TimeIndexedRelation : ∀ x, BeingAt x → TimeIndexedRelation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_BeingAt) (B := m_TimeIndexedRelation) (by decide +kernel) x h
+/-- `SubClassOf(BeingAt ∃includesEntity.Entity)` -/
+theorem ax_BeingAt_sub_some_includesEntity_Entity : ∀ x, BeingAt x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_BeingAt) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(BeingAt ∃includesPlace.Entity)` -/
+theorem ax_BeingAt_sub_some_includesPlace_Entity : ∀ x, BeingAt x → (∃ y1, includesPlace x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_BeingAt) (R := rl_includesPlace) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(BiologicalObject PhysicalBody)` -/
+theorem ax_BiologicalObject_sub_PhysicalBody : ∀ x, BiologicalObject x → PhysicalBody x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_BiologicalObject) (B := m_PhysicalBody) (by decide +kernel) x h
+/-- `SubClassOf(ChemicalObject PhysicalBody)` -/
+theorem ax_ChemicalObject_sub_PhysicalBody : ∀ x, ChemicalObject x → PhysicalBody x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_ChemicalObject) (B := m_PhysicalBody) (by decide +kernel) x h
+/-- `SubClassOf(Classification TimeIndexedRelation)` -/
+theorem ax_Classification_sub_TimeIndexedRelation : ∀ x, Classification x → TimeIndexedRelation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Classification) (B := m_TimeIndexedRelation) (by decide +kernel) x h
+/-- `SubClassOf(Classification ∃isSettingFor.Concept)` -/
+theorem ax_Classification_sub_some_isSettingFor_Concept : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Concept y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Classification ∃isSettingFor.Entity)` -/
+theorem ax_Classification_sub_some_isSettingFor_Entity : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Classification ∃isSettingFor.TimeInterval)` -/
+theorem ax_Classification_sub_some_isSettingFor_TimeInterval : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Collection ∀hasPart.Collection)` -/
+theorem ax_Collection_sub_only_hasPart_Collection : ∀ x, Collection x → (∀ y1, hasPart x y1 → Collection y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Collection) (R := rl_hasPart) (D := m_Collection) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Collection SocialObject)` -/
+theorem ax_Collection_sub_SocialObject : ∀ x, Collection x → SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Collection) (B := m_SocialObject) (by decide +kernel) x h
+/-- `SubClassOf(Collective ∀hasMember.Agent)` -/
+theorem ax_Collective_sub_only_hasMember_Agent : ∀ x, Collective x → (∀ y1, hasMember x y1 → Agent y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Collective) (R := rl_hasMember) (D := m_Agent) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Collective Collection)` -/
+theorem ax_Collective_sub_Collection : ∀ x, Collective x → Collection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Collective) (B := m_Collection) (by decide +kernel) x h
+/-- `SubClassOf(CollectiveAgent SocialAgent)` -/
+theorem ax_CollectiveAgent_sub_SocialAgent : ∀ x, CollectiveAgent x → SocialAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_CollectiveAgent) (B := m_SocialAgent) (by decide +kernel) x h
+/-- `SubClassOf(CollectiveAgent ∃actsThrough.Agent)` -/
+theorem ax_CollectiveAgent_sub_some_actsThrough_Agent : ∀ x, CollectiveAgent x → (∃ y1, actsThrough x y1 ∧ Agent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_CollectiveAgent) (R := rl_actsThrough) (D := m_Agent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(CollectiveAgent ∃isIntroducedBy.Description)` -/
+theorem ax_CollectiveAgent_sub_some_isIntroducedBy_Description : ∀ x, CollectiveAgent x → (∃ y1, isIntroducedBy x y1 ∧ Description y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_CollectiveAgent) (R := rl_isIntroducedBy) (D := m_Description) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Community CollectiveAgent)` -/
+theorem ax_Community_sub_CollectiveAgent : ∀ x, Community x → CollectiveAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Community) (B := m_CollectiveAgent) (by decide +kernel) x h
+/-- `SubClassOf(Concept ∀hasPart.Concept)` -/
+theorem ax_Concept_sub_only_hasPart_Concept : ∀ x, Concept x → (∀ y1, hasPart x y1 → Concept y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Concept) (R := rl_hasPart) (D := m_Concept) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Concept SocialObject)` -/
+theorem ax_Concept_sub_SocialObject : ∀ x, Concept x → SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Concept) (B := m_SocialObject) (by decide +kernel) x h
+/-- `SubClassOf(Concept ∃isDefinedIn.Description)` -/
+theorem ax_Concept_sub_some_isDefinedIn_Description : ∀ x, Concept x → (∃ y1, isDefinedIn x y1 ∧ Description y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Concept) (R := rl_isDefinedIn) (D := m_Description) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Configuration Collection)` -/
+theorem ax_Configuration_sub_Collection : ∀ x, Configuration x → Collection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Configuration) (B := m_Collection) (by decide +kernel) x h
+/-- `SubClassOf(Contract Description)` -/
+theorem ax_Contract_sub_Description : ∀ x, Contract x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Contract) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Description SocialObject)` -/
+theorem ax_Description_sub_SocialObject : ∀ x, Description x → SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Description) (B := m_SocialObject) (by decide +kernel) x h
+/-- `SubClassOf(Design Description)` -/
+theorem ax_Design_sub_Description : ∀ x, Design x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Design) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(DesignedArtifact PhysicalArtifact)` -/
+theorem ax_DesignedArtifact_sub_PhysicalArtifact : ∀ x, DesignedArtifact x → PhysicalArtifact x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_DesignedArtifact) (B := m_PhysicalArtifact) (by decide +kernel) x h
+/-- `SubClassOf(DesignedArtifact ∃isDescribedBy.Design)` -/
+theorem ax_DesignedArtifact_sub_some_isDescribedBy_Design : ∀ x, DesignedArtifact x → (∃ y1, isDescribedBy x y1 ∧ Design y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_DesignedArtifact) (R := rl_isDescribedBy) (D := m_Design) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(DesignedSubstance DesignedArtifact)` -/
+theorem ax_DesignedSubstance_sub_DesignedArtifact : ∀ x, DesignedSubstance x → DesignedArtifact x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_DesignedSubstance) (B := m_DesignedArtifact) (by decide +kernel) x h
+/-- `SubClassOf(DesignedSubstance FunctionalSubstance)` -/
+theorem ax_DesignedSubstance_sub_FunctionalSubstance : ∀ x, DesignedSubstance x → FunctionalSubstance x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_DesignedSubstance) (B := m_FunctionalSubstance) (by decide +kernel) x h
+/-- `SubClassOf(Diagnosis Description)` -/
+theorem ax_Diagnosis_sub_Description : ∀ x, Diagnosis x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Diagnosis) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(DimensionalAttribution Attribution)` -/
+theorem ax_DimensionalAttribution_sub_Attribution : ∀ x, DimensionalAttribution x → Attribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_DimensionalAttribution) (B := m_Attribution) (by decide +kernel) x h
+/-- `SubClassOf(DimensionalAttribution ∃includesAttribute.Region)` -/
+theorem ax_DimensionalAttribution_sub_some_includesAttribute_Region : ∀ x, DimensionalAttribution x → (∃ y1, includesAttribute x y1 ∧ Region y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_DimensionalAttribution) (R := rl_includesAttribute) (D := m_Region) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(DimensionalAttribution ∃includesEntity.Entity)` -/
+theorem ax_DimensionalAttribution_sub_some_includesEntity_Entity : ∀ x, DimensionalAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_DimensionalAttribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Event ∀hasConstituent.Event)` -/
+theorem ax_Event_sub_only_hasConstituent_Event : ∀ x, Event x → (∀ y1, hasConstituent x y1 → Event y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Event) (R := rl_hasConstituent) (D := m_Event) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Event ∀hasPart.Event)` -/
+theorem ax_Event_sub_only_hasPart_Event : ∀ x, Event x → (∀ y1, hasPart x y1 → Event y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Event) (R := rl_hasPart) (D := m_Event) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Event Entity)` -/
+theorem ax_Event_sub_Entity : ∀ x, Event x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Event) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(Event ∃hasParticipant.Object)` -/
+theorem ax_Event_sub_some_hasParticipant_Object : ∀ x, Event x → (∃ y1, hasParticipant x y1 ∧ Object y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Event) (R := rl_hasParticipant) (D := m_Object) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Event ∃hasTimeInterval.TimeInterval)` -/
+theorem ax_Event_sub_some_hasTimeInterval_TimeInterval : ∀ x, Event x → (∃ y1, hasTimeInterval x y1 ∧ TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Event) (R := rl_hasTimeInterval) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(EventType ∀classifies.Event)` -/
+theorem ax_EventType_sub_only_classifies_Event : ∀ x, EventType x → (∀ y1, classifies x y1 → Event y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_EventType) (R := rl_classifies) (D := m_Event) (by decide +kernel) x hx y hy
+/-- `SubClassOf(EventType Concept)` -/
+theorem ax_EventType_sub_Concept : ∀ x, EventType x → Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_EventType) (B := m_Concept) (by decide +kernel) x h
+/-- `SubClassOf(FormalEntity Abstract)` -/
+theorem ax_FormalEntity_sub_Abstract : ∀ x, FormalEntity x → Abstract x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_FormalEntity) (B := m_Abstract) (by decide +kernel) x h
+/-- `SubClassOf(FunctionalSubstance Substance)` -/
+theorem ax_FunctionalSubstance_sub_Substance : ∀ x, FunctionalSubstance x → Substance x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_FunctionalSubstance) (B := m_Substance) (by decide +kernel) x h
+/-- `SubClassOf(Goal Description)` -/
+theorem ax_Goal_sub_Description : ∀ x, Goal x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Goal) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Group CollectiveAgent)` -/
+theorem ax_Group_sub_CollectiveAgent : ∀ x, Group x → CollectiveAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Group) (B := m_CollectiveAgent) (by decide +kernel) x h
+/-- `SubClassOf(Group ∃isDescribedBy.Plan)` -/
+theorem ax_Group_sub_some_isDescribedBy_Plan : ∀ x, Group x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Group) (R := rl_isDescribedBy) (D := m_Plan) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(IndividualAttribution Attribution)` -/
+theorem ax_IndividualAttribution_sub_Attribution : ∀ x, IndividualAttribution x → Attribution x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_IndividualAttribution) (B := m_Attribution) (by decide +kernel) x h
+/-- `SubClassOf(IndividualAttribution ∃includesAttribute.Quality)` -/
+theorem ax_IndividualAttribution_sub_some_includesAttribute_Quality : ∀ x, IndividualAttribution x → (∃ y1, includesAttribute x y1 ∧ Quality y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_IndividualAttribution) (R := rl_includesAttribute) (D := m_Quality) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(IndividualAttribution ∃includesEntity.Entity)` -/
+theorem ax_IndividualAttribution_sub_some_includesEntity_Entity : ∀ x, IndividualAttribution x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_IndividualAttribution) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(InformationEntity Entity)` -/
+theorem ax_InformationEntity_sub_Entity : ∀ x, InformationEntity x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationEntity) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(InformationObject InformationEntity)` -/
+theorem ax_InformationObject_sub_InformationEntity : ∀ x, InformationObject x → InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationObject) (B := m_InformationEntity) (by decide +kernel) x h
+/-- `SubClassOf(InformationObject SocialObject)` -/
+theorem ax_InformationObject_sub_SocialObject : ∀ x, InformationObject x → SocialObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationObject) (B := m_SocialObject) (by decide +kernel) x h
+/-- `SubClassOf(InformationRealization InformationEntity)` -/
+theorem ax_InformationRealization_sub_InformationEntity : ∀ x, InformationRealization x → InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationRealization) (B := m_InformationEntity) (by decide +kernel) x h
+/-- `SubClassOf(InformationRealization (Event ⊔ PhysicalObject ⊔ Quality))` -/
+theorem ax_InformationRealization_sub_Event_or_PhysicalObject_or_Quality : ∀ x, InformationRealization x → (Event x ∨ PhysicalObject x ∨ Quality x) :=
+  fun x h => (DOLCE.Kit.or3.1 (DUL.Kit.sub_named (n := N) (A := m_InformationRealization) (B := (m_Event ||| (m_PhysicalObject ||| m_Quality))) (by decide +kernel) x h))
+/-- `SubClassOf(InformationRealization ∃realizesSelfInformation.Self)` -/
+theorem ax_InformationRealization_sub_self_realizesSelfInformation : ∀ x, InformationRealization x → realizesSelfInformation x x :=
+  by decide +kernel
+/-- `SubClassOf(InformationRealization ∃realizes.InformationObject)` -/
+theorem ax_InformationRealization_sub_some_realizes_InformationObject : ∀ x, InformationRealization x → (∃ y1, realizes x y1 ∧ InformationObject y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_InformationRealization) (R := rl_realizes) (D := m_InformationObject) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(LocalConcept Concept)` -/
+theorem ax_LocalConcept_sub_Concept : ∀ x, LocalConcept x → Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_LocalConcept) (B := m_Concept) (by decide +kernel) x h
+/-- `SubClassOf(Method Description)` -/
+theorem ax_Method_sub_Description : ∀ x, Method x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Method) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Narrative Description)` -/
+theorem ax_Narrative_sub_Description : ∀ x, Narrative x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Narrative) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(NaturalPerson Person)` -/
+theorem ax_NaturalPerson_sub_Person : ∀ x, NaturalPerson x → Person x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_NaturalPerson) (B := m_Person) (by decide +kernel) x h
+/-- `SubClassOf(NaturalPerson PhysicalAgent)` -/
+theorem ax_NaturalPerson_sub_PhysicalAgent : ∀ x, NaturalPerson x → PhysicalAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_NaturalPerson) (B := m_PhysicalAgent) (by decide +kernel) x h
+/-- `SubClassOf(Norm Description)` -/
+theorem ax_Norm_sub_Description : ∀ x, Norm x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Norm) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Object ∀hasConstituent.Object)` -/
+theorem ax_Object_sub_only_hasConstituent_Object : ∀ x, Object x → (∀ y1, hasConstituent x y1 → Object y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Object) (R := rl_hasConstituent) (D := m_Object) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Object ∀hasPart.Object)` -/
+theorem ax_Object_sub_only_hasPart_Object : ∀ x, Object x → (∀ y1, hasPart x y1 → Object y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Object) (R := rl_hasPart) (D := m_Object) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Object ∀isClassifiedBy.Role)` -/
+theorem ax_Object_sub_only_isClassifiedBy_Role : ∀ x, Object x → (∀ y1, isClassifiedBy x y1 → Role y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Object) (R := rl_isClassifiedBy) (D := m_Role) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Object Entity)` -/
+theorem ax_Object_sub_Entity : ∀ x, Object x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Object) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(Object ∃hasLocation.Entity)` -/
+theorem ax_Object_sub_some_hasLocation_Entity : ∀ x, Object x → (∃ y1, hasLocation x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Object) (R := rl_hasLocation) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Object ∃isParticipantIn.Event)` -/
+theorem ax_Object_sub_some_isParticipantIn_Event : ∀ x, Object x → (∃ y1, isParticipantIn x y1 ∧ Event y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Object) (R := rl_isParticipantIn) (D := m_Event) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(ObjectAggregate (Object ⊓ ∃hasPart.(Object ⊓ ∃isMemberOf.Collection)))` -/
+theorem ax_ObjectAggregate_sub_Object_and_some_hasPart_Object_and_some_isMemberOf_Collection : ∀ x, ObjectAggregate x → (Object x ∧ (∃ y1, hasPart x y1 ∧ (Object y1 ∧ (∃ y2, isMemberOf y1 y2 ∧ Collection y2)))) :=
+  fun x hx => ⟨(show ∀ x, ObjectAggregate x → Object x from fun x h => DUL.Kit.sub_named (n := N) (A := m_ObjectAggregate) (B := m_Object) (by decide +kernel) x h) x hx, (show ∀ x, ObjectAggregate x → (∃ y1, hasPart x y1 ∧ (Object y1 ∧ (∃ y2, isMemberOf y1 y2 ∧ Collection y2))) from by decide +kernel) x hx⟩
+/-- `SubClassOf(Organism BiologicalObject)` -/
+theorem ax_Organism_sub_BiologicalObject : ∀ x, Organism x → BiologicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Organism) (B := m_BiologicalObject) (by decide +kernel) x h
+/-- `SubClassOf(Organism PhysicalAgent)` -/
+theorem ax_Organism_sub_PhysicalAgent : ∀ x, Organism x → PhysicalAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Organism) (B := m_PhysicalAgent) (by decide +kernel) x h
+/-- `SubClassOf(Organization SocialAgent)` -/
+theorem ax_Organization_sub_SocialAgent : ∀ x, Organization x → SocialAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Organization) (B := m_SocialAgent) (by decide +kernel) x h
+/-- `SubClassOf(Parameter ∀classifies.Region)` -/
+theorem ax_Parameter_sub_only_classifies_Region : ∀ x, Parameter x → (∀ y1, classifies x y1 → Region y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Parameter) (R := rl_classifies) (D := m_Region) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Parameter ∀hasPart.Parameter)` -/
+theorem ax_Parameter_sub_only_hasPart_Parameter : ∀ x, Parameter x → (∀ y1, hasPart x y1 → Parameter y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Parameter) (R := rl_hasPart) (D := m_Parameter) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Parameter Concept)` -/
+theorem ax_Parameter_sub_Concept : ∀ x, Parameter x → Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Parameter) (B := m_Concept) (by decide +kernel) x h
+/-- `SubClassOf(Parthood TimeIndexedRelation)` -/
+theorem ax_Parthood_sub_TimeIndexedRelation : ∀ x, Parthood x → TimeIndexedRelation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Parthood) (B := m_TimeIndexedRelation) (by decide +kernel) x h
+/-- `SubClassOf(Parthood ∃includesPart.Entity)` -/
+theorem ax_Parthood_sub_some_includesPart_Entity : ∀ x, Parthood x → (∃ y1, includesPart x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Parthood) (R := rl_includesPart) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Parthood ∃includesWhole.Entity)` -/
+theorem ax_Parthood_sub_some_includesWhole_Entity : ∀ x, Parthood x → (∃ y1, includesWhole x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Parthood) (R := rl_includesWhole) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Pattern Relation)` -/
+theorem ax_Pattern_sub_Relation : ∀ x, Pattern x → Relation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Pattern) (B := m_Relation) (by decide +kernel) x h
+/-- `SubClassOf(Person Agent)` -/
+theorem ax_Person_sub_Agent : ∀ x, Person x → Agent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Person) (B := m_Agent) (by decide +kernel) x h
+/-- `SubClassOf(Personification SocialAgent)` -/
+theorem ax_Personification_sub_SocialAgent : ∀ x, Personification x → SocialAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Personification) (B := m_SocialAgent) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalAgent Agent)` -/
+theorem ax_PhysicalAgent_sub_Agent : ∀ x, PhysicalAgent x → Agent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalAgent) (B := m_Agent) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalAgent PhysicalObject)` -/
+theorem ax_PhysicalAgent_sub_PhysicalObject : ∀ x, PhysicalAgent x → PhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalAgent) (B := m_PhysicalObject) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalArtifact PhysicalObject)` -/
+theorem ax_PhysicalArtifact_sub_PhysicalObject : ∀ x, PhysicalArtifact x → PhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalArtifact) (B := m_PhysicalObject) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalArtifact ∃isDescribedBy.Plan)` -/
+theorem ax_PhysicalArtifact_sub_some_isDescribedBy_Plan : ∀ x, PhysicalArtifact x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_PhysicalArtifact) (R := rl_isDescribedBy) (D := m_Plan) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(PhysicalAttribute ∀isRegionFor.PhysicalObject)` -/
+theorem ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject : ∀ x, PhysicalAttribute x → (∀ y1, isRegionFor x y1 → PhysicalObject y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_PhysicalAttribute) (R := rl_isRegionFor) (D := m_PhysicalObject) (by decide +kernel) x hx y hy
+/-- `SubClassOf(PhysicalAttribute Region)` -/
+theorem ax_PhysicalAttribute_sub_Region : ∀ x, PhysicalAttribute x → Region x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalAttribute) (B := m_Region) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalBody PhysicalObject)` -/
+theorem ax_PhysicalBody_sub_PhysicalObject : ∀ x, PhysicalBody x → PhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalBody) (B := m_PhysicalObject) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalObject ∀hasPart.PhysicalObject)` -/
+theorem ax_PhysicalObject_sub_only_hasPart_PhysicalObject : ∀ x, PhysicalObject x → (∀ y1, hasPart x y1 → PhysicalObject y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_PhysicalObject) (R := rl_hasPart) (D := m_PhysicalObject) (by decide +kernel) x hx y hy
+/-- `SubClassOf(PhysicalObject Object)` -/
+theorem ax_PhysicalObject_sub_Object : ∀ x, PhysicalObject x → Object x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalObject) (B := m_Object) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalPlace PhysicalObject)` -/
+theorem ax_PhysicalPlace_sub_PhysicalObject : ∀ x, PhysicalPlace x → PhysicalObject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalPlace) (B := m_PhysicalObject) (by decide +kernel) x h
+/-- `SubClassOf(PhysicalPlace Place)` -/
+theorem ax_PhysicalPlace_sub_Place : ∀ x, PhysicalPlace x → Place x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalPlace) (B := m_Place) (by decide +kernel) x h
+/-- `SubClassOf(Place Entity)` -/
+theorem ax_Place_sub_Entity : ∀ x, Place x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Place) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(Plan Description)` -/
+theorem ax_Plan_sub_Description : ∀ x, Plan x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Plan) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Plan ∃hasComponent.Goal)` -/
+theorem ax_Plan_sub_some_hasComponent_Goal : ∀ x, Plan x → (∃ y1, hasComponent x y1 ∧ Goal y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Plan) (R := rl_hasComponent) (D := m_Goal) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(PlanExecution Situation)` -/
+theorem ax_PlanExecution_sub_Situation : ∀ x, PlanExecution x → Situation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_PlanExecution) (B := m_Situation) (by decide +kernel) x h
+/-- `SubClassOf(Process Event)` -/
+theorem ax_Process_sub_Event : ∀ x, Process x → Event x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Process) (B := m_Event) (by decide +kernel) x h
+/-- `SubClassOf(Project Plan)` -/
+theorem ax_Project_sub_Plan : ∀ x, Project x → Plan x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Project) (B := m_Plan) (by decide +kernel) x h
+/-- `SubClassOf(Project ∃definesRole.Role)` -/
+theorem ax_Project_sub_some_definesRole_Role : ∀ x, Project x → (∃ y1, definesRole x y1 ∧ Role y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Project) (R := rl_definesRole) (D := m_Role) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Project ∃definesTask.Task)` -/
+theorem ax_Project_sub_some_definesTask_Task : ∀ x, Project x → (∃ y1, definesTask x y1 ∧ Task y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Project) (R := rl_definesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Quality ∀hasConstituent.Quality)` -/
+theorem ax_Quality_sub_only_hasConstituent_Quality : ∀ x, Quality x → (∀ y1, hasConstituent x y1 → Quality y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Quality) (R := rl_hasConstituent) (D := m_Quality) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Quality ∀hasPart.Quality)` -/
+theorem ax_Quality_sub_only_hasPart_Quality : ∀ x, Quality x → (∀ y1, hasPart x y1 → Quality y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Quality) (R := rl_hasPart) (D := m_Quality) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Quality Entity)` -/
+theorem ax_Quality_sub_Entity : ∀ x, Quality x → Entity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Quality) (B := m_Entity) (by decide +kernel) x h
+/-- `SubClassOf(Quality ∃hasRegion.Region)` -/
+theorem ax_Quality_sub_some_hasRegion_Region : ∀ x, Quality x → (∃ y1, hasRegion x y1 ∧ Region y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Quality) (R := rl_hasRegion) (D := m_Region) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Quality ∃isQualityOf.Entity)` -/
+theorem ax_Quality_sub_some_isQualityOf_Entity : ∀ x, Quality x → (∃ y1, isQualityOf x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Quality) (R := rl_isQualityOf) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Region ∀hasConstituent.Region)` -/
+theorem ax_Region_sub_only_hasConstituent_Region : ∀ x, Region x → (∀ y1, hasConstituent x y1 → Region y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_hasConstituent) (D := m_Region) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Region ∀hasPart.Region)` -/
+theorem ax_Region_sub_only_hasPart_Region : ∀ x, Region x → (∀ y1, hasPart x y1 → Region y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_hasPart) (D := m_Region) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Region ∀overlaps.Region)` -/
+theorem ax_Region_sub_only_overlaps_Region : ∀ x, Region x → (∀ y1, overlaps x y1 → Region y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_overlaps) (D := m_Region) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Region ∀precedes.Region)` -/
+theorem ax_Region_sub_only_precedes_Region : ∀ x, Region x → (∀ y1, precedes x y1 → Region y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_precedes) (D := m_Region) (by decide +kernel) x hx y hy
+/-- `SubClassOf(Region Abstract)` -/
+theorem ax_Region_sub_Abstract : ∀ x, Region x → Abstract x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Region) (B := m_Abstract) (by decide +kernel) x h
+/-- `SubClassOf(Relation Description)` -/
+theorem ax_Relation_sub_Description : ∀ x, Relation x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Relation) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Right Description)` -/
+theorem ax_Right_sub_Description : ∀ x, Right x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_Right) (B := m_Description) (by decide +kernel) x h
+/-- `SubClassOf(Right ∃definesRole.Role)` -/
+theorem ax_Right_sub_some_definesRole_Role : ∀ x, Right x → (∃ y1, definesRole x y1 ∧ Role y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesRole) (D := m_Role) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end Framester.Core.Model

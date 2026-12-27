@@ -1,45 +1,104 @@
 /-
-  What the Framester schema does not entail, shown on the finite model `Framester/Core/Model.lean`.
-  Hand-written. The named elements come from `models/scenario_framester.json`.
+  What the Framester schema (1.9.4, proposed) does not entail, and what it allows, shown on the finite
+  model `Framester/Core/Model.lean`. Hand-written. The named elements come from
+  `models/scenario_framester.json`. The labels F1-F9 are the findings about version 1.9.3.
 -/
-import Framester.Core.Model
+import Framester.Core.Scenario
 
 namespace Framester.Independence
 
-open Framester.Patterns.SignatureCp Framester.WordNet.SignatureWn Framester.FrameNet.SignatureFn
-  Framester.Core.SignatureFs
+open DUL.Signature Framester.Patterns.SignatureCp Framester.WordNet.SignatureWn
+  Framester.FrameNet.SignatureFn Framester.Core.SignatureFs Framester.Core.Scenario
 
-/-- **F3, corrected.** With the chain in DUL's order, two occurrences that share a participant are not
-forced to be `sameSettingAs` each other. -/
+/-- **F1, F2, resolved.** A frame can be the type of its occurrence, being both a concept and a description,
+and its roles classify the entities in the occurrence. -/
+theorem dual_frame :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (o f r x : E),
+      fs_FrameOccurrence o ∧ rdf_type o f ∧ fs_Frame f ∧ Concept (L := Framester.Literal) f ∧ Description (L := Framester.Literal) f ∧ fs_semanticRole f r ∧ Concept (L := Framester.Literal) r ∧ isClassifiedBy (L := Framester.Literal) x r ∧ fs_playsRoleIn x f :=
+  ⟨Core.Model.E, Core.Model.model, occurrence, frame_buy, role_buyer, john,
+    (by decide +kernel : Core.Model.fs_FrameOccurrence occurrence),
+    (by decide +kernel : Core.Model.rdf_type occurrence frame_buy),
+    (by decide +kernel : Core.Model.fs_Frame frame_buy),
+    (by decide +kernel : Core.Model.Concept frame_buy),
+    (by decide +kernel : Core.Model.Description frame_buy),
+    (by decide +kernel : Core.Model.fs_semanticRole frame_buy role_buyer),
+    (by decide +kernel : Core.Model.Concept role_buyer),
+    (by decide +kernel : Core.Model.isClassifiedBy john role_buyer),
+    (by decide +kernel : Core.Model.fs_playsRoleIn john frame_buy)⟩
+
+/-- **F3, resolved.** Two occurrences that share a participant are not forced to be `sameSettingAs` each other. -/
 theorem F3_situations_not_entailed :
-    ∃ (E : Type) (_ : Framester.Core.TheoryFs E) (s t a : E),
-      fs_FrameOccurrence s ∧ fs_FrameOccurrence t ∧ sit_isSettingFor s a ∧ sit_isSettingFor t a ∧ ¬ sameSettingAs s t :=
-  ⟨Core.Model.E, Core.Model.model, ⟨140, by decide⟩, ⟨141, by decide⟩, ⟨142, by decide⟩,
-    (by decide +kernel : Core.Model.fs_FrameOccurrence ⟨140, by decide⟩),
-    (by decide +kernel : Core.Model.fs_FrameOccurrence ⟨141, by decide⟩),
-    (by decide +kernel : Core.Model.sit_isSettingFor ⟨140, by decide⟩ ⟨142, by decide⟩),
-    (by decide +kernel : Core.Model.sit_isSettingFor ⟨141, by decide⟩ ⟨142, by decide⟩),
-    (by decide +kernel : ¬ Core.Model.sameSettingAs ⟨140, by decide⟩ ⟨141, by decide⟩)⟩
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (s t a : E),
+      isSettingFor (L := Framester.Literal) s a ∧ isSettingFor (L := Framester.Literal) t a ∧ ¬ sameSettingAs (L := Framester.Literal) s t :=
+  ⟨Core.Model.E, Core.Model.model, occurrence, occurrence_2, john,
+    (by decide +kernel : Core.Model.isSettingFor occurrence john),
+    (by decide +kernel : Core.Model.isSettingFor occurrence_2 john),
+    (by decide +kernel : ¬ Core.Model.sameSettingAs occurrence occurrence_2)⟩
 
-/-- A small worked example is consistent with the schema: the word "buy" evokes the FrameNet frame,
-which has two distinct frame elements, one of them with a semantic type, and an occurrence whose
-setting holds two entities. -/
-theorem scenario_consistent :
-    ∃ (E : Type) (_ : Framester.Core.TheoryFs E) (w f r₁ r₂ t o a b : E),
-      wn_Word w ∧ fs_evokes w f ∧ fn_Frame f ∧ fn_hasFrameElement f r₁ ∧ fn_hasFrameElement f r₂ ∧ r₁ ≠ r₂ ∧
-      fn_hasSemType r₁ t ∧ fs_occurrenceOf o f ∧ sit_isSettingFor o a ∧ sit_isSettingFor o b ∧ a ≠ b :=
-  ⟨Core.Model.E, Core.Model.model, ⟨144, by decide⟩, ⟨136, by decide⟩, ⟨137, by decide⟩, ⟨138, by decide⟩,
-    ⟨139, by decide⟩, ⟨140, by decide⟩, ⟨142, by decide⟩, ⟨143, by decide⟩,
-    (by decide +kernel : Core.Model.wn_Word ⟨144, by decide⟩),
-    (by decide +kernel : Core.Model.fs_evokes ⟨144, by decide⟩ ⟨136, by decide⟩),
-    (by decide +kernel : Core.Model.fn_Frame ⟨136, by decide⟩),
-    (by decide +kernel : Core.Model.fn_hasFrameElement ⟨136, by decide⟩ ⟨137, by decide⟩),
-    (by decide +kernel : Core.Model.fn_hasFrameElement ⟨136, by decide⟩ ⟨138, by decide⟩),
-    by decide,
-    (by decide +kernel : Core.Model.fn_hasSemType ⟨137, by decide⟩ ⟨139, by decide⟩),
-    (by decide +kernel : Core.Model.fs_occurrenceOf ⟨140, by decide⟩ ⟨136, by decide⟩),
-    (by decide +kernel : Core.Model.sit_isSettingFor ⟨140, by decide⟩ ⟨142, by decide⟩),
-    (by decide +kernel : Core.Model.sit_isSettingFor ⟨140, by decide⟩ ⟨143, by decide⟩),
-    by decide⟩
+/-- **Selections.** A role can have more than two selectional types. -/
+theorem three_selections :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (r a b c : E),
+      fs_SemanticRole r ∧ fs_unarySelection r a ∧ fs_unarySelection r b ∧ fs_unarySelection r c ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c :=
+  ⟨Core.Model.E, Core.Model.model, role_buyer, type_sentient, type_organization, type_state,
+    (by decide +kernel : Core.Model.fs_SemanticRole role_buyer),
+    (by decide +kernel : Core.Model.fs_unarySelection role_buyer type_sentient),
+    (by decide +kernel : Core.Model.fs_unarySelection role_buyer type_organization),
+    (by decide +kernel : Core.Model.fs_unarySelection role_buyer type_state), by decide, by decide, by decide⟩
+
+/-- The schema does not say that a projection of a projection is a projection (compare
+`Projective.isProjection_trans`): Sentient is one of Buyer, Buyer of the frame, Sentient not of the frame. -/
+theorem projectionOf_not_transitive :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (c r f : E),
+      fs_projectionOf c r ∧ fs_projectionOf r f ∧ ¬ fs_projectionOf c f :=
+  ⟨Core.Model.E, Core.Model.model, type_sentient, role_buyer, frame_buy,
+    (by decide +kernel : Core.Model.fs_projectionOf type_sentient role_buyer),
+    (by decide +kernel : Core.Model.fs_projectionOf role_buyer frame_buy),
+    (by decide +kernel : ¬ Core.Model.fs_projectionOf type_sentient frame_buy)⟩
+
+/-- **F5, resolved.** Frame elements that exclude each other do not subsume each other. -/
+theorem F5_excludes_no_subsumption :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (a b : E),
+      fn_excludes a b ∧ ¬ fs_subsumes a b ∧ ¬ fs_subsumes b a :=
+  ⟨Core.Model.E, Core.Model.model, role_buyer, role_goods,
+    (by decide +kernel : Core.Model.fn_excludes role_buyer role_goods),
+    (by decide +kernel : ¬ Core.Model.fs_subsumes role_buyer role_goods),
+    (by decide +kernel : ¬ Core.Model.fs_subsumes role_goods role_buyer)⟩
+
+/-- **F6, resolved.** A frame with a semantic type is not a binary projection, and the type is no selection. -/
+theorem F6_frame_semType :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (f t : E),
+      fn_Frame f ∧ fn_hasSemType f t ∧ ¬ fs_BinaryProjection f ∧ ¬ fs_unarySelection f t :=
+  ⟨Core.Model.E, Core.Model.model, frame_buy, type_non_lexical,
+    (by decide +kernel : Core.Model.fn_Frame frame_buy),
+    (by decide +kernel : Core.Model.fn_hasSemType frame_buy type_non_lexical),
+    (by decide +kernel : ¬ Core.Model.fs_BinaryProjection frame_buy),
+    (by decide +kernel : ¬ Core.Model.fs_unarySelection frame_buy type_non_lexical)⟩
+
+/-- **A2, resolved.** An event can have a single participant. -/
+theorem A2_solo_event :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (e a : E),
+      Event (L := Framester.Literal) e ∧ hasParticipant (L := Framester.Literal) e a ∧
+      ∀ b, hasParticipant (L := Framester.Literal) e b → b = a :=
+  ⟨Core.Model.E, Core.Model.model, solo_event, solo_walker,
+    (by decide +kernel : Core.Model.Event solo_event),
+    (by decide +kernel : Core.Model.hasParticipant solo_event solo_walker),
+    (by decide +kernel : ∀ b, Core.Model.hasParticipant solo_event b → b = solo_walker)⟩
+
+/-- **F4, resolved.** A synset can have a DOLCE-Zero class different from its DUL class. -/
+theorem F4_distinct_classes :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (s c d : E),
+      wn_Synset s ∧ o2d_d0 s c ∧ o2d_dul s d ∧ c ≠ d :=
+  ⟨Core.Model.E, Core.Model.model, synset_buy, class_d0, class_dul,
+    (by decide +kernel : Core.Model.wn_Synset synset_buy),
+    (by decide +kernel : Core.Model.o2d_d0 synset_buy class_d0),
+    (by decide +kernel : Core.Model.o2d_dul synset_buy class_dul), by decide⟩
+
+/-- **F8, resolved.** Two prepositions can share a sense and stay distinct words. -/
+theorem F8_synonyms :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (s v w : E),
+      poOld_oprep s v ∧ poOld_oprep s w ∧ v ≠ w :=
+  ⟨Core.Model.E, Core.Model.model, prep_sense, word_beneath, word_underneath,
+    (by decide +kernel : Core.Model.poOld_oprep prep_sense word_beneath),
+    (by decide +kernel : Core.Model.poOld_oprep prep_sense word_underneath), by decide⟩
 
 end Framester.Independence
