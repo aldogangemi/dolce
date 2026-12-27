@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:CorpDoc ⊑ sem:InformationEntity` -/
+theorem ax_fn_CorpDoc_sub_sem_InformationEntity : ∀ x, fn_CorpDoc x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:Document ⊑ sem:InformationEntity` -/
+theorem ax_fn_Document_sub_sem_InformationEntity : ∀ x, fn_Document x → sem_InformationEntity x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := m_sem_InformationEntity) (by decide +kernel) x h
+/-- `fn:FECoreSet ⊑ fs:FrameProjection` -/
+theorem ax_fn_FECoreSet_sub_fs_FrameProjection : ∀ x, fn_FECoreSet x → fs_FrameProjection x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FECoreSet) (B := m_fs_FrameProjection) (by decide +kernel) x h
+/-- `fn:FramalLexUnit ⊑ fn:LexUnit` -/
+theorem ax_fn_FramalLexUnit_sub_fn_LexUnit : ∀ x, fn_FramalLexUnit x → fn_LexUnit x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fn_LexUnit) (by decide +kernel) x h
+/-- `fn:FramalLexUnit ⊑ fs:SenseFrame` -/
+theorem ax_fn_FramalLexUnit_sub_fs_SenseFrame : ∀ x, fn_FramalLexUnit x → fs_SenseFrame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fs_SenseFrame) (by decide +kernel) x h
+/-- `fn:Frame ⊑ fs:ConceptualFrame` -/
+theorem ax_fn_Frame_sub_fs_ConceptualFrame : ∀ x, fn_Frame x → fs_ConceptualFrame x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_fs_ConceptualFrame) (by decide +kernel) x h
+/-- `fn:Frame ⊑ ontolex:LexicalConcept` -/
+theorem ax_fn_Frame_sub_ontolex_LexicalConcept : ∀ x, fn_Frame x → ontolex_LexicalConcept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
+/-- `fn:Frame ⊑ sem:Meaning` -/
+theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
+theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
 /-- `fn:FullTextAnnotation ⊑ sem:Meaning` -/
 theorem ax_fn_FullTextAnnotation_sub_sem_Meaning : ∀ x, fn_FullTextAnnotation x → sem_Meaning x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FullTextAnnotation) (B := m_sem_Meaning) (by decide +kernel) x h
@@ -340,32 +367,5 @@ theorem ax_fs_Frame_disj_fs_FrameOccurrence : ∀ x, fs_Frame x → fs_FrameOccu
 /-- `Disjoint(fs:Frame, fs:WordExpression)` -/
 theorem ax_fs_Frame_disj_fs_WordExpression : ∀ x, fs_Frame x → fs_WordExpression x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_WordExpression) (by decide +kernel)
-/-- `Disjoint(fs:FrameOccurrence, fs:WordExpression)` -/
-theorem ax_fs_FrameOccurrence_disj_fs_WordExpression : ∀ x, fs_FrameOccurrence x → fs_WordExpression x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fs_FrameOccurrence) (B := m_fs_WordExpression) (by decide +kernel)
-/-- `domain(fs:binaryProjection) = fs:Frame` -/
-theorem ax_fs_binaryProjection_domain : ∀ x y, fs_binaryProjection x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_binaryProjection) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:coprojection) = fs:SemanticRole` -/
-theorem ax_fs_coprojection_domain : ∀ x y, fs_coprojection x y → fs_SemanticRole x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_coprojection) (D := m_fs_SemanticRole) (by decide +kernel) x y h
-/-- `domain(fs:evokes) = sem:InformationEntity` -/
-theorem ax_fs_evokes_domain : ∀ x y, fs_evokes x y → sem_InformationEntity x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_evokes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
-/-- `domain(fs:frameFor) = fs:Frame` -/
-theorem ax_fs_frameFor_domain : ∀ x y, fs_frameFor x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_frameFor) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:hasPerspective) = fs:Frame` -/
-theorem ax_fs_hasPerspective_domain : ∀ x y, fs_hasPerspective x y → fs_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasPerspective) (D := m_fs_Frame) (by decide +kernel) x y h
-/-- `domain(fs:hasProjection) = (fs:BinaryProjection ⊔ fs:Frame)` -/
-theorem ax_fs_hasProjection_domain : ∀ x y, fs_hasProjection x y → (fs_BinaryProjection x ∨ fs_Frame x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_fs_hasProjection) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
-/-- `domain(fs:hasUnaryType) = Thing` -/
-theorem ax_fs_hasUnaryType_domain : ∀ x y, fs_hasUnaryType x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(fs:hasUnaryType) = sem:Reference` -/
-theorem ax_fs_hasUnaryType_domain_2 : ∀ x y, fs_hasUnaryType x y → sem_Reference x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasUnaryType) (D := m_sem_Reference) (by decide +kernel) x y h
 
 end Framester.Core.Model

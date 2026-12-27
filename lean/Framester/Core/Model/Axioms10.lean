@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(fn:Document, fn:Layer)` -/
+theorem ax_fn_Document_disj_fn_Layer : ∀ x, fn_Document x → fn_Layer x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Layer) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:LexUnit)` -/
+theorem ax_fn_Document_disj_fn_LexUnit : ∀ x, fn_Document x → fn_LexUnit x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_LexUnit) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Lexeme)` -/
+theorem ax_fn_Document_disj_fn_Lexeme : ∀ x, fn_Document x → fn_Lexeme x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Lexeme) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:SemType)` -/
+theorem ax_fn_Document_disj_fn_SemType : ∀ x, fn_Document x → fn_SemType x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SemType) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Sentence)` -/
+theorem ax_fn_Document_disj_fn_Sentence : ∀ x, fn_Document x → fn_Sentence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Sentence) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:SentenceCount)` -/
+theorem ax_fn_Document_disj_fn_SentenceCount : ∀ x, fn_Document x → fn_SentenceCount x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SentenceCount) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:Frame)` -/
+theorem ax_fn_FECoreSet_disj_fn_Frame : ∀ x, fn_FECoreSet x → fn_Frame x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Frame) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:FrameElement)` -/
+theorem ax_fn_FECoreSet_disj_fn_FrameElement : ∀ x, fn_FECoreSet x → fn_FrameElement x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FrameElement) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:FullTextAnnotation)` -/
+theorem ax_fn_FECoreSet_disj_fn_FullTextAnnotation : ∀ x, fn_FECoreSet x → fn_FullTextAnnotation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FullTextAnnotation) (by decide +kernel)
 /-- `Disjoint(fn:FECoreSet, fn:Header)` -/
 theorem ax_fn_FECoreSet_disj_fn_Header : ∀ x, fn_FECoreSet x → fn_Header x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Header) (by decide +kernel)
@@ -340,32 +367,5 @@ theorem ax_fn_isFECoreSetOf_domain : ∀ x y, fn_isFECoreSetOf x y → fn_FECore
 /-- `domain(fn:isInchoativeOf) = fn:Frame` -/
 theorem ax_fn_isInchoativeOf_domain : ∀ x y, fn_isInchoativeOf x y → fn_Frame x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `domain(fn:isInheritedBy) = fn:Frame` -/
-theorem ax_fn_isInheritedBy_domain : ∀ x y, fn_isInheritedBy x y → fn_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `domain(fn:isPerspectivizedIn) = fn:Frame` -/
-theorem ax_fn_isPerspectivizedIn_domain : ∀ x y, fn_isPerspectivizedIn x y → fn_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isPerspectivizedIn) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `domain(fn:isPrecededBy) = fn:Frame` -/
-theorem ax_fn_isPrecededBy_domain : ∀ x y, fn_isPrecededBy x y → fn_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isPrecededBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `domain(fn:isRequiredBy) = fn:FrameElement` -/
-theorem ax_fn_isRequiredBy_domain : ∀ x y, fn_isRequiredBy x y → fn_FrameElement x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isRequiredBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `domain(fn:isSemTypeOf) = fn:SemType` -/
-theorem ax_fn_isSemTypeOf_domain : ∀ x y, fn_isSemTypeOf x y → fn_SemType x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isSemTypeOf) (D := m_fn_SemType) (by decide +kernel) x y h
-/-- `domain(fn:isUsedBy) = fn:Frame` -/
-theorem ax_fn_isUsedBy_domain : ∀ x y, fn_isUsedBy x y → fn_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isUsedBy) (D := m_fn_Frame) (by decide +kernel) x y h
-/-- `domain(fn:labelLayer) = fn:Label` -/
-theorem ax_fn_labelLayer_domain : ∀ x y, fn_labelLayer x y → fn_Label x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Label) (by decide +kernel) x y h
-/-- `domain(fn:label_FE) = fn:Label` -/
-theorem ax_fn_label_FE_domain : ∀ x y, fn_label_FE x y → fn_Label x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_label_FE) (D := m_fn_Label) (by decide +kernel) x y h
-/-- `domain(fn:layerAnnoSet) = fn:Layer` -/
-theorem ax_fn_layerAnnoSet_domain : ∀ x y, fn_layerAnnoSet x y → fn_Layer x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_Layer) (by decide +kernel) x y h
 
 end Framester.Core.Model

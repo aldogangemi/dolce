@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `dn:RRelTempSum ⊑ dn:ReifiedTemporalisedRelationship` -/
+theorem ax_dn_RRelTempSum_sub_dn_ReifiedTemporalisedRelationship : ∀ x, dn_RRelTempSum x → dn_ReifiedTemporalisedRelationship x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempSum) (B := m_dn_ReifiedTemporalisedRelationship) (by decide +kernel) x h
+/-- `dn:RRelTempSum ⊑ ∃dn:tempSumAddend1.db:Endurant` -/
+theorem ax_dn_RRelTempSum_sub_some_dn_tempSumAddend1_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumAddend1 x y1 ∧ db_Endurant y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumAddend1) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `dn:RRelTempSum ⊑ ∃dn:tempSumAddend2.db:Endurant` -/
+theorem ax_dn_RRelTempSum_sub_some_dn_tempSumAddend2_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumAddend2 x y1 ∧ db_Endurant y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumAddend2) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `dn:RRelTempSum ⊑ ∃dn:tempSumResult.db:Endurant` -/
+theorem ax_dn_RRelTempSum_sub_some_dn_tempSumResult_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumResult x y1 ∧ db_Endurant y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumResult) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `dn:ReifiedTemporalisedRelationship ⊑ dn:ReifiedRelationship` -/
+theorem ax_dn_ReifiedTemporalisedRelationship_sub_dn_ReifiedRelationship : ∀ x, dn_ReifiedTemporalisedRelationship x → dn_ReifiedRelationship x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_ReifiedTemporalisedRelationship) (B := m_dn_ReifiedRelationship) (by decide +kernel) x h
+/-- `dn:ReifiedTemporalisedRelationship ⊑ ∃dn:rRelTime.db:TimeInterval` -/
+theorem ax_dn_ReifiedTemporalisedRelationship_sub_some_dn_rRelTime_db_TimeInterval : ∀ x, dn_ReifiedTemporalisedRelationship x → (∃ y1, dn_rRelTime x y1 ∧ db_TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_ReifiedTemporalisedRelationship) (R := rl_dn_rRelTime) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `dn:RRelSum ≡ (dn:RRelSumAB ⊔ dn:RRelSumPD)` -/
+theorem ax_dn_RRelSum_def : ∀ x, dn_RRelSum x ↔ (dn_RRelSumAB x ∨ dn_RRelSumPD x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelSum) (U := (m_dn_RRelSumAB ||| m_dn_RRelSumPD)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `dn:RRelTempConstitution ≡ (dn:RRelTempConstitutionNPED ⊔ dn:RRelTempConstitutionPD ⊔ dn:RRelTempConstitutionPED)` -/
+theorem ax_dn_RRelTempConstitution_def : ∀ x, dn_RRelTempConstitution x ↔ (dn_RRelTempConstitutionNPED x ∨ dn_RRelTempConstitutionPD x ∨ dn_RRelTempConstitutionPED x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempConstitution) (U := (m_dn_RRelTempConstitutionNPED ||| (m_dn_RRelTempConstitutionPD ||| m_dn_RRelTempConstitutionPED))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `dn:RRelTempQuale ≡ (dn:RRelTempQualeARAQ ⊔ dn:RRelTempQualePRPQ)` -/
+theorem ax_dn_RRelTempQuale_def : ∀ x, dn_RRelTempQuale x ↔ (dn_RRelTempQualeARAQ x ∨ dn_RRelTempQualePRPQ x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempQuale) (U := (m_dn_RRelTempQualeARAQ ||| m_dn_RRelTempQualePRPQ)) (by decide +kernel) x).trans DOLCE.Kit.or2
 /-- `Disjoint(db:Particular, dn:ReifiedRelationship)` -/
 theorem ax_db_Particular_disj_dn_ReifiedRelationship : ∀ x, db_Particular x → dn_ReifiedRelationship x → False :=
   DUL.Kit.disj_named (n := N) (A := m_db_Particular) (B := m_dn_ReifiedRelationship) (by decide +kernel)
@@ -340,32 +367,5 @@ theorem ax_dn_tempWhole_sub_dn_hasArgument : ∀ x y, dn_tempWhole x y → dn_ha
 /-- `Functional(dn:constantSumAddend1)` -/
 theorem ax_dn_constantSumAddend1_func : ∀ x y z, dn_constantSumAddend1 x y → dn_constantSumAddend1 x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend1) (by decide +kernel)
-/-- `Functional(dn:constantSumAddend2)` -/
-theorem ax_dn_constantSumAddend2_func : ∀ x y z, dn_constantSumAddend2 x y → dn_constantSumAddend2 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend2) (by decide +kernel)
-/-- `Functional(dn:constantSumResult)` -/
-theorem ax_dn_constantSumResult_func : ∀ x y z, dn_constantSumResult x y → dn_constantSumResult x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumResult) (by decide +kernel)
-/-- `Functional(dn:rRelTime)` -/
-theorem ax_dn_rRelTime_func : ∀ x y z, dn_rRelTime x y → dn_rRelTime x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_rRelTime) (by decide +kernel)
-/-- `Functional(dn:sumAddend1)` -/
-theorem ax_dn_sumAddend1_func : ∀ x y z, dn_sumAddend1 x y → dn_sumAddend1 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumAddend1) (by decide +kernel)
-/-- `Functional(dn:sumAddend2)` -/
-theorem ax_dn_sumAddend2_func : ∀ x y z, dn_sumAddend2 x y → dn_sumAddend2 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumAddend2) (by decide +kernel)
-/-- `Functional(dn:sumResult)` -/
-theorem ax_dn_sumResult_func : ∀ x y z, dn_sumResult x y → dn_sumResult x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_sumResult) (by decide +kernel)
-/-- `Functional(dn:tempAtomicPart)` -/
-theorem ax_dn_tempAtomicPart_func : ∀ x y z, dn_tempAtomicPart x y → dn_tempAtomicPart x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicPart) (by decide +kernel)
-/-- `Functional(dn:tempAtomicWhole)` -/
-theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
-/-- `Functional(dn:tempConstitutionConstituent)` -/
-theorem ax_dn_tempConstitutionConstituent_func : ∀ x y z, dn_tempConstitutionConstituent x y → dn_tempConstitutionConstituent x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituent) (by decide +kernel)
 
 end Bridge.Model

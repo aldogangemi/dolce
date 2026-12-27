@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(sem:relatedMeaning) = sem:Meaning` -/
+theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sit:hasSetting) = Thing` -/
+theorem ax_sit_hasSetting_domain : ∀ x y, sit_hasSetting x y → True :=
+  fun _ _ _ => trivial
+/-- `domain(sit:isSettingFor) = sit:Situation` -/
+theorem ax_sit_isSettingFor_domain : ∀ x y, sit_isSettingFor x y → sit_Situation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sit_isSettingFor) (D := m_sit_Situation) (by decide +kernel) x y h
+/-- `range(sem:denotes) = sem:Reference` -/
+theorem ax_sem_denotes_range : ∀ x y, sem_denotes x y → sem_Reference y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x y h
+/-- `range(sem:expresses) = sem:Meaning` -/
+theorem ax_sem_expresses_range : ∀ x y, sem_expresses x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasConceptualization) = sem:Meaning` -/
+theorem ax_sem_hasConceptualization_range : ∀ x y, sem_hasConceptualization x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasInterpretant) = sem:Meaning` -/
+theorem ax_sem_hasInterpretant_range : ∀ x y, sem_hasInterpretant x y → sem_Meaning y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasManifestation) = sem:Manifestation` -/
+theorem ax_sem_hasManifestation_range : ∀ x y, sem_hasManifestation x y → sem_Manifestation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) x y h
+/-- `range(sem:isConceptualizationOf) = sem:Reference` -/
+theorem ax_sem_isConceptualizationOf_range : ∀ x y, sem_isConceptualizationOf x y → sem_Reference y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x y h
 /-- `range(sem:isDenotedBy) = sem:InformationEntity` -/
 theorem ax_sem_isDenotedBy_range : ∀ x y, sem_isDenotedBy x y → sem_InformationEntity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) x y h
@@ -340,32 +367,5 @@ theorem ax_wn_Synset_disj_wn_Word : ∀ x, wn_Synset x → wn_Word x → False :
 /-- `Disjoint(wn:Synset, wn:WordSense)` -/
 theorem ax_wn_Synset_disj_wn_WordSense : ∀ x, wn_Synset x → wn_WordSense x → False :=
   DUL.Kit.disj_named (n := N) (A := m_wn_Synset) (B := m_wn_WordSense) (by decide +kernel)
-/-- `Disjoint(wn:Word, wn:WordSense)` -/
-theorem ax_wn_Word_disj_wn_WordSense : ∀ x, wn_Word x → wn_WordSense x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_wn_Word) (B := m_wn_WordSense) (by decide +kernel)
-/-- `domain(wn:adjectivePertainsTo) = wn:AdjectiveWordSense` -/
-theorem ax_wn_adjectivePertainsTo_domain : ∀ x y, wn_adjectivePertainsTo x y → wn_AdjectiveWordSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_adjectivePertainsTo) (D := m_wn_AdjectiveWordSense) (by decide +kernel) x y h
-/-- `domain(wn:adverbPertainsTo) = wn:AdverbWordSense` -/
-theorem ax_wn_adverbPertainsTo_domain : ∀ x y, wn_adverbPertainsTo x y → wn_AdverbWordSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_adverbPertainsTo) (D := m_wn_AdverbWordSense) (by decide +kernel) x y h
-/-- `domain(wn:antonymOf) = wn:WordSense` -/
-theorem ax_wn_antonymOf_domain : ∀ x y, wn_antonymOf x y → wn_WordSense x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_antonymOf) (D := m_wn_WordSense) (by decide +kernel) x y h
-/-- `domain(wn:attribute) = wn:NounSynset` -/
-theorem ax_wn_attribute_domain : ∀ x y, wn_attribute x y → wn_NounSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_attribute) (D := m_wn_NounSynset) (by decide +kernel) x y h
-/-- `domain(wn:attributeOf) = wn:AdjectiveSynset` -/
-theorem ax_wn_attributeOf_domain : ∀ x y, wn_attributeOf x y → wn_AdjectiveSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_attributeOf) (D := m_wn_AdjectiveSynset) (by decide +kernel) x y h
-/-- `domain(wn:causedBy) = wn:VerbSynset` -/
-theorem ax_wn_causedBy_domain : ∀ x y, wn_causedBy x y → wn_VerbSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causedBy) (D := m_wn_VerbSynset) (by decide +kernel) x y h
-/-- `domain(wn:causes) = wn:VerbSynset` -/
-theorem ax_wn_causes_domain : ∀ x y, wn_causes x y → wn_VerbSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causes) (D := m_wn_VerbSynset) (by decide +kernel) x y h
-/-- `domain(wn:classifiedBy) = wn:Synset` -/
-theorem ax_wn_classifiedBy_domain : ∀ x y, wn_classifiedBy x y → wn_Synset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedBy) (D := m_wn_Synset) (by decide +kernel) x y h
 
 end Framester.Core.Model

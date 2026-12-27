@@ -337,6 +337,9 @@ theorem ax_includesAgent_domain : ∀ x y, includesAgent x y → Situation x :=
 /-- `ObjectPropertyDomain(includesAttribute Situation)` -/
 theorem ax_includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesAttribute) (D := m_Situation) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(includesConcept Classification)` -/
+theorem ax_includesConcept_domain : ∀ x y, includesConcept x y → Classification x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesConcept) (D := m_Classification) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(includesEntity Situation)` -/
 theorem ax_includesEntity_domain : ∀ x y, includesEntity x y → Situation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_includesEntity) (D := m_Situation) (by decide +kernel) x y h
@@ -364,8 +367,5 @@ theorem ax_introduces_domain : ∀ x y, introduces x y → Description x :=
 /-- `ObjectPropertyDomain(involvesAgent Event)` -/
 theorem ax_involvesAgent_domain : ∀ x y, involvesAgent x y → Event x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_involvesAgent) (D := m_Event) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isAbout InformationObject)` -/
-theorem ax_isAbout_domain : ∀ x y, isAbout x y → InformationObject x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAbout) (D := m_InformationObject) (by decide +kernel) x y h
 
 end Bridge.Model

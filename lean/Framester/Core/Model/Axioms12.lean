@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:frameHeader ≡ fn:hasFrame⁻` -/
+theorem ax_fn_frameHeader_inv_fn_hasFrame : ∀ x y, fn_frameHeader x y ↔ fn_hasFrame y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameHeader) (S := rl_fn_hasFrame) (ER := el_rl_fn_frameHeader) (ES := el_rl_fn_hasFrame) (by decide +kernel) (by decide +kernel)
+/-- `fn:fromCorpDoc ≡ fn:hasDocument⁻` -/
+theorem ax_fn_fromCorpDoc_inv_fn_hasDocument : ∀ x y, fn_fromCorpDoc x y ↔ fn_hasDocument y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_fromCorpDoc) (S := rl_fn_hasDocument) (ER := el_rl_fn_fromCorpDoc) (ES := el_rl_fn_hasDocument) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasCausative ≡ fn:isCausativeOf⁻` -/
+theorem ax_fn_hasCausative_inv_fn_isCausativeOf : ∀ x y, fn_hasCausative x y ↔ fn_isCausativeOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasCausative) (S := rl_fn_isCausativeOf) (ER := el_rl_fn_hasCausative) (ES := el_rl_fn_isCausativeOf) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasFERelation ≡ fn:hasFERelation⁻` -/
+theorem ax_fn_hasFERelation_inv_fn_hasFERelation : ∀ x y, fn_hasFERelation x y ↔ fn_hasFERelation y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFERelation) (S := rl_fn_hasFERelation) (ER := el_rl_fn_hasFERelation) (ES := el_rl_fn_hasFERelation) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasFEcoreSet ≡ fn:isFECoreSetOf⁻` -/
+theorem ax_fn_hasFEcoreSet_inv_fn_isFECoreSetOf : ∀ x y, fn_hasFEcoreSet x y ↔ fn_isFECoreSetOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFEcoreSet) (S := rl_fn_isFECoreSetOf) (ER := el_rl_fn_hasFEcoreSet) (ES := el_rl_fn_isFECoreSetOf) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasFrameRelation ≡ fn:hasFrameRelation⁻` -/
+theorem ax_fn_hasFrameRelation_inv_fn_hasFrameRelation : ∀ x y, fn_hasFrameRelation x y ↔ fn_hasFrameRelation y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFrameRelation) (S := rl_fn_hasFrameRelation) (ER := el_rl_fn_hasFrameRelation) (ES := el_rl_fn_hasFrameRelation) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasHeader ≡ fn:headerFullTextAnno⁻` -/
+theorem ax_fn_hasHeader_inv_fn_headerFullTextAnno : ∀ x y, fn_hasHeader x y ↔ fn_headerFullTextAnno y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasHeader) (S := rl_fn_headerFullTextAnno) (ER := el_rl_fn_hasHeader) (ES := el_rl_fn_headerFullTextAnno) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasInchoative ≡ fn:isInchoativeOf⁻` -/
+theorem ax_fn_hasInchoative_inv_fn_isInchoativeOf : ∀ x y, fn_hasInchoative x y ↔ fn_isInchoativeOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_isInchoativeOf) (ER := el_rl_fn_hasInchoative) (ES := el_rl_fn_isInchoativeOf) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasLabel ≡ fn:labelLayer⁻` -/
+theorem ax_fn_hasLabel_inv_fn_labelLayer : ∀ x y, fn_hasLabel x y ↔ fn_labelLayer y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLabel) (S := rl_fn_labelLayer) (ER := el_rl_fn_hasLabel) (ES := el_rl_fn_labelLayer) (by decide +kernel) (by decide +kernel)
 /-- `fn:hasLayer ≡ fn:layerAnnoSet⁻` -/
 theorem ax_fn_hasLayer_inv_fn_layerAnnoSet : ∀ x y, fn_hasLayer x y ↔ fn_layerAnnoSet y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLayer) (S := rl_fn_layerAnnoSet) (ER := el_rl_fn_hasLayer) (ES := el_rl_fn_layerAnnoSet) (by decide +kernel) (by decide +kernel)
@@ -339,33 +366,6 @@ theorem ax_fn_LU_lemmaID_range : ∀ x v, fn_LU_lemmaID x v → xsd_int v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:LU_name) = xsd:string` -/
 theorem ax_fn_LU_name_range : ∀ x v, fn_LU_name x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:LU_status) = xsd:string` -/
-theorem ax_fn_LU_status_range : ∀ x v, fn_LU_status x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:annotationSet_ID) = xsd:int` -/
-theorem ax_fn_annotationSet_ID_range : ∀ x v, fn_annotationSet_ID x v → xsd_int v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:annotationSet_cDate) = xsd:string` -/
-theorem ax_fn_annotationSet_cDate_range : ∀ x v, fn_annotationSet_cDate x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:annotationSet_cxnID) = xsd:int` -/
-theorem ax_fn_annotationSet_cxnID_range : ∀ x v, fn_annotationSet_cxnID x v → xsd_int v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:annotationSet_cxnName) = xsd:string` -/
-theorem ax_fn_annotationSet_cxnName_range : ∀ x v, fn_annotationSet_cxnName x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:annotationSet_status) = xsd:string` -/
-theorem ax_fn_annotationSet_status_range : ∀ x v, fn_annotationSet_status x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:corpDoc_ID) = xsd:int` -/
-theorem ax_fn_corpDoc_ID_range : ∀ x v, fn_corpDoc_ID x v → xsd_int v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:corpDoc_name) = xsd:string` -/
-theorem ax_fn_corpDoc_name_range : ∀ x v, fn_corpDoc_name x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:definition) = xsd:string` -/
-theorem ax_fn_definition_range : ∀ x v, fn_definition x v → xsd_string v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
 
 end Framester.Core.Model

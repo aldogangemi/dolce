@@ -50,7 +50,9 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   /-- **Classification**
 
   A special kind of Situation that allows to include time indexing for the classifies relation in situations. For example, if a Situation s 'my old cradle is used in these days as a flower pot' isSettingFor the entity 'my old cradle' and the TimeIntervals '8June2007' and '10June2007', and we know that s satisfies a functional Description for aesthetic objects, which defines the Concepts 'flower pot' and 'flower', then we also need to know what concept classifies 'my old cradle' at what time.
-  In order to solve this issue, we need to create a sub-situation s' for the classification time: 'my old cradle is a flower pot in 8June2007'. Such sub-situation s' isPartOf s. -/
+  In order to solve this issue, we need to create a sub-situation s' for the classification time: 'my old cradle is a flower pot in 8June2007'. Such sub-situation s' isPartOf s.
+  With Classification, we use includesEntity, includesConcept and includesTime properties. The binary relation isClassifiedBy holds when an entity is included in some Classification with a concept, i.e. it means 'classified at some time'. Each Classification should include one entity and one concept, because every included entity is classified by every included concept.
+  A key is also added to ensure identification constraints of time-indexed classification. -/
   Classification : E → Prop
   /-- **Collection**
 
@@ -632,6 +634,10 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A relation between situations and either qualities or region. -/
   includesAttribute : E → E → Prop
+  /-- **includes concept**
+
+  A relation between a time-indexed classification and the concept that classifies the included entity, e.g. the concept 'flower pot' in 'my old cradle is a flower pot in 8June2007'. -/
+  includesConcept : E → E → Prop
   /-- **includes entity**
 
   A relation between situations and entities, e.g. 'this morning I've prepared my coffee and in the courtyard' (i.e.: the preparation of my coffee this morning included the preparation, the coffee, the courtyard, etc.). -/
@@ -700,6 +706,10 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   A relation between an InformationObject and a Concept , e.g. the term "dog" expresses the Concept "dog". For expressing a relational meaning, see the more general object property: expresses -/
   isConceptExpressedBy : E → E → Prop
+  /-- **is concept included in**
+
+  A relation between a concept and a time-indexed classification in which it classifies the included entity, e.g. the concept 'flower pot' in 'my old cradle is a flower pot in 8June2007'. -/
+  isConceptIncludedIn : E → E → Prop
   /-- **is concept used in**
 
   A more generic relation holding between a Description and a Concept. In order to be used, a Concept must be previously definedIn another Description -/

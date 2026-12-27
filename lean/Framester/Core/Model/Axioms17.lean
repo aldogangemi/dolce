@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:perspectiveOn ⊑ fs:perspectiveOn` -/
+theorem ax_fn_perspectiveOn_sub_fs_perspectiveOn : ∀ x y, fn_perspectiveOn x y → fs_perspectiveOn x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_perspectiveOn) (S := rl_fs_perspectiveOn) (by decide +kernel)
+/-- `fn:requires ⊑ fs:intensionalComponent` -/
+theorem ax_fn_requires_sub_fs_intensionalComponent : ∀ x y, fn_requires x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_requires) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `fn:seeAlso ⊑ skos:closeMatch` -/
+theorem ax_fn_seeAlso_sub_skos_closeMatch : ∀ x y, fn_seeAlso x y → skos_closeMatch x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_seeAlso) (S := rl_skos_closeMatch) (by decide +kernel)
+/-- `fn:sentenceFullTextAnno ⊑ sem:hasInterpretant` -/
+theorem ax_fn_sentenceFullTextAnno_sub_sem_hasInterpretant : ∀ x y, fn_sentenceFullTextAnno x y → sem_hasInterpretant x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_sentenceFullTextAnno) (S := rl_sem_hasInterpretant) (by decide +kernel)
+/-- `fn:subframeOf ⊑ fs:intensionalComponentOf` -/
+theorem ax_fn_subframeOf_sub_fs_intensionalComponentOf : ∀ x y, fn_subframeOf x y → fs_intensionalComponentOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_subframeOf) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
+/-- `fn:uses ⊑ fs:intensionalComponent` -/
+theorem ax_fn_uses_sub_fs_intensionalComponent : ∀ x y, fn_uses x y → fs_intensionalComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_uses) (S := rl_fs_intensionalComponent) (by decide +kernel)
+/-- `fs:binaryProjection ⊑ fs:hasProjection` -/
+theorem ax_fs_binaryProjection_sub_fs_hasProjection : ∀ x y, fs_binaryProjection x y → fs_hasProjection x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_fs_hasProjection) (by decide +kernel)
+/-- `fs:binaryProjection ⊑ sem:relatedMeaning` -/
+theorem ax_fs_binaryProjection_sub_sem_relatedMeaning : ∀ x y, fs_binaryProjection x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `fs:binaryProjectionOf ⊑ fs:projectionOf` -/
+theorem ax_fs_binaryProjectionOf_sub_fs_projectionOf : ∀ x y, fs_binaryProjectionOf x y → fs_projectionOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjectionOf) (S := rl_fs_projectionOf) (by decide +kernel)
 /-- `fs:containsSense ⊑ fs:subsumes` -/
 theorem ax_fs_containsSense_sub_fs_subsumes : ∀ x y, fs_containsSense x y → fs_subsumes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fs_containsSense) (S := rl_fs_subsumes) (by decide +kernel)
@@ -340,32 +367,5 @@ theorem ax_wn_instanceOf_sub_sem_hasConceptualization : ∀ x y, wn_instanceOf x
 /-- `wn:lexname ⊑ fs:subsumedUnder` -/
 theorem ax_wn_lexname_sub_fs_subsumedUnder : ∀ x y, wn_lexname x y → fs_subsumedUnder x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_lexname) (S := rl_fs_subsumedUnder) (by decide +kernel)
-/-- `wn:meronymOf ⊑ fs:intensionalComponentOf` -/
-theorem ax_wn_meronymOf_sub_fs_intensionalComponentOf : ∀ x y, wn_meronymOf x y → fs_intensionalComponentOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_meronymOf) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
-/-- `wn:meronymOf ⊑ sem:relatedMeaning` -/
-theorem ax_wn_meronymOf_sub_sem_relatedMeaning : ∀ x y, wn_meronymOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_meronymOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:participle ⊑ sem:relatedMeaning` -/
-theorem ax_wn_participle_sub_sem_relatedMeaning : ∀ x y, wn_participle x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_participle) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:sameVerbGroupAs ⊑ sem:relatedMeaning` -/
-theorem ax_wn_sameVerbGroupAs_sub_sem_relatedMeaning : ∀ x y, wn_sameVerbGroupAs x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_sameVerbGroupAs) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:seeAlso ⊑ sem:relatedMeaning` -/
-theorem ax_wn_seeAlso_sub_sem_relatedMeaning : ∀ x y, wn_seeAlso x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_seeAlso) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:sense ⊑ ontolex:sense` -/
-theorem ax_wn_sense_sub_ontolex_sense : ∀ x y, wn_sense x y → ontolex_sense x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_sense) (S := rl_ontolex_sense) (by decide +kernel)
-/-- `wn:similarTo ⊑ sem:relatedMeaning` -/
-theorem ax_wn_similarTo_sub_sem_relatedMeaning : ∀ x y, wn_similarTo x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:similarTo ⊑ skos:closeMatch` -/
-theorem ax_wn_similarTo_sub_skos_closeMatch : ∀ x y, wn_similarTo x y → skos_closeMatch x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_skos_closeMatch) (by decide +kernel)
-/-- `wn:word ⊑ sem:isExpressedBy` -/
-theorem ax_wn_word_sub_sem_isExpressedBy : ∀ x y, wn_word x y → sem_isExpressedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_word) (S := rl_sem_isExpressedBy) (by decide +kernel)
 
 end Framester.Core.Model

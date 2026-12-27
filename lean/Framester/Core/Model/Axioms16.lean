@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(fs:FrameOccurrence, fs:WordExpression)` -/
+theorem ax_fs_FrameOccurrence_disj_fs_WordExpression : ∀ x, fs_FrameOccurrence x → fs_WordExpression x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fs_FrameOccurrence) (B := m_fs_WordExpression) (by decide +kernel)
+/-- `domain(fs:binaryProjection) = fs:Frame` -/
+theorem ax_fs_binaryProjection_domain : ∀ x y, fs_binaryProjection x y → fs_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_binaryProjection) (D := m_fs_Frame) (by decide +kernel) x y h
+/-- `domain(fs:coprojection) = fs:SemanticRole` -/
+theorem ax_fs_coprojection_domain : ∀ x y, fs_coprojection x y → fs_SemanticRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_coprojection) (D := m_fs_SemanticRole) (by decide +kernel) x y h
+/-- `domain(fs:evokes) = sem:InformationEntity` -/
+theorem ax_fs_evokes_domain : ∀ x y, fs_evokes x y → sem_InformationEntity x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_evokes) (D := m_sem_InformationEntity) (by decide +kernel) x y h
+/-- `domain(fs:frameFor) = fs:Frame` -/
+theorem ax_fs_frameFor_domain : ∀ x y, fs_frameFor x y → fs_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_frameFor) (D := m_fs_Frame) (by decide +kernel) x y h
+/-- `domain(fs:hasPerspective) = fs:Frame` -/
+theorem ax_fs_hasPerspective_domain : ∀ x y, fs_hasPerspective x y → fs_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasPerspective) (D := m_fs_Frame) (by decide +kernel) x y h
+/-- `domain(fs:hasProjection) = (fs:BinaryProjection ⊔ fs:Frame)` -/
+theorem ax_fs_hasProjection_domain : ∀ x y, fs_hasProjection x y → (fs_BinaryProjection x ∨ fs_Frame x) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_fs_hasProjection) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
+/-- `domain(fs:hasUnaryType) = Thing` -/
+theorem ax_fs_hasUnaryType_domain : ∀ x y, fs_hasUnaryType x y → True :=
+  fun _ _ _ => trivial
+/-- `domain(fs:hasUnaryType) = sem:Reference` -/
+theorem ax_fs_hasUnaryType_domain_2 : ∀ x y, fs_hasUnaryType x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasUnaryType) (D := m_sem_Reference) (by decide +kernel) x y h
 /-- `domain(fs:intensionalComponent) = sem:Meaning` -/
 theorem ax_fs_intensionalComponent_domain : ∀ x y, fs_intensionalComponent x y → sem_Meaning x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_intensionalComponent) (D := m_sem_Meaning) (by decide +kernel) x y h
@@ -340,32 +367,5 @@ theorem ax_fn_lexUnitFrame_sub_ontolex_isLexicalizedSenseOf : ∀ x y, fn_lexUni
 /-- `fn:lexemeLU ⊑ sem:expresses` -/
 theorem ax_fn_lexemeLU_sub_sem_expresses : ∀ x y, fn_lexemeLU x y → sem_expresses x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexemeLU) (S := rl_sem_expresses) (by decide +kernel)
-/-- `fn:perspectiveOn ⊑ fs:perspectiveOn` -/
-theorem ax_fn_perspectiveOn_sub_fs_perspectiveOn : ∀ x y, fn_perspectiveOn x y → fs_perspectiveOn x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_perspectiveOn) (S := rl_fs_perspectiveOn) (by decide +kernel)
-/-- `fn:requires ⊑ fs:intensionalComponent` -/
-theorem ax_fn_requires_sub_fs_intensionalComponent : ∀ x y, fn_requires x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_requires) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `fn:seeAlso ⊑ skos:closeMatch` -/
-theorem ax_fn_seeAlso_sub_skos_closeMatch : ∀ x y, fn_seeAlso x y → skos_closeMatch x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_seeAlso) (S := rl_skos_closeMatch) (by decide +kernel)
-/-- `fn:sentenceFullTextAnno ⊑ sem:hasInterpretant` -/
-theorem ax_fn_sentenceFullTextAnno_sub_sem_hasInterpretant : ∀ x y, fn_sentenceFullTextAnno x y → sem_hasInterpretant x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_sentenceFullTextAnno) (S := rl_sem_hasInterpretant) (by decide +kernel)
-/-- `fn:subframeOf ⊑ fs:intensionalComponentOf` -/
-theorem ax_fn_subframeOf_sub_fs_intensionalComponentOf : ∀ x y, fn_subframeOf x y → fs_intensionalComponentOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_subframeOf) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
-/-- `fn:uses ⊑ fs:intensionalComponent` -/
-theorem ax_fn_uses_sub_fs_intensionalComponent : ∀ x y, fn_uses x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_uses) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `fs:binaryProjection ⊑ fs:hasProjection` -/
-theorem ax_fs_binaryProjection_sub_fs_hasProjection : ∀ x y, fs_binaryProjection x y → fs_hasProjection x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_fs_hasProjection) (by decide +kernel)
-/-- `fs:binaryProjection ⊑ sem:relatedMeaning` -/
-theorem ax_fs_binaryProjection_sub_sem_relatedMeaning : ∀ x y, fs_binaryProjection x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `fs:binaryProjectionOf ⊑ fs:projectionOf` -/
-theorem ax_fs_binaryProjectionOf_sub_fs_projectionOf : ∀ x y, fs_binaryProjectionOf x y → fs_projectionOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjectionOf) (S := rl_fs_projectionOf) (by decide +kernel)
 
 end Framester.Core.Model

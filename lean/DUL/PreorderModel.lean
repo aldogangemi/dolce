@@ -146,6 +146,7 @@ def r_hasTimeInterval : Nat := 0x0
 def r_includesAction : Nat := 0x0
 def r_includesAgent : Nat := 0x0
 def r_includesAttribute : Nat := 0x0
+def r_includesConcept : Nat := 0x0
 def r_includesEntity : Nat := 0x0
 def r_includesEvent : Nat := 0x0
 def r_includesObject : Nat := 0x0
@@ -164,6 +165,7 @@ def r_isCharacterizedBy : Nat := 0x0
 def r_isClassifiedBy : Nat := 0x0
 def r_isComponentOf : Nat := 0x0
 def r_isConceptExpressedBy : Nat := 0x0
+def r_isConceptIncludedIn : Nat := 0x0
 def r_isConceptUsedIn : Nat := 0x0
 def r_isConceptualizedBy : Nat := 0x0
 def r_isConcretelyExpressedBy : Nat := 0x0
@@ -353,6 +355,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def includesAction (x y : E) : Prop := r_includesAction.testBit (x.val * N + y.val) = true
 @[reducible] def includesAgent (x y : E) : Prop := r_includesAgent.testBit (x.val * N + y.val) = true
 @[reducible] def includesAttribute (x y : E) : Prop := r_includesAttribute.testBit (x.val * N + y.val) = true
+@[reducible] def includesConcept (x y : E) : Prop := r_includesConcept.testBit (x.val * N + y.val) = true
 @[reducible] def includesEntity (x y : E) : Prop := r_includesEntity.testBit (x.val * N + y.val) = true
 @[reducible] def includesEvent (x y : E) : Prop := r_includesEvent.testBit (x.val * N + y.val) = true
 @[reducible] def includesObject (x y : E) : Prop := r_includesObject.testBit (x.val * N + y.val) = true
@@ -371,6 +374,7 @@ def r_usesConcept : Nat := 0x0
 @[reducible] def isClassifiedBy (x y : E) : Prop := r_isClassifiedBy.testBit (x.val * N + y.val) = true
 @[reducible] def isComponentOf (x y : E) : Prop := r_isComponentOf.testBit (x.val * N + y.val) = true
 @[reducible] def isConceptExpressedBy (x y : E) : Prop := r_isConceptExpressedBy.testBit (x.val * N + y.val) = true
+@[reducible] def isConceptIncludedIn (x y : E) : Prop := r_isConceptIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isConceptUsedIn (x y : E) : Prop := r_isConceptUsedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isConceptualizedBy (x y : E) : Prop := r_isConceptualizedBy.testBit (x.val * N + y.val) = true
 @[reducible] def isConcretelyExpressedBy (x y : E) : Prop := r_isConcretelyExpressedBy.testBit (x.val * N + y.val) = true
@@ -485,14 +489,14 @@ theorem ax_ChemicalObject_sub_PhysicalBody : ∀ x, ChemicalObject x → Physica
 /-- `SubClassOf(Classification TimeIndexedRelation)` -/
 theorem ax_Classification_sub_TimeIndexedRelation : ∀ x, Classification x → TimeIndexedRelation x :=
   Kit.sub_named (n := N) (A := m_Classification) (B := m_TimeIndexedRelation) (by decide +kernel)
-/-- `SubClassOf(Classification ∃isSettingFor.Concept)` -/
-theorem ax_Classification_sub_some_isSettingFor_Concept : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Concept y1) :=
+/-- `SubClassOf(Classification ∃includesConcept.Concept)` -/
+theorem ax_Classification_sub_some_includesConcept_Concept : ∀ x, Classification x → (∃ y1, includesConcept x y1 ∧ Concept y1) :=
   by decide +kernel
-/-- `SubClassOf(Classification ∃isSettingFor.Entity)` -/
-theorem ax_Classification_sub_some_isSettingFor_Entity : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Entity y1) :=
+/-- `SubClassOf(Classification ∃includesEntity.Entity)` -/
+theorem ax_Classification_sub_some_includesEntity_Entity : ∀ x, Classification x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
   by decide +kernel
-/-- `SubClassOf(Classification ∃isSettingFor.TimeInterval)` -/
-theorem ax_Classification_sub_some_isSettingFor_TimeInterval : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ TimeInterval y1) :=
+/-- `SubClassOf(Classification ∃includesTime.TimeInterval)` -/
+theorem ax_Classification_sub_some_includesTime_TimeInterval : ∀ x, Classification x → (∃ y1, includesTime x y1 ∧ TimeInterval y1) :=
   by decide +kernel
 /-- `SubClassOf(Collection ∀hasPart.Collection)` -/
 theorem ax_Collection_sub_only_hasPart_Collection : ∀ x, Collection x → (∀ y1, hasPart x y1 → Collection y1) :=
@@ -1130,6 +1134,9 @@ theorem ax_includesAgent_domain : ∀ x y, includesAgent x y → Situation x :=
 /-- `ObjectPropertyDomain(includesAttribute Situation)` -/
 theorem ax_includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x :=
   Kit.domain (n := N) (R := r_includesAttribute) (D := m_Situation) (by decide +kernel)
+/-- `ObjectPropertyDomain(includesConcept Classification)` -/
+theorem ax_includesConcept_domain : ∀ x y, includesConcept x y → Classification x :=
+  Kit.domain (n := N) (R := r_includesConcept) (D := m_Classification) (by decide +kernel)
 /-- `ObjectPropertyDomain(includesEntity Situation)` -/
 theorem ax_includesEntity_domain : ∀ x y, includesEntity x y → Situation x :=
   Kit.domain (n := N) (R := r_includesEntity) (D := m_Situation) (by decide +kernel)
@@ -1184,6 +1191,9 @@ theorem ax_isComponentOf_domain : ∀ x y, isComponentOf x y → Entity x :=
 /-- `ObjectPropertyDomain(isConceptExpressedBy Concept)` -/
 theorem ax_isConceptExpressedBy_domain : ∀ x y, isConceptExpressedBy x y → Concept x :=
   Kit.domain (n := N) (R := r_isConceptExpressedBy) (D := m_Concept) (by decide +kernel)
+/-- `ObjectPropertyDomain(isConceptIncludedIn Concept)` -/
+theorem ax_isConceptIncludedIn_domain : ∀ x y, isConceptIncludedIn x y → Concept x :=
+  Kit.domain (n := N) (R := r_isConceptIncludedIn) (D := m_Concept) (by decide +kernel)
 /-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
 theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
   Kit.domain (n := N) (R := r_isConceptUsedIn) (D := m_Concept) (by decide +kernel)
@@ -1490,6 +1500,9 @@ theorem ax_includesAgent_range : ∀ x y, includesAgent x y → Agent y :=
 /-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
 theorem ax_includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y) :=
   Kit.range_or (n := N) (R := r_includesAttribute) (A := m_Quality) (B := m_Region) (by decide +kernel)
+/-- `ObjectPropertyRange(includesConcept Concept)` -/
+theorem ax_includesConcept_range : ∀ x y, includesConcept x y → Concept y :=
+  Kit.range (n := N) (R := r_includesConcept) (D := m_Concept) (by decide +kernel)
 /-- `ObjectPropertyRange(includesEntity Entity)` -/
 theorem ax_includesEntity_range : ∀ x y, includesEntity x y → Entity y :=
   Kit.range (n := N) (R := r_includesEntity) (D := m_Entity) (by decide +kernel)
@@ -1544,6 +1557,9 @@ theorem ax_isComponentOf_range : ∀ x y, isComponentOf x y → Entity y :=
 /-- `ObjectPropertyRange(isConceptExpressedBy InformationObject)` -/
 theorem ax_isConceptExpressedBy_range : ∀ x y, isConceptExpressedBy x y → InformationObject y :=
   Kit.range (n := N) (R := r_isConceptExpressedBy) (D := m_InformationObject) (by decide +kernel)
+/-- `ObjectPropertyRange(isConceptIncludedIn Classification)` -/
+theorem ax_isConceptIncludedIn_range : ∀ x y, isConceptIncludedIn x y → Classification y :=
+  Kit.range (n := N) (R := r_isConceptIncludedIn) (D := m_Classification) (by decide +kernel)
 /-- `ObjectPropertyRange(isConceptUsedIn Description)` -/
 theorem ax_isConceptUsedIn_range : ∀ x y, isConceptUsedIn x y → Description y :=
   Kit.range (n := N) (R := r_isConceptUsedIn) (D := m_Description) (by decide +kernel)
@@ -1850,6 +1866,9 @@ theorem ax_includesAgent_sub_isSettingFor : ∀ x y, includesAgent x y → isSet
 /-- `SubObjectPropertyOf(includesAttribute isSettingFor)` -/
 theorem ax_includesAttribute_sub_isSettingFor : ∀ x y, includesAttribute x y → isSettingFor x y :=
   Kit.subprop (n := N) (R := r_includesAttribute) (S := r_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesConcept isSettingFor)` -/
+theorem ax_includesConcept_sub_isSettingFor : ∀ x y, includesConcept x y → isSettingFor x y :=
+  Kit.subprop (n := N) (R := r_includesConcept) (S := r_isSettingFor) (by decide +kernel)
 /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
 theorem ax_includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y :=
   Kit.subprop (n := N) (R := r_includesEntity) (S := r_isSettingFor) (by decide +kernel)
@@ -1904,6 +1923,9 @@ theorem ax_isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → is
 /-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
 theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y :=
   Kit.subprop (n := N) (R := r_isConceptExpressedBy) (S := r_isExpressedBy) (by decide +kernel)
+/-- `SubObjectPropertyOf(isConceptIncludedIn hasSetting)` -/
+theorem ax_isConceptIncludedIn_sub_hasSetting : ∀ x y, isConceptIncludedIn x y → hasSetting x y :=
+  Kit.subprop (n := N) (R := r_isConceptIncludedIn) (S := r_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isConceptUsedIn associatedWith)` -/
 theorem ax_isConceptUsedIn_sub_associatedWith : ∀ x y, isConceptUsedIn x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isConceptUsedIn) (S := r_associatedWith) (by decide +kernel)
@@ -2216,6 +2238,9 @@ theorem ax_includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ 
 /-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
 theorem ax_includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesAttribute) (S := r_isAttributeIncludedIn) (by decide +kernel)
+/-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
+theorem ax_includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x :=
+  Kit.inverse (n := N) (R := r_includesConcept) (S := r_isConceptIncludedIn) (by decide +kernel)
 /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
 theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
   Kit.inverse (n := N) (R := r_includesEntity) (S := r_isEntityIncludedIn) (by decide +kernel)
@@ -2360,6 +2385,9 @@ theorem ax_expresses_chain1 : ∀ x y z, hasPart x y → expresses y z → expre
 /-- `SubObjectPropertyOf(ObjectPropertyChain(hasSetting isSettingFor) sameSettingAs)` -/
 theorem ax_sameSettingAs_chain1 : ∀ x y z, hasSetting x y → isSettingFor y z → sameSettingAs x z :=
   Kit.chain (n := N) (R := r_hasSetting) (S := r_isSettingFor) (T := r_sameSettingAs) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(isEntityIncludedIn includesConcept) isClassifiedBy)` -/
+theorem ax_isClassifiedBy_chain1 : ∀ x y z, isEntityIncludedIn x y → includesConcept y z → isClassifiedBy x z :=
+  Kit.chain (n := N) (R := r_isEntityIncludedIn) (S := r_includesConcept) (T := r_isClassifiedBy) (by decide +kernel)
 /-- `SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)` -/
 theorem ax_coparticipatesWith_chain1 : ∀ x y z, isParticipantIn x y → hasParticipant y z → coparticipatesWith x z :=
   Kit.chain (n := N) (R := r_isParticipantIn) (S := r_hasParticipant) (T := r_coparticipatesWith) (by decide +kernel)
@@ -2417,6 +2445,9 @@ theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b �
 /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
 theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_BeingAt) (P := r_includesEntity) (Q := r_includesPlace) (R := r_includesTime) (by decide +kernel)
+/-- `HasKey(Classification () (includesEntity includesConcept includesTime))` -/
+theorem ax_Classification_key : ∀ a b v0 v1 v2, Classification a → Classification b → includesEntity a v0 → includesEntity b v0 → includesConcept a v1 → includesConcept b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  Kit.key3 (n := N) (C := m_Classification) (P := r_includesEntity) (Q := r_includesConcept) (R := r_includesTime) (by decide +kernel)
 /-- `HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))` -/
 theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   Kit.key3 (n := N) (C := m_DimensionalAttribution) (P := r_includesEntity) (Q := r_includesAttribute) (R := r_includesTime) (by decide +kernel)
@@ -2555,6 +2586,7 @@ instance model : DUL.TheoryWithKeys E L where
   includesAction := DUL.PreorderModel.includesAction
   includesAgent := DUL.PreorderModel.includesAgent
   includesAttribute := DUL.PreorderModel.includesAttribute
+  includesConcept := DUL.PreorderModel.includesConcept
   includesEntity := DUL.PreorderModel.includesEntity
   includesEvent := DUL.PreorderModel.includesEvent
   includesObject := DUL.PreorderModel.includesObject
@@ -2573,6 +2605,7 @@ instance model : DUL.TheoryWithKeys E L where
   isClassifiedBy := DUL.PreorderModel.isClassifiedBy
   isComponentOf := DUL.PreorderModel.isComponentOf
   isConceptExpressedBy := DUL.PreorderModel.isConceptExpressedBy
+  isConceptIncludedIn := DUL.PreorderModel.isConceptIncludedIn
   isConceptUsedIn := DUL.PreorderModel.isConceptUsedIn
   isConceptualizedBy := DUL.PreorderModel.isConceptualizedBy
   isConcretelyExpressedBy := DUL.PreorderModel.isConcretelyExpressedBy
@@ -2655,9 +2688,9 @@ instance model : DUL.TheoryWithKeys E L where
   BiologicalObject_sub_PhysicalBody := ax_BiologicalObject_sub_PhysicalBody
   ChemicalObject_sub_PhysicalBody := ax_ChemicalObject_sub_PhysicalBody
   Classification_sub_TimeIndexedRelation := ax_Classification_sub_TimeIndexedRelation
-  Classification_sub_some_isSettingFor_Concept := ax_Classification_sub_some_isSettingFor_Concept
-  Classification_sub_some_isSettingFor_Entity := ax_Classification_sub_some_isSettingFor_Entity
-  Classification_sub_some_isSettingFor_TimeInterval := ax_Classification_sub_some_isSettingFor_TimeInterval
+  Classification_sub_some_includesConcept_Concept := ax_Classification_sub_some_includesConcept_Concept
+  Classification_sub_some_includesEntity_Entity := ax_Classification_sub_some_includesEntity_Entity
+  Classification_sub_some_includesTime_TimeInterval := ax_Classification_sub_some_includesTime_TimeInterval
   Collection_sub_only_hasPart_Collection := ax_Collection_sub_only_hasPart_Collection
   Collection_sub_SocialObject := ax_Collection_sub_SocialObject
   Collective_sub_only_hasMember_Agent := ax_Collective_sub_only_hasMember_Agent
@@ -2870,6 +2903,7 @@ instance model : DUL.TheoryWithKeys E L where
   includesAction_domain := ax_includesAction_domain
   includesAgent_domain := ax_includesAgent_domain
   includesAttribute_domain := ax_includesAttribute_domain
+  includesConcept_domain := ax_includesConcept_domain
   includesEntity_domain := ax_includesEntity_domain
   includesEvent_domain := ax_includesEvent_domain
   includesObject_domain := ax_includesObject_domain
@@ -2888,6 +2922,7 @@ instance model : DUL.TheoryWithKeys E L where
   isClassifiedBy_domain := ax_isClassifiedBy_domain
   isComponentOf_domain := ax_isComponentOf_domain
   isConceptExpressedBy_domain := ax_isConceptExpressedBy_domain
+  isConceptIncludedIn_domain := ax_isConceptIncludedIn_domain
   isConceptUsedIn_domain := ax_isConceptUsedIn_domain
   isConceptualizedBy_domain := ax_isConceptualizedBy_domain
   isConcretelyExpressedBy_domain := ax_isConcretelyExpressedBy_domain
@@ -2990,6 +3025,7 @@ instance model : DUL.TheoryWithKeys E L where
   includesAction_range := ax_includesAction_range
   includesAgent_range := ax_includesAgent_range
   includesAttribute_range := ax_includesAttribute_range
+  includesConcept_range := ax_includesConcept_range
   includesEntity_range := ax_includesEntity_range
   includesEvent_range := ax_includesEvent_range
   includesObject_range := ax_includesObject_range
@@ -3008,6 +3044,7 @@ instance model : DUL.TheoryWithKeys E L where
   isClassifiedBy_range := ax_isClassifiedBy_range
   isComponentOf_range := ax_isComponentOf_range
   isConceptExpressedBy_range := ax_isConceptExpressedBy_range
+  isConceptIncludedIn_range := ax_isConceptIncludedIn_range
   isConceptUsedIn_range := ax_isConceptUsedIn_range
   isConceptualizedBy_range := ax_isConceptualizedBy_range
   isConcretelyExpressedBy_range := ax_isConcretelyExpressedBy_range
@@ -3110,6 +3147,7 @@ instance model : DUL.TheoryWithKeys E L where
   includesAction_sub_isSettingFor := ax_includesAction_sub_isSettingFor
   includesAgent_sub_isSettingFor := ax_includesAgent_sub_isSettingFor
   includesAttribute_sub_isSettingFor := ax_includesAttribute_sub_isSettingFor
+  includesConcept_sub_isSettingFor := ax_includesConcept_sub_isSettingFor
   includesEntity_sub_isSettingFor := ax_includesEntity_sub_isSettingFor
   includesEvent_sub_isSettingFor := ax_includesEvent_sub_isSettingFor
   includesObject_sub_isSettingFor := ax_includesObject_sub_isSettingFor
@@ -3128,6 +3166,7 @@ instance model : DUL.TheoryWithKeys E L where
   isClassifiedBy_sub_associatedWith := ax_isClassifiedBy_sub_associatedWith
   isComponentOf_sub_isPropertPartOf := ax_isComponentOf_sub_isPropertPartOf
   isConceptExpressedBy_sub_isExpressedBy := ax_isConceptExpressedBy_sub_isExpressedBy
+  isConceptIncludedIn_sub_hasSetting := ax_isConceptIncludedIn_sub_hasSetting
   isConceptUsedIn_sub_associatedWith := ax_isConceptUsedIn_sub_associatedWith
   isConceptualizedBy_sub_associatedWith := ax_isConceptualizedBy_sub_associatedWith
   isConcretelyExpressedBy_sub_associatedWith := ax_isConcretelyExpressedBy_sub_associatedWith
@@ -3232,6 +3271,7 @@ instance model : DUL.TheoryWithKeys E L where
   includesAction_inv_isActionIncludedIn := ax_includesAction_inv_isActionIncludedIn
   includesAgent_inv_isAgentIncludedIn := ax_includesAgent_inv_isAgentIncludedIn
   includesAttribute_inv_isAttributeIncludedIn := ax_includesAttribute_inv_isAttributeIncludedIn
+  includesConcept_inv_isConceptIncludedIn := ax_includesConcept_inv_isConceptIncludedIn
   includesEntity_inv_isEntityIncludedIn := ax_includesEntity_inv_isEntityIncludedIn
   includesEvent_inv_isEventIncludedIn := ax_includesEvent_inv_isEventIncludedIn
   includesObject_inv_isObjectIncludedIn := ax_includesObject_inv_isObjectIncludedIn
@@ -3280,6 +3320,7 @@ instance model : DUL.TheoryWithKeys E L where
   describes_chain1 := ax_describes_chain1
   expresses_chain1 := ax_expresses_chain1
   sameSettingAs_chain1 := ax_sameSettingAs_chain1
+  isClassifiedBy_chain1 := ax_isClassifiedBy_chain1
   coparticipatesWith_chain1 := ax_coparticipatesWith_chain1
   hasInScope_chain1 := ax_hasInScope_chain1
   realizesInformationAbout_chain1 := ax_realizesInformationAbout_chain1
@@ -3299,6 +3340,7 @@ instance model : DUL.TheoryWithKeys E L where
   hasRegionDataValue_sub_hasDataValue := ax_hasRegionDataValue_sub_hasDataValue
   Attribution_key := ax_Attribution_key
   BeingAt_key := ax_BeingAt_key
+  Classification_key := ax_Classification_key
   DimensionalAttribution_key := ax_DimensionalAttribution_key
   IndividualAttribution_key := ax_IndividualAttribution_key
   Parthood_key := ax_Parthood_key

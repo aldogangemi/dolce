@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `wn:meronymOf ⊑ fs:intensionalComponentOf` -/
+theorem ax_wn_meronymOf_sub_fs_intensionalComponentOf : ∀ x y, wn_meronymOf x y → fs_intensionalComponentOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_meronymOf) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
+/-- `wn:meronymOf ⊑ sem:relatedMeaning` -/
+theorem ax_wn_meronymOf_sub_sem_relatedMeaning : ∀ x y, wn_meronymOf x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_meronymOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:participle ⊑ sem:relatedMeaning` -/
+theorem ax_wn_participle_sub_sem_relatedMeaning : ∀ x y, wn_participle x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_participle) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:sameVerbGroupAs ⊑ sem:relatedMeaning` -/
+theorem ax_wn_sameVerbGroupAs_sub_sem_relatedMeaning : ∀ x y, wn_sameVerbGroupAs x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_sameVerbGroupAs) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:seeAlso ⊑ sem:relatedMeaning` -/
+theorem ax_wn_seeAlso_sub_sem_relatedMeaning : ∀ x y, wn_seeAlso x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_seeAlso) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:sense ⊑ ontolex:sense` -/
+theorem ax_wn_sense_sub_ontolex_sense : ∀ x y, wn_sense x y → ontolex_sense x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_sense) (S := rl_ontolex_sense) (by decide +kernel)
+/-- `wn:similarTo ⊑ sem:relatedMeaning` -/
+theorem ax_wn_similarTo_sub_sem_relatedMeaning : ∀ x y, wn_similarTo x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:similarTo ⊑ skos:closeMatch` -/
+theorem ax_wn_similarTo_sub_skos_closeMatch : ∀ x y, wn_similarTo x y → skos_closeMatch x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_skos_closeMatch) (by decide +kernel)
+/-- `wn:word ⊑ sem:isExpressedBy` -/
+theorem ax_wn_word_sub_sem_isExpressedBy : ∀ x y, wn_word x y → sem_isExpressedBy x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_word) (S := rl_sem_isExpressedBy) (by decide +kernel)
 /-- `fs:evokedBy ≡ fs:evokes⁻` -/
 theorem ax_fs_evokedBy_inv_fs_evokes : ∀ x y, fs_evokedBy x y ↔ fs_evokes y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fs_evokedBy) (S := rl_fs_evokes) (ER := el_rl_fs_evokedBy) (ES := el_rl_fs_evokes) (by decide +kernel) (by decide +kernel)

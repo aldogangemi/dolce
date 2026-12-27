@@ -229,15 +229,15 @@
    ]
   },
   {
-   "name": "Classification_sub_some_isSettingFor_Concept",
-   "owl": "SubClassOf(Classification \u2203isSettingFor.Concept)",
-   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 Concept y1)",
+   "name": "Classification_sub_some_includesConcept_Concept",
+   "owl": "SubClassOf(Classification \u2203includesConcept.Concept)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, includesConcept x y1 \u2227 Concept y1)",
    "ax": [
     "sub",
     "Classification",
     [
      "some",
-     "isSettingFor",
+     "includesConcept",
      [
       "name",
       "Concept"
@@ -246,15 +246,15 @@
    ]
   },
   {
-   "name": "Classification_sub_some_isSettingFor_Entity",
-   "owl": "SubClassOf(Classification \u2203isSettingFor.Entity)",
-   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 Entity y1)",
+   "name": "Classification_sub_some_includesEntity_Entity",
+   "owl": "SubClassOf(Classification \u2203includesEntity.Entity)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, includesEntity x y1 \u2227 Entity y1)",
    "ax": [
     "sub",
     "Classification",
     [
      "some",
-     "isSettingFor",
+     "includesEntity",
      [
       "name",
       "Entity"
@@ -263,15 +263,15 @@
    ]
   },
   {
-   "name": "Classification_sub_some_isSettingFor_TimeInterval",
-   "owl": "SubClassOf(Classification \u2203isSettingFor.TimeInterval)",
-   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 TimeInterval y1)",
+   "name": "Classification_sub_some_includesTime_TimeInterval",
+   "owl": "SubClassOf(Classification \u2203includesTime.TimeInterval)",
+   "stmt": "\u2200 x, Classification x \u2192 (\u2203 y1, includesTime x y1 \u2227 TimeInterval y1)",
    "ax": [
     "sub",
     "Classification",
     [
      "some",
-     "isSettingFor",
+     "includesTime",
      [
       "name",
       "TimeInterval"
@@ -3349,6 +3349,19 @@
    ]
   },
   {
+   "name": "includesConcept_domain",
+   "owl": "ObjectPropertyDomain(includesConcept Classification)",
+   "stmt": "\u2200 x y, includesConcept x y \u2192 Classification x",
+   "ax": [
+    "dom",
+    "includesConcept",
+    [
+     "name",
+     "Classification"
+    ]
+   ]
+  },
+  {
    "name": "includesEntity_domain",
    "owl": "ObjectPropertyDomain(includesEntity Situation)",
    "stmt": "\u2200 x y, includesEntity x y \u2192 Situation x",
@@ -3585,6 +3598,19 @@
    "ax": [
     "dom",
     "isConceptExpressedBy",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptIncludedIn_domain",
+   "owl": "ObjectPropertyDomain(isConceptIncludedIn Concept)",
+   "stmt": "\u2200 x y, isConceptIncludedIn x y \u2192 Concept x",
+   "ax": [
+    "dom",
+    "isConceptIncludedIn",
     [
      "name",
      "Concept"
@@ -4963,6 +4989,19 @@
    ]
   },
   {
+   "name": "includesConcept_range",
+   "owl": "ObjectPropertyRange(includesConcept Concept)",
+   "stmt": "\u2200 x y, includesConcept x y \u2192 Concept y",
+   "ax": [
+    "rng",
+    "includesConcept",
+    [
+     "name",
+     "Concept"
+    ]
+   ]
+  },
+  {
    "name": "includesEntity_range",
    "owl": "ObjectPropertyRange(includesEntity Entity)",
    "stmt": "\u2200 x y, includesEntity x y \u2192 Entity y",
@@ -5193,6 +5232,19 @@
     [
      "name",
      "InformationObject"
+    ]
+   ]
+  },
+  {
+   "name": "isConceptIncludedIn_range",
+   "owl": "ObjectPropertyRange(isConceptIncludedIn Classification)",
+   "stmt": "\u2200 x y, isConceptIncludedIn x y \u2192 Classification y",
+   "ax": [
+    "rng",
+    "isConceptIncludedIn",
+    [
+     "name",
+     "Classification"
     ]
    ]
   },
@@ -6414,6 +6466,16 @@
    ]
   },
   {
+   "name": "includesConcept_sub_isSettingFor",
+   "owl": "SubObjectPropertyOf(includesConcept isSettingFor)",
+   "stmt": "\u2200 x y, includesConcept x y \u2192 isSettingFor x y",
+   "ax": [
+    "subprop",
+    "includesConcept",
+    "isSettingFor"
+   ]
+  },
+  {
    "name": "includesEntity_sub_isSettingFor",
    "owl": "SubObjectPropertyOf(includesEntity isSettingFor)",
    "stmt": "\u2200 x y, includesEntity x y \u2192 isSettingFor x y",
@@ -6591,6 +6653,16 @@
     "subprop",
     "isConceptExpressedBy",
     "isExpressedBy"
+   ]
+  },
+  {
+   "name": "isConceptIncludedIn_sub_hasSetting",
+   "owl": "SubObjectPropertyOf(isConceptIncludedIn hasSetting)",
+   "stmt": "\u2200 x y, isConceptIncludedIn x y \u2192 hasSetting x y",
+   "ax": [
+    "subprop",
+    "isConceptIncludedIn",
+    "hasSetting"
    ]
   },
   {
@@ -7636,6 +7708,16 @@
    ]
   },
   {
+   "name": "includesConcept_inv_isConceptIncludedIn",
+   "owl": "InverseObjectProperties(includesConcept isConceptIncludedIn)",
+   "stmt": "\u2200 x y, includesConcept x y \u2194 isConceptIncludedIn y x",
+   "ax": [
+    "inv",
+    "includesConcept",
+    "isConceptIncludedIn"
+   ]
+  },
+  {
    "name": "includesEntity_inv_isEntityIncludedIn",
    "owl": "InverseObjectProperties(includesEntity isEntityIncludedIn)",
    "stmt": "\u2200 x y, includesEntity x y \u2194 isEntityIncludedIn y x",
@@ -8108,6 +8190,19 @@
    ]
   },
   {
+   "name": "isClassifiedBy_chain1",
+   "owl": "SubObjectPropertyOf(ObjectPropertyChain(isEntityIncludedIn includesConcept) isClassifiedBy)",
+   "stmt": "\u2200 x y z, isEntityIncludedIn x y \u2192 includesConcept y z \u2192 isClassifiedBy x z",
+   "ax": [
+    "chain",
+    [
+     "isEntityIncludedIn",
+     "includesConcept"
+    ],
+    "isClassifiedBy"
+   ]
+  },
+  {
    "name": "coparticipatesWith_chain1",
    "owl": "SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)",
    "stmt": "\u2200 x y z, isParticipantIn x y \u2192 hasParticipant y z \u2192 coparticipatesWith x z",
@@ -8341,6 +8436,20 @@
     [
      "includesEntity",
      "includesPlace",
+     "includesTime"
+    ]
+   ]
+  },
+  {
+   "name": "Classification_key",
+   "owl": "HasKey(Classification () (includesEntity includesConcept includesTime))",
+   "stmt": "\u2200 a b v0 v1 v2, Classification a \u2192 Classification b \u2192 includesEntity a v0 \u2192 includesEntity b v0 \u2192 includesConcept a v1 \u2192 includesConcept b v1 \u2192 includesTime a v2 \u2192 includesTime b v2 \u2192 a = b",
+   "ax": [
+    "key",
+    "Classification",
+    [
+     "includesEntity",
+     "includesConcept",
      "includesTime"
     ]
    ]

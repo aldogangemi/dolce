@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(db:properPartOf) = (db:Abstract ⊔ db:Perdurant)` -/
+theorem ax_db_properPartOf_range : ∀ x y, db_properPartOf x y → (db_Abstract y ∨ db_Perdurant y) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_properPartOf) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
+/-- `range(db:qualeOf) = db:TemporalQuality` -/
+theorem ax_db_qualeOf_range : ∀ x y, db_qualeOf x y → db_TemporalQuality y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_qualeOf) (D := m_db_TemporalQuality) (by decide +kernel) x y h
+/-- `range(db:specificallyDependsOn) = (db:Endurant ⊔ db:Perdurant ⊔ db:Quality)` -/
+theorem ax_db_specificallyDependsOn_range : ∀ x y, db_specificallyDependsOn x y → (db_Endurant y ∨ db_Perdurant y ∨ db_Quality y) :=
+  fun x y h => (DOLCE.Kit.or3.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_specificallyDependsOn) (D := (m_db_Endurant ||| (m_db_Perdurant ||| m_db_Quality))) (by decide +kernel) x y h))
+/-- `range(db:temporalPartOf) = db:Perdurant` -/
+theorem ax_db_temporalPartOf_range : ∀ x y, db_temporalPartOf x y → db_Perdurant y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_temporalPartOf) (D := m_db_Perdurant) (by decide +kernel) x y h
+/-- `range(db:temporallyLocatedAt) = db:TimeInterval` -/
+theorem ax_db_temporallyLocatedAt_range : ∀ x y, db_temporallyLocatedAt x y → db_TimeInterval y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) x y h
+/-- `db:atomicPartOf ⊑ db:partOf` -/
+theorem ax_db_atomicPartOf_sub_db_partOf : ∀ x y, db_atomicPartOf x y → db_partOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_atomicPartOf) (S := rl_db_partOf) (by decide +kernel)
+/-- `db:constantAtomicPartOf ⊑ db:constantPartOf` -/
+theorem ax_db_constantAtomicPartOf_sub_db_constantPartOf : ∀ x y, db_constantAtomicPartOf x y → db_constantPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantAtomicPartOf) (S := rl_db_constantPartOf) (by decide +kernel)
+/-- `db:constantConstituentOf ⊑ db:specificallyDependsOn⁻` -/
+theorem ax_db_constantConstituentOf_sub_inv_db_specificallyDependsOn : ∀ x y, db_constantConstituentOf x y → db_specificallyDependsOn y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_specificallyDependsOn) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
+/-- `db:constantPartOf ⊑ db:constantlyOverlaps` -/
+theorem ax_db_constantPartOf_sub_db_constantlyOverlaps : ∀ x y, db_constantPartOf x y → db_constantlyOverlaps x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantlyOverlaps) (by decide +kernel)
 /-- `db:constantParticipantOf ⊑ db:specificallyDependsOn⁻` -/
 theorem ax_db_constantParticipantOf_sub_inv_db_specificallyDependsOn : ∀ x y, db_constantParticipantOf x y → db_specificallyDependsOn y x :=
   DOLCE.Kit.flipE (n := N) (R := rl_db_constantParticipantOf) (S := rl_db_specificallyDependsOn) (ER := el_rl_db_constantParticipantOf) (by decide +kernel)
@@ -340,32 +367,5 @@ theorem ax_dn_RRelTempQualePRPQ_sub_some_dn_tempQualeRegion_db_PhysicalRegion : 
 /-- `dn:RRelTempSum ⊑ (≤ 4 dn:hasArgument.db:Particular)` -/
 theorem ax_dn_RRelTempSum_sub_atMost4_dn_hasArgument_db_Particular : ∀ x, dn_RRelTempSum x → (∀ y1 y2 y3 y4 y5, (dn_hasArgument x y1 ∧ db_Particular y1) → (dn_hasArgument x y2 ∧ db_Particular y2) → (dn_hasArgument x y3 ∧ db_Particular y3) → (dn_hasArgument x y4 ∧ db_Particular y4) → (dn_hasArgument x y5 ∧ db_Particular y5) → (y1 = y2 ∨ y1 = y3 ∨ y1 = y4 ∨ y1 = y5 ∨ y2 = y3 ∨ y2 = y4 ∨ y2 = y5 ∨ y3 = y4 ∨ y3 = y5 ∨ y4 = y5)) :=
   fun x hx => DOLCE.Kit.fol4 (DOLCE.Kit.maxqL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_hasArgument) (D := m_db_Particular) (k := 4) (by decide +kernel) x hx)
-/-- `dn:RRelTempSum ⊑ dn:ReifiedTemporalisedRelationship` -/
-theorem ax_dn_RRelTempSum_sub_dn_ReifiedTemporalisedRelationship : ∀ x, dn_RRelTempSum x → dn_ReifiedTemporalisedRelationship x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempSum) (B := m_dn_ReifiedTemporalisedRelationship) (by decide +kernel) x h
-/-- `dn:RRelTempSum ⊑ ∃dn:tempSumAddend1.db:Endurant` -/
-theorem ax_dn_RRelTempSum_sub_some_dn_tempSumAddend1_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumAddend1 x y1 ∧ db_Endurant y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumAddend1) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:RRelTempSum ⊑ ∃dn:tempSumAddend2.db:Endurant` -/
-theorem ax_dn_RRelTempSum_sub_some_dn_tempSumAddend2_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumAddend2 x y1 ∧ db_Endurant y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumAddend2) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:RRelTempSum ⊑ ∃dn:tempSumResult.db:Endurant` -/
-theorem ax_dn_RRelTempSum_sub_some_dn_tempSumResult_db_Endurant : ∀ x, dn_RRelTempSum x → (∃ y1, dn_tempSumResult x y1 ∧ db_Endurant y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_tempSumResult) (D := m_db_Endurant) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:ReifiedTemporalisedRelationship ⊑ dn:ReifiedRelationship` -/
-theorem ax_dn_ReifiedTemporalisedRelationship_sub_dn_ReifiedRelationship : ∀ x, dn_ReifiedTemporalisedRelationship x → dn_ReifiedRelationship x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_ReifiedTemporalisedRelationship) (B := m_dn_ReifiedRelationship) (by decide +kernel) x h
-/-- `dn:ReifiedTemporalisedRelationship ⊑ ∃dn:rRelTime.db:TimeInterval` -/
-theorem ax_dn_ReifiedTemporalisedRelationship_sub_some_dn_rRelTime_db_TimeInterval : ∀ x, dn_ReifiedTemporalisedRelationship x → (∃ y1, dn_rRelTime x y1 ∧ db_TimeInterval y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_ReifiedTemporalisedRelationship) (R := rl_dn_rRelTime) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:RRelSum ≡ (dn:RRelSumAB ⊔ dn:RRelSumPD)` -/
-theorem ax_dn_RRelSum_def : ∀ x, dn_RRelSum x ↔ (dn_RRelSumAB x ∨ dn_RRelSumPD x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelSum) (U := (m_dn_RRelSumAB ||| m_dn_RRelSumPD)) (by decide +kernel) x).trans DOLCE.Kit.or2
-/-- `dn:RRelTempConstitution ≡ (dn:RRelTempConstitutionNPED ⊔ dn:RRelTempConstitutionPD ⊔ dn:RRelTempConstitutionPED)` -/
-theorem ax_dn_RRelTempConstitution_def : ∀ x, dn_RRelTempConstitution x ↔ (dn_RRelTempConstitutionNPED x ∨ dn_RRelTempConstitutionPD x ∨ dn_RRelTempConstitutionPED x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempConstitution) (U := (m_dn_RRelTempConstitutionNPED ||| (m_dn_RRelTempConstitutionPD ||| m_dn_RRelTempConstitutionPED))) (by decide +kernel) x).trans DOLCE.Kit.or3
-/-- `dn:RRelTempQuale ≡ (dn:RRelTempQualeARAQ ⊔ dn:RRelTempQualePRPQ)` -/
-theorem ax_dn_RRelTempQuale_def : ∀ x, dn_RRelTempQuale x ↔ (dn_RRelTempQualeARAQ x ∨ dn_RRelTempQualePRPQ x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempQuale) (U := (m_dn_RRelTempQualeARAQ ||| m_dn_RRelTempQualePRPQ)) (by decide +kernel) x).trans DOLCE.Kit.or2
 
 end Bridge.Model

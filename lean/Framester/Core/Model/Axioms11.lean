@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(fn:isInheritedBy) = fn:Frame` -/
+theorem ax_fn_isInheritedBy_domain : ∀ x y, fn_isInheritedBy x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:isPerspectivizedIn) = fn:Frame` -/
+theorem ax_fn_isPerspectivizedIn_domain : ∀ x y, fn_isPerspectivizedIn x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isPerspectivizedIn) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:isPrecededBy) = fn:Frame` -/
+theorem ax_fn_isPrecededBy_domain : ∀ x y, fn_isPrecededBy x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isPrecededBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:isRequiredBy) = fn:FrameElement` -/
+theorem ax_fn_isRequiredBy_domain : ∀ x y, fn_isRequiredBy x y → fn_FrameElement x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isRequiredBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
+/-- `domain(fn:isSemTypeOf) = fn:SemType` -/
+theorem ax_fn_isSemTypeOf_domain : ∀ x y, fn_isSemTypeOf x y → fn_SemType x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isSemTypeOf) (D := m_fn_SemType) (by decide +kernel) x y h
+/-- `domain(fn:isUsedBy) = fn:Frame` -/
+theorem ax_fn_isUsedBy_domain : ∀ x y, fn_isUsedBy x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isUsedBy) (D := m_fn_Frame) (by decide +kernel) x y h
+/-- `domain(fn:labelLayer) = fn:Label` -/
+theorem ax_fn_labelLayer_domain : ∀ x y, fn_labelLayer x y → fn_Label x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Label) (by decide +kernel) x y h
+/-- `domain(fn:label_FE) = fn:Label` -/
+theorem ax_fn_label_FE_domain : ∀ x y, fn_label_FE x y → fn_Label x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_label_FE) (D := m_fn_Label) (by decide +kernel) x y h
+/-- `domain(fn:layerAnnoSet) = fn:Layer` -/
+theorem ax_fn_layerAnnoSet_domain : ∀ x y, fn_layerAnnoSet x y → fn_Layer x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_Layer) (by decide +kernel) x y h
 /-- `domain(fn:lexUnitFrame) = fn:LexUnit` -/
 theorem ax_fn_lexUnitFrame_domain : ∀ x y, fn_lexUnitFrame x y → fn_LexUnit x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_lexUnitFrame) (D := m_fn_LexUnit) (by decide +kernel) x y h
@@ -340,32 +367,5 @@ theorem ax_fn_excludes_inv_fn_isExcludedBy : ∀ x y, fn_excludes x y ↔ fn_isE
 /-- `fn:frameElementOf ≡ fn:hasFrameElement⁻` -/
 theorem ax_fn_frameElementOf_inv_fn_hasFrameElement : ∀ x y, fn_frameElementOf x y ↔ fn_hasFrameElement y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameElementOf) (S := rl_fn_hasFrameElement) (ER := el_rl_fn_frameElementOf) (ES := el_rl_fn_hasFrameElement) (by decide +kernel) (by decide +kernel)
-/-- `fn:frameHeader ≡ fn:hasFrame⁻` -/
-theorem ax_fn_frameHeader_inv_fn_hasFrame : ∀ x y, fn_frameHeader x y ↔ fn_hasFrame y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameHeader) (S := rl_fn_hasFrame) (ER := el_rl_fn_frameHeader) (ES := el_rl_fn_hasFrame) (by decide +kernel) (by decide +kernel)
-/-- `fn:fromCorpDoc ≡ fn:hasDocument⁻` -/
-theorem ax_fn_fromCorpDoc_inv_fn_hasDocument : ∀ x y, fn_fromCorpDoc x y ↔ fn_hasDocument y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_fromCorpDoc) (S := rl_fn_hasDocument) (ER := el_rl_fn_fromCorpDoc) (ES := el_rl_fn_hasDocument) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasCausative ≡ fn:isCausativeOf⁻` -/
-theorem ax_fn_hasCausative_inv_fn_isCausativeOf : ∀ x y, fn_hasCausative x y ↔ fn_isCausativeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasCausative) (S := rl_fn_isCausativeOf) (ER := el_rl_fn_hasCausative) (ES := el_rl_fn_isCausativeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFERelation ≡ fn:hasFERelation⁻` -/
-theorem ax_fn_hasFERelation_inv_fn_hasFERelation : ∀ x y, fn_hasFERelation x y ↔ fn_hasFERelation y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFERelation) (S := rl_fn_hasFERelation) (ER := el_rl_fn_hasFERelation) (ES := el_rl_fn_hasFERelation) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFEcoreSet ≡ fn:isFECoreSetOf⁻` -/
-theorem ax_fn_hasFEcoreSet_inv_fn_isFECoreSetOf : ∀ x y, fn_hasFEcoreSet x y ↔ fn_isFECoreSetOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFEcoreSet) (S := rl_fn_isFECoreSetOf) (ER := el_rl_fn_hasFEcoreSet) (ES := el_rl_fn_isFECoreSetOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasFrameRelation ≡ fn:hasFrameRelation⁻` -/
-theorem ax_fn_hasFrameRelation_inv_fn_hasFrameRelation : ∀ x y, fn_hasFrameRelation x y ↔ fn_hasFrameRelation y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasFrameRelation) (S := rl_fn_hasFrameRelation) (ER := el_rl_fn_hasFrameRelation) (ES := el_rl_fn_hasFrameRelation) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasHeader ≡ fn:headerFullTextAnno⁻` -/
-theorem ax_fn_hasHeader_inv_fn_headerFullTextAnno : ∀ x y, fn_hasHeader x y ↔ fn_headerFullTextAnno y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasHeader) (S := rl_fn_headerFullTextAnno) (ER := el_rl_fn_hasHeader) (ES := el_rl_fn_headerFullTextAnno) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasInchoative ≡ fn:isInchoativeOf⁻` -/
-theorem ax_fn_hasInchoative_inv_fn_isInchoativeOf : ∀ x y, fn_hasInchoative x y ↔ fn_isInchoativeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_isInchoativeOf) (ER := el_rl_fn_hasInchoative) (ES := el_rl_fn_isInchoativeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLabel ≡ fn:labelLayer⁻` -/
-theorem ax_fn_hasLabel_inv_fn_labelLayer : ∀ x y, fn_hasLabel x y ↔ fn_labelLayer y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLabel) (S := rl_fn_labelLayer) (ER := el_rl_fn_hasLabel) (ES := el_rl_fn_labelLayer) (by decide +kernel) (by decide +kernel)
 
 end Framester.Core.Model

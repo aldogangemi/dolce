@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(wn:Word, wn:WordSense)` -/
+theorem ax_wn_Word_disj_wn_WordSense : ∀ x, wn_Word x → wn_WordSense x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_wn_Word) (B := m_wn_WordSense) (by decide +kernel)
+/-- `domain(wn:adjectivePertainsTo) = wn:AdjectiveWordSense` -/
+theorem ax_wn_adjectivePertainsTo_domain : ∀ x y, wn_adjectivePertainsTo x y → wn_AdjectiveWordSense x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_adjectivePertainsTo) (D := m_wn_AdjectiveWordSense) (by decide +kernel) x y h
+/-- `domain(wn:adverbPertainsTo) = wn:AdverbWordSense` -/
+theorem ax_wn_adverbPertainsTo_domain : ∀ x y, wn_adverbPertainsTo x y → wn_AdverbWordSense x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_adverbPertainsTo) (D := m_wn_AdverbWordSense) (by decide +kernel) x y h
+/-- `domain(wn:antonymOf) = wn:WordSense` -/
+theorem ax_wn_antonymOf_domain : ∀ x y, wn_antonymOf x y → wn_WordSense x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_antonymOf) (D := m_wn_WordSense) (by decide +kernel) x y h
+/-- `domain(wn:attribute) = wn:NounSynset` -/
+theorem ax_wn_attribute_domain : ∀ x y, wn_attribute x y → wn_NounSynset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_attribute) (D := m_wn_NounSynset) (by decide +kernel) x y h
+/-- `domain(wn:attributeOf) = wn:AdjectiveSynset` -/
+theorem ax_wn_attributeOf_domain : ∀ x y, wn_attributeOf x y → wn_AdjectiveSynset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_attributeOf) (D := m_wn_AdjectiveSynset) (by decide +kernel) x y h
+/-- `domain(wn:causedBy) = wn:VerbSynset` -/
+theorem ax_wn_causedBy_domain : ∀ x y, wn_causedBy x y → wn_VerbSynset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causedBy) (D := m_wn_VerbSynset) (by decide +kernel) x y h
+/-- `domain(wn:causes) = wn:VerbSynset` -/
+theorem ax_wn_causes_domain : ∀ x y, wn_causes x y → wn_VerbSynset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causes) (D := m_wn_VerbSynset) (by decide +kernel) x y h
+/-- `domain(wn:classifiedBy) = wn:Synset` -/
+theorem ax_wn_classifiedBy_domain : ∀ x y, wn_classifiedBy x y → wn_Synset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedBy) (D := m_wn_Synset) (by decide +kernel) x y h
 /-- `domain(wn:classifiedByRegion) = wn:Synset` -/
 theorem ax_wn_classifiedByRegion_domain : ∀ x y, wn_classifiedByRegion x y → wn_Synset x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedByRegion) (D := m_wn_Synset) (by decide +kernel) x y h
@@ -340,32 +367,5 @@ theorem ax_wn_entailedBy_trans : ∀ x y z, wn_entailedBy x y → wn_entailedBy 
 /-- `Transitive(wn:entails)` -/
 theorem ax_wn_entails_trans : ∀ x y z, wn_entails x y → wn_entails y z → wn_entails x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_wn_entails) (S := rl_wn_entails) (T := rl_wn_entails) (ER := el_rl_wn_entails) (by decide +kernel)
-/-- `Transitive(wn:hasInstance)` -/
-theorem ax_wn_hasInstance_trans : ∀ x y z, wn_hasInstance x y → wn_hasInstance y z → wn_hasInstance x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_hasInstance) (S := rl_wn_hasInstance) (T := rl_wn_hasInstance) (ER := el_rl_wn_hasInstance) (by decide +kernel)
-/-- `Transitive(wn:hypernymOf)` -/
-theorem ax_wn_hypernymOf_trans : ∀ x y z, wn_hypernymOf x y → wn_hypernymOf y z → wn_hypernymOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_hypernymOf) (S := rl_wn_hypernymOf) (T := rl_wn_hypernymOf) (ER := el_rl_wn_hypernymOf) (by decide +kernel)
-/-- `Transitive(wn:hyponymOf)` -/
-theorem ax_wn_hyponymOf_trans : ∀ x y z, wn_hyponymOf x y → wn_hyponymOf y z → wn_hyponymOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_hyponymOf) (S := rl_wn_hyponymOf) (T := rl_wn_hyponymOf) (ER := el_rl_wn_hyponymOf) (by decide +kernel)
-/-- `Transitive(wn:instanceOf)` -/
-theorem ax_wn_instanceOf_trans : ∀ x y z, wn_instanceOf x y → wn_instanceOf y z → wn_instanceOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_instanceOf) (S := rl_wn_instanceOf) (T := rl_wn_instanceOf) (ER := el_rl_wn_instanceOf) (by decide +kernel)
-/-- `domain(wn:frame) = wn:VerbWordSense` -/
-theorem ax_wn_frame_domain : ∀ x v, wn_frame x v → wn_VerbWordSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_frame) (B := m_wn_VerbWordSense) (by decide +kernel) x h.1
-/-- `domain(wn:gloss) = wn:Synset` -/
-theorem ax_wn_gloss_domain : ∀ x v, wn_gloss x v → wn_Synset x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_gloss) (B := m_wn_Synset) (by decide +kernel) x h.1
-/-- `domain(wn:lexicalForm) = wn:Word` -/
-theorem ax_wn_lexicalForm_domain : ∀ x v, wn_lexicalForm x v → wn_Word x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_lexicalForm) (B := m_wn_Word) (by decide +kernel) x h.1
-/-- `domain(wn:senseKey) = wn:WordSense` -/
-theorem ax_wn_senseKey_domain : ∀ x v, wn_senseKey x v → wn_WordSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_senseKey) (B := m_wn_WordSense) (by decide +kernel) x h.1
-/-- `domain(wn:supersenseId) = wn:SuperSense` -/
-theorem ax_wn_supersenseId_domain : ∀ x v, wn_supersenseId x v → wn_SuperSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_supersenseId) (B := m_wn_SuperSense) (by decide +kernel) x h.1
 
 end Framester.Core.Model

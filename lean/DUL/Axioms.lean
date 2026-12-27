@@ -42,12 +42,12 @@ class Taxonomy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   ChemicalObject_sub_PhysicalBody : ∀ x, ChemicalObject x → PhysicalBody x
   /-- `SubClassOf(Classification TimeIndexedRelation)` -/
   Classification_sub_TimeIndexedRelation : ∀ x, Classification x → TimeIndexedRelation x
-  /-- `SubClassOf(Classification ∃isSettingFor.Concept)` -/
-  Classification_sub_some_isSettingFor_Concept : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Concept y1)
-  /-- `SubClassOf(Classification ∃isSettingFor.Entity)` -/
-  Classification_sub_some_isSettingFor_Entity : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Entity y1)
-  /-- `SubClassOf(Classification ∃isSettingFor.TimeInterval)` -/
-  Classification_sub_some_isSettingFor_TimeInterval : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ TimeInterval y1)
+  /-- `SubClassOf(Classification ∃includesConcept.Concept)` -/
+  Classification_sub_some_includesConcept_Concept : ∀ x, Classification x → (∃ y1, includesConcept x y1 ∧ Concept y1)
+  /-- `SubClassOf(Classification ∃includesEntity.Entity)` -/
+  Classification_sub_some_includesEntity_Entity : ∀ x, Classification x → (∃ y1, includesEntity x y1 ∧ Entity y1)
+  /-- `SubClassOf(Classification ∃includesTime.TimeInterval)` -/
+  Classification_sub_some_includesTime_TimeInterval : ∀ x, Classification x → (∃ y1, includesTime x y1 ∧ TimeInterval y1)
   /-- `SubClassOf(Collection ∀hasPart.Collection)` -/
   Collection_sub_only_hasPart_Collection : ∀ x, Collection x → (∀ y1, hasPart x y1 → Collection y1)
   /-- `SubClassOf(Collection SocialObject)` -/
@@ -393,7 +393,7 @@ class Disjointness (E : Type u) (L : outParam (Type v)) extends DUL.Signature E 
   /-- `DisjointClasses(SpaceRegion TimeInterval)` -/
   SpaceRegion_disj_TimeInterval : ∀ x, SpaceRegion x → TimeInterval x → False
 
-/-- ObjectPropertyDomain and ObjectPropertyRange axioms. (240 axioms) -/
+/-- ObjectPropertyDomain and ObjectPropertyRange axioms. (244 axioms) -/
 class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `ObjectPropertyDomain(actsFor Agent)` -/
   actsFor_domain : ∀ x y, actsFor x y → Agent x
@@ -481,6 +481,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   includesAgent_domain : ∀ x y, includesAgent x y → Situation x
   /-- `ObjectPropertyDomain(includesAttribute Situation)` -/
   includesAttribute_domain : ∀ x y, includesAttribute x y → Situation x
+  /-- `ObjectPropertyDomain(includesConcept Classification)` -/
+  includesConcept_domain : ∀ x y, includesConcept x y → Classification x
   /-- `ObjectPropertyDomain(includesEntity Situation)` -/
   includesEntity_domain : ∀ x y, includesEntity x y → Situation x
   /-- `ObjectPropertyDomain(includesEvent Situation)` -/
@@ -517,6 +519,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   isComponentOf_domain : ∀ x y, isComponentOf x y → Entity x
   /-- `ObjectPropertyDomain(isConceptExpressedBy Concept)` -/
   isConceptExpressedBy_domain : ∀ x y, isConceptExpressedBy x y → Concept x
+  /-- `ObjectPropertyDomain(isConceptIncludedIn Concept)` -/
+  isConceptIncludedIn_domain : ∀ x y, isConceptIncludedIn x y → Concept x
   /-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
   isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x
   /-- `ObjectPropertyDomain(isConceptualizedBy SocialObject)` -/
@@ -721,6 +725,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   includesAgent_range : ∀ x y, includesAgent x y → Agent y
   /-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
   includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y)
+  /-- `ObjectPropertyRange(includesConcept Concept)` -/
+  includesConcept_range : ∀ x y, includesConcept x y → Concept y
   /-- `ObjectPropertyRange(includesEntity Entity)` -/
   includesEntity_range : ∀ x y, includesEntity x y → Entity y
   /-- `ObjectPropertyRange(includesEvent Event)` -/
@@ -757,6 +763,8 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   isComponentOf_range : ∀ x y, isComponentOf x y → Entity y
   /-- `ObjectPropertyRange(isConceptExpressedBy InformationObject)` -/
   isConceptExpressedBy_range : ∀ x y, isConceptExpressedBy x y → InformationObject y
+  /-- `ObjectPropertyRange(isConceptIncludedIn Classification)` -/
+  isConceptIncludedIn_range : ∀ x y, isConceptIncludedIn x y → Classification y
   /-- `ObjectPropertyRange(isConceptUsedIn Description)` -/
   isConceptUsedIn_range : ∀ x y, isConceptUsedIn x y → Description y
   /-- `ObjectPropertyRange(isConceptualizedBy Agent)` -/
@@ -876,7 +884,7 @@ class DomainRange (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   /-- `ObjectPropertyRange(usesConcept Concept)` -/
   usesConcept_range : ∀ x y, usesConcept x y → Concept y
 
-/-- SubObjectPropertyOf axioms. (124 axioms) -/
+/-- SubObjectPropertyOf axioms. (126 axioms) -/
 class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `SubObjectPropertyOf(actsFor associatedWith)` -/
   actsFor_sub_associatedWith : ∀ x y, actsFor x y → associatedWith x y
@@ -964,6 +972,8 @@ class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signatu
   includesAgent_sub_isSettingFor : ∀ x y, includesAgent x y → isSettingFor x y
   /-- `SubObjectPropertyOf(includesAttribute isSettingFor)` -/
   includesAttribute_sub_isSettingFor : ∀ x y, includesAttribute x y → isSettingFor x y
+  /-- `SubObjectPropertyOf(includesConcept isSettingFor)` -/
+  includesConcept_sub_isSettingFor : ∀ x y, includesConcept x y → isSettingFor x y
   /-- `SubObjectPropertyOf(includesEntity isSettingFor)` -/
   includesEntity_sub_isSettingFor : ∀ x y, includesEntity x y → isSettingFor x y
   /-- `SubObjectPropertyOf(includesEvent isSettingFor)` -/
@@ -1000,6 +1010,8 @@ class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signatu
   isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → isPropertPartOf x y
   /-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
   isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y
+  /-- `SubObjectPropertyOf(isConceptIncludedIn hasSetting)` -/
+  isConceptIncludedIn_sub_hasSetting : ∀ x y, isConceptIncludedIn x y → hasSetting x y
   /-- `SubObjectPropertyOf(isConceptUsedIn associatedWith)` -/
   isConceptUsedIn_sub_associatedWith : ∀ x y, isConceptUsedIn x y → associatedWith x y
   /-- `SubObjectPropertyOf(isConceptualizedBy associatedWith)` -/
@@ -1127,7 +1139,7 @@ class PropertyHierarchy (E : Type u) (L : outParam (Type v)) extends DUL.Signatu
   /-- `SubObjectPropertyOf(usesConcept associatedWith)` -/
   usesConcept_sub_associatedWith : ∀ x y, usesConcept x y → associatedWith x y
 
-/-- InverseObjectProperties axioms. (65 axioms) -/
+/-- InverseObjectProperties axioms. (66 axioms) -/
 class Inverses (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `InverseObjectProperties(actsFor actsThrough)` -/
   actsFor_inv_actsThrough : ∀ x y, actsFor x y ↔ actsThrough y x
@@ -1211,6 +1223,8 @@ class Inverses (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wh
   includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ isAgentIncludedIn y x
   /-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
   includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x
+  /-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
+  includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x
   /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
   includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x
   /-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
@@ -1305,7 +1319,7 @@ class PropertyCharacteristics (E : Type u) (L : outParam (Type v)) extends DUL.S
   /-- `TransitiveObjectProperty(specializes)` -/
   specializes_trans : ∀ x y z, specializes x y → specializes y z → specializes x z
 
-/-- Property chain inclusions. (9 axioms) -/
+/-- Property chain inclusions. (10 axioms) -/
 class Chains (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `SubObjectPropertyOf(ObjectPropertyChain(defines classifies) describes)` -/
   describes_chain1 : ∀ x y z, defines x y → classifies y z → describes x z
@@ -1313,6 +1327,8 @@ class Chains (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L wher
   expresses_chain1 : ∀ x y z, hasPart x y → expresses y z → expresses x z
   /-- `SubObjectPropertyOf(ObjectPropertyChain(hasSetting isSettingFor) sameSettingAs)` -/
   sameSettingAs_chain1 : ∀ x y z, hasSetting x y → isSettingFor y z → sameSettingAs x z
+  /-- `SubObjectPropertyOf(ObjectPropertyChain(isEntityIncludedIn includesConcept) isClassifiedBy)` -/
+  isClassifiedBy_chain1 : ∀ x y z, isEntityIncludedIn x y → includesConcept y z → isClassifiedBy x z
   /-- `SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)` -/
   coparticipatesWith_chain1 : ∀ x y z, isParticipantIn x y → hasParticipant y z → coparticipatesWith x z
   /-- `SubObjectPropertyOf(ObjectPropertyChain(isSettingFor isSatisfiedBy) hasInScope)` -/
@@ -1351,12 +1367,14 @@ class DataProperties (E : Type u) (L : outParam (Type v)) extends DUL.Signature 
   /-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
   hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v
 
-/-- HasKey axioms, read first-order (applied to all elements, not only named individuals as in OWL 2). This is strictly stronger than the OWL semantics, so it is kept out of `Theory` and only in `TheoryWithKeys`. (5 axioms) -/
+/-- HasKey axioms, read first-order (applied to all elements, not only named individuals as in OWL 2). This is strictly stronger than the OWL semantics, so it is kept out of `Theory` and only in `TheoryWithKeys`. (6 axioms) -/
 class Keys (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L where
   /-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
   Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b
   /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
   BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b
+  /-- `HasKey(Classification () (includesEntity includesConcept includesTime))` -/
+  Classification_key : ∀ a b v0 v1 v2, Classification a → Classification b → includesEntity a v0 → includesEntity b v0 → includesConcept a v1 → includesConcept b v1 → includesTime a v2 → includesTime b v2 → a = b
   /-- `HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))` -/
   DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b
   /-- `HasKey(IndividualAttribution () (includesEntity includesAttribute includesTime))` -/

@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Transitive(wn:hasInstance)` -/
+theorem ax_wn_hasInstance_trans : ∀ x y z, wn_hasInstance x y → wn_hasInstance y z → wn_hasInstance x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_hasInstance) (S := rl_wn_hasInstance) (T := rl_wn_hasInstance) (ER := el_rl_wn_hasInstance) (by decide +kernel)
+/-- `Transitive(wn:hypernymOf)` -/
+theorem ax_wn_hypernymOf_trans : ∀ x y z, wn_hypernymOf x y → wn_hypernymOf y z → wn_hypernymOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_hypernymOf) (S := rl_wn_hypernymOf) (T := rl_wn_hypernymOf) (ER := el_rl_wn_hypernymOf) (by decide +kernel)
+/-- `Transitive(wn:hyponymOf)` -/
+theorem ax_wn_hyponymOf_trans : ∀ x y z, wn_hyponymOf x y → wn_hyponymOf y z → wn_hyponymOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_hyponymOf) (S := rl_wn_hyponymOf) (T := rl_wn_hyponymOf) (ER := el_rl_wn_hyponymOf) (by decide +kernel)
+/-- `Transitive(wn:instanceOf)` -/
+theorem ax_wn_instanceOf_trans : ∀ x y z, wn_instanceOf x y → wn_instanceOf y z → wn_instanceOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_instanceOf) (S := rl_wn_instanceOf) (T := rl_wn_instanceOf) (ER := el_rl_wn_instanceOf) (by decide +kernel)
+/-- `domain(wn:frame) = wn:VerbWordSense` -/
+theorem ax_wn_frame_domain : ∀ x v, wn_frame x v → wn_VerbWordSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_frame) (B := m_wn_VerbWordSense) (by decide +kernel) x h.1
+/-- `domain(wn:gloss) = wn:Synset` -/
+theorem ax_wn_gloss_domain : ∀ x v, wn_gloss x v → wn_Synset x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_gloss) (B := m_wn_Synset) (by decide +kernel) x h.1
+/-- `domain(wn:lexicalForm) = wn:Word` -/
+theorem ax_wn_lexicalForm_domain : ∀ x v, wn_lexicalForm x v → wn_Word x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_lexicalForm) (B := m_wn_Word) (by decide +kernel) x h.1
+/-- `domain(wn:senseKey) = wn:WordSense` -/
+theorem ax_wn_senseKey_domain : ∀ x v, wn_senseKey x v → wn_WordSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_senseKey) (B := m_wn_WordSense) (by decide +kernel) x h.1
+/-- `domain(wn:supersenseId) = wn:SuperSense` -/
+theorem ax_wn_supersenseId_domain : ∀ x v, wn_supersenseId x v → wn_SuperSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_supersenseId) (B := m_wn_SuperSense) (by decide +kernel) x h.1
 /-- `domain(wn:synsetId) = wn:Synset` -/
 theorem ax_wn_synsetId_domain : ∀ x v, wn_synsetId x v → wn_Synset x :=
   fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_synsetId) (B := m_wn_Synset) (by decide +kernel) x h.1
@@ -340,32 +367,5 @@ theorem ax_fn_Document_disj_fn_Header : ∀ x, fn_Document x → fn_Header x →
 /-- `Disjoint(fn:Document, fn:Label)` -/
 theorem ax_fn_Document_disj_fn_Label : ∀ x, fn_Document x → fn_Label x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Label) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:Layer)` -/
-theorem ax_fn_Document_disj_fn_Layer : ∀ x, fn_Document x → fn_Layer x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Layer) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:LexUnit)` -/
-theorem ax_fn_Document_disj_fn_LexUnit : ∀ x, fn_Document x → fn_LexUnit x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_LexUnit) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:Lexeme)` -/
-theorem ax_fn_Document_disj_fn_Lexeme : ∀ x, fn_Document x → fn_Lexeme x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Lexeme) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:SemType)` -/
-theorem ax_fn_Document_disj_fn_SemType : ∀ x, fn_Document x → fn_SemType x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SemType) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:Sentence)` -/
-theorem ax_fn_Document_disj_fn_Sentence : ∀ x, fn_Document x → fn_Sentence x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Sentence) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:SentenceCount)` -/
-theorem ax_fn_Document_disj_fn_SentenceCount : ∀ x, fn_Document x → fn_SentenceCount x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_SentenceCount) (by decide +kernel)
-/-- `Disjoint(fn:FECoreSet, fn:Frame)` -/
-theorem ax_fn_FECoreSet_disj_fn_Frame : ∀ x, fn_FECoreSet x → fn_Frame x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Frame) (by decide +kernel)
-/-- `Disjoint(fn:FECoreSet, fn:FrameElement)` -/
-theorem ax_fn_FECoreSet_disj_fn_FrameElement : ∀ x, fn_FECoreSet x → fn_FrameElement x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FrameElement) (by decide +kernel)
-/-- `Disjoint(fn:FECoreSet, fn:FullTextAnnotation)` -/
-theorem ax_fn_FECoreSet_disj_fn_FullTextAnnotation : ∀ x, fn_FECoreSet x → fn_FullTextAnnotation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FullTextAnnotation) (by decide +kernel)
 
 end Framester.Core.Model

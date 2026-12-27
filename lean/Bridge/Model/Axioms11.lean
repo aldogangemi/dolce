@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Functional(de:obsSource)` -/
+theorem ax_de_obsSource_func : ∀ x y z, de_obsSource x y → de_obsSource x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_de_obsSource) (by decide +kernel)
+/-- `Functional(de:tempClassificationConcept)` -/
+theorem ax_de_tempClassificationConcept_func : ∀ x y z, de_tempClassificationConcept x y → de_tempClassificationConcept x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_de_tempClassificationConcept) (by decide +kernel)
+/-- `Functional(de:tempClassifiedParticular)` -/
+theorem ax_de_tempClassifiedParticular_func : ∀ x y z, de_tempClassifiedParticular x y → de_tempClassifiedParticular x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_de_tempClassifiedParticular) (by decide +kernel)
+/-- `Irreflexive(de:constantClassification)` -/
+theorem ax_de_constantClassification_irrefl : ∀ x, ¬ de_constantClassification x x :=
+  DOLCE.Kit.irreflL (n := N) (R := rl_de_constantClassification) (by decide +kernel)
+/-- `de:tempClassifiedParticular⁻ ∘ dn:rRelTime ⊑ db:presentAt` -/
+theorem ax_db_presentAt_chain20 : ∀ x y z, de_tempClassifiedParticular y x → dn_rRelTime y z → db_presentAt x z :=
+  DOLCE.Kit.chainInv1E (n := N) (R := rl_de_tempClassifiedParticular) (S := rl_dn_rRelTime) (T := rl_db_presentAt) (ER := el_rl_de_tempClassifiedParticular) (by decide +kernel)
+/-- `db:Society ⊑ CollectiveAgent` -/
+theorem ax_db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAgent x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Society) (B := m_CollectiveAgent) (by decide +kernel) x h
+/-- `de:Observation ⊑ Description` -/
+theorem ax_de_Observation_sub_Description : ∀ x, de_Observation x → Description x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Observation) (B := m_Description) (by decide +kernel) x h
+/-- `de:RRelTempClassification ⊑ Classification` -/
+theorem ax_de_RRelTempClassification_sub_Classification : ∀ x, de_RRelTempClassification x → Classification x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_RRelTempClassification) (B := m_Classification) (by decide +kernel) x h
+/-- `dn:RRelTempPart ⊑ Parthood` -/
+theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempPart) (B := m_Parthood) (by decide +kernel) x h
 /-- `dn:RRelTempProperPart ⊑ Parthood` -/
 theorem ax_dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempProperPart) (B := m_Parthood) (by decide +kernel) x h

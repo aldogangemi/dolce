@@ -7,6 +7,21 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `SubObjectPropertyOf(includesTime isSettingFor)` -/
+theorem ax_includesTime_sub_isSettingFor : ∀ x y, includesTime x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesTime) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(includesWhole isSettingFor)` -/
+theorem ax_includesWhole_sub_isSettingFor : ∀ x y, includesWhole x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_includesWhole) (S := rl_isSettingFor) (by decide +kernel)
+/-- `SubObjectPropertyOf(introduces associatedWith)` -/
+theorem ax_introduces_sub_associatedWith : ∀ x y, introduces x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_introduces) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(involvesAgent hasParticipant)` -/
+theorem ax_involvesAgent_sub_hasParticipant : ∀ x y, involvesAgent x y → hasParticipant x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_involvesAgent) (S := rl_hasParticipant) (by decide +kernel)
+/-- `SubObjectPropertyOf(isAbout associatedWith)` -/
+theorem ax_isAbout_sub_associatedWith : ∀ x y, isAbout x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isAbout) (S := rl_associatedWith) (by decide +kernel)
 /-- `SubObjectPropertyOf(isActionIncludedIn hasSetting)` -/
 theorem ax_isActionIncludedIn_sub_hasSetting : ∀ x y, isActionIncludedIn x y → hasSetting x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isActionIncludedIn) (S := rl_hasSetting) (by decide +kernel)
@@ -31,6 +46,9 @@ theorem ax_isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → is
 /-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
 theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isConceptExpressedBy) (S := rl_isExpressedBy) (by decide +kernel)
+/-- `SubObjectPropertyOf(isConceptIncludedIn hasSetting)` -/
+theorem ax_isConceptIncludedIn_sub_hasSetting : ∀ x y, isConceptIncludedIn x y → hasSetting x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isConceptIncludedIn) (S := rl_hasSetting) (by decide +kernel)
 /-- `SubObjectPropertyOf(isConceptUsedIn associatedWith)` -/
 theorem ax_isConceptUsedIn_sub_associatedWith : ∀ x y, isConceptUsedIn x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isConceptUsedIn) (S := rl_associatedWith) (by decide +kernel)
@@ -343,29 +361,11 @@ theorem ax_includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ 
 /-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
 theorem ax_includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesAttribute) (S := rl_isAttributeIncludedIn) (ER := el_rl_includesAttribute) (ES := el_rl_isAttributeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
+theorem ax_includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesConcept) (S := rl_isConceptIncludedIn) (ER := el_rl_includesConcept) (ES := el_rl_isConceptIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
 theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesEntity) (S := rl_isEntityIncludedIn) (ER := el_rl_includesEntity) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
-theorem ax_includesEvent_inv_isEventIncludedIn : ∀ x y, includesEvent x y ↔ isEventIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesEvent) (S := rl_isEventIncludedIn) (ER := el_rl_includesEvent) (ES := el_rl_isEventIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesObject isObjectIncludedIn)` -/
-theorem ax_includesObject_inv_isObjectIncludedIn : ∀ x y, includesObject x y ↔ isObjectIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesObject) (S := rl_isObjectIncludedIn) (ER := el_rl_includesObject) (ES := el_rl_isObjectIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesPart isPartIncludedIn)` -/
-theorem ax_includesPart_inv_isPartIncludedIn : ∀ x y, includesPart x y ↔ isPartIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesPart) (S := rl_isPartIncludedIn) (ER := el_rl_includesPart) (ES := el_rl_isPartIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesPlace isPlaceIncludedIn)` -/
-theorem ax_includesPlace_inv_isPlaceIncludedIn : ∀ x y, includesPlace x y ↔ isPlaceIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesPlace) (S := rl_isPlaceIncludedIn) (ER := el_rl_includesPlace) (ES := el_rl_isPlaceIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesTime isTimeIncludedIn)` -/
-theorem ax_includesTime_inv_isTimeIncludedIn : ∀ x y, includesTime x y ↔ isTimeIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesTime) (S := rl_isTimeIncludedIn) (ER := el_rl_includesTime) (ES := el_rl_isTimeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
-theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
-theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
 
 end Bridge.Model

@@ -124,6 +124,21 @@ theorem selection_does_not_play :
     (by decide +kernel : ¬ Core.Model.fs_playsRoleIn anna role_buyer),
     (by decide +kernel : ¬ Core.Model.fs_playsRoleIn anna frame_buy)⟩
 
+/-- **Playing a role at a time.** A `Classification` of a person as buyer, at a time, makes the person play a role
+in the frame, while the time interval and the role itself are not classified as buyer. -/
+theorem buyer_at_a_time :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (c x r t f : E),
+      Classification (L := Framester.Literal) c ∧ includesEntity (L := Framester.Literal) c x ∧ includesConcept (L := Framester.Literal) c r ∧ includesTime (L := Framester.Literal) c t ∧
+      fs_playsRoleIn x f ∧ ¬ isClassifiedBy (L := Framester.Literal) t r ∧ ¬ isClassifiedBy (L := Framester.Literal) r r :=
+  ⟨Core.Model.E, Core.Model.model, being_buyer, carl, role_buyer, last_week, frame_buy,
+    (by decide +kernel : Core.Model.Classification being_buyer),
+    (by decide +kernel : Core.Model.includesEntity being_buyer carl),
+    (by decide +kernel : Core.Model.includesConcept being_buyer role_buyer),
+    (by decide +kernel : Core.Model.includesTime being_buyer last_week),
+    (by decide +kernel : Core.Model.fs_playsRoleIn carl frame_buy),
+    (by decide +kernel : ¬ Core.Model.isClassifiedBy last_week role_buyer),
+    (by decide +kernel : ¬ Core.Model.isClassifiedBy role_buyer role_buyer)⟩
+
 /-- **Permissive overlap (DUL 4.6).** An object can overlap a region. -/
 theorem object_overlaps_region :
     ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (a r : E),

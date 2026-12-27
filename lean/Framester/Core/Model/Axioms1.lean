@@ -52,15 +52,15 @@ theorem ax_ChemicalObject_sub_PhysicalBody : ∀ x, ChemicalObject x → Physica
 /-- `SubClassOf(Classification TimeIndexedRelation)` -/
 theorem ax_Classification_sub_TimeIndexedRelation : ∀ x, Classification x → TimeIndexedRelation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Classification) (B := m_TimeIndexedRelation) (by decide +kernel) x h
-/-- `SubClassOf(Classification ∃isSettingFor.Concept)` -/
-theorem ax_Classification_sub_some_isSettingFor_Concept : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Concept y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(Classification ∃isSettingFor.Entity)` -/
-theorem ax_Classification_sub_some_isSettingFor_Entity : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ Entity y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(Classification ∃isSettingFor.TimeInterval)` -/
-theorem ax_Classification_sub_some_isSettingFor_TimeInterval : ∀ x, Classification x → (∃ y1, isSettingFor x y1 ∧ TimeInterval y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_isSettingFor) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Classification ∃includesConcept.Concept)` -/
+theorem ax_Classification_sub_some_includesConcept_Concept : ∀ x, Classification x → (∃ y1, includesConcept x y1 ∧ Concept y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_includesConcept) (D := m_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Classification ∃includesEntity.Entity)` -/
+theorem ax_Classification_sub_some_includesEntity_Entity : ∀ x, Classification x → (∃ y1, includesEntity x y1 ∧ Entity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Classification ∃includesTime.TimeInterval)` -/
+theorem ax_Classification_sub_some_includesTime_TimeInterval : ∀ x, Classification x → (∃ y1, includesTime x y1 ∧ TimeInterval y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Classification) (R := rl_includesTime) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `SubClassOf(Collection ∀hasPart.Collection)` -/
 theorem ax_Collection_sub_only_hasPart_Collection : ∀ x, Collection x → (∀ y1, hasPart x y1 → Collection y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Collection) (R := rl_hasPart) (D := m_Collection) (by decide +kernel) x hx y hy

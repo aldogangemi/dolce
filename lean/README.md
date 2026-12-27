@@ -18,7 +18,7 @@ It also translates the [Framester schema](#framester-schema-194-proposed) with i
 | | DUL 4.6 | d0 1.7 |
 |---|---|---|
 | Classes | 82 | 10 (prefixed `d0_`) |
-| Object properties | 123 | 2 |
+| Object properties | 125 | 2 |
 | Data properties | 5 | 0 |
 | Logical axioms | 662 | 23 |
 
@@ -33,8 +33,8 @@ class DUL.D0.TheoryD0 (E : Type u) (L : outParam (Type v)) extends DUL.Theory E 
 
 So every theorem is proved for an arbitrary model, and Lean's own logic gains no axioms.
 
-**HasKey.** In OWL, `HasKey` applies only to named individuals. That covers DUL's five
-3-place keys, on `Parthood`, `BeingAt` and the three Attribution classes. Lean has no notion of "named", so its first-order
+**HasKey.** In OWL, `HasKey` applies only to named individuals. That covers DUL's six
+3-place keys, on `Parthood`, `BeingAt`, `Classification` and the three Attribution classes. Lean has no notion of "named", so its first-order
 reading applies to all elements and is strictly stronger. These keys are therefore kept apart, in
 `TheoryWithKeys` and `TheoryWithKeysD0`. All models below satisfy the keyed theories, so every
 positive result also holds for the weaker OWL reading.
@@ -42,7 +42,9 @@ positive result also holds for the weaker OWL reading.
 **DUL 4.6 (27 Dec 2026).** Two universal restrictions are gone. Without `Object ⊑ ∀isClassifiedBy.Role`, one
 concept can classify entities of any kind (`Framester.Independence.role_of_object_and_event`). Without
 `Region ⊑ ∀overlaps.Region`, a region can overlap an object (`Framester.Independence.object_overlaps_region`);
-up to 4.5 that was impossible.
+up to 4.5 that was impossible. `Classification` now has its own properties and key (`includesEntity`,
+`includesConcept`, `includesTime`), and the chain `isEntityIncludedIn ∘ includesConcept ⊑ isClassifiedBy`
+derives the binary relation from it: `isClassifiedBy` means "classified at some time".
 
 **DUL 4.5 (Dec 2026).** `../DUL.owl` includes the Attribution pattern (`Attribution`,
 `IndividualAttribution`, `DimensionalAttribution`, `includesAttribute`), keyed on
@@ -142,12 +144,13 @@ individuals are not translated.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 223 classes satisfiable together (265 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 223 classes satisfiable together (268 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
 | A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
 | A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
 | One role can classify an object and an event (since DUL 4.6) | `Independence.role_of_object_and_event` |
-| `playsRoleIn` is the reduction of playing a role at a time, given a property for the classifying concept of a `Classification`; DUL's axioms alone do not tell the concept apart from the classified entity | `Framester/TimeIndexed.lean` |
+| Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
+| All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
 | The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
 
 `Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
@@ -160,7 +163,7 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 18 intended readings with it.
+`tools/check_intended.py` checks 23 intended readings with it.
 
 ## How the models are checked
 

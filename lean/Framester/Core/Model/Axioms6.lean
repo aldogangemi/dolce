@@ -7,6 +7,27 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
+theorem ax_includesEvent_inv_isEventIncludedIn : ∀ x y, includesEvent x y ↔ isEventIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesEvent) (S := rl_isEventIncludedIn) (ER := el_rl_includesEvent) (ES := el_rl_isEventIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesObject isObjectIncludedIn)` -/
+theorem ax_includesObject_inv_isObjectIncludedIn : ∀ x y, includesObject x y ↔ isObjectIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesObject) (S := rl_isObjectIncludedIn) (ER := el_rl_includesObject) (ES := el_rl_isObjectIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesPart isPartIncludedIn)` -/
+theorem ax_includesPart_inv_isPartIncludedIn : ∀ x y, includesPart x y ↔ isPartIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesPart) (S := rl_isPartIncludedIn) (ER := el_rl_includesPart) (ES := el_rl_isPartIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesPlace isPlaceIncludedIn)` -/
+theorem ax_includesPlace_inv_isPlaceIncludedIn : ∀ x y, includesPlace x y ↔ isPlaceIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesPlace) (S := rl_isPlaceIncludedIn) (ER := el_rl_includesPlace) (ES := el_rl_isPlaceIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesTime isTimeIncludedIn)` -/
+theorem ax_includesTime_inv_isTimeIncludedIn : ∀ x y, includesTime x y ↔ isTimeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesTime) (S := rl_isTimeIncludedIn) (ER := el_rl_includesTime) (ES := el_rl_isTimeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
+theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
+theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(involvesAgent isAgentInvolvedIn)` -/
 theorem ax_involvesAgent_inv_isAgentInvolvedIn : ∀ x y, involvesAgent x y ↔ isAgentInvolvedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_involvesAgent) (S := rl_isAgentInvolvedIn) (ER := el_rl_involvesAgent) (ES := el_rl_isAgentInvolvedIn) (by decide +kernel) (by decide +kernel)
@@ -127,6 +148,9 @@ theorem ax_expresses_chain1 : ∀ x y z, hasPart x y → expresses y z → expre
 /-- `SubObjectPropertyOf(ObjectPropertyChain(hasSetting isSettingFor) sameSettingAs)` -/
 theorem ax_sameSettingAs_chain1 : ∀ x y z, hasSetting x y → isSettingFor y z → sameSettingAs x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_hasSetting) (S := rl_isSettingFor) (T := rl_sameSettingAs) (ER := el_rl_hasSetting) (by decide +kernel)
+/-- `SubObjectPropertyOf(ObjectPropertyChain(isEntityIncludedIn includesConcept) isClassifiedBy)` -/
+theorem ax_isClassifiedBy_chain1 : ∀ x y z, isEntityIncludedIn x y → includesConcept y z → isClassifiedBy x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isEntityIncludedIn) (S := rl_includesConcept) (T := rl_isClassifiedBy) (ER := el_rl_isEntityIncludedIn) (by decide +kernel)
 /-- `SubObjectPropertyOf(ObjectPropertyChain(isParticipantIn hasParticipant) coparticipatesWith)` -/
 theorem ax_coparticipatesWith_chain1 : ∀ x y z, isParticipantIn x y → hasParticipant y z → coparticipatesWith x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isParticipantIn) (S := rl_hasParticipant) (T := rl_coparticipatesWith) (ER := el_rl_isParticipantIn) (by decide +kernel)
@@ -184,6 +208,9 @@ theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b �
 /-- `HasKey(BeingAt () (includesEntity includesPlace includesTime))` -/
 theorem ax_BeingAt_key : ∀ a b v0 v1 v2, BeingAt a → BeingAt b → includesEntity a v0 → includesEntity b v0 → includesPlace a v1 → includesPlace b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   DOLCE.Kit.key3L (n := N) (C := m_BeingAt) (P := rl_includesEntity) (Q := rl_includesPlace) (R := rl_includesTime) (by decide +kernel)
+/-- `HasKey(Classification () (includesEntity includesConcept includesTime))` -/
+theorem ax_Classification_key : ∀ a b v0 v1 v2, Classification a → Classification b → includesEntity a v0 → includesEntity b v0 → includesConcept a v1 → includesConcept b v1 → includesTime a v2 → includesTime b v2 → a = b :=
+  DOLCE.Kit.key3L (n := N) (C := m_Classification) (P := rl_includesEntity) (Q := rl_includesConcept) (R := rl_includesTime) (by decide +kernel)
 /-- `HasKey(DimensionalAttribution () (includesEntity includesAttribute includesTime))` -/
 theorem ax_DimensionalAttribution_key : ∀ a b v0 v1 v2, DimensionalAttribution a → DimensionalAttribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   DOLCE.Kit.key3L (n := N) (C := m_DimensionalAttribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
@@ -355,32 +382,5 @@ theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y →
 /-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
 theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
-/-- `domain(sem:relatedMeaning) = sem:Meaning` -/
-theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sit:hasSetting) = Thing` -/
-theorem ax_sit_hasSetting_domain : ∀ x y, sit_hasSetting x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(sit:isSettingFor) = sit:Situation` -/
-theorem ax_sit_isSettingFor_domain : ∀ x y, sit_isSettingFor x y → sit_Situation x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sit_isSettingFor) (D := m_sit_Situation) (by decide +kernel) x y h
-/-- `range(sem:denotes) = sem:Reference` -/
-theorem ax_sem_denotes_range : ∀ x y, sem_denotes x y → sem_Reference y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_denotes) (D := m_sem_Reference) (by decide +kernel) x y h
-/-- `range(sem:expresses) = sem:Meaning` -/
-theorem ax_sem_expresses_range : ∀ x y, sem_expresses x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_expresses) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasConceptualization) = sem:Meaning` -/
-theorem ax_sem_hasConceptualization_range : ∀ x y, sem_hasConceptualization x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasConceptualization) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasInterpretant) = sem:Meaning` -/
-theorem ax_sem_hasInterpretant_range : ∀ x y, sem_hasInterpretant x y → sem_Meaning y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `range(sem:hasManifestation) = sem:Manifestation` -/
-theorem ax_sem_hasManifestation_range : ∀ x y, sem_hasManifestation x y → sem_Manifestation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) x y h
-/-- `range(sem:isConceptualizationOf) = sem:Reference` -/
-theorem ax_sem_isConceptualizationOf_range : ∀ x y, sem_isConceptualizationOf x y → sem_Reference y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x y h
 
 end Framester.Core.Model

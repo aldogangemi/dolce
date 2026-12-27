@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `ObjectPropertyDomain(isAbout InformationObject)` -/
+theorem ax_isAbout_domain : ∀ x y, isAbout x y → InformationObject x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isAbout) (D := m_InformationObject) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(isActionIncludedIn Action)` -/
 theorem ax_isActionIncludedIn_domain : ∀ x y, isActionIncludedIn x y → Action x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isActionIncludedIn) (D := m_Action) (by decide +kernel) x y h
@@ -31,6 +34,9 @@ theorem ax_isComponentOf_domain : ∀ x y, isComponentOf x y → Entity x :=
 /-- `ObjectPropertyDomain(isConceptExpressedBy Concept)` -/
 theorem ax_isConceptExpressedBy_domain : ∀ x y, isConceptExpressedBy x y → Concept x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptExpressedBy) (D := m_Concept) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConceptIncludedIn Concept)` -/
+theorem ax_isConceptIncludedIn_domain : ∀ x y, isConceptIncludedIn x y → Concept x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptIncludedIn) (D := m_Concept) (by decide +kernel) x y h
 /-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
 theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptUsedIn) (D := m_Concept) (by decide +kernel) x y h
@@ -337,6 +343,9 @@ theorem ax_includesAgent_range : ∀ x y, includesAgent x y → Agent y :=
 /-- `ObjectPropertyRange(includesAttribute (Quality ⊔ Region))` -/
 theorem ax_includesAttribute_range : ∀ x y, includesAttribute x y → (Quality y ∨ Region y) :=
   fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_includesAttribute) (D := (m_Quality ||| m_Region)) (by decide +kernel) x y h))
+/-- `ObjectPropertyRange(includesConcept Concept)` -/
+theorem ax_includesConcept_range : ∀ x y, includesConcept x y → Concept y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesConcept) (D := m_Concept) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(includesEntity Entity)` -/
 theorem ax_includesEntity_range : ∀ x y, includesEntity x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesEntity) (D := m_Entity) (by decide +kernel) x y h
@@ -358,14 +367,5 @@ theorem ax_includesTime_range : ∀ x y, includesTime x y → TimeInterval y :=
 /-- `ObjectPropertyRange(includesWhole Entity)` -/
 theorem ax_includesWhole_range : ∀ x y, includesWhole x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_includesWhole) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(introduces SocialAgent)` -/
-theorem ax_introduces_range : ∀ x y, introduces x y → SocialAgent y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_introduces) (D := m_SocialAgent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(involvesAgent Agent)` -/
-theorem ax_involvesAgent_range : ∀ x y, involvesAgent x y → Agent y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_involvesAgent) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isAbout Entity)` -/
-theorem ax_isAbout_range : ∀ x y, isAbout x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAbout) (D := m_Entity) (by decide +kernel) x y h
 
 end Framester.Core.Model

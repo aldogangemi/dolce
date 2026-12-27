@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(fn:LU_status) = xsd:string` -/
+theorem ax_fn_LU_status_range : ∀ x v, fn_LU_status x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:annotationSet_ID) = xsd:int` -/
+theorem ax_fn_annotationSet_ID_range : ∀ x v, fn_annotationSet_ID x v → xsd_int v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:annotationSet_cDate) = xsd:string` -/
+theorem ax_fn_annotationSet_cDate_range : ∀ x v, fn_annotationSet_cDate x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:annotationSet_cxnID) = xsd:int` -/
+theorem ax_fn_annotationSet_cxnID_range : ∀ x v, fn_annotationSet_cxnID x v → xsd_int v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:annotationSet_cxnName) = xsd:string` -/
+theorem ax_fn_annotationSet_cxnName_range : ∀ x v, fn_annotationSet_cxnName x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:annotationSet_status) = xsd:string` -/
+theorem ax_fn_annotationSet_status_range : ∀ x v, fn_annotationSet_status x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:corpDoc_ID) = xsd:int` -/
+theorem ax_fn_corpDoc_ID_range : ∀ x v, fn_corpDoc_ID x v → xsd_int v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:corpDoc_name) = xsd:string` -/
+theorem ax_fn_corpDoc_name_range : ∀ x v, fn_corpDoc_name x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:definition) = xsd:string` -/
+theorem ax_fn_definition_range : ∀ x v, fn_definition x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:document_ID) = xsd:int` -/
 theorem ax_fn_document_ID_range : ∀ x v, fn_document_ID x v → xsd_int v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
@@ -340,32 +367,5 @@ theorem ax_vn_hasNegativeSelectionalRestriction_domain : ∀ x y, vn_hasNegative
 /-- `domain(vn:hasPredicate) = vn:VerbClass` -/
 theorem ax_vn_hasPredicate_domain : ∀ x y, vn_hasPredicate x y → vn_VerbClass x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasPredicate) (D := m_vn_VerbClass) (by decide +kernel) x y h
-/-- `domain(vn:hasSelectionalRestriction) = vn:Argument` -/
-theorem ax_vn_hasSelectionalRestriction_domain : ∀ x y, vn_hasSelectionalRestriction x y → vn_Argument x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasSelectionalRestriction) (D := m_vn_Argument) (by decide +kernel) x y h
-/-- `domain(vn:subClassOfVC) = vn:VerbClass` -/
-theorem ax_vn_subClassOfVC_domain : ∀ x y, vn_subClassOfVC x y → vn_VerbClass x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_subClassOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
-/-- `range(mn:composesWith) = mn:Metaphor` -/
-theorem ax_mn_composesWith_range : ∀ x y, mn_composesWith x y → mn_Metaphor y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_composesWith) (D := m_mn_Metaphor) (by decide +kernel) x y h
-/-- `range(mn:frameType) = mn:FrameType` -/
-theorem ax_mn_frameType_range : ∀ x y, mn_frameType x y → mn_FrameType y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_frameType) (D := m_mn_FrameType) (by decide +kernel) x y h
-/-- `range(mn:frequentlyInteractsWith) = mn:Metaphor` -/
-theorem ax_mn_frequentlyInteractsWith_range : ∀ x y, mn_frequentlyInteractsWith x y → mn_Metaphor y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_frequentlyInteractsWith) (D := m_mn_Metaphor) (by decide +kernel) x y h
-/-- `range(mn:genericRole) = mn:GenericRole` -/
-theorem ax_mn_genericRole_range : ∀ x y, mn_genericRole x y → mn_GenericRole y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_genericRole) (D := m_mn_GenericRole) (by decide +kernel) x y h
-/-- `range(mn:hasAsTransitiveSubpart) = mn:Metaphor` -/
-theorem ax_mn_hasAsTransitiveSubpart_range : ∀ x y, mn_hasAsTransitiveSubpart x y → mn_Metaphor y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasAsTransitiveSubpart) (D := m_mn_Metaphor) (by decide +kernel) x y h
-/-- `range(mn:hasMapping) = mn:MetaphoricRoleMapping` -/
-theorem ax_mn_hasMapping_range : ∀ x y, mn_hasMapping x y → mn_MetaphoricRoleMapping y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasMapping) (D := m_mn_MetaphoricRoleMapping) (by decide +kernel) x y h
-/-- `range(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor` -/
-theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → mn_Metaphor y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (D := m_mn_Metaphor) (by decide +kernel) x y h
 
 end Framester.Core.Model

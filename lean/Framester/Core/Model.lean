@@ -400,6 +400,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   includesAction := Framester.Core.Model.includesAction
   includesAgent := Framester.Core.Model.includesAgent
   includesAttribute := Framester.Core.Model.includesAttribute
+  includesConcept := Framester.Core.Model.includesConcept
   includesEntity := Framester.Core.Model.includesEntity
   includesEvent := Framester.Core.Model.includesEvent
   includesObject := Framester.Core.Model.includesObject
@@ -418,6 +419,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   isClassifiedBy := Framester.Core.Model.isClassifiedBy
   isComponentOf := Framester.Core.Model.isComponentOf
   isConceptExpressedBy := Framester.Core.Model.isConceptExpressedBy
+  isConceptIncludedIn := Framester.Core.Model.isConceptIncludedIn
   isConceptUsedIn := Framester.Core.Model.isConceptUsedIn
   isConceptualizedBy := Framester.Core.Model.isConceptualizedBy
   isConcretelyExpressedBy := Framester.Core.Model.isConcretelyExpressedBy
@@ -726,9 +728,9 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   BiologicalObject_sub_PhysicalBody := ax_BiologicalObject_sub_PhysicalBody
   ChemicalObject_sub_PhysicalBody := ax_ChemicalObject_sub_PhysicalBody
   Classification_sub_TimeIndexedRelation := ax_Classification_sub_TimeIndexedRelation
-  Classification_sub_some_isSettingFor_Concept := ax_Classification_sub_some_isSettingFor_Concept
-  Classification_sub_some_isSettingFor_Entity := ax_Classification_sub_some_isSettingFor_Entity
-  Classification_sub_some_isSettingFor_TimeInterval := ax_Classification_sub_some_isSettingFor_TimeInterval
+  Classification_sub_some_includesConcept_Concept := ax_Classification_sub_some_includesConcept_Concept
+  Classification_sub_some_includesEntity_Entity := ax_Classification_sub_some_includesEntity_Entity
+  Classification_sub_some_includesTime_TimeInterval := ax_Classification_sub_some_includesTime_TimeInterval
   Collection_sub_only_hasPart_Collection := ax_Collection_sub_only_hasPart_Collection
   Collection_sub_SocialObject := ax_Collection_sub_SocialObject
   Collective_sub_only_hasMember_Agent := ax_Collective_sub_only_hasMember_Agent
@@ -941,6 +943,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   includesAction_domain := ax_includesAction_domain
   includesAgent_domain := ax_includesAgent_domain
   includesAttribute_domain := ax_includesAttribute_domain
+  includesConcept_domain := ax_includesConcept_domain
   includesEntity_domain := ax_includesEntity_domain
   includesEvent_domain := ax_includesEvent_domain
   includesObject_domain := ax_includesObject_domain
@@ -959,6 +962,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   isClassifiedBy_domain := ax_isClassifiedBy_domain
   isComponentOf_domain := ax_isComponentOf_domain
   isConceptExpressedBy_domain := ax_isConceptExpressedBy_domain
+  isConceptIncludedIn_domain := ax_isConceptIncludedIn_domain
   isConceptUsedIn_domain := ax_isConceptUsedIn_domain
   isConceptualizedBy_domain := ax_isConceptualizedBy_domain
   isConcretelyExpressedBy_domain := ax_isConcretelyExpressedBy_domain
@@ -1061,6 +1065,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   includesAction_range := ax_includesAction_range
   includesAgent_range := ax_includesAgent_range
   includesAttribute_range := ax_includesAttribute_range
+  includesConcept_range := ax_includesConcept_range
   includesEntity_range := ax_includesEntity_range
   includesEvent_range := ax_includesEvent_range
   includesObject_range := ax_includesObject_range
@@ -1079,6 +1084,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   isClassifiedBy_range := ax_isClassifiedBy_range
   isComponentOf_range := ax_isComponentOf_range
   isConceptExpressedBy_range := ax_isConceptExpressedBy_range
+  isConceptIncludedIn_range := ax_isConceptIncludedIn_range
   isConceptUsedIn_range := ax_isConceptUsedIn_range
   isConceptualizedBy_range := ax_isConceptualizedBy_range
   isConcretelyExpressedBy_range := ax_isConcretelyExpressedBy_range
@@ -1181,6 +1187,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   includesAction_sub_isSettingFor := ax_includesAction_sub_isSettingFor
   includesAgent_sub_isSettingFor := ax_includesAgent_sub_isSettingFor
   includesAttribute_sub_isSettingFor := ax_includesAttribute_sub_isSettingFor
+  includesConcept_sub_isSettingFor := ax_includesConcept_sub_isSettingFor
   includesEntity_sub_isSettingFor := ax_includesEntity_sub_isSettingFor
   includesEvent_sub_isSettingFor := ax_includesEvent_sub_isSettingFor
   includesObject_sub_isSettingFor := ax_includesObject_sub_isSettingFor
@@ -1199,6 +1206,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   isClassifiedBy_sub_associatedWith := ax_isClassifiedBy_sub_associatedWith
   isComponentOf_sub_isPropertPartOf := ax_isComponentOf_sub_isPropertPartOf
   isConceptExpressedBy_sub_isExpressedBy := ax_isConceptExpressedBy_sub_isExpressedBy
+  isConceptIncludedIn_sub_hasSetting := ax_isConceptIncludedIn_sub_hasSetting
   isConceptUsedIn_sub_associatedWith := ax_isConceptUsedIn_sub_associatedWith
   isConceptualizedBy_sub_associatedWith := ax_isConceptualizedBy_sub_associatedWith
   isConcretelyExpressedBy_sub_associatedWith := ax_isConcretelyExpressedBy_sub_associatedWith
@@ -1303,6 +1311,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   includesAction_inv_isActionIncludedIn := ax_includesAction_inv_isActionIncludedIn
   includesAgent_inv_isAgentIncludedIn := ax_includesAgent_inv_isAgentIncludedIn
   includesAttribute_inv_isAttributeIncludedIn := ax_includesAttribute_inv_isAttributeIncludedIn
+  includesConcept_inv_isConceptIncludedIn := ax_includesConcept_inv_isConceptIncludedIn
   includesEntity_inv_isEntityIncludedIn := ax_includesEntity_inv_isEntityIncludedIn
   includesEvent_inv_isEventIncludedIn := ax_includesEvent_inv_isEventIncludedIn
   includesObject_inv_isObjectIncludedIn := ax_includesObject_inv_isObjectIncludedIn
@@ -1351,6 +1360,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   describes_chain1 := ax_describes_chain1
   expresses_chain1 := ax_expresses_chain1
   sameSettingAs_chain1 := ax_sameSettingAs_chain1
+  isClassifiedBy_chain1 := ax_isClassifiedBy_chain1
   coparticipatesWith_chain1 := ax_coparticipatesWith_chain1
   hasInScope_chain1 := ax_hasInScope_chain1
   realizesInformationAbout_chain1 := ax_realizesInformationAbout_chain1
@@ -1370,6 +1380,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   hasRegionDataValue_sub_hasDataValue := ax_hasRegionDataValue_sub_hasDataValue
   Attribution_key := ax_Attribution_key
   BeingAt_key := ax_BeingAt_key
+  Classification_key := ax_Classification_key
   DimensionalAttribution_key := ax_DimensionalAttribution_key
   IndividualAttribution_key := ax_IndividualAttribution_key
   Parthood_key := ax_Parthood_key

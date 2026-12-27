@@ -34,6 +34,9 @@ POSSIBLE = {
     'an event has one participant': ':walk a dul:Event ; dul:hasParticipant :john ; a [ a owl:Restriction ; owl:onProperty dul:hasParticipant ; owl:maxCardinality 1 ] .',
     'one role classifies an object and an event': ':theme a fs:SemanticRole . :mary a dul:Object ; dul:isClassifiedBy :theme . :run a dul:Event ; dul:isClassifiedBy :theme .',
     'satisfying a selection is not playing the role': ':r2 a fs:SemanticRole ; fs:unarySelection :sentient . :anna dul:isClassifiedBy :sentient . ' + NOT(':anna', 'fs:playsRoleIn', ':r2'),
+    'being buyer at a time does not classify the time or the role': ':cl a dul:Classification ; dul:includesEntity :carl ; dul:includesConcept :r3 ; dul:includesTime :t3 . :r3 a fs:SemanticRole . '
+        + NOT(':t3', 'dul:isClassifiedBy', ':r3') + NOT(':r3', 'dul:isClassifiedBy', ':r3'),
+    'a classification is a setting for a concept it does not classify by': ':cl4 a dul:Classification ; dul:isSettingFor :c4 . :c4 a dul:Concept . ' + NOT(':cl4', 'dul:includesConcept', ':c4'),
     'an object overlaps a region': ':o1 a dul:Object ; dul:overlaps :area . :area a dul:Region .',
 }
 IMPOSSIBLE = {
@@ -43,6 +46,9 @@ IMPOSSIBLE = {
     'a selection is no projection of its role': ':r fs:unarySelection :c . ' + NOT(':c', 'fs:projectionOf', ':r'),
     "a frame element's selectional semantic type is no selection": ':r fs:selectionalSemType :c . ' + NOT(':r', 'fs:unarySelection', ':c'),
     'the buyer plays no role in the frame': ':x dul:isClassifiedBy :r . :r fs:semanticRoleOf :f . ' + NOT(':x', 'fs:playsRoleIn', ':f'),
+    'classified in a Classification, but not classified': ':cl dul:includesEntity :x ; dul:includesConcept :r . ' + NOT(':x', 'dul:isClassifiedBy', ':r'),
+    'buyer at some time, but plays no role in the frame': ':cl dul:includesEntity :x ; dul:includesConcept :r ; dul:includesTime :t . :r fs:semanticRoleOf :f . ' + NOT(':x', 'fs:playsRoleIn', ':f'),
+    'a classification includes no concept': ':cl a dul:Classification , [ a owl:Restriction ; owl:onProperty dul:includesConcept ; owl:maxCardinality 0 ] .',
     'participants of one event are not in the same setting': ':e dul:hasParticipant :a , :b . ' + NOT(':a', 'dul:sameSettingAs', ':b'),
 }
 

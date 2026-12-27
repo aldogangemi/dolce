@@ -27,9 +27,12 @@ abbrev word_underneath : Framester.Core.Model.E := ⟨243, by decide⟩
 abbrev anna : Framester.Core.Model.E := ⟨244, by decide⟩
 abbrev role_theme : Framester.Core.Model.E := ⟨245, by decide⟩
 abbrev some_region : Framester.Core.Model.E := ⟨246, by decide⟩
-abbrev solo_event : Framester.Core.Model.E := ⟨247, by decide⟩
-abbrev solo_walker : Framester.Core.Model.E := ⟨248, by decide⟩
-abbrev class_d0 : Framester.Core.Model.E := ⟨249, by decide⟩
-abbrev class_dul : Framester.Core.Model.E := ⟨250, by decide⟩
+abbrev carl : Framester.Core.Model.E := ⟨247, by decide⟩
+abbrev being_buyer : Framester.Core.Model.E := ⟨248, by decide⟩
+abbrev last_week : Framester.Core.Model.E := ⟨249, by decide⟩
+abbrev solo_event : Framester.Core.Model.E := ⟨250, by decide⟩
+abbrev solo_walker : Framester.Core.Model.E := ⟨251, by decide⟩
+abbrev class_d0 : Framester.Core.Model.E := ⟨252, by decide⟩
+abbrev class_dul : Framester.Core.Model.E := ⟨253, by decide⟩
 
 end Framester.Core.Scenario

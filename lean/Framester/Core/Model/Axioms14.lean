@@ -7,6 +7,33 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(vn:hasSelectionalRestriction) = vn:Argument` -/
+theorem ax_vn_hasSelectionalRestriction_domain : ∀ x y, vn_hasSelectionalRestriction x y → vn_Argument x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasSelectionalRestriction) (D := m_vn_Argument) (by decide +kernel) x y h
+/-- `domain(vn:subClassOfVC) = vn:VerbClass` -/
+theorem ax_vn_subClassOfVC_domain : ∀ x y, vn_subClassOfVC x y → vn_VerbClass x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_subClassOfVC) (D := m_vn_VerbClass) (by decide +kernel) x y h
+/-- `range(mn:composesWith) = mn:Metaphor` -/
+theorem ax_mn_composesWith_range : ∀ x y, mn_composesWith x y → mn_Metaphor y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_composesWith) (D := m_mn_Metaphor) (by decide +kernel) x y h
+/-- `range(mn:frameType) = mn:FrameType` -/
+theorem ax_mn_frameType_range : ∀ x y, mn_frameType x y → mn_FrameType y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_frameType) (D := m_mn_FrameType) (by decide +kernel) x y h
+/-- `range(mn:frequentlyInteractsWith) = mn:Metaphor` -/
+theorem ax_mn_frequentlyInteractsWith_range : ∀ x y, mn_frequentlyInteractsWith x y → mn_Metaphor y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_frequentlyInteractsWith) (D := m_mn_Metaphor) (by decide +kernel) x y h
+/-- `range(mn:genericRole) = mn:GenericRole` -/
+theorem ax_mn_genericRole_range : ∀ x y, mn_genericRole x y → mn_GenericRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_genericRole) (D := m_mn_GenericRole) (by decide +kernel) x y h
+/-- `range(mn:hasAsTransitiveSubpart) = mn:Metaphor` -/
+theorem ax_mn_hasAsTransitiveSubpart_range : ∀ x y, mn_hasAsTransitiveSubpart x y → mn_Metaphor y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasAsTransitiveSubpart) (D := m_mn_Metaphor) (by decide +kernel) x y h
+/-- `range(mn:hasMapping) = mn:MetaphoricRoleMapping` -/
+theorem ax_mn_hasMapping_range : ∀ x y, mn_hasMapping x y → mn_MetaphoricRoleMapping y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasMapping) (D := m_mn_MetaphoricRoleMapping) (by decide +kernel) x y h
+/-- `range(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor` -/
+theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → mn_Metaphor y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (D := m_mn_Metaphor) (by decide +kernel) x y h
 /-- `range(mn:hasSourceFrame) = mn:Frame` -/
 theorem ax_mn_hasSourceFrame_range : ∀ x y, mn_hasSourceFrame x y → mn_Frame y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasSourceFrame) (D := m_mn_Frame) (by decide +kernel) x y h
@@ -341,32 +368,5 @@ theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
 /-- `fn:AnnotationSet ⊑ sem:Meaning` -/
 theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:CorpDoc ⊑ sem:InformationEntity` -/
-theorem ax_fn_CorpDoc_sub_sem_InformationEntity : ∀ x, fn_CorpDoc x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:Document ⊑ sem:InformationEntity` -/
-theorem ax_fn_Document_sub_sem_InformationEntity : ∀ x, fn_Document x → sem_InformationEntity x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Document) (B := m_sem_InformationEntity) (by decide +kernel) x h
-/-- `fn:FECoreSet ⊑ fs:FrameProjection` -/
-theorem ax_fn_FECoreSet_sub_fs_FrameProjection : ∀ x, fn_FECoreSet x → fs_FrameProjection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FECoreSet) (B := m_fs_FrameProjection) (by decide +kernel) x h
-/-- `fn:FramalLexUnit ⊑ fn:LexUnit` -/
-theorem ax_fn_FramalLexUnit_sub_fn_LexUnit : ∀ x, fn_FramalLexUnit x → fn_LexUnit x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fn_LexUnit) (by decide +kernel) x h
-/-- `fn:FramalLexUnit ⊑ fs:SenseFrame` -/
-theorem ax_fn_FramalLexUnit_sub_fs_SenseFrame : ∀ x, fn_FramalLexUnit x → fs_SenseFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FramalLexUnit) (B := m_fs_SenseFrame) (by decide +kernel) x h
-/-- `fn:Frame ⊑ fs:ConceptualFrame` -/
-theorem ax_fn_Frame_sub_fs_ConceptualFrame : ∀ x, fn_Frame x → fs_ConceptualFrame x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_fs_ConceptualFrame) (by decide +kernel) x h
-/-- `fn:Frame ⊑ ontolex:LexicalConcept` -/
-theorem ax_fn_Frame_sub_ontolex_LexicalConcept : ∀ x, fn_Frame x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `fn:Frame ⊑ sem:Meaning` -/
-theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
-theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
 
 end Framester.Core.Model
