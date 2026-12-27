@@ -76,6 +76,23 @@ MODULES['fscore'] = dict(
     keys_parent='DUL.D0.TheoryWithKeysD0 E Framester.Literal',
     prior=['axiom_index.json', 'axiom_index_d0.json'] + [f'axiom_index_{m}.json' for m in _parts])
 
+# The Core Legal Ontology and its two extensions (../clo), over DUL 4.6. CLO imports DUL only; d0 is
+# added in the joint theory (CLO/Joint.lean, hand-written).
+CL = '../clo'
+MODULES['clocore'] = dict(
+    sfx='Cl', ns='CLO.Core', dir='CLO/Core', srcs=[f'{CL}/corelegal.owl'], prev=['../DUL.owl'],
+    title='Core Legal Ontology 8.6 (aldogangemi/corelegalontology, corelegal.owl), over DUL 4.6',
+    src='http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl',
+    sig_parent='DUL.Signature E L', th_parent='DUL.Theory E L', imports=['DUL.Axioms'], data=True,
+    prior=['axiom_index.json', 'axiom_index_d0.json'])
+for _m, _sfx, _d, _f, _t in (('clopositions', 'Np', 'Positions', 'normativepositions', 'CLO Normative Positions 8.1'),
+                             ('cloili', 'Li', 'Ili', 'legalili', 'CLO Legal ILI 8.2')):
+    MODULES[_m] = dict(
+        sfx=_sfx, ns=f'CLO.{_d}', dir=f'CLO/{_d}', srcs=[f'{CL}/{_f}.owl'], prev=['../DUL.owl', f'{CL}/corelegal.owl'],
+        title=f'{_t} (aldogangemi/corelegalontology, {_f}.owl)', src=f'http://www.ontologydesignpatterns.org/ont/clo/{_f}.owl',
+        sig_parent='CLO.Core.SignatureCl E L', th_parent='CLO.Core.TheoryCl E L', imports=['CLO.Core.Axioms'], data=True,
+        prior=['axiom_index.json', 'axiom_index_d0.json', 'axiom_index_clocore.json'])
+
 
 class Fresh:
     def __init__(self): self.i = 0
@@ -230,7 +247,7 @@ def build(mod):
     prior = [f"axiom_index_{m}.json" for m in order[:order.index(mod)]]
     if mod == 'bridge':
         prior += ['axiom_index.json', 'axiom_index_d0.json']
-    if M.get('framester'):
+    if 'prior' in M:
         prior = M['prior']
     for f in prior:
         d = json.load(open(f))

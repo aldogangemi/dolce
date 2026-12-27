@@ -196,6 +196,8 @@ class Gen:
         t = a[0]
         if t == 'sub': return self.sub(a[1], a[2])
         if t == 'equiv': return self.equiv(a[1], a[2])
+        if t == 'gsub' and a[1][1][1][0] != 'some':
+            return None
         if t == 'gsub':
             ((_, A), (_, P, (_, D))), (_, Q, (_, F)) = a[1][1], a[2]
             m_ = f"m_lhs_{A}_{P}"
@@ -316,7 +318,8 @@ def main():
             'axiom_index_epistemic.json': 'DOLCE.Epistemic.Axioms', 'axiom_index_bridge.json': 'Bridge.Axioms',
             'axiom_index.json': 'DUL.Axioms', 'axiom_index_d0.json': 'DUL.D0.Axioms',
             **{f'axiom_index_fs{m.lower()}.json': f'Framester.{m}.Axioms'
-               for m in ('Patterns', 'Skos', 'WordNet', 'FrameNet', 'Lexica', 'Core', 'Aligned')}}
+               for m in ('Patterns', 'Skos', 'WordNet', 'FrameNet', 'Lexica', 'Core', 'Aligned')},
+            **{f'axiom_index_clo{m.lower()}.json': 'CLO.Joint' for m in ('Core', 'Positions', 'Ili')}}
     imports = sorted({'DOLCE.Kit'} | {mods[os.path.basename(f)] for f in idxs})
 
     def mask(xs):
@@ -433,7 +436,8 @@ def main():
     sigs = {}
     for f in [os.path.join(here, '..', 'DUL', 'Signature.lean'), os.path.join(here, '..', 'DUL', 'D0', 'Signature.lean')] + \
             sorted(glob.glob(os.path.join(here, '..', 'DOLCE', '*', 'Signature.lean')) + \
-                   glob.glob(os.path.join(here, '..', 'Framester', '*', 'Signature.lean'))):
+                   glob.glob(os.path.join(here, '..', 'Framester', '*', 'Signature.lean')) + \
+                   glob.glob(os.path.join(here, '..', 'CLO', '*', 'Signature.lean'))):
         ns = cls = None
         for line in open(f):
             m = re.match(r'namespace (\S+)', line)
@@ -441,7 +445,7 @@ def main():
             m = re.match(r'class (\S+)', line)
             if m: cls = m.group(1)
             m = re.match(r'  (\w+) : ', line)
-            if m and cls and m.group(1) not in sigs: sigs[m.group(1)] = (f"{ns}.{cls}", ns.startswith('DUL'))
+            if m and cls and m.group(1) not in sigs: sigs[m.group(1)] = (f"{ns}.{cls}", ns.startswith(('DUL', 'CLO')))
     TNS = INST.rsplit('.', 1)[0]
     ET = "(E : Type) (L : Type)" if with_dul_l else "(E : Type)"
     TA = "E L" if with_dul_l else "E"

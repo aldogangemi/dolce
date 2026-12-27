@@ -1,0 +1,2339 @@
+{
+ "module": "clocore",
+ "ns": "CLO.Core",
+ "sfx": "Cl",
+ "classes": [
+  "clo_AgentRole",
+  "clo_AggravatingCircumstance",
+  "clo_CognitiveEvent",
+  "clo_ConsciousnessEvidence",
+  "clo_ConstitutiveNorm",
+  "clo_Crime",
+  "clo_ExtenuatingCircumstance",
+  "clo_FreeWill",
+  "clo_HumanLegalFact",
+  "clo_IncriminatingNorm",
+  "clo_InstitutionalFact",
+  "clo_IntentionalityEvidence",
+  "clo_JudgmentProcedure",
+  "clo_JudicialDecision",
+  "clo_LegalAct",
+  "clo_LegalAsset",
+  "clo_LegalBehaviour",
+  "clo_LegalCase",
+  "clo_LegalCognitiveFact",
+  "clo_LegalConcept",
+  "clo_LegalContract",
+  "clo_LegalDefinition",
+  "clo_LegalDescription",
+  "clo_LegalDocument",
+  "clo_LegalFact",
+  "clo_LegalFigure",
+  "clo_LegalFunction",
+  "clo_LegalMaxim",
+  "clo_LegalModalDescription",
+  "clo_LegalNorm",
+  "clo_LegalParameter",
+  "clo_LegalQuality",
+  "clo_LegalRole",
+  "clo_LegalSubject",
+  "clo_LegalTask",
+  "clo_LegalText",
+  "clo_LegalTransaction",
+  "clo_LegallyConstructedInstitution",
+  "clo_LegallyRelevantCircumstance",
+  "clo_Legislation",
+  "clo_LegislativeAct",
+  "clo_NaturalLegalFact",
+  "clo_NormativeAct",
+  "clo_PowerConferringRule",
+  "clo_PrincipleOfLaw",
+  "clo_RationalAgent",
+  "clo_Regulation",
+  "clo_RegulativeNorm",
+  "clo_Status",
+  "clo_Text",
+  "clo_WillEvidence"
+ ],
+ "oprops": [
+  "clo_adopts",
+  "clo_isAdoptedBy"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "clo_LegalSubject_and_SocialAgent_sub_some_isIntroducedBy_clo_LegalDefinition",
+    "owl": "(clo:LegalSubject \u2293 SocialAgent) \u2291 \u2203isIntroducedBy.clo:LegalDefinition",
+    "stmt": "\u2200 x, (clo_LegalSubject x \u2227 SocialAgent x) \u2192 (\u2203 y1, isIntroducedBy x y1 \u2227 clo_LegalDefinition y1)",
+    "ax": [
+     "sub",
+     [
+      "and",
+      [
+       [
+        "name",
+        "clo_LegalSubject"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ],
+     [
+      "some",
+      "isIntroducedBy",
+      [
+       "name",
+       "clo_LegalDefinition"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_AgentRole_sub_Role",
+    "owl": "clo:AgentRole \u2291 Role",
+    "stmt": "\u2200 x, clo_AgentRole x \u2192 Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_AgentRole"
+     ],
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   },
+   {
+    "name": "clo_AggravatingCircumstance_sub_clo_LegallyRelevantCircumstance",
+    "owl": "clo:AggravatingCircumstance \u2291 clo:LegallyRelevantCircumstance",
+    "stmt": "\u2200 x, clo_AggravatingCircumstance x \u2192 clo_LegallyRelevantCircumstance x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_AggravatingCircumstance"
+     ],
+     [
+      "name",
+      "clo_LegallyRelevantCircumstance"
+     ]
+    ]
+   },
+   {
+    "name": "clo_AggravatingCircumstance_sub_some_hasSetting_clo_Crime",
+    "owl": "clo:AggravatingCircumstance \u2291 \u2203hasSetting.clo:Crime",
+    "stmt": "\u2200 x, clo_AggravatingCircumstance x \u2192 (\u2203 y1, hasSetting x y1 \u2227 clo_Crime y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_AggravatingCircumstance"
+     ],
+     [
+      "some",
+      "hasSetting",
+      [
+       "name",
+       "clo_Crime"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_CognitiveEvent_sub_only_involvesAgent_NaturalPerson",
+    "owl": "clo:CognitiveEvent \u2291 \u2200involvesAgent.NaturalPerson",
+    "stmt": "\u2200 x, clo_CognitiveEvent x \u2192 (\u2200 y1, involvesAgent x y1 \u2192 NaturalPerson y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_CognitiveEvent"
+     ],
+     [
+      "all",
+      "involvesAgent",
+      [
+       "name",
+       "NaturalPerson"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_CognitiveEvent_sub_exactly1_involvesAgent",
+    "owl": "clo:CognitiveEvent \u2291 (= 1 involvesAgent)",
+    "stmt": "\u2200 x, clo_CognitiveEvent x \u2192 ((\u2203 y1, involvesAgent x y1) \u2227 (\u2200 y2 y3, involvesAgent x y2 \u2192 involvesAgent x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_CognitiveEvent"
+     ],
+     [
+      "exact",
+      1,
+      "involvesAgent",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_CognitiveEvent_sub_Event",
+    "owl": "clo:CognitiveEvent \u2291 Event",
+    "stmt": "\u2200 x, clo_CognitiveEvent x \u2192 Event x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_CognitiveEvent"
+     ],
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   },
+   {
+    "name": "clo_CognitiveEvent_sub_some_hasParticipant_InformationObject",
+    "owl": "clo:CognitiveEvent \u2291 \u2203hasParticipant.InformationObject",
+    "stmt": "\u2200 x, clo_CognitiveEvent x \u2192 (\u2203 y1, hasParticipant x y1 \u2227 InformationObject y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_CognitiveEvent"
+     ],
+     [
+      "some",
+      "hasParticipant",
+      [
+       "name",
+       "InformationObject"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_CognitiveEvent_sub_some_hasParticipant_Description_or_Concept",
+    "owl": "clo:CognitiveEvent \u2291 \u2203hasParticipant.(Description \u2294 Concept)",
+    "stmt": "\u2200 x, clo_CognitiveEvent x \u2192 (\u2203 y1, hasParticipant x y1 \u2227 (Description y1 \u2228 Concept y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_CognitiveEvent"
+     ],
+     [
+      "some",
+      "hasParticipant",
+      [
+       "or",
+       [
+        [
+         "name",
+         "Description"
+        ],
+        [
+         "name",
+         "Concept"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_ConsciousnessEvidence_sub_clo_LegalCognitiveFact",
+    "owl": "clo:ConsciousnessEvidence \u2291 clo:LegalCognitiveFact",
+    "stmt": "\u2200 x, clo_ConsciousnessEvidence x \u2192 clo_LegalCognitiveFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ConsciousnessEvidence"
+     ],
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_ConsciousnessEvidence_sub_some_includesAgent_clo_RationalAgent_and_clo_LegalSubject",
+    "owl": "clo:ConsciousnessEvidence \u2291 \u2203includesAgent.(clo:RationalAgent \u2293 clo:LegalSubject)",
+    "stmt": "\u2200 x, clo_ConsciousnessEvidence x \u2192 (\u2203 y1, includesAgent x y1 \u2227 (clo_RationalAgent y1 \u2227 clo_LegalSubject y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ConsciousnessEvidence"
+     ],
+     [
+      "some",
+      "includesAgent",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_RationalAgent"
+        ],
+        [
+         "name",
+         "clo_LegalSubject"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_ConstitutiveNorm_sub_Description",
+    "owl": "clo:ConstitutiveNorm \u2291 Description",
+    "stmt": "\u2200 x, clo_ConstitutiveNorm x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ConstitutiveNorm"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "clo_ConstitutiveNorm_sub_clo_LegalNorm",
+    "owl": "clo:ConstitutiveNorm \u2291 clo:LegalNorm",
+    "stmt": "\u2200 x, clo_ConstitutiveNorm x \u2192 clo_LegalNorm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ConstitutiveNorm"
+     ],
+     [
+      "name",
+      "clo_LegalNorm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_Crime_sub_clo_LegalCase",
+    "owl": "clo:Crime \u2291 clo:LegalCase",
+    "stmt": "\u2200 x, clo_Crime x \u2192 clo_LegalCase x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Crime"
+     ],
+     [
+      "name",
+      "clo_LegalCase"
+     ]
+    ]
+   },
+   {
+    "name": "clo_Crime_sub_some_satisfies_clo_IncriminatingNorm",
+    "owl": "clo:Crime \u2291 \u2203satisfies.clo:IncriminatingNorm",
+    "stmt": "\u2200 x, clo_Crime x \u2192 (\u2203 y1, satisfies x y1 \u2227 clo_IncriminatingNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Crime"
+     ],
+     [
+      "some",
+      "satisfies",
+      [
+       "name",
+       "clo_IncriminatingNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_ExtenuatingCircumstance_sub_clo_LegallyRelevantCircumstance",
+    "owl": "clo:ExtenuatingCircumstance \u2291 clo:LegallyRelevantCircumstance",
+    "stmt": "\u2200 x, clo_ExtenuatingCircumstance x \u2192 clo_LegallyRelevantCircumstance x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ExtenuatingCircumstance"
+     ],
+     [
+      "name",
+      "clo_LegallyRelevantCircumstance"
+     ]
+    ]
+   },
+   {
+    "name": "clo_FreeWill_sub_clo_LegalCognitiveFact",
+    "owl": "clo:FreeWill \u2291 clo:LegalCognitiveFact",
+    "stmt": "\u2200 x, clo_FreeWill x \u2192 clo_LegalCognitiveFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_FreeWill"
+     ],
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_HumanLegalFact_sub_clo_LegalFact",
+    "owl": "clo:HumanLegalFact \u2291 clo:LegalFact",
+    "stmt": "\u2200 x, clo_HumanLegalFact x \u2192 clo_LegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_HumanLegalFact"
+     ],
+     [
+      "name",
+      "clo_LegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_IncriminatingNorm_sub_clo_RegulativeNorm",
+    "owl": "clo:IncriminatingNorm \u2291 clo:RegulativeNorm",
+    "stmt": "\u2200 x, clo_IncriminatingNorm x \u2192 clo_RegulativeNorm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_IncriminatingNorm"
+     ],
+     [
+      "name",
+      "clo_RegulativeNorm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_InstitutionalFact_sub_clo_HumanLegalFact",
+    "owl": "clo:InstitutionalFact \u2291 clo:HumanLegalFact",
+    "stmt": "\u2200 x, clo_InstitutionalFact x \u2192 clo_HumanLegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_InstitutionalFact"
+     ],
+     [
+      "name",
+      "clo_HumanLegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_IntentionalityEvidence_sub_clo_LegalCognitiveFact",
+    "owl": "clo:IntentionalityEvidence \u2291 clo:LegalCognitiveFact",
+    "stmt": "\u2200 x, clo_IntentionalityEvidence x \u2192 clo_LegalCognitiveFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_IntentionalityEvidence"
+     ],
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence",
+    "owl": "clo:IntentionalityEvidence \u2291 \u2203includesObject.clo:WillEvidence",
+    "stmt": "\u2200 x, clo_IntentionalityEvidence x \u2192 (\u2203 y1, includesObject x y1 \u2227 clo_WillEvidence y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_IntentionalityEvidence"
+     ],
+     [
+      "some",
+      "includesObject",
+      [
+       "name",
+       "clo_WillEvidence"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_JudgmentProcedure_sub_clo_LegalDescription",
+    "owl": "clo:JudgmentProcedure \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_JudgmentProcedure x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_JudgmentProcedure"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase",
+    "owl": "clo:JudgmentProcedure \u2291 \u2203describes.(Description \u2293 \u2203isSatisfiedBy.clo:LegalCase)",
+    "stmt": "\u2200 x, clo_JudgmentProcedure x \u2192 (\u2203 y1, describes x y1 \u2227 (Description y1 \u2227 (\u2203 y2, isSatisfiedBy y1 y2 \u2227 clo_LegalCase y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_JudgmentProcedure"
+     ],
+     [
+      "some",
+      "describes",
+      [
+       "and",
+       [
+        [
+         "name",
+         "Description"
+        ],
+        [
+         "some",
+         "isSatisfiedBy",
+         [
+          "name",
+          "clo_LegalCase"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_JudicialDecision_sub_clo_LegalDescription",
+    "owl": "clo:JudicialDecision \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_JudicialDecision x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_JudicialDecision"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalAct_sub_clo_HumanLegalFact",
+    "owl": "clo:LegalAct \u2291 clo:HumanLegalFact",
+    "stmt": "\u2200 x, clo_LegalAct x \u2192 clo_HumanLegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalAct"
+     ],
+     [
+      "name",
+      "clo_HumanLegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalAct_sub_some_hasComponent_clo_WillEvidence",
+    "owl": "clo:LegalAct \u2291 \u2203hasComponent.clo:WillEvidence",
+    "stmt": "\u2200 x, clo_LegalAct x \u2192 (\u2203 y1, hasComponent x y1 \u2227 clo_WillEvidence y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalAct"
+     ],
+     [
+      "some",
+      "hasComponent",
+      [
+       "name",
+       "clo_WillEvidence"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalAsset_sub_clo_LegalRole",
+    "owl": "clo:LegalAsset \u2291 clo:LegalRole",
+    "stmt": "\u2200 x, clo_LegalAsset x \u2192 clo_LegalRole x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalAsset"
+     ],
+     [
+      "name",
+      "clo_LegalRole"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalBehaviour_sub_clo_LegalDescription",
+    "owl": "clo:LegalBehaviour \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalBehaviour x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalBehaviour"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalBehaviour_sub_some_isComponentOf_clo_RegulativeNorm",
+    "owl": "clo:LegalBehaviour \u2291 \u2203isComponentOf.clo:RegulativeNorm",
+    "stmt": "\u2200 x, clo_LegalBehaviour x \u2192 (\u2203 y1, isComponentOf x y1 \u2227 clo_RegulativeNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalBehaviour"
+     ],
+     [
+      "some",
+      "isComponentOf",
+      [
+       "name",
+       "clo_RegulativeNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalBehaviour_sub_some_usesConcept_clo_LegalTask",
+    "owl": "clo:LegalBehaviour \u2291 \u2203usesConcept.clo:LegalTask",
+    "stmt": "\u2200 x, clo_LegalBehaviour x \u2192 (\u2203 y1, usesConcept x y1 \u2227 clo_LegalTask y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalBehaviour"
+     ],
+     [
+      "some",
+      "usesConcept",
+      [
+       "name",
+       "clo_LegalTask"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCase_sub_clo_LegalFact",
+    "owl": "clo:LegalCase \u2291 clo:LegalFact",
+    "stmt": "\u2200 x, clo_LegalCase x \u2192 clo_LegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCase"
+     ],
+     [
+      "name",
+      "clo_LegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_clo_LegalFact",
+    "owl": "clo:LegalCognitiveFact \u2291 clo:LegalFact",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 clo_LegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "name",
+      "clo_LegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_some_includesAgent_NaturalPerson",
+    "owl": "clo:LegalCognitiveFact \u2291 \u2203includesAgent.NaturalPerson",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 (\u2203 y1, includesAgent x y1 \u2227 NaturalPerson y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "some",
+      "includesAgent",
+      [
+       "name",
+       "NaturalPerson"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_some_includesAgent_clo_LegalSubject",
+    "owl": "clo:LegalCognitiveFact \u2291 \u2203includesAgent.clo:LegalSubject",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 (\u2203 y1, includesAgent x y1 \u2227 clo_LegalSubject y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "some",
+      "includesAgent",
+      [
+       "name",
+       "clo_LegalSubject"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_some_includesEvent_clo_CognitiveEvent",
+    "owl": "clo:LegalCognitiveFact \u2291 \u2203includesEvent.clo:CognitiveEvent",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 (\u2203 y1, includesEvent x y1 \u2227 clo_CognitiveEvent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "some",
+      "includesEvent",
+      [
+       "name",
+       "clo_CognitiveEvent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_some_includesObject_InformationObject",
+    "owl": "clo:LegalCognitiveFact \u2291 \u2203includesObject.InformationObject",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 (\u2203 y1, includesObject x y1 \u2227 InformationObject y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "some",
+      "includesObject",
+      [
+       "name",
+       "InformationObject"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCognitiveFact_sub_some_includesObject_Description_or_Concept",
+    "owl": "clo:LegalCognitiveFact \u2291 \u2203includesObject.(Description \u2294 Concept)",
+    "stmt": "\u2200 x, clo_LegalCognitiveFact x \u2192 (\u2203 y1, includesObject x y1 \u2227 (Description y1 \u2228 Concept y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ],
+     [
+      "some",
+      "includesObject",
+      [
+       "or",
+       [
+        [
+         "name",
+         "Description"
+        ],
+        [
+         "name",
+         "Concept"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalConcept_sub_Concept",
+    "owl": "clo:LegalConcept \u2291 Concept",
+    "stmt": "\u2200 x, clo_LegalConcept x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalConcept"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalConcept_sub_some_isConceptUsedIn_clo_LegalNorm",
+    "owl": "clo:LegalConcept \u2291 \u2203isConceptUsedIn.clo:LegalNorm",
+    "stmt": "\u2200 x, clo_LegalConcept x \u2192 (\u2203 y1, isConceptUsedIn x y1 \u2227 clo_LegalNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalConcept"
+     ],
+     [
+      "some",
+      "isConceptUsedIn",
+      [
+       "name",
+       "clo_LegalNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalConcept_sub_some_isDefinedIn_clo_ConstitutiveNorm",
+    "owl": "clo:LegalConcept \u2291 \u2203isDefinedIn.clo:ConstitutiveNorm",
+    "stmt": "\u2200 x, clo_LegalConcept x \u2192 (\u2203 y1, isDefinedIn x y1 \u2227 clo_ConstitutiveNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalConcept"
+     ],
+     [
+      "some",
+      "isDefinedIn",
+      [
+       "name",
+       "clo_ConstitutiveNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalContract_sub_Contract",
+    "owl": "clo:LegalContract \u2291 Contract",
+    "stmt": "\u2200 x, clo_LegalContract x \u2192 Contract x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalContract"
+     ],
+     [
+      "name",
+      "Contract"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalContract_sub_clo_LegalDescription",
+    "owl": "clo:LegalContract \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalContract x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalContract"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalContract_sub_some_isDescribedBy_clo_LegalNorm",
+    "owl": "clo:LegalContract \u2291 \u2203isDescribedBy.clo:LegalNorm",
+    "stmt": "\u2200 x, clo_LegalContract x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_LegalNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalContract"
+     ],
+     [
+      "some",
+      "isDescribedBy",
+      [
+       "name",
+       "clo_LegalNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalDefinition_sub_clo_ConstitutiveNorm",
+    "owl": "clo:LegalDefinition \u2291 clo:ConstitutiveNorm",
+    "stmt": "\u2200 x, clo_LegalDefinition x \u2192 clo_ConstitutiveNorm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalDefinition"
+     ],
+     [
+      "name",
+      "clo_ConstitutiveNorm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalDescription_sub_Description",
+    "owl": "clo:LegalDescription \u2291 Description",
+    "stmt": "\u2200 x, clo_LegalDescription x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalDescription"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalDocument_sub_InformationRealization",
+    "owl": "clo:LegalDocument \u2291 InformationRealization",
+    "stmt": "\u2200 x, clo_LegalDocument x \u2192 InformationRealization x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalDocument"
+     ],
+     [
+      "name",
+      "InformationRealization"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFact_sub_Situation",
+    "owl": "clo:LegalFact \u2291 Situation",
+    "stmt": "\u2200 x, clo_LegalFact x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFact"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFact_sub_some_satisfies_clo_LegalDescription",
+    "owl": "clo:LegalFact \u2291 \u2203satisfies.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalFact x \u2192 (\u2203 y1, satisfies x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFact"
+     ],
+     [
+      "some",
+      "satisfies",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFigure_sub_SocialObject",
+    "owl": "clo:LegalFigure \u2291 SocialObject",
+    "stmt": "\u2200 x, clo_LegalFigure x \u2192 SocialObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFigure"
+     ],
+     [
+      "name",
+      "SocialObject"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFigure_sub_some_isDescribedBy_clo_LegalDefinition",
+    "owl": "clo:LegalFigure \u2291 \u2203isDescribedBy.clo:LegalDefinition",
+    "stmt": "\u2200 x, clo_LegalFigure x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_LegalDefinition y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFigure"
+     ],
+     [
+      "some",
+      "isDescribedBy",
+      [
+       "name",
+       "clo_LegalDefinition"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFunction_sub_only_isRoleOf_clo_LegalSubject",
+    "owl": "clo:LegalFunction \u2291 \u2200isRoleOf.clo:LegalSubject",
+    "stmt": "\u2200 x, clo_LegalFunction x \u2192 (\u2200 y1, isRoleOf x y1 \u2192 clo_LegalSubject y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFunction"
+     ],
+     [
+      "all",
+      "isRoleOf",
+      [
+       "name",
+       "clo_LegalSubject"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFunction_sub_clo_AgentRole",
+    "owl": "clo:LegalFunction \u2291 clo:AgentRole",
+    "stmt": "\u2200 x, clo_LegalFunction x \u2192 clo_AgentRole x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFunction"
+     ],
+     [
+      "name",
+      "clo_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalFunction_sub_clo_LegalRole",
+    "owl": "clo:LegalFunction \u2291 clo:LegalRole",
+    "stmt": "\u2200 x, clo_LegalFunction x \u2192 clo_LegalRole x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalFunction"
+     ],
+     [
+      "name",
+      "clo_LegalRole"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalMaxim_sub_clo_LegalDescription",
+    "owl": "clo:LegalMaxim \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalMaxim x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalMaxim"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalModalDescription_sub_clo_LegalDescription",
+    "owl": "clo:LegalModalDescription \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalModalDescription x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalModalDescription_sub_some_defines_clo_LegalTask",
+    "owl": "clo:LegalModalDescription \u2291 \u2203defines.clo:LegalTask",
+    "stmt": "\u2200 x, clo_LegalModalDescription x \u2192 (\u2203 y1, defines x y1 \u2227 clo_LegalTask y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "name",
+       "clo_LegalTask"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalModalDescription_sub_some_isComponentOf_Norm",
+    "owl": "clo:LegalModalDescription \u2291 \u2203isComponentOf.Norm",
+    "stmt": "\u2200 x, clo_LegalModalDescription x \u2192 (\u2203 y1, isComponentOf x y1 \u2227 Norm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ],
+     [
+      "some",
+      "isComponentOf",
+      [
+       "name",
+       "Norm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalNorm_sub_Norm",
+    "owl": "clo:LegalNorm \u2291 Norm",
+    "stmt": "\u2200 x, clo_LegalNorm x \u2192 Norm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalNorm"
+     ],
+     [
+      "name",
+      "Norm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalNorm_sub_clo_LegalDescription",
+    "owl": "clo:LegalNorm \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalNorm x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalNorm"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalNorm_sub_some_clo_isAdoptedBy_CollectiveAgent",
+    "owl": "clo:LegalNorm \u2291 \u2203clo:isAdoptedBy.CollectiveAgent",
+    "stmt": "\u2200 x, clo_LegalNorm x \u2192 (\u2203 y1, clo_isAdoptedBy x y1 \u2227 CollectiveAgent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalNorm"
+     ],
+     [
+      "some",
+      "clo_isAdoptedBy",
+      [
+       "name",
+       "CollectiveAgent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalNorm_sub_some_isDescribedBy_clo_PrincipleOfLaw",
+    "owl": "clo:LegalNorm \u2291 \u2203isDescribedBy.clo:PrincipleOfLaw",
+    "stmt": "\u2200 x, clo_LegalNorm x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_PrincipleOfLaw y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalNorm"
+     ],
+     [
+      "some",
+      "isDescribedBy",
+      [
+       "name",
+       "clo_PrincipleOfLaw"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalNorm_sub_some_isExpressedBy_clo_LegalText",
+    "owl": "clo:LegalNorm \u2291 \u2203isExpressedBy.clo:LegalText",
+    "stmt": "\u2200 x, clo_LegalNorm x \u2192 (\u2203 y1, isExpressedBy x y1 \u2227 clo_LegalText y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalNorm"
+     ],
+     [
+      "some",
+      "isExpressedBy",
+      [
+       "name",
+       "clo_LegalText"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalParameter_sub_Parameter",
+    "owl": "clo:LegalParameter \u2291 Parameter",
+    "stmt": "\u2200 x, clo_LegalParameter x \u2192 Parameter x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalParameter"
+     ],
+     [
+      "name",
+      "Parameter"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalParameter_sub_clo_LegalConcept",
+    "owl": "clo:LegalParameter \u2291 clo:LegalConcept",
+    "stmt": "\u2200 x, clo_LegalParameter x \u2192 clo_LegalConcept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalParameter"
+     ],
+     [
+      "name",
+      "clo_LegalConcept"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalParameter_sub_some_isDefinedIn_clo_LegalDescription",
+    "owl": "clo:LegalParameter \u2291 \u2203isDefinedIn.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalParameter x \u2192 (\u2203 y1, isDefinedIn x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalParameter"
+     ],
+     [
+      "some",
+      "isDefinedIn",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalQuality_sub_Quality",
+    "owl": "clo:LegalQuality \u2291 Quality",
+    "stmt": "\u2200 x, clo_LegalQuality x \u2192 Quality x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalQuality"
+     ],
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalQuality_sub_some_isDescribedBy_clo_LegalDescription",
+    "owl": "clo:LegalQuality \u2291 \u2203isDescribedBy.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalQuality x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalQuality"
+     ],
+     [
+      "some",
+      "isDescribedBy",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalRole_sub_Role",
+    "owl": "clo:LegalRole \u2291 Role",
+    "stmt": "\u2200 x, clo_LegalRole x \u2192 Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalRole"
+     ],
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalRole_sub_clo_LegalConcept",
+    "owl": "clo:LegalRole \u2291 clo:LegalConcept",
+    "stmt": "\u2200 x, clo_LegalRole x \u2192 clo_LegalConcept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalRole"
+     ],
+     [
+      "name",
+      "clo_LegalConcept"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition",
+    "owl": "clo:LegalRole \u2291 \u2203isDefinedIn.clo:LegalDefinition",
+    "stmt": "\u2200 x, clo_LegalRole x \u2192 (\u2203 y1, isDefinedIn x y1 \u2227 clo_LegalDefinition y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalRole"
+     ],
+     [
+      "some",
+      "isDefinedIn",
+      [
+       "name",
+       "clo_LegalDefinition"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalSubject_sub_Agent",
+    "owl": "clo:LegalSubject \u2291 Agent",
+    "stmt": "\u2200 x, clo_LegalSubject x \u2192 Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalSubject"
+     ],
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalSubject_sub_NaturalPerson_or_SocialAgent",
+    "owl": "clo:LegalSubject \u2291 (NaturalPerson \u2294 SocialAgent)",
+    "stmt": "\u2200 x, clo_LegalSubject x \u2192 (NaturalPerson x \u2228 SocialAgent x)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalSubject"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "NaturalPerson"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalTask_sub_Task",
+    "owl": "clo:LegalTask \u2291 Task",
+    "stmt": "\u2200 x, clo_LegalTask x \u2192 Task x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalTask"
+     ],
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalTask_sub_clo_LegalConcept",
+    "owl": "clo:LegalTask \u2291 clo:LegalConcept",
+    "stmt": "\u2200 x, clo_LegalTask x \u2192 clo_LegalConcept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalTask"
+     ],
+     [
+      "name",
+      "clo_LegalConcept"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalTask_sub_some_isDefinedIn_clo_LegalDescription",
+    "owl": "clo:LegalTask \u2291 \u2203isDefinedIn.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalTask x \u2192 (\u2203 y1, isDefinedIn x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalTask"
+     ],
+     [
+      "some",
+      "isDefinedIn",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalText_sub_clo_Text",
+    "owl": "clo:LegalText \u2291 clo:Text",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 clo_Text x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalText"
+     ],
+     [
+      "name",
+      "clo_Text"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalText_sub_some_expresses_clo_LegalDescription",
+    "owl": "clo:LegalText \u2291 \u2203expresses.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, expresses x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalText"
+     ],
+     [
+      "some",
+      "expresses",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalText_sub_some_hasRegion_some_isParametrizedBy_clo_LegalParameter",
+    "owl": "clo:LegalText \u2291 \u2203hasRegion.\u2203isParametrizedBy.clo:LegalParameter",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, hasRegion x y1 \u2227 (\u2203 y2, isParametrizedBy y1 y2 \u2227 clo_LegalParameter y2))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalText"
+     ],
+     [
+      "some",
+      "hasRegion",
+      [
+       "some",
+       "isParametrizedBy",
+       [
+        "name",
+        "clo_LegalParameter"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalText_sub_some_hasRole_clo_Status",
+    "owl": "clo:LegalText \u2291 \u2203hasRole.clo:Status",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, hasRole x y1 \u2227 clo_Status y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalText"
+     ],
+     [
+      "some",
+      "hasRole",
+      [
+       "name",
+       "clo_Status"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument",
+    "owl": "clo:LegalText \u2291 \u2203isRealizedBy.clo:LegalDocument",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, isRealizedBy x y1 \u2227 clo_LegalDocument y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalText"
+     ],
+     [
+      "some",
+      "isRealizedBy",
+      [
+       "name",
+       "clo_LegalDocument"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalTransaction_sub_clo_HumanLegalFact",
+    "owl": "clo:LegalTransaction \u2291 clo:HumanLegalFact",
+    "stmt": "\u2200 x, clo_LegalTransaction x \u2192 clo_HumanLegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalTransaction"
+     ],
+     [
+      "name",
+      "clo_HumanLegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence",
+    "owl": "clo:LegalTransaction \u2291 \u2203hasComponent.clo:IntentionalityEvidence",
+    "stmt": "\u2200 x, clo_LegalTransaction x \u2192 (\u2203 y1, hasComponent x y1 \u2227 clo_IntentionalityEvidence y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalTransaction"
+     ],
+     [
+      "some",
+      "hasComponent",
+      [
+       "name",
+       "clo_IntentionalityEvidence"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegallyConstructedInstitution_sub_Organization",
+    "owl": "clo:LegallyConstructedInstitution \u2291 Organization",
+    "stmt": "\u2200 x, clo_LegallyConstructedInstitution x \u2192 Organization x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyConstructedInstitution"
+     ],
+     [
+      "name",
+      "Organization"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegallyConstructedInstitution_sub_some_isDescribedBy_clo_PowerConferringRule",
+    "owl": "clo:LegallyConstructedInstitution \u2291 \u2203isDescribedBy.clo:PowerConferringRule",
+    "stmt": "\u2200 x, clo_LegallyConstructedInstitution x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_PowerConferringRule y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyConstructedInstitution"
+     ],
+     [
+      "some",
+      "isDescribedBy",
+      [
+       "name",
+       "clo_PowerConferringRule"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegallyConstructedInstitution_sub_some_isIntroducedBy_clo_ConstitutiveNorm",
+    "owl": "clo:LegallyConstructedInstitution \u2291 \u2203isIntroducedBy.clo:ConstitutiveNorm",
+    "stmt": "\u2200 x, clo_LegallyConstructedInstitution x \u2192 (\u2203 y1, isIntroducedBy x y1 \u2227 clo_ConstitutiveNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyConstructedInstitution"
+     ],
+     [
+      "some",
+      "isIntroducedBy",
+      [
+       "name",
+       "clo_ConstitutiveNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegallyRelevantCircumstance_sub_Situation",
+    "owl": "clo:LegallyRelevantCircumstance \u2291 Situation",
+    "stmt": "\u2200 x, clo_LegallyRelevantCircumstance x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyRelevantCircumstance"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegallyRelevantCircumstance_sub_some_hasSetting_Situation_and_some_satisfies_clo_LegalDescription",
+    "owl": "clo:LegallyRelevantCircumstance \u2291 \u2203hasSetting.(Situation \u2293 \u2203satisfies.clo:LegalDescription)",
+    "stmt": "\u2200 x, clo_LegallyRelevantCircumstance x \u2192 (\u2203 y1, hasSetting x y1 \u2227 (Situation y1 \u2227 (\u2203 y2, satisfies y1 y2 \u2227 clo_LegalDescription y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyRelevantCircumstance"
+     ],
+     [
+      "some",
+      "hasSetting",
+      [
+       "and",
+       [
+        [
+         "name",
+         "Situation"
+        ],
+        [
+         "some",
+         "satisfies",
+         [
+          "name",
+          "clo_LegalDescription"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_Legislation_sub_only_hasMember_clo_LegalDescription",
+    "owl": "clo:Legislation \u2291 \u2200hasMember.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_Legislation x \u2192 (\u2200 y1, hasMember x y1 \u2192 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Legislation"
+     ],
+     [
+      "all",
+      "hasMember",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_Legislation_sub_Collection",
+    "owl": "clo:Legislation \u2291 Collection",
+    "stmt": "\u2200 x, clo_Legislation x \u2192 Collection x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Legislation"
+     ],
+     [
+      "name",
+      "Collection"
+     ]
+    ]
+   },
+   {
+    "name": "clo_Legislation_sub_some_hasMember_clo_LegalDescription",
+    "owl": "clo:Legislation \u2291 \u2203hasMember.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_Legislation x \u2192 (\u2203 y1, hasMember x y1 \u2227 clo_LegalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Legislation"
+     ],
+     [
+      "some",
+      "hasMember",
+      [
+       "name",
+       "clo_LegalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegislativeAct_sub_clo_NormativeAct",
+    "owl": "clo:LegislativeAct \u2291 clo:NormativeAct",
+    "stmt": "\u2200 x, clo_LegislativeAct x \u2192 clo_NormativeAct x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegislativeAct"
+     ],
+     [
+      "name",
+      "clo_NormativeAct"
+     ]
+    ]
+   },
+   {
+    "name": "clo_NaturalLegalFact_sub_clo_LegalFact",
+    "owl": "clo:NaturalLegalFact \u2291 clo:LegalFact",
+    "stmt": "\u2200 x, clo_NaturalLegalFact x \u2192 clo_LegalFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_NaturalLegalFact"
+     ],
+     [
+      "name",
+      "clo_LegalFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_NormativeAct_sub_clo_LegalDescription",
+    "owl": "clo:NormativeAct \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_NormativeAct x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_NormativeAct"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_NormativeAct_sub_some_hasComponent_clo_LegalNorm",
+    "owl": "clo:NormativeAct \u2291 \u2203hasComponent.clo:LegalNorm",
+    "stmt": "\u2200 x, clo_NormativeAct x \u2192 (\u2203 y1, hasComponent x y1 \u2227 clo_LegalNorm y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_NormativeAct"
+     ],
+     [
+      "some",
+      "hasComponent",
+      [
+       "name",
+       "clo_LegalNorm"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_PowerConferringRule_sub_clo_ConstitutiveNorm",
+    "owl": "clo:PowerConferringRule \u2291 clo:ConstitutiveNorm",
+    "stmt": "\u2200 x, clo_PowerConferringRule x \u2192 clo_ConstitutiveNorm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_PowerConferringRule"
+     ],
+     [
+      "name",
+      "clo_ConstitutiveNorm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_PrincipleOfLaw_sub_clo_LegalDescription",
+    "owl": "clo:PrincipleOfLaw \u2291 clo:LegalDescription",
+    "stmt": "\u2200 x, clo_PrincipleOfLaw x \u2192 clo_LegalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_PrincipleOfLaw"
+     ],
+     [
+      "name",
+      "clo_LegalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "clo_RationalAgent_sub_Agent",
+    "owl": "clo:RationalAgent \u2291 Agent",
+    "stmt": "\u2200 x, clo_RationalAgent x \u2192 Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_RationalAgent"
+     ],
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "clo_Regulation_sub_clo_NormativeAct",
+    "owl": "clo:Regulation \u2291 clo:NormativeAct",
+    "stmt": "\u2200 x, clo_Regulation x \u2192 clo_NormativeAct x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Regulation"
+     ],
+     [
+      "name",
+      "clo_NormativeAct"
+     ]
+    ]
+   },
+   {
+    "name": "clo_RegulativeNorm_sub_clo_LegalNorm",
+    "owl": "clo:RegulativeNorm \u2291 clo:LegalNorm",
+    "stmt": "\u2200 x, clo_RegulativeNorm x \u2192 clo_LegalNorm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_RegulativeNorm"
+     ],
+     [
+      "name",
+      "clo_LegalNorm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_RegulativeNorm_sub_some_hasComponent_clo_LegalBehaviour",
+    "owl": "clo:RegulativeNorm \u2291 \u2203hasComponent.clo:LegalBehaviour",
+    "stmt": "\u2200 x, clo_RegulativeNorm x \u2192 (\u2203 y1, hasComponent x y1 \u2227 clo_LegalBehaviour y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_RegulativeNorm"
+     ],
+     [
+      "some",
+      "hasComponent",
+      [
+       "name",
+       "clo_LegalBehaviour"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_RegulativeNorm_sub_some_hasComponent_clo_LegalModalDescription",
+    "owl": "clo:RegulativeNorm \u2291 \u2203hasComponent.clo:LegalModalDescription",
+    "stmt": "\u2200 x, clo_RegulativeNorm x \u2192 (\u2203 y1, hasComponent x y1 \u2227 clo_LegalModalDescription y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_RegulativeNorm"
+     ],
+     [
+      "some",
+      "hasComponent",
+      [
+       "name",
+       "clo_LegalModalDescription"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_Status_sub_Role",
+    "owl": "clo:Status \u2291 Role",
+    "stmt": "\u2200 x, clo_Status x \u2192 Role x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Status"
+     ],
+     [
+      "name",
+      "Role"
+     ]
+    ]
+   },
+   {
+    "name": "clo_Text_sub_InformationObject",
+    "owl": "clo:Text \u2291 InformationObject",
+    "stmt": "\u2200 x, clo_Text x \u2192 InformationObject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_Text"
+     ],
+     [
+      "name",
+      "InformationObject"
+     ]
+    ]
+   },
+   {
+    "name": "clo_WillEvidence_sub_clo_LegalCognitiveFact",
+    "owl": "clo:WillEvidence \u2291 clo:LegalCognitiveFact",
+    "stmt": "\u2200 x, clo_WillEvidence x \u2192 clo_LegalCognitiveFact x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_WillEvidence"
+     ],
+     [
+      "name",
+      "clo_LegalCognitiveFact"
+     ]
+    ]
+   },
+   {
+    "name": "clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence",
+    "owl": "clo:WillEvidence \u2291 \u2203includesObject.clo:ConsciousnessEvidence",
+    "stmt": "\u2200 x, clo_WillEvidence x \u2192 (\u2203 y1, includesObject x y1 \u2227 clo_ConsciousnessEvidence y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_WillEvidence"
+     ],
+     [
+      "some",
+      "includesObject",
+      [
+       "name",
+       "clo_ConsciousnessEvidence"
+      ]
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "clo_AgentRole_def",
+    "owl": "clo:AgentRole \u2261 (Role \u2293 \u2200isRoleOf.Agent)",
+    "stmt": "\u2200 x, clo_AgentRole x \u2194 (Role x \u2227 (\u2200 y1, isRoleOf x y1 \u2192 Agent y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "clo_AgentRole"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "Role"
+       ],
+       [
+        "all",
+        "isRoleOf",
+        [
+         "name",
+         "Agent"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_ConstitutiveNorm_def",
+    "owl": "clo:ConstitutiveNorm \u2261 (clo:LegalNorm \u2293 (\u2203defines.clo:LegalConcept \u2294 \u2203introduces.clo:LegalSubject \u2294 \u2203describes.clo:LegalFigure))",
+    "stmt": "\u2200 x, clo_ConstitutiveNorm x \u2194 (clo_LegalNorm x \u2227 ((\u2203 y1, defines x y1 \u2227 clo_LegalConcept y1) \u2228 (\u2203 y2, introduces x y2 \u2227 clo_LegalSubject y2) \u2228 (\u2203 y3, describes x y3 \u2227 clo_LegalFigure y3)))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "clo_ConstitutiveNorm"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "clo_LegalNorm"
+       ],
+       [
+        "or",
+        [
+         [
+          "some",
+          "defines",
+          [
+           "name",
+           "clo_LegalConcept"
+          ]
+         ],
+         [
+          "some",
+          "introduces",
+          [
+           "name",
+           "clo_LegalSubject"
+          ]
+         ],
+         [
+          "some",
+          "describes",
+          [
+           "name",
+           "clo_LegalFigure"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalCase_def",
+    "owl": "clo:LegalCase \u2261 \u2203satisfies.(Description \u2293 \u2203isDescribedBy.clo:JudgmentProcedure)",
+    "stmt": "\u2200 x, clo_LegalCase x \u2194 (\u2203 y1, satisfies x y1 \u2227 (Description y1 \u2227 (\u2203 y2, isDescribedBy y1 y2 \u2227 clo_JudgmentProcedure y2)))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "clo_LegalCase"
+     ],
+     [
+      "some",
+      "satisfies",
+      [
+       "and",
+       [
+        [
+         "name",
+         "Description"
+        ],
+        [
+         "some",
+         "isDescribedBy",
+         [
+          "name",
+          "clo_JudgmentProcedure"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalDefinition_def",
+    "owl": "clo:LegalDefinition \u2261 (clo:ConstitutiveNorm \u2293 (\u2203introduces.SocialAgent \u2294 \u2203defines.clo:LegalRole))",
+    "stmt": "\u2200 x, clo_LegalDefinition x \u2194 (clo_ConstitutiveNorm x \u2227 ((\u2203 y1, introduces x y1 \u2227 SocialAgent y1) \u2228 (\u2203 y2, defines x y2 \u2227 clo_LegalRole y2)))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "clo_LegalDefinition"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "clo_ConstitutiveNorm"
+       ],
+       [
+        "or",
+        [
+         [
+          "some",
+          "introduces",
+          [
+           "name",
+           "SocialAgent"
+          ]
+         ],
+         [
+          "some",
+          "defines",
+          [
+           "name",
+           "clo_LegalRole"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalDocument_def",
+    "owl": "clo:LegalDocument \u2261 (InformationRealization \u2293 \u2203realizes.clo:LegalText \u2293 \u2203hasQuality.clo:LegalQuality)",
+    "stmt": "\u2200 x, clo_LegalDocument x \u2194 (InformationRealization x \u2227 (\u2203 y1, realizes x y1 \u2227 clo_LegalText y1) \u2227 (\u2203 y2, hasQuality x y2 \u2227 clo_LegalQuality y2))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "clo_LegalDocument"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "InformationRealization"
+       ],
+       [
+        "some",
+        "realizes",
+        [
+         "name",
+         "clo_LegalText"
+        ]
+       ],
+       [
+        "some",
+        "hasQuality",
+        [
+         "name",
+         "clo_LegalQuality"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "clo_AgentRole_disj_clo_LegalAsset",
+    "owl": "Disjoint(clo:AgentRole, clo:LegalAsset)",
+    "stmt": "\u2200 x, clo_AgentRole x \u2192 clo_LegalAsset x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "clo_AgentRole",
+      "clo_LegalAsset"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "clo_adopts_domain",
+    "owl": "domain(clo:adopts) = Agent",
+    "stmt": "\u2200 x y, clo_adopts x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "clo_adopts",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "clo_isAdoptedBy_domain",
+    "owl": "domain(clo:isAdoptedBy) = (Description \u2294 Concept)",
+    "stmt": "\u2200 x y, clo_isAdoptedBy x y \u2192 (Description x \u2228 Concept x)",
+    "ax": [
+     "dom",
+     "clo_isAdoptedBy",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_adopts_range",
+    "owl": "range(clo:adopts) = (Description \u2294 Concept)",
+    "stmt": "\u2200 x y, clo_adopts x y \u2192 (Description y \u2228 Concept y)",
+    "ax": [
+     "rng",
+     "clo_adopts",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "clo_isAdoptedBy_range",
+    "owl": "range(clo:isAdoptedBy) = Agent",
+    "stmt": "\u2200 x y, clo_isAdoptedBy x y \u2192 Agent y",
+    "ax": [
+     "rng",
+     "clo_isAdoptedBy",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "clo_adopts_sub_conceptualizes",
+    "owl": "clo:adopts \u2291 conceptualizes",
+    "stmt": "\u2200 x y, clo_adopts x y \u2192 conceptualizes x y",
+    "ax": [
+     "subprop",
+     "clo_adopts",
+     "conceptualizes"
+    ]
+   },
+   {
+    "name": "clo_isAdoptedBy_sub_isConceptualizedBy",
+    "owl": "clo:isAdoptedBy \u2291 isConceptualizedBy",
+    "stmt": "\u2200 x y, clo_isAdoptedBy x y \u2192 isConceptualizedBy x y",
+    "ax": [
+     "subprop",
+     "clo_isAdoptedBy",
+     "isConceptualizedBy"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "clo_adopts_inv_clo_isAdoptedBy",
+    "owl": "clo:adopts \u2261 clo:isAdoptedBy\u207b",
+    "stmt": "\u2200 x y, clo_adopts x y \u2194 clo_isAdoptedBy y x",
+    "ax": [
+     "inv",
+     "clo_adopts",
+     "clo_isAdoptedBy"
+    ]
+   }
+  ]
+ }
+}

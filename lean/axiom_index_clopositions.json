@@ -1,0 +1,1676 @@
+{
+ "module": "clopositions",
+ "ns": "CLO.Positions",
+ "sfx": "Np",
+ "classes": [
+  "np_Disability",
+  "np_Duty",
+  "np_Immunity",
+  "np_Liability",
+  "np_NonRight",
+  "np_Obligation",
+  "np_Power",
+  "np_Privilege",
+  "np_Right"
+ ],
+ "oprops": [
+  "np_hasDisabilityTowards",
+  "np_hasDutyTowards",
+  "np_hasImmunityTowards",
+  "np_hasLegalAttitudeTowards",
+  "np_hasLiabilityTowards",
+  "np_hasNonRightTowards",
+  "np_hasObligationTowards",
+  "np_hasPowerTowards",
+  "np_hasPrivilegeTowards",
+  "np_hasRightTowards",
+  "np_isDisabilityTargetOf",
+  "np_isDutyTargetOf",
+  "np_isImmunityTargetOf",
+  "np_isLegalAttitudeTargetOf",
+  "np_isLiabilityTargetOf",
+  "np_isNonRightTargetOf",
+  "np_isObligationTargetOf",
+  "np_isPowerTargetOf",
+  "np_isPrivilegeTargetOf",
+  "np_isRightTargetOf"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole",
+    "owl": "clo:PowerConferringRule \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isPowerTargetOf.clo:LegalRole)",
+    "stmt": "\u2200 x, clo_PowerConferringRule x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isPowerTargetOf y1 y2 \u2227 clo_LegalRole y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_PowerConferringRule"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isPowerTargetOf",
+         [
+          "name",
+          "clo_LegalRole"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Disability_sub_clo_LegalModalDescription",
+    "owl": "np:Disability \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Disability x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Disability"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Disability_sub_some_defines_clo_LegalTask_and_some_np_isDisabilityTargetOf_clo_LegalFunction",
+    "owl": "np:Disability \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isDisabilityTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Disability x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isDisabilityTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Disability"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isDisabilityTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Duty_sub_clo_LegalModalDescription",
+    "owl": "np:Duty \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Duty x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Duty"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Duty_sub_some_defines_clo_LegalTask_and_some_np_isDutyTargetOf_clo_LegalFunction",
+    "owl": "np:Duty \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isDutyTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Duty x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isDutyTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Duty"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isDutyTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Immunity_sub_clo_LegalModalDescription",
+    "owl": "np:Immunity \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Immunity x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Immunity"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Immunity_sub_some_defines_clo_LegalTask_and_some_np_isImmunityTargetOf_clo_LegalFunction",
+    "owl": "np:Immunity \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isImmunityTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Immunity x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isImmunityTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Immunity"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isImmunityTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Liability_sub_clo_LegalModalDescription",
+    "owl": "np:Liability \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Liability x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Liability"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Liability_sub_some_defines_clo_LegalTask_and_some_np_isLiabilityTargetOf_clo_LegalFunction",
+    "owl": "np:Liability \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isLiabilityTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Liability x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isLiabilityTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Liability"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isLiabilityTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_NonRight_sub_clo_LegalModalDescription",
+    "owl": "np:NonRight \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_NonRight x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_NonRight"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction",
+    "owl": "np:NonRight \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isNonRightTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_NonRight x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isNonRightTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_NonRight"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isNonRightTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Obligation_sub_clo_LegalModalDescription",
+    "owl": "np:Obligation \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Obligation x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Obligation"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction",
+    "owl": "np:Obligation \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isObligationTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Obligation x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isObligationTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Obligation"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isObligationTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Power_sub_clo_LegalModalDescription",
+    "owl": "np:Power \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Power x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Power"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction",
+    "owl": "np:Power \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isPowerTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Power x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isPowerTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Power"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isPowerTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Privilege_sub_clo_LegalModalDescription",
+    "owl": "np:Privilege \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Privilege x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Privilege"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction",
+    "owl": "np:Privilege \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isPrivilegeTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Privilege x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isPrivilegeTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Privilege"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isPrivilegeTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_Right_sub_clo_LegalModalDescription",
+    "owl": "np:Right \u2291 clo:LegalModalDescription",
+    "stmt": "\u2200 x, np_Right x \u2192 clo_LegalModalDescription x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Right"
+     ],
+     [
+      "name",
+      "clo_LegalModalDescription"
+     ]
+    ]
+   },
+   {
+    "name": "np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction",
+    "owl": "np:Right \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isRightTargetOf.clo:LegalFunction)",
+    "stmt": "\u2200 x, np_Right x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isRightTargetOf y1 y2 \u2227 clo_LegalFunction y2)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "np_Right"
+     ],
+     [
+      "some",
+      "defines",
+      [
+       "and",
+       [
+        [
+         "name",
+         "clo_LegalTask"
+        ],
+        [
+         "some",
+         "np_isRightTargetOf",
+         [
+          "name",
+          "clo_LegalFunction"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "np_hasDisabilityTowards_domain",
+    "owl": "domain(np:hasDisabilityTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasDisabilityTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasDisabilityTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasDutyTowards_domain",
+    "owl": "domain(np:hasDutyTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasDutyTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasDutyTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasImmunityTowards_domain",
+    "owl": "domain(np:hasImmunityTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasImmunityTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasImmunityTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasLegalAttitudeTowards_domain",
+    "owl": "domain(np:hasLegalAttitudeTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasLegalAttitudeTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasLegalAttitudeTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasLiabilityTowards_domain",
+    "owl": "domain(np:hasLiabilityTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasLiabilityTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasLiabilityTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasNonRightTowards_domain",
+    "owl": "domain(np:hasNonRightTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasNonRightTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasNonRightTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasObligationTowards_domain",
+    "owl": "domain(np:hasObligationTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasObligationTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasObligationTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasPowerTowards_domain",
+    "owl": "domain(np:hasPowerTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasPowerTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasPowerTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasPrivilegeTowards_domain",
+    "owl": "domain(np:hasPrivilegeTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasPrivilegeTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasPrivilegeTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_hasRightTowards_domain",
+    "owl": "domain(np:hasRightTowards) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_hasRightTowards x y \u2192 (clo_AgentRole x \u2228 SocialAgent x)",
+    "ax": [
+     "dom",
+     "np_hasRightTowards",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isDisabilityTargetOf_domain",
+    "owl": "domain(np:isDisabilityTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isDisabilityTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isDisabilityTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isDutyTargetOf_domain",
+    "owl": "domain(np:isDutyTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isDutyTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isDutyTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isImmunityTargetOf_domain",
+    "owl": "domain(np:isImmunityTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isImmunityTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isImmunityTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isLiabilityTargetOf_domain",
+    "owl": "domain(np:isLiabilityTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isLiabilityTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isLiabilityTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isNonRightTargetOf_domain",
+    "owl": "domain(np:isNonRightTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isNonRightTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isNonRightTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isObligationTargetOf_domain",
+    "owl": "domain(np:isObligationTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isObligationTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isObligationTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isPowerTargetOf_domain",
+    "owl": "domain(np:isPowerTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isPowerTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isPowerTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isPrivilegeTargetOf_domain",
+    "owl": "domain(np:isPrivilegeTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isPrivilegeTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isPrivilegeTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isRightTargetOf_domain",
+    "owl": "domain(np:isRightTargetOf) = Task",
+    "stmt": "\u2200 x y, np_isRightTargetOf x y \u2192 Task x",
+    "ax": [
+     "dom",
+     "np_isRightTargetOf",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasDisabilityTowards_range",
+    "owl": "range(np:hasDisabilityTowards) = Task",
+    "stmt": "\u2200 x y, np_hasDisabilityTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasDisabilityTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasDutyTowards_range",
+    "owl": "range(np:hasDutyTowards) = Task",
+    "stmt": "\u2200 x y, np_hasDutyTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasDutyTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasImmunityTowards_range",
+    "owl": "range(np:hasImmunityTowards) = Task",
+    "stmt": "\u2200 x y, np_hasImmunityTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasImmunityTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasLiabilityTowards_range",
+    "owl": "range(np:hasLiabilityTowards) = Task",
+    "stmt": "\u2200 x y, np_hasLiabilityTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasLiabilityTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasNonRightTowards_range",
+    "owl": "range(np:hasNonRightTowards) = Task",
+    "stmt": "\u2200 x y, np_hasNonRightTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasNonRightTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasObligationTowards_range",
+    "owl": "range(np:hasObligationTowards) = Task",
+    "stmt": "\u2200 x y, np_hasObligationTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasObligationTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasPowerTowards_range",
+    "owl": "range(np:hasPowerTowards) = Task",
+    "stmt": "\u2200 x y, np_hasPowerTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasPowerTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasPrivilegeTowards_range",
+    "owl": "range(np:hasPrivilegeTowards) = Task",
+    "stmt": "\u2200 x y, np_hasPrivilegeTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasPrivilegeTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_hasRightTowards_range",
+    "owl": "range(np:hasRightTowards) = Task",
+    "stmt": "\u2200 x y, np_hasRightTowards x y \u2192 Task y",
+    "ax": [
+     "rng",
+     "np_hasRightTowards",
+     [
+      "name",
+      "Task"
+     ]
+    ]
+   },
+   {
+    "name": "np_isDisabilityTargetOf_range",
+    "owl": "range(np:isDisabilityTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isDisabilityTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isDisabilityTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isDutyTargetOf_range",
+    "owl": "range(np:isDutyTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isDutyTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isDutyTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isImmunityTargetOf_range",
+    "owl": "range(np:isImmunityTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isImmunityTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isImmunityTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isLegalAttitudeTargetOf_range",
+    "owl": "range(np:isLegalAttitudeTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isLegalAttitudeTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isLegalAttitudeTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isLiabilityTargetOf_range",
+    "owl": "range(np:isLiabilityTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isLiabilityTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isLiabilityTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isNonRightTargetOf_range",
+    "owl": "range(np:isNonRightTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isNonRightTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isNonRightTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isObligationTargetOf_range",
+    "owl": "range(np:isObligationTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isObligationTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isObligationTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isPowerTargetOf_range",
+    "owl": "range(np:isPowerTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isPowerTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isPowerTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isPrivilegeTargetOf_range",
+    "owl": "range(np:isPrivilegeTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isPrivilegeTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isPrivilegeTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "np_isRightTargetOf_range",
+    "owl": "range(np:isRightTargetOf) = (clo:AgentRole \u2294 SocialAgent)",
+    "stmt": "\u2200 x y, np_isRightTargetOf x y \u2192 (clo_AgentRole y \u2228 SocialAgent y)",
+    "ax": [
+     "rng",
+     "np_isRightTargetOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "clo_AgentRole"
+       ],
+       [
+        "name",
+        "SocialAgent"
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "np_hasDisabilityTowards_sub_hasTask",
+    "owl": "np:hasDisabilityTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasDisabilityTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasDisabilityTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasDisabilityTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasDisabilityTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasDisabilityTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasDisabilityTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasDutyTowards_sub_hasTask",
+    "owl": "np:hasDutyTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasDutyTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasDutyTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasDutyTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasDutyTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasDutyTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasDutyTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasImmunityTowards_sub_hasTask",
+    "owl": "np:hasImmunityTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasImmunityTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasImmunityTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasImmunityTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasImmunityTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasImmunityTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasImmunityTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasLegalAttitudeTowards_sub_hasTask",
+    "owl": "np:hasLegalAttitudeTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasLegalAttitudeTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasLegalAttitudeTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasLiabilityTowards_sub_hasTask",
+    "owl": "np:hasLiabilityTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasLiabilityTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasLiabilityTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasLiabilityTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasLiabilityTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasLiabilityTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasLiabilityTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasNonRightTowards_sub_hasTask",
+    "owl": "np:hasNonRightTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasNonRightTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasNonRightTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasNonRightTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasNonRightTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasNonRightTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasNonRightTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasObligationTowards_sub_hasTask",
+    "owl": "np:hasObligationTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasObligationTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasObligationTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasObligationTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasObligationTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasObligationTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasObligationTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasPowerTowards_sub_hasTask",
+    "owl": "np:hasPowerTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasPowerTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasPowerTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasPowerTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasPowerTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasPowerTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasPowerTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasPrivilegeTowards_sub_hasTask",
+    "owl": "np:hasPrivilegeTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasPrivilegeTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasPrivilegeTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasPrivilegeTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasPrivilegeTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasPrivilegeTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasPrivilegeTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_hasRightTowards_sub_hasTask",
+    "owl": "np:hasRightTowards \u2291 hasTask",
+    "stmt": "\u2200 x y, np_hasRightTowards x y \u2192 hasTask x y",
+    "ax": [
+     "subprop",
+     "np_hasRightTowards",
+     "hasTask"
+    ]
+   },
+   {
+    "name": "np_hasRightTowards_sub_np_hasLegalAttitudeTowards",
+    "owl": "np:hasRightTowards \u2291 np:hasLegalAttitudeTowards",
+    "stmt": "\u2200 x y, np_hasRightTowards x y \u2192 np_hasLegalAttitudeTowards x y",
+    "ax": [
+     "subprop",
+     "np_hasRightTowards",
+     "np_hasLegalAttitudeTowards"
+    ]
+   },
+   {
+    "name": "np_isDisabilityTargetOf_sub_isTaskOf",
+    "owl": "np:isDisabilityTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isDisabilityTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isDisabilityTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isDisabilityTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isDisabilityTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isDisabilityTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isDisabilityTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isDutyTargetOf_sub_isTaskOf",
+    "owl": "np:isDutyTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isDutyTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isDutyTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isDutyTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isDutyTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isDutyTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isDutyTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isImmunityTargetOf_sub_isTaskOf",
+    "owl": "np:isImmunityTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isImmunityTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isImmunityTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isImmunityTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isImmunityTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isImmunityTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isImmunityTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isLegalAttitudeTargetOf_sub_isTaskOf",
+    "owl": "np:isLegalAttitudeTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isLegalAttitudeTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isLegalAttitudeTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isLiabilityTargetOf_sub_isTaskOf",
+    "owl": "np:isLiabilityTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isLiabilityTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isLiabilityTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isLiabilityTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isLiabilityTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isLiabilityTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isLiabilityTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isNonRightTargetOf_sub_isTaskOf",
+    "owl": "np:isNonRightTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isNonRightTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isNonRightTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isNonRightTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isNonRightTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isNonRightTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isNonRightTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isObligationTargetOf_sub_isTaskOf",
+    "owl": "np:isObligationTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isObligationTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isObligationTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isObligationTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isObligationTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isObligationTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isObligationTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isPowerTargetOf_sub_isTaskOf",
+    "owl": "np:isPowerTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isPowerTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isPowerTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isPowerTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isPowerTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isPowerTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isPowerTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isPrivilegeTargetOf_sub_isTaskOf",
+    "owl": "np:isPrivilegeTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isPrivilegeTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isPrivilegeTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isPrivilegeTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isPrivilegeTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isPrivilegeTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isPrivilegeTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_isRightTargetOf_sub_isTaskOf",
+    "owl": "np:isRightTargetOf \u2291 isTaskOf",
+    "stmt": "\u2200 x y, np_isRightTargetOf x y \u2192 isTaskOf x y",
+    "ax": [
+     "subprop",
+     "np_isRightTargetOf",
+     "isTaskOf"
+    ]
+   },
+   {
+    "name": "np_isRightTargetOf_sub_np_isLegalAttitudeTargetOf",
+    "owl": "np:isRightTargetOf \u2291 np:isLegalAttitudeTargetOf",
+    "stmt": "\u2200 x y, np_isRightTargetOf x y \u2192 np_isLegalAttitudeTargetOf x y",
+    "ax": [
+     "subprop",
+     "np_isRightTargetOf",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "np_hasDisabilityTowards_inv_np_isDisabilityTargetOf",
+    "owl": "np:hasDisabilityTowards \u2261 np:isDisabilityTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasDisabilityTowards x y \u2194 np_isDisabilityTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasDisabilityTowards",
+     "np_isDisabilityTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasDutyTowards_inv_np_isDutyTargetOf",
+    "owl": "np:hasDutyTowards \u2261 np:isDutyTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasDutyTowards x y \u2194 np_isDutyTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasDutyTowards",
+     "np_isDutyTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasImmunityTowards_inv_np_isImmunityTargetOf",
+    "owl": "np:hasImmunityTowards \u2261 np:isImmunityTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasImmunityTowards x y \u2194 np_isImmunityTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasImmunityTowards",
+     "np_isImmunityTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasLegalAttitudeTowards_inv_np_isLegalAttitudeTargetOf",
+    "owl": "np:hasLegalAttitudeTowards \u2261 np:isLegalAttitudeTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasLegalAttitudeTowards x y \u2194 np_isLegalAttitudeTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasLegalAttitudeTowards",
+     "np_isLegalAttitudeTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasLiabilityTowards_inv_np_isLiabilityTargetOf",
+    "owl": "np:hasLiabilityTowards \u2261 np:isLiabilityTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasLiabilityTowards x y \u2194 np_isLiabilityTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasLiabilityTowards",
+     "np_isLiabilityTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasNonRightTowards_inv_np_isNonRightTargetOf",
+    "owl": "np:hasNonRightTowards \u2261 np:isNonRightTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasNonRightTowards x y \u2194 np_isNonRightTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasNonRightTowards",
+     "np_isNonRightTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasObligationTowards_inv_np_isObligationTargetOf",
+    "owl": "np:hasObligationTowards \u2261 np:isObligationTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasObligationTowards x y \u2194 np_isObligationTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasObligationTowards",
+     "np_isObligationTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasPowerTowards_inv_np_isPowerTargetOf",
+    "owl": "np:hasPowerTowards \u2261 np:isPowerTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasPowerTowards x y \u2194 np_isPowerTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasPowerTowards",
+     "np_isPowerTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf",
+    "owl": "np:hasPrivilegeTowards \u2261 np:isPrivilegeTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasPrivilegeTowards x y \u2194 np_isPrivilegeTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasPrivilegeTowards",
+     "np_isPrivilegeTargetOf"
+    ]
+   },
+   {
+    "name": "np_hasRightTowards_inv_np_isRightTargetOf",
+    "owl": "np:hasRightTowards \u2261 np:isRightTargetOf\u207b",
+    "stmt": "\u2200 x y, np_hasRightTowards x y \u2194 np_isRightTargetOf y x",
+    "ax": [
+     "inv",
+     "np_hasRightTowards",
+     "np_isRightTargetOf"
+    ]
+   }
+  ]
+ }
+}

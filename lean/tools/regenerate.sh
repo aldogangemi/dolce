@@ -33,3 +33,10 @@ I=axiom_index.json,axiom_index_d0.json,axiom_index_fspatterns.json,axiom_index_f
 python3 $T/gen_model2.py models/model_framester.json Framester/Core/Model.lean Framester.Core.Model Framester.Core.TheoryWithKeysFs $I
 python3 $T/gen_prepdata.py models/model_framester.json
 python3 $T/gen_scenario.py models/model_framester.json Framester.Core.Model Framester/Core/Scenario.lean
+# Core Legal Ontology with Normative Positions and Legal ILI (../clo), with DUL 4.6 and d0
+python3 $T/gen_lean.py clocore clopositions cloili
+C=../clo
+python3 $T/chase2.py ../DUL.owl,../d0.owl,$C/corelegal.owl,$C/normativepositions.owl,$C/legalili.owl models/model_clo.json --universal Entity --spread --scenario models/scenario_clo.json
+python3 $T/gen_model2.py models/model_clo.json CLO/Model.lean CLO.Model CLO.TheoryWithKeysClo axiom_index.json,axiom_index_d0.json,axiom_index_clocore.json,axiom_index_clopositions.json,axiom_index_cloili.json
+python3 $T/gen_scenario.py models/model_clo.json CLO.Model CLO/Scenario.lean
+python3 $T/gen_clo.py models/model_clo.json

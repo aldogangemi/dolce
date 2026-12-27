@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:clo="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#"
+   xmlns:lili="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label>CLO Legal ILI</rdfs:label>
+    <owl:versionInfo>8.2</owl:versionInfo>
+    <owl:versionInfo>In 8.2 (2026-12-14): comments only. clo:Law is now clo:LegislativeAct (corelegal 8.2).</owl:versionInfo>
+    <owl:versionInfo>In 8.1 (2026-12-14): lili:Law relabelled as the law in the objective sense (body of rules), with clo:Legislation as subclass. lili:Decree and lili:Order relabelled by their glosses (judicial procedural order; administrative order); their inherited synonym labels moved to skos:altLabel, and the synonym "judgment" of lili:Order dropped. lili:Decree is also a clo:JudicialDecision.</owl:versionInfo>
+    <owl:versionInfo>In 8.0 (2026-12-13): extracted from CoreLegal.owl 7.4 as a separate module importing corelegal.owl. Individual IRIs kept lowercase as in 7.4.</owl:versionInfo>
+    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.2.owl"/>
+    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.1.owl"/>
+    <rdfs:comment>Legal classes and individuals (legal functions and legal assets) anchoring the LOIS Legal Inter-Lingual Index (ILI) to the Core Legal Ontology (CLO).</rdfs:comment>
+    <dc:creator>Aldo Gangemi</dc:creator>
+    <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N031e0b0e47ce4ff39f86f8f7da68fdee">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#liquidator"/>
+    <rdf:rest rdf:nodeID="N8fc6480fd37640bd8c5280a538f4c813"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e3ef2718f25408f9bb87d70065b6269">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#defendant"/>
+    <rdf:rest rdf:nodeID="N9f5e1ad736ee47cca9c9c817406741b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8fc6480fd37640bd8c5280a538f4c813">
+    <rdf:rest rdf:nodeID="N3eda2225027b4dbf93527084ceafc60c"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#minor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7f237238007441e2b23318498d231977">
+    <rdf:rest rdf:nodeID="N0dc47e63448f4a85b9b4179e7779d1f7"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#resident"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#EmploymentConditions">
+    <rdfs:label xml:lang="it">Condizioni di lavoro</rdfs:label>
+    <rdfs:comment xml:lang="it">Insieme delle condizioni applicate in un rapporto di lavoro.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#RegulativeNorm"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the set of conditions applied in an employment relationship</rdfs:comment>
+    <rdfs:label xml:lang="en">Employment conditions</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb566075254f845bdb2e59f71b86f2f43">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#public-officer"/>
+    <rdf:rest rdf:nodeID="N6aefacc89d9f4f09949be09c120f0a2a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N34efa50d27864f6ea380168a7e21db3b">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#goods"/>
+    <rdf:rest rdf:nodeID="Nce1745f21f0843e6b4afc4fffe5ea122"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda50b86b71ff47e5865567f9c4f23e23">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#child"/>
+    <rdf:rest rdf:nodeID="N913b9f3c0c1b4a27bf438d8bc5e4b7cd"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#goods">
+    <rdfs:label xml:lang="en">goods</rdfs:label>
+    <rdfs:label xml:lang="it">beni</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica le cose che possono formare oggetto di diritti, in particolare i beni mobili scambiati nelle transazioni. Vedi italianlaw:bene-mobile e italianlaw:bene-immobile.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying things that can be the object of rights (Italian: beni, art. 810 of the Codice civile), notably movable goods exchanged in transactions.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#official">
+    <rdfs:label xml:lang="en">official</rdfs:label>
+    <rdfs:label xml:lang="it">funzionario</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi ricopre un ufficio in un'organizzazione pubblica o privata ed è legittimato a compiere atti per suo conto.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person holding an office within a public or private organisation, and empowered to perform acts on its behalf (Italian: funzionario).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Decree">
+    <rdfs:label xml:lang="it">Provvedimento ordinatorio del giudice</rdfs:label>
+    <skos:altLabel xml:lang="it">Decreto</skos:altLabel>
+    <rdfs:comment xml:lang="it">Provvedimento emesso da un giudice riguardante i tempi, le condizioni e gli strumenti del procedimento. Nel diritto italiano assume la forma dell'ordinanza o del decreto (vedi italianlaw:Ordinanza e italianlaw:DecretoDelGiudice). Dalla 8.1 è anche una clo:JudicialDecision.</rdfs:comment>
+    <skos:altLabel xml:lang="en">order</skos:altLabel>
+    <skos:altLabel xml:lang="en">Decree</skos:altLabel>
+    <rdfs:label xml:lang="en">Procedural order (judicial)</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Provision"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#JudicialDecision"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a provision issued by a judge concerning the times, conditions and instruments of proceedings</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1a299026566c4471893166da095d86e2">
+    <rdf:rest rdf:nodeID="N74796416212f42beb51f4520025474fe"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#guardian"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N35e866fba6b746bdb571543a32857c01">
+    <rdf:rest rdf:nodeID="N031e0b0e47ce4ff39f86f8f7da68fdee"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#liable-person"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9b7c977483cd4f47a1c20909d1b78e6b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N3870da6330ce44b49d149b2fed4a1cc5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Law">
+    <rdfs:comment xml:lang="it">Il complesso delle regole legislative o consuetudinarie che disciplinano i rapporti sociali, modellato come collezione di descrizioni legali. È il diritto in senso oggettivo: clo:Legislation (la legislazione di un settore) ne è sottoclasse, mentre il singolo atto legislativo è clo:LegislativeAct.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the body of legislative or customary rules regulating social relations</rdfs:comment>
+    <rdfs:label xml:lang="en">Law (body of rules)</rdfs:label>
+    <rdfs:label xml:lang="it">Diritto (oggettivo)</rdfs:label>
+    <skos:altLabel xml:lang="en">Law</skos:altLabel>
+    <skos:altLabel xml:lang="it">La legge</skos:altLabel>
+    <rdfs:subClassOf rdf:nodeID="N82ee5c964df244a2b2ea998c7943beb9"/>
+    <rdfs:subClassOf rdf:nodeID="N7da021873c994b0f8029faf68ba3fa31"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Legislation">
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Law"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#altLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#InstitutionalPower">
+    <rdfs:label xml:lang="it">Potere istituzionale</rdfs:label>
+    <rdfs:comment xml:lang="it">Potere conferito da una regola di conferimento di potere: ciascuna delle sfere di funzioni giuridiche o istituzionali attribuite a una persona o a un organo in quanto titolare di un ufficio.</rdfs:comment>
+    <rdfs:label xml:lang="en">Institutional power</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A power conferred by a power-conferring rule.
+Each of the spheres of legal/institutional functions conferred to a person/body for their holding an office</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0dc47e63448f4a85b9b4179e7779d1f7">
+    <rdf:rest rdf:nodeID="Ne2a840e7805547809dc49d4a5abb9b86"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#trustee"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#share">
+    <rdfs:label xml:lang="en">share</rdfs:label>
+    <rdfs:label xml:lang="it">partecipazione sociale</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica un'unità di partecipazione al capitale di una società o a un bene in comproprietà, che attribuisce diritti al titolare. Specializzazioni italiane: italianlaw:azione, italianlaw:quota-di-srl.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying a unit of participation in the capital of a company, or in a co-owned asset, which confers rights to its holder (Italian: quota, azione).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda8805b7230c4e0e966e392dec0bd1fe">
+    <owl:distinctMembers rdf:nodeID="Ne5cd51152fbb48a58de913ba9cda4071"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Measure">
+    <rdfs:label xml:lang="it">Provvedimento</rdfs:label>
+    <rdfs:comment xml:lang="it">Atto giuridico con cui le autorità pubbliche esercitano i propri poteri e funzioni legislative, amministrative o giudiziarie.</rdfs:comment>
+    <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">action</rdfs:label>
+    <rdfs:label xml:lang="en">Measure</rdfs:label>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">any legal act by which public authorities exercise their legislative, administrative or judicial powers and functions</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAct"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N866c913b3ce74a3086466a737dd6e8ee">
+    <rdf:rest rdf:nodeID="Nda50b86b71ff47e5865567f9c4f23e23"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#bailor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndfee49ea8ba4478c8dfbc7c1c737da53">
+    <rdf:rest rdf:nodeID="Nede179b95efe4b6fb657ba6f67a00f9a"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#agent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#public-officer">
+    <rdfs:label xml:lang="en">public officer</rdfs:label>
+    <rdfs:label xml:lang="it">pubblico ufficiale</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi esercita una pubblica funzione legislativa, giudiziaria o amministrativa. Vedi anche italianlaw:incaricato-di-pubblico-servizio.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person exercising a public legislative, judicial or administrative function (Italian: pubblico ufficiale, as defined by art. 357 of the Codice penale).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7da021873c994b0f8029faf68ba3fa31">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasMember"/>
+    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N74796416212f42beb51f4520025474fe">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#heir"/>
+    <rdf:rest rdf:nodeID="N35e866fba6b746bdb571543a32857c01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Condition">
+    <rdfs:label xml:lang="it">Condizione</rdfs:label>
+    <rdfs:comment xml:lang="it">Clausola che fa dipendere la validità o l'efficacia di un atto o di uno strumento giuridico da un evento futuro e incerto.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:label xml:lang="en">Condition</rdfs:label>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a clause which makes the validity of a legal instrument or act depend on a contingency</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#interest">
+    <rdfs:label xml:lang="en">interest</rdfs:label>
+    <rdfs:label xml:lang="it">interessi</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica la somma dovuta come compenso per l'uso del denaro nel tempo (interessi). Da non confondere con l'interesse legittimo, che è una posizione normativa (italianlaw:InteresseLegittimo).</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying a sum due as compensation for the use of money over time (Italian: interessi). The term should not be confused with a legally protected interest (interesse legittimo), which is rather a normative position.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#defendant">
+    <rdfs:label xml:lang="en">defendant</rdfs:label>
+    <rdfs:label xml:lang="it">parte convenuta o imputata</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) della parte contro cui è proposta un'azione civile o è esercitata l'azione penale. Il diritto italiano distingue il convenuto (civile) dall'imputato (penale): vedi italianlaw:convenuto e italianlaw:imputato.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by the party against whom a civil action is brought, or a criminal charge is pressed, in a judicial proceeding. Italian law distinguishes the civil convenuto from the criminal imputato, which may require two more specific roles.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N419dbb90b845448cb564feedfe7f9ab0">
+    <rdf:rest rdf:nodeID="Ncd59ce7fe3a942609941586b09118eb5"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#worker">
+    <rdfs:label xml:lang="en">worker</rdfs:label>
+    <rdfs:label xml:lang="it">lavoratore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi presta la propria attività lavorativa, cui si applicano diritti e doveri del diritto del lavoro. Specializzazioni italiane: italianlaw:lavoratore-subordinato, italianlaw:lavoratore-autonomo.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person who performs work for an employer under an employment relationship, to which labour-law rights and duties apply (Italian: lavoratore). See also legalili:EmploymentConditions.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6ccd5842d33a493aa76cf2bf917c5485">
+    <rdf:rest rdf:nodeID="N866c913b3ce74a3086466a737dd6e8ee"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#bailee"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N82ee5c964df244a2b2ea998c7943beb9">
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasMember"/>
+    <owl:allValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#principal">
+    <rdfs:label xml:lang="en">principal</rdfs:label>
+    <rdfs:label xml:lang="it">mandante o preponente</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) del soggetto per conto del quale agisce un mandatario o un agente, e al quale sono imputati gli effetti degli atti di questi. Correlata a legalili:agent.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject on whose behalf an agent acts, and to whom the legal effects of the agent's acts are attributed (Italian: mandante, preponente). Correlated with legalili:agent.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#bailee">
+    <rdfs:label xml:lang="en">bailee</rdfs:label>
+    <rdfs:label xml:lang="it">depositario o comodatario</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi riceve il possesso temporaneo di una cosa con il dovere di custodirla o usarla e restituirla. Correlata a legalili:bailor; specializzazioni italiane: italianlaw:depositario, italianlaw:comodatario.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that receives temporary possession of movable goods from a bailor, with a duty to keep and return them (Italian: depositario, comodatario). Correlated with legalili:bailor.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Order">
+    <rdfs:label xml:lang="it">Ordinanza amministrativa</rdfs:label>
+    <skos:altLabel xml:lang="it">Ordinanza</skos:altLabel>
+    <rdfs:comment xml:lang="it">Provvedimento di un'autorità amministrativa che vincola una persona o un ente a un certo comportamento. Per l'ordinanza del giudice vedi italianlaw:Ordinanza.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#RegulativeNorm"/>
+    <rdfs:label xml:lang="en">Administrative order</rdfs:label>
+    <skos:altLabel xml:lang="en">Order</skos:altLabel>
+    <skos:altLabel xml:lang="en">decree</skos:altLabel>
+    <skos:altLabel xml:lang="en">ordinance</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">measure taken by an administrative authority which binds a person or body to a certain behaviour</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3eda2225027b4dbf93527084ceafc60c">
+    <rdf:rest rdf:nodeID="N7d4a4ef433394c208d6fcb2a2f9b6d43"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#official"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncd59ce7fe3a942609941586b09118eb5">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#share"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#witness">
+    <rdfs:label xml:lang="en">witness</rdfs:label>
+    <rdfs:label xml:lang="it">testimone</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) della persona che riferisce fatti a sua conoscenza in un procedimento giudiziario, o che attesta il compimento di un atto giuridico (ad es. un testamento).</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person who gives evidence about facts known to her in a judicial proceeding, or who attests the performance of a legal act such as the signing of a will (Italian: testimone).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Title">
+    <rdfs:label xml:lang="it">Titolo</rdfs:label>
+    <rdfs:comment xml:lang="it">Titolo attribuito a una persona in base a istruzione, funzione o condizione sociale (ad es. dottore, generale).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Status"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">title given to a person on the basis of his/her education, function or social condition (e.g. doctor, general, etc.)</rdfs:comment>
+    <rdfs:label xml:lang="en">Title</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7d4a4ef433394c208d6fcb2a2f9b6d43">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#principal"/>
+    <rdf:rest rdf:nodeID="Nb566075254f845bdb2e59f71b86f2f43"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#trustee">
+    <rdfs:label xml:lang="en">trustee</rdfs:label>
+    <rdfs:label xml:lang="it">trustee</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi è titolare di beni e li amministra nell'interesse dei beneficiari di un trust.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that holds and administers property on behalf of the beneficiaries of a trust (Italian: trustee, fiduciario).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#guardian">
+    <rdfs:label xml:lang="en">guardian</rdfs:label>
+    <rdfs:label xml:lang="it">tutore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi è nominato per curare la persona e/o il patrimonio di un minore o di un altro soggetto incapace e per agire in suo nome. Specializzazione italiana: italianlaw:tutore.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person appointed to take care of the person and/or the property of a minor or of another legally incapable subject, and to act in its name (Italian: tutore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Provision">
+    <rdfs:label xml:lang="it">Disposizione</rdfs:label>
+    <rdfs:comment xml:lang="it">Qualsiasi regola che disciplina la condotta umana.</rdfs:comment>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">any regulation governing human conduct</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#RegulativeNorm"/>
+    <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">provision</rdfs:label>
+    <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rule</rdfs:label>
+    <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">prescript</rdfs:label>
+    <rdfs:label xml:lang="en">Provision</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#heir">
+    <rdfs:label xml:lang="en">heir</rdfs:label>
+    <rdfs:label xml:lang="it">erede</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi succede nell'intero patrimonio di una persona defunta o in una sua quota, per legge o per testamento. È una funzione primaria; il successore a titolo particolare è italianlaw:legatario.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that succeeds to the whole estate, or to a share of it, of a deceased person, by law or by will (Italian: erede). It is one of the primary functions defined by constitutive norms.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#minor">
+    <rdfs:label xml:lang="en">minor</rdfs:label>
+    <rdfs:label xml:lang="it">minore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di una persona fisica che non ha raggiunto la maggiore età fissata dalla legge (18 anni in Italia), con conseguente limitazione della capacità di agire. Vedi italianlaw:minore-emancipato.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) of a natural person below the age of majority set by law (18 in Italy), which limits its capacity to perform legal acts by itself (Italian: minore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9f5e1ad736ee47cca9c9c817406741b4">
+    <rdf:rest rdf:nodeID="N1a299026566c4471893166da095d86e2"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#guarantor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N913b9f3c0c1b4a27bf438d8bc5e4b7cd">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#conservator"/>
+    <rdf:rest rdf:nodeID="N81e698c0d14b4a4292042282c7cc2923"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#guarantor">
+    <rdfs:label xml:lang="en">guarantor</rdfs:label>
+    <rdfs:label xml:lang="it">garante</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi si impegna a rispondere del debito o dell'obbligazione altrui in caso di inadempimento. Specializzazione italiana: italianlaw:fideiussore.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that undertakes to answer for the debt or the obligation of another subject if the latter fails to perform (Italian: garante, fideiussore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#child">
+    <rdfs:label xml:lang="en">child</rdfs:label>
+    <rdfs:label xml:lang="it">figlio</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di una persona in quanto figlia di un genitore, da cui derivano diritti e doveri del diritto di famiglia (mantenimento, successione). È una funzione primaria definita da norme costitutive.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) of a person as offspring of a parent, from which family-law rights and duties follow (e.g. maintenance, succession) (Italian: figlio). It is one of the primary functions defined by constitutive norms.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6aefacc89d9f4f09949be09c120f0a2a">
+    <rdf:rest rdf:nodeID="N7f237238007441e2b23318498d231977"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#representative"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nce1745f21f0843e6b4afc4fffe5ea122">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#interest"/>
+    <rdf:rest rdf:nodeID="N419dbb90b845448cb564feedfe7f9ab0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#resident">
+    <rdfs:label xml:lang="en">resident</rdfs:label>
+    <rdfs:label xml:lang="it">residente</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) della persona che ha la dimora abituale in un luogo, da cui dipendono diritti e doveri (tributi locali, liste elettorali, competenza territoriale).</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) of a person whose habitual dwelling is in a given place, on which some rights and duties depend, e.g. local taxation, electoral lists, or territorial jurisdiction (Italian: residente; residence is defined by art. 43 of the Codice civile).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne2a840e7805547809dc49d4a5abb9b86">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#witness"/>
+    <rdf:rest rdf:nodeID="N409d146f748e4f3fb1a38d5a074f9d42"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd8f2e00357bd4585b201fd927c38a451">
+    <rdf:rest rdf:nodeID="N34efa50d27864f6ea380168a7e21db3b"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#fund"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nede179b95efe4b6fb657ba6f67a00f9a">
+    <rdf:rest rdf:nodeID="N6ccd5842d33a493aa76cf2bf917c5485"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#attorney"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#attorney">
+    <rdfs:label xml:lang="en">attorney</rdfs:label>
+    <rdfs:label xml:lang="it">procuratore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) svolta da chi è autorizzato a rappresentare un'altra parte in giudizio o in atti giuridici (procuratore alle liti o procuratore speciale). Vedi italianlaw:avvocato.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person authorised to represent another party in legal proceedings or in legal acts, either as attorney-at-law or as attorney-in-fact (Italian: avvocato, procuratore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3870da6330ce44b49d149b2fed4a1cc5">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#finances"/>
+    <rdf:rest rdf:nodeID="Nd8f2e00357bd4585b201fd927c38a451"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#representative">
+    <rdfs:label xml:lang="en">representative</rdfs:label>
+    <rdfs:label xml:lang="it">rappresentante</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi è legittimato a compiere atti giuridici in nome e per conto di un altro soggetto, per legge (ad es. il genitore per il figlio minore), per nomina o per la posizione in un'organizzazione.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject entitled to perform legal acts in the name and on behalf of another, whether by law (e.g. a parent for a minor), by appointment, or by its position in an organisation (Italian: rappresentante).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N409d146f748e4f3fb1a38d5a074f9d42">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#worker"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#agent">
+    <rdfs:label xml:lang="en">agent</rdfs:label>
+    <rdfs:label xml:lang="it">mandatario o agente</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) svolta da un soggetto che agisce per conto di un mandante in un rapporto di mandato o di agenzia, così che i suoi atti producano effetti per il mandante. Correlata a legalili:principal; da non confondere con dul:Agent. Specializzazioni italiane: italianlaw:mandatario, italianlaw:agente-di-commercio.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject acting on behalf of a principal under an agency or mandate relation, so that its acts produce legal effects for the principal (Italian: mandatario, agente). Correlated with legalili:principal. Not to be confused with dul:Agent.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#finances">
+    <rdfs:label xml:lang="en">finances</rdfs:label>
+    <rdfs:label xml:lang="it">finanze</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica le risorse monetarie e la posizione finanziaria di un soggetto, o dello Stato come finanza pubblica, in quanto oggetto di regolazione.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying the monetary resources and the financial position of a legal subject, or of the State as public finance, considered as objects of legal regulation (Italian: finanze).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#liquidator">
+    <rdfs:label xml:lang="en">liquidator</rdfs:label>
+    <rdfs:label xml:lang="it">liquidatore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi è nominato per liquidare una società o un patrimonio: realizzarne l'attivo, pagarne i debiti e ripartire il residuo.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person appointed to wind up the affairs of a company or of an estate: realising its assets, paying its debts and distributing what remains (Italian: liquidatore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#accountant">
+    <rdfs:label xml:lang="en">accountant</rdfs:label>
+    <rdfs:label xml:lang="it">contabile</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) svolta da chi tiene, verifica o certifica la contabilità di un altro soggetto giuridico e ne risponde. Per la revisione legale dei conti vedi italianlaw:revisore-legale.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person who keeps, audits or certifies the accounts of another legal subject and is answerable for them (Italian: contabile, revisore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#bailor">
+    <rdfs:label xml:lang="en">bailor</rdfs:label>
+    <rdfs:label xml:lang="it">depositante o comodante</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi consegna una cosa a un bailee per custodia o uso, conservando il diritto alla restituzione. Specializzazioni italiane: italianlaw:depositante, italianlaw:comodante.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that hands over movable goods to a bailee for safekeeping or use, keeping the right to have them returned (Italian: depositante, comodante). Correlated with legalili:bailee.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N81e698c0d14b4a4292042282c7cc2923">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#debtor"/>
+    <rdf:rest rdf:nodeID="N9e3ef2718f25408f9bb87d70065b6269"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#conservator">
+    <rdfs:label xml:lang="en">conservator</rdfs:label>
+    <rdfs:label xml:lang="it">curatore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi è nominato da un giudice per amministrare il patrimonio o gli affari di un soggetto che non può provvedervi da sé. Specializzazione italiana: italianlaw:amministratore-di-sostegno.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a person appointed by a court to manage the property or the affairs of a legal subject that cannot do so by itself (Italian: curatore, amministratore di sostegno).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne5cd51152fbb48a58de913ba9cda4071">
+    <rdf:rest rdf:nodeID="Ndfee49ea8ba4478c8dfbc7c1c737da53"/>
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#accountant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#debtor">
+    <rdfs:label xml:lang="en">debtor</rdfs:label>
+    <rdfs:label xml:lang="it">debitore</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi deve una prestazione (ad es. una somma di denaro) a un creditore in forza di un'obbligazione. Il correlativo è italianlaw:creditore.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that owes a performance, e.g. a sum of money, to a creditor under an obligation (Italian: debitore).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#liable-person">
+    <rdfs:label xml:lang="en">liable person</rdfs:label>
+    <rdfs:label xml:lang="it">responsabile</rdfs:label>
+    <rdfs:comment xml:lang="it">Funzione legale (un ruolo) di chi risponde giuridicamente di un danno o di un'obbligazione inadempiuta, ed è perciò soggetto a sanzione o al dovere di risarcire. È la responsabilità in senso ordinario (civile o penale), non la soggezione hohfeldiana.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal function (a role) played by a legal subject that is legally answerable for a harm or for an unfulfilled obligation, and is therefore subject to a sanction or to a duty to compensate (Italian: responsabile). This is liability in the ordinary civil or criminal sense, not the Hohfeldian normativepositions:Liability.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#property">
+    <rdfs:label xml:lang="en">property</rdfs:label>
+    <rdfs:label xml:lang="it">bene in proprietà</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica ciò che è oggetto di proprietà. La proprietà come diritto è un'entità diversa.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying something that is owned, i.e. the object of ownership rights (Italian: beni in proprietà). Ownership itself, as a right, is a different entity (cf. art. 832 of the Codice civile).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#fund">
+    <rdfs:label xml:lang="en">fund</rdfs:label>
+    <rdfs:label xml:lang="it">fondo</rdfs:label>
+    <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica una somma di denaro o altri beni destinati e amministrati per uno scopo specifico, eventualmente con un regime giuridico autonomo (ad es. fondo pensione, fondo di investimento). Vedi italianlaw:fondo-patrimoniale.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The legal asset role classifying a sum of money, or other assets, set aside and administered for a specific purpose, possibly with an autonomous legal treatment, e.g. a pension or an investment fund (Italian: fondo).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -7,11 +7,13 @@ non-entailments, and two Lean-only mereology axioms.
 The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. A clean `lake build`
 takes about 20 minutes, almost all of it spent checking the models. On a machine with 16 GB of
 memory or less, build the large models one at a time: `DUL.Model`, `DUL.D0.Model`, then
-`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`. To build only Framester, run `lake build Framester`.
+`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`. To build only Framester or only the
+Core Legal Ontology, run `lake build Framester` or `lake build CLO` (about 2 minutes).
 
 The same pipeline also translates three DOLCE branch modules (DOLCE-basic, n-ary relations,
 epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge](#dolce-branches-and-the-dul-dolce-bridge).
-It also translates the [Framester schema](#framester-schema-194-proposed) with its lexical vocabularies.
+It also translates the [Framester schema](#framester-schema-194-proposed) with its lexical vocabularies, and the
+[Core Legal Ontology](#core-legal-ontology-86) with its two extensions.
 
 ## What is translated
 
@@ -165,6 +167,57 @@ individuals are not translated.
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
 `tools/check_intended.py` checks 23 intended readings with it.
 
+## Core Legal Ontology 8.6
+
+`../clo/` holds copies of the three files of [corelegalontology](https://github.com/aldogangemi/corelegalontology).
+CLO asks for DUL 4.3; here it is checked against DUL 4.6.
+
+| Module | Suffix, prefix | Classes | Object properties | Axioms |
+|---|---|---|---|---|
+| `CLO.Core` (corelegal.owl 8.6) | `Cl`, `clo_` | 51 | 2 | 119 |
+| `CLO.Positions` (normativepositions.owl 8.1) | `Np`, `np_` | 9 | 20 | 105 |
+| `CLO.Ili` (legalili.owl 8.2) | `Li`, `lili_` | 9 | 0 | 13, plus 29 individuals in `CLO.IliData` |
+
+`CLO.TheoryClo` joins them with DUL and d0; `CLO.TheoryWithKeysClo` adds DUL's keys.
+
+| Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
+|---|---|
+| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 161 classes satisfiable together (238 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
+| The 8.6 pattern works: a human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
+| A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
+| Two axioms are redundant: `LegalConcept ⊑ ∃isConceptUsedIn.LegalNorm`, `LegalRole ⊑ ∃isDefinedIn.LegalDefinition` | `Theorems.concept_used_redundant`, `role_defined_redundant` |
+
+Where the axioms and the comments part:
+
+| | Finding | Where |
+|---|---|---|
+| L1 | Only roles can hold a position. The domain of `hasLegalAttitudeTowards` and its sub-properties names social agents too, but they are under `hasTask`, whose domain is `Role` | `Theorems.positions_only_of_roles`, `socialAgent_no_position` |
+| L2 | The will evidence and consciousness evidence included with `includesObject` become DUL `Object`s, besides being situations | `Theorems.included_will_is_object`, `included_consciousness_is_object` |
+| L3 | Every legal norm has a legal text and a legal document, so an unwritten custom is not a `LegalNorm`; `lili:Law` mentions "customary rules" | `Theorems.norm_has_document`, `unwritten_not_norm` |
+| L4 | The cognitive event in a legal cognitive fact may be that of a person who is not in the fact | `Independence.event_of_someone_else` |
+| L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition: `Status` is not a `LegalConcept` | `Independence.status_norm_not_constitutive` |
+| L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | `Independence.extenuating_without_crime` |
+| L7 | Natural and human legal facts can overlap | `Independence.natural_human_overlap` |
+| L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | `Theorems.unplayed_role_is_agentRole`, `asset_needs_nonagent` |
+| L9 | A judgment procedure exists only if some legal case does | `Theorems.procedure_has_case` |
+| L10 | A legally constructed institution need not be a legal subject | `Independence.institution_not_subject` |
+| L11 | Correlatives are described only in comments: a right can exist with no duty on the task | `Independence.right_without_duty` |
+
+**Hohfeld** (`CLO/Hohfeld.lean`, Lean-only). With holder, counterparty and task, the correlatives hold by
+definition. The opposites need care: duty is opposed to the privilege of *not* doing the task, and
+opposing duty and privilege on the same task would exclude every duty (`same_task_opposites_absurd`).
+The ontology's binary properties drop the counterparty. Correlativity survives this projection
+(`has_right_duty` and the others), opposition does not (`has_power_and_disability`), so the binary
+properties should not be declared disjoint. `CLO/Correlatives.lean` adds the four correlativity axioms and shows that
+any model can be given them by changing only the position properties (`correlative`, `correlative_core`).
+
+`tools/check_clo_proposals.py` applies possible repairs to a copy: `isSettingFor` in place of
+`includesObject` (L2), the chain `includesEvent ∘ involvesAgent ⊑ includesAgent` (L4), `ExtenuatingCircumstance ⊑
+∃hasSetting.Crime` (L6), disjoint natural and human facts (L7), the correlatives (L11). HermiT 1.4.5 finds all
+of them together consistent with DUL 4.6, d0 and an instance of every CLO class. Lean has not checked this patched version.
+HermiT also finds the unchanged modules consistent, with no unsatisfiable class.
+
 ## How the models are checked
 
 `DUL/Kit.lean` represents a class as a bit mask over `Fin n` and a property as an `n × n` bit
@@ -206,6 +259,9 @@ DOLCE/Kit.lean, DOLCE/Theorems.lean        hand-written: list-of-rows model-chec
 Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the joint model
 Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
   Bridge/Independence.lean                   and their non-entailment
+CLO/{Core,Positions,Ili}/, CLO/Model/      generated: CLO vocabulary, axioms, model
+CLO/Correlatives.lean, CLO/IliData.lean    generated by tools/gen_clo.py
+CLO/Joint, Theorems, Independence, Hohfeld hand-written
 Framester/                                 generated, except Literal, Projective, TimeIndexed, Theorems, Independence
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)
 tools/owl_ir.py, gen_lean.py, chase2.py,   general OWL pipeline used for the DOLCE modules and the bridge
