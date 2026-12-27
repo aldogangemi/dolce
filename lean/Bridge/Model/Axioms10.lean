@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `Functional(dn:tempAtomicWhole)` -/
-theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
-/-- `Functional(dn:tempConstitutionConstituent)` -/
-theorem ax_dn_tempConstitutionConstituent_func : ∀ x y z, dn_tempConstitutionConstituent x y → dn_tempConstitutionConstituent x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituent) (by decide +kernel)
 /-- `Functional(dn:tempConstitutionConstituted)` -/
 theorem ax_dn_tempConstitutionConstituted_func : ∀ x y z, dn_tempConstitutionConstituted x y → dn_tempConstitutionConstituted x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituted) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_db_Society_sub_CollectiveAgent : ∀ x, db_Society x → CollectiveAg
 /-- `de:Observation ⊑ Description` -/
 theorem ax_de_Observation_sub_Description : ∀ x, de_Observation x → Description x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_de_Observation) (B := m_Description) (by decide +kernel) x h
+/-- `de:RRelTempClassification ⊑ Classification` -/
+theorem ax_de_RRelTempClassification_sub_Classification : ∀ x, de_RRelTempClassification x → Classification x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_RRelTempClassification) (B := m_Classification) (by decide +kernel) x h
+/-- `dn:RRelTempPart ⊑ Parthood` -/
+theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempPart) (B := m_Parthood) (by decide +kernel) x h
 
 end Bridge.Model

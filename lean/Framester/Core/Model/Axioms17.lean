@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `fs:binaryProjection ⊑ sem:relatedMeaning` -/
-theorem ax_fs_binaryProjection_sub_sem_relatedMeaning : ∀ x y, fs_binaryProjection x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `fs:binaryProjectionOf ⊑ fs:projectionOf` -/
-theorem ax_fs_binaryProjectionOf_sub_fs_projectionOf : ∀ x y, fs_binaryProjectionOf x y → fs_projectionOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjectionOf) (S := rl_fs_projectionOf) (by decide +kernel)
 /-- `fs:containsSense ⊑ fs:subsumes` -/
 theorem ax_fs_containsSense_sub_fs_subsumes : ∀ x y, fs_containsSense x y → fs_subsumes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fs_containsSense) (S := rl_fs_subsumes) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_wn_sense_sub_ontolex_sense : ∀ x y, wn_sense x y → ontolex_sense 
 /-- `wn:similarTo ⊑ sem:relatedMeaning` -/
 theorem ax_wn_similarTo_sub_sem_relatedMeaning : ∀ x y, wn_similarTo x y → sem_relatedMeaning x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `wn:similarTo ⊑ skos:closeMatch` -/
+theorem ax_wn_similarTo_sub_skos_closeMatch : ∀ x y, wn_similarTo x y → skos_closeMatch x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_skos_closeMatch) (by decide +kernel)
+/-- `wn:word ⊑ sem:isExpressedBy` -/
+theorem ax_wn_word_sub_sem_isExpressedBy : ∀ x y, wn_word x y → sem_isExpressedBy x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_word) (S := rl_sem_isExpressedBy) (by decide +kernel)
 
 end Framester.Core.Model

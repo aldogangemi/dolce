@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `de:RRelTempClassification ⊑ Classification` -/
-theorem ax_de_RRelTempClassification_sub_Classification : ∀ x, de_RRelTempClassification x → Classification x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_de_RRelTempClassification) (B := m_Classification) (by decide +kernel) x h
-/-- `dn:RRelTempPart ⊑ Parthood` -/
-theorem ax_dn_RRelTempPart_sub_Parthood : ∀ x, dn_RRelTempPart x → Parthood x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempPart) (B := m_Parthood) (by decide +kernel) x h
 /-- `dn:RRelTempProperPart ⊑ Parthood` -/
 theorem ax_dn_RRelTempProperPart_sub_Parthood : ∀ x, dn_RRelTempProperPart x → Parthood x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempProperPart) (B := m_Parthood) (by decide +kernel) x h

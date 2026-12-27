@@ -26,15 +26,12 @@ theorem T1_endurant_participates (x : E) (hx : db_Endurant x) :
   exact ⟨r, e, hr, hrx, hre, ChainsBr.isParticipantIn_chain1 x r e hrx hre,
     (DefinitionsBr.db_Perdurant_def e).mp he⟩
 
-/-- **T2 (a friction that the bridge does entail).** In DUL every concept that classifies an
-object is a `Role` (`Object ⊑ ∀isClassifiedBy.Role`). Through `de:constantClassification ⊑
-classifies` and `db:Endurant ≡ Object`, every DOLCE-epistemic concept that constantly classifies
-anything is a DUL role. Kind-like concepts ("Cat") become roles: DUL's reading of
-classification of objects is more specific than DOLCE-epistemic's. -/
-theorem T2_classifying_concept_is_role (c y : E) (h : de_constantClassification c y) : Role c := by
-  have hy : Object y := (DefinitionsBr.db_Endurant_def_2 y).mp (DomainRangeDe.de_constantClassification_range c y h)
-  exact Taxonomy.Object_sub_only_isClassifiedBy_Role y hy c
-    ((Inverses.classifies_inv_isClassifiedBy c y).mp (PropertyHierarchyBr.de_constantClassification_sub_classifies c y h))
+/-- **T2.** Every DOLCE-epistemic concept that constantly classifies anything is a DUL `Role`, because
+the bridge equates `de:Concept` with `dul:Role`. Up to DUL 4.5 this also followed from
+`Object ⊑ ∀isClassifiedBy.Role`, whatever the alignment of `de:Concept`; DUL 4.6 drops that axiom, so
+kind-like concepts ("Cat") are roles only by the choice made in the bridge. -/
+theorem T2_classifying_concept_is_role (c y : E) (h : de_constantClassification c y) : Role c :=
+  (DefinitionsBr.de_Concept_def c).mp (DomainRangeDe.de_constantClassification_domain c y h)
 
 /-- **T3.** Every DOLCE reified relationship is a DUL situation, hence satisfies some DUL
 description: the bridge commits DOLCE's reifications to DUL's descriptive (D&S) reading. -/

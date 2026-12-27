@@ -1062,23 +1062,6 @@
    ]
   },
   {
-   "name": "Object_sub_only_isClassifiedBy_Role",
-   "owl": "SubClassOf(Object \u2200isClassifiedBy.Role)",
-   "stmt": "\u2200 x, Object x \u2192 (\u2200 y1, isClassifiedBy x y1 \u2192 Role y1)",
-   "ax": [
-    "sub",
-    "Object",
-    [
-     "all",
-     "isClassifiedBy",
-     [
-      "name",
-      "Role"
-     ]
-    ]
-   ]
-  },
-  {
    "name": "Object_sub_Entity",
    "owl": "SubClassOf(Object Entity)",
    "stmt": "\u2200 x, Object x \u2192 Entity x",
@@ -1715,23 +1698,6 @@
     [
      "all",
      "hasPart",
-     [
-      "name",
-      "Region"
-     ]
-    ]
-   ]
-  },
-  {
-   "name": "Region_sub_only_overlaps_Region",
-   "owl": "SubClassOf(Region \u2200overlaps.Region)",
-   "stmt": "\u2200 x, Region x \u2192 (\u2200 y1, overlaps x y1 \u2192 Region y1)",
-   "ax": [
-    "sub",
-    "Region",
-    [
-     "all",
-     "overlaps",
      [
       "name",
       "Region"

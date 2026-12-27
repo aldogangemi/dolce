@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `domain(wn:senseKey) = wn:WordSense` -/
-theorem ax_wn_senseKey_domain : ∀ x v, wn_senseKey x v → wn_WordSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_senseKey) (B := m_wn_WordSense) (by decide +kernel) x h.1
-/-- `domain(wn:supersenseId) = wn:SuperSense` -/
-theorem ax_wn_supersenseId_domain : ∀ x v, wn_supersenseId x v → wn_SuperSense x :=
-  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_supersenseId) (B := m_wn_SuperSense) (by decide +kernel) x h.1
 /-- `domain(wn:synsetId) = wn:Synset` -/
 theorem ax_wn_synsetId_domain : ∀ x v, wn_synsetId x v → wn_Synset x :=
   fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_synsetId) (B := m_wn_Synset) (by decide +kernel) x h.1
@@ -367,5 +361,11 @@ theorem ax_fn_Document_disj_fn_SentenceCount : ∀ x, fn_Document x → fn_Sente
 /-- `Disjoint(fn:FECoreSet, fn:Frame)` -/
 theorem ax_fn_FECoreSet_disj_fn_Frame : ∀ x, fn_FECoreSet x → fn_Frame x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Frame) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:FrameElement)` -/
+theorem ax_fn_FECoreSet_disj_fn_FrameElement : ∀ x, fn_FECoreSet x → fn_FrameElement x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FrameElement) (by decide +kernel)
+/-- `Disjoint(fn:FECoreSet, fn:FullTextAnnotation)` -/
+theorem ax_fn_FECoreSet_disj_fn_FullTextAnnotation : ∀ x, fn_FECoreSet x → fn_FullTextAnnotation x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FullTextAnnotation) (by decide +kernel)
 
 end Framester.Core.Model

@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `domain(fn:label_FE) = fn:Label` -/
-theorem ax_fn_label_FE_domain : ∀ x y, fn_label_FE x y → fn_Label x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_label_FE) (D := m_fn_Label) (by decide +kernel) x y h
-/-- `domain(fn:layerAnnoSet) = fn:Layer` -/
-theorem ax_fn_layerAnnoSet_domain : ∀ x y, fn_layerAnnoSet x y → fn_Layer x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_Layer) (by decide +kernel) x y h
 /-- `domain(fn:lexUnitFrame) = fn:LexUnit` -/
 theorem ax_fn_lexUnitFrame_domain : ∀ x y, fn_lexUnitFrame x y → fn_LexUnit x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_lexUnitFrame) (D := m_fn_LexUnit) (by decide +kernel) x y h
@@ -367,5 +361,11 @@ theorem ax_fn_hasFrameRelation_inv_fn_hasFrameRelation : ∀ x y, fn_hasFrameRel
 /-- `fn:hasHeader ≡ fn:headerFullTextAnno⁻` -/
 theorem ax_fn_hasHeader_inv_fn_headerFullTextAnno : ∀ x y, fn_hasHeader x y ↔ fn_headerFullTextAnno y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasHeader) (S := rl_fn_headerFullTextAnno) (ER := el_rl_fn_hasHeader) (ES := el_rl_fn_headerFullTextAnno) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasInchoative ≡ fn:isInchoativeOf⁻` -/
+theorem ax_fn_hasInchoative_inv_fn_isInchoativeOf : ∀ x y, fn_hasInchoative x y ↔ fn_isInchoativeOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_isInchoativeOf) (ER := el_rl_fn_hasInchoative) (ES := el_rl_fn_isInchoativeOf) (by decide +kernel) (by decide +kernel)
+/-- `fn:hasLabel ≡ fn:labelLayer⁻` -/
+theorem ax_fn_hasLabel_inv_fn_labelLayer : ∀ x y, fn_hasLabel x y ↔ fn_labelLayer y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLabel) (S := rl_fn_labelLayer) (ER := el_rl_fn_hasLabel) (ES := el_rl_fn_labelLayer) (by decide +kernel) (by decide +kernel)
 
 end Framester.Core.Model

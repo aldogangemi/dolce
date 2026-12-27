@@ -5216,13 +5216,13 @@
   "Chains": [
    {
     "name": "fs_playsRoleIn_chain1",
-    "owl": "isClassifiedBy \u2218 fs:projectionOf \u2291 fs:playsRoleIn",
-    "stmt": "\u2200 x y z, isClassifiedBy x y \u2192 fs_projectionOf y z \u2192 fs_playsRoleIn x z",
+    "owl": "isClassifiedBy \u2218 fs:semanticRoleOf \u2291 fs:playsRoleIn",
+    "stmt": "\u2200 x y z, isClassifiedBy x y \u2192 fs_semanticRoleOf y z \u2192 fs_playsRoleIn x z",
     "ax": [
      "chain",
      [
       "isClassifiedBy",
-      "fs_projectionOf"
+      "fs_semanticRoleOf"
      ],
      "fs_playsRoleIn"
     ]

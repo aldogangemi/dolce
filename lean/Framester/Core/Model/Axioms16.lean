@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `domain(fs:hasUnaryType) = Thing` -/
-theorem ax_fs_hasUnaryType_domain : ∀ x y, fs_hasUnaryType x y → True :=
-  fun _ _ _ => trivial
-/-- `domain(fs:hasUnaryType) = sem:Reference` -/
-theorem ax_fs_hasUnaryType_domain_2 : ∀ x y, fs_hasUnaryType x y → sem_Reference x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasUnaryType) (D := m_sem_Reference) (by decide +kernel) x y h
 /-- `domain(fs:intensionalComponent) = sem:Meaning` -/
 theorem ax_fs_intensionalComponent_domain : ∀ x y, fs_intensionalComponent x y → sem_Meaning x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_intensionalComponent) (D := m_sem_Meaning) (by decide +kernel) x y h
@@ -367,5 +361,11 @@ theorem ax_fn_uses_sub_fs_intensionalComponent : ∀ x y, fn_uses x y → fs_int
 /-- `fs:binaryProjection ⊑ fs:hasProjection` -/
 theorem ax_fs_binaryProjection_sub_fs_hasProjection : ∀ x y, fs_binaryProjection x y → fs_hasProjection x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_fs_hasProjection) (by decide +kernel)
+/-- `fs:binaryProjection ⊑ sem:relatedMeaning` -/
+theorem ax_fs_binaryProjection_sub_sem_relatedMeaning : ∀ x y, fs_binaryProjection x y → sem_relatedMeaning x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjection) (S := rl_sem_relatedMeaning) (by decide +kernel)
+/-- `fs:binaryProjectionOf ⊑ fs:projectionOf` -/
+theorem ax_fs_binaryProjectionOf_sub_fs_projectionOf : ∀ x y, fs_binaryProjectionOf x y → fs_projectionOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fs_binaryProjectionOf) (S := rl_fs_projectionOf) (by decide +kernel)
 
 end Framester.Core.Model

@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `dn:RRelTempConstitution ≡ (dn:RRelTempConstitutionNPED ⊔ dn:RRelTempConstitutionPD ⊔ dn:RRelTempConstitutionPED)` -/
-theorem ax_dn_RRelTempConstitution_def : ∀ x, dn_RRelTempConstitution x ↔ (dn_RRelTempConstitutionNPED x ∨ dn_RRelTempConstitutionPD x ∨ dn_RRelTempConstitutionPED x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempConstitution) (U := (m_dn_RRelTempConstitutionNPED ||| (m_dn_RRelTempConstitutionPD ||| m_dn_RRelTempConstitutionPED))) (by decide +kernel) x).trans DOLCE.Kit.or3
-/-- `dn:RRelTempQuale ≡ (dn:RRelTempQualeARAQ ⊔ dn:RRelTempQualePRPQ)` -/
-theorem ax_dn_RRelTempQuale_def : ∀ x, dn_RRelTempQuale x ↔ (dn_RRelTempQualeARAQ x ∨ dn_RRelTempQualePRPQ x) :=
-  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempQuale) (U := (m_dn_RRelTempQualeARAQ ||| m_dn_RRelTempQualePRPQ)) (by decide +kernel) x).trans DOLCE.Kit.or2
 /-- `Disjoint(db:Particular, dn:ReifiedRelationship)` -/
 theorem ax_db_Particular_disj_dn_ReifiedRelationship : ∀ x, db_Particular x → dn_ReifiedRelationship x → False :=
   DUL.Kit.disj_named (n := N) (A := m_db_Particular) (B := m_dn_ReifiedRelationship) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_dn_sumResult_func : ∀ x y z, dn_sumResult x y → dn_sumResult x z 
 /-- `Functional(dn:tempAtomicPart)` -/
 theorem ax_dn_tempAtomicPart_func : ∀ x y z, dn_tempAtomicPart x y → dn_tempAtomicPart x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicPart) (by decide +kernel)
+/-- `Functional(dn:tempAtomicWhole)` -/
+theorem ax_dn_tempAtomicWhole_func : ∀ x y z, dn_tempAtomicWhole x y → dn_tempAtomicWhole x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempAtomicWhole) (by decide +kernel)
+/-- `Functional(dn:tempConstitutionConstituent)` -/
+theorem ax_dn_tempConstitutionConstituent_func : ∀ x y z, dn_tempConstitutionConstituent x y → dn_tempConstitutionConstituent x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_tempConstitutionConstituent) (by decide +kernel)
 
 end Bridge.Model

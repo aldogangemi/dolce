@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `range(sem:hasManifestation) = sem:Manifestation` -/
-theorem ax_sem_hasManifestation_range : ∀ x y, sem_hasManifestation x y → sem_Manifestation y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) x y h
-/-- `range(sem:isConceptualizationOf) = sem:Reference` -/
-theorem ax_sem_isConceptualizationOf_range : ∀ x y, sem_isConceptualizationOf x y → sem_Reference y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x y h
 /-- `range(sem:isDenotedBy) = sem:InformationEntity` -/
 theorem ax_sem_isDenotedBy_range : ∀ x y, sem_isDenotedBy x y → sem_InformationEntity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isDenotedBy) (D := m_sem_InformationEntity) (by decide +kernel) x y h
@@ -367,5 +361,11 @@ theorem ax_wn_attributeOf_domain : ∀ x y, wn_attributeOf x y → wn_AdjectiveS
 /-- `domain(wn:causedBy) = wn:VerbSynset` -/
 theorem ax_wn_causedBy_domain : ∀ x y, wn_causedBy x y → wn_VerbSynset x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causedBy) (D := m_wn_VerbSynset) (by decide +kernel) x y h
+/-- `domain(wn:causes) = wn:VerbSynset` -/
+theorem ax_wn_causes_domain : ∀ x y, wn_causes x y → wn_VerbSynset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causes) (D := m_wn_VerbSynset) (by decide +kernel) x y h
+/-- `domain(wn:classifiedBy) = wn:Synset` -/
+theorem ax_wn_classifiedBy_domain : ∀ x y, wn_classifiedBy x y → wn_Synset x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedBy) (D := m_wn_Synset) (by decide +kernel) x y h
 
 end Framester.Core.Model

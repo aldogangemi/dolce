@@ -220,9 +220,6 @@ theorem ax_Object_sub_only_hasConstituent_Object : ∀ x, Object x → (∀ y1, 
 /-- `SubClassOf(Object ∀hasPart.Object)` -/
 theorem ax_Object_sub_only_hasPart_Object : ∀ x, Object x → (∀ y1, hasPart x y1 → Object y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Object) (R := rl_hasPart) (D := m_Object) (by decide +kernel) x hx y hy
-/-- `SubClassOf(Object ∀isClassifiedBy.Role)` -/
-theorem ax_Object_sub_only_isClassifiedBy_Role : ∀ x, Object x → (∀ y1, isClassifiedBy x y1 → Role y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Object) (R := rl_isClassifiedBy) (D := m_Role) (by decide +kernel) x hx y hy
 /-- `SubClassOf(Object Entity)` -/
 theorem ax_Object_sub_Entity : ∀ x, Object x → Entity x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Object) (B := m_Entity) (by decide +kernel) x h
@@ -349,9 +346,6 @@ theorem ax_Region_sub_only_hasConstituent_Region : ∀ x, Region x → (∀ y1, 
 /-- `SubClassOf(Region ∀hasPart.Region)` -/
 theorem ax_Region_sub_only_hasPart_Region : ∀ x, Region x → (∀ y1, hasPart x y1 → Region y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_hasPart) (D := m_Region) (by decide +kernel) x hx y hy
-/-- `SubClassOf(Region ∀overlaps.Region)` -/
-theorem ax_Region_sub_only_overlaps_Region : ∀ x, Region x → (∀ y1, overlaps x y1 → Region y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_overlaps) (D := m_Region) (by decide +kernel) x hx y hy
 /-- `SubClassOf(Region ∀precedes.Region)` -/
 theorem ax_Region_sub_only_precedes_Region : ∀ x, Region x → (∀ y1, precedes x y1 → Region y1) :=
   fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Region) (R := rl_precedes) (D := m_Region) (by decide +kernel) x hx y hy
@@ -367,5 +361,11 @@ theorem ax_Right_sub_Description : ∀ x, Right x → Description x :=
 /-- `SubClassOf(Right ∃definesRole.Role)` -/
 theorem ax_Right_sub_some_definesRole_Role : ∀ x, Right x → (∃ y1, definesRole x y1 ∧ Role y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesRole) (D := m_Role) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Right ∃definesTask.Task)` -/
+theorem ax_Right_sub_some_definesTask_Task : ∀ x, Right x → (∃ y1, definesTask x y1 ∧ Task y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_Right) (R := rl_definesTask) (D := m_Task) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `SubClassOf(Role ∀classifies.Object)` -/
+theorem ax_Role_sub_only_classifies_Object : ∀ x, Role x → (∀ y1, classifies x y1 → Object y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_Role) (R := rl_classifies) (D := m_Object) (by decide +kernel) x hx y hy
 
 end Framester.Core.Model

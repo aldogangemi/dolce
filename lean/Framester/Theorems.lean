@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4, proposed) entails, joined to DUL 4.5 and d0. Hand-written. Every
+  What the Framester schema (1.9.4, proposed) entails, joined to DUL 4.6 and d0. Hand-written. Every
   theorem holds in all models of `Framester.Core.TheoryFs`. The labels F1-F9 are the findings about
   version 1.9.3; `Independence.lean` shows which of the old consequences are gone.
 -/
@@ -81,33 +81,9 @@ theorem selection_projection {r c : E} (h : fs_unarySelection r c) :
   ⟨T.fs_unaryProjectionOf_sub_fs_projectionOf c r ((T.fs_unaryProjection_inv_fs_unaryProjectionOf r c).1 hp),
     T.fs_unaryProjection_sub_usesConcept r c hp⟩
 
-/-- **F7.** Whatever satisfies a selectional type of a role plays a role in that role, which is
-therefore a (projected) frame. `Projective.selection_need_not_play` shows that this is stronger than
-what a constraint on values warrants. -/
-theorem selection_plays {r c e : E} (hs : fs_unarySelection r c) (he : isClassifiedBy (L := Lit) e c) :
-    fs_playsRoleIn e r ∧ fs_Frame r :=
-  have h := T.fs_playsRoleIn_chain1 e c r he (selection_projection hs).1
-  ⟨h, T.fs_playsRoleIn_range e r h⟩
-
 /-- An entity classified by a role plays a role in the role's frame. -/
 theorem role_plays {r f e : E} (hr : fs_semanticRoleOf r f) (he : isClassifiedBy (L := Lit) e r) : fs_playsRoleIn e f :=
-  T.fs_playsRoleIn_chain1 e r f he (T.fs_binaryProjectionOf_sub_fs_projectionOf r f
-    (T.fs_semanticRoleOf_sub_fs_binaryProjectionOf r f hr))
-
-/-! ### Roles cannot yet classify whatever entity
-
-DUL has `Object ⊑ ∀ isClassifiedBy.Role` and `Role ⊑ ∀ classifies.Object`. So as soon as a Framester
-role (or type) classifies one object, it is a DUL role, and can classify only objects. -/
-
-theorem classifying_an_object_makes_a_role {r o : E} (ho : Object (L := Lit) o) (h : isClassifiedBy (L := Lit) o r) :
-    Role (L := Lit) r :=
-  T.Object_sub_only_isClassifiedBy_Role o ho r h
-
-/-- No role can be played by an object in one situation and by an event in another. -/
-theorem no_role_for_object_and_event {r o e : E} (ho : Object (L := Lit) o) (he : Event (L := Lit) e)
-    (h₁ : isClassifiedBy (L := Lit) o r) (h₂ : isClassifiedBy (L := Lit) e r) : False :=
-  T.Event_disj_Object e he (T.Role_sub_only_classifies_Object r (classifying_an_object_makes_a_role ho h₁) e
-    ((T.classifies_inv_isClassifiedBy r e).2 h₂))
+  T.fs_playsRoleIn_chain1 e r f he hr
 
 /-! ### F3. `sameSettingAs`, now taken from DUL -/
 

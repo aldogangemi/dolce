@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `db:NonPhysicalEndurant ⊑ ∀db:constantConstituentOf.db:NonPhysicalEndurant` -/
-theorem ax_db_NonPhysicalEndurant_sub_only_db_constantConstituentOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantConstituentOf x y1 → db_NonPhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
-/-- `db:NonPhysicalEndurant ⊑ ∀db:constantConstituentOf⁻.db:NonPhysicalEndurant` -/
-theorem ax_db_NonPhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantConstituentOf y1 x → db_NonPhysicalEndurant y1) :=
-  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
 /-- `db:NonPhysicalEndurant ⊑ ∀db:constantPartOf⁻.db:NonPhysicalEndurant` -/
 theorem ax_db_NonPhysicalEndurant_sub_only_inv_db_constantPartOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantPartOf y1 x → db_NonPhysicalEndurant y1) :=
   fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantPartOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
@@ -367,5 +361,11 @@ theorem ax_db_atomicPartOf_sub_db_partOf : ∀ x y, db_atomicPartOf x y → db_p
 /-- `db:constantAtomicPartOf ⊑ db:constantPartOf` -/
 theorem ax_db_constantAtomicPartOf_sub_db_constantPartOf : ∀ x y, db_constantAtomicPartOf x y → db_constantPartOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_db_constantAtomicPartOf) (S := rl_db_constantPartOf) (by decide +kernel)
+/-- `db:constantConstituentOf ⊑ db:specificallyDependsOn⁻` -/
+theorem ax_db_constantConstituentOf_sub_inv_db_specificallyDependsOn : ∀ x y, db_constantConstituentOf x y → db_specificallyDependsOn y x :=
+  DOLCE.Kit.flipE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_specificallyDependsOn) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
+/-- `db:constantPartOf ⊑ db:constantlyOverlaps` -/
+theorem ax_db_constantPartOf_sub_db_constantlyOverlaps : ∀ x y, db_constantPartOf x y → db_constantlyOverlaps x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantlyOverlaps) (by decide +kernel)
 
 end Bridge.Model

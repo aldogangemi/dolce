@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `db:constantConstituentOf ⊑ db:specificallyDependsOn⁻` -/
-theorem ax_db_constantConstituentOf_sub_inv_db_specificallyDependsOn : ∀ x y, db_constantConstituentOf x y → db_specificallyDependsOn y x :=
-  DOLCE.Kit.flipE (n := N) (R := rl_db_constantConstituentOf) (S := rl_db_specificallyDependsOn) (ER := el_rl_db_constantConstituentOf) (by decide +kernel)
-/-- `db:constantPartOf ⊑ db:constantlyOverlaps` -/
-theorem ax_db_constantPartOf_sub_db_constantlyOverlaps : ∀ x y, db_constantPartOf x y → db_constantlyOverlaps x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_constantPartOf) (S := rl_db_constantlyOverlaps) (by decide +kernel)
 /-- `db:constantParticipantOf ⊑ db:specificallyDependsOn⁻` -/
 theorem ax_db_constantParticipantOf_sub_inv_db_specificallyDependsOn : ∀ x y, db_constantParticipantOf x y → db_specificallyDependsOn y x :=
   DOLCE.Kit.flipE (n := N) (R := rl_db_constantParticipantOf) (S := rl_db_specificallyDependsOn) (ER := el_rl_db_constantParticipantOf) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_dn_ReifiedTemporalisedRelationship_sub_some_dn_rRelTime_db_TimeInterv
 /-- `dn:RRelSum ≡ (dn:RRelSumAB ⊔ dn:RRelSumPD)` -/
 theorem ax_dn_RRelSum_def : ∀ x, dn_RRelSum x ↔ (dn_RRelSumAB x ∨ dn_RRelSumPD x) :=
   fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelSum) (U := (m_dn_RRelSumAB ||| m_dn_RRelSumPD)) (by decide +kernel) x).trans DOLCE.Kit.or2
+/-- `dn:RRelTempConstitution ≡ (dn:RRelTempConstitutionNPED ⊔ dn:RRelTempConstitutionPD ⊔ dn:RRelTempConstitutionPED)` -/
+theorem ax_dn_RRelTempConstitution_def : ∀ x, dn_RRelTempConstitution x ↔ (dn_RRelTempConstitutionNPED x ∨ dn_RRelTempConstitutionPD x ∨ dn_RRelTempConstitutionPED x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempConstitution) (U := (m_dn_RRelTempConstitutionNPED ||| (m_dn_RRelTempConstitutionPD ||| m_dn_RRelTempConstitutionPED))) (by decide +kernel) x).trans DOLCE.Kit.or3
+/-- `dn:RRelTempQuale ≡ (dn:RRelTempQualeARAQ ⊔ dn:RRelTempQualePRPQ)` -/
+theorem ax_dn_RRelTempQuale_def : ∀ x, dn_RRelTempQuale x ↔ (dn_RRelTempQualeARAQ x ∨ dn_RRelTempQualePRPQ x) :=
+  fun x => (DOLCE.Kit.eq_mask (n := N) (C := m_dn_RRelTempQuale) (U := (m_dn_RRelTempQualeARAQ ||| m_dn_RRelTempQualePRPQ)) (by decide +kernel) x).trans DOLCE.Kit.or2
 
 end Bridge.Model

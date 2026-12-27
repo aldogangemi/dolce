@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `range(mn:hasMapping) = mn:MetaphoricRoleMapping` -/
-theorem ax_mn_hasMapping_range : ∀ x y, mn_hasMapping x y → mn_MetaphoricRoleMapping y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasMapping) (D := m_mn_MetaphoricRoleMapping) (by decide +kernel) x y h
-/-- `range(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor` -/
-theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → mn_Metaphor y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (D := m_mn_Metaphor) (by decide +kernel) x y h
 /-- `range(mn:hasSourceFrame) = mn:Frame` -/
 theorem ax_mn_hasSourceFrame_range : ∀ x y, mn_hasSourceFrame x y → mn_Frame y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasSourceFrame) (D := m_mn_Frame) (by decide +kernel) x y h
@@ -368,5 +362,11 @@ theorem ax_fn_Frame_sub_fs_ConceptualFrame : ∀ x, fn_Frame x → fs_Conceptual
 /-- `fn:Frame ⊑ ontolex:LexicalConcept` -/
 theorem ax_fn_Frame_sub_ontolex_LexicalConcept : ∀ x, fn_Frame x → ontolex_LexicalConcept x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
+/-- `fn:Frame ⊑ sem:Meaning` -/
+theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
+/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
+theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
 
 end Framester.Core.Model

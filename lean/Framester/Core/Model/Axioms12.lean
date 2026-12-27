@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `fn:hasInchoative ≡ fn:isInchoativeOf⁻` -/
-theorem ax_fn_hasInchoative_inv_fn_isInchoativeOf : ∀ x y, fn_hasInchoative x y ↔ fn_isInchoativeOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasInchoative) (S := rl_fn_isInchoativeOf) (ER := el_rl_fn_hasInchoative) (ES := el_rl_fn_isInchoativeOf) (by decide +kernel) (by decide +kernel)
-/-- `fn:hasLabel ≡ fn:labelLayer⁻` -/
-theorem ax_fn_hasLabel_inv_fn_labelLayer : ∀ x y, fn_hasLabel x y ↔ fn_labelLayer y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLabel) (S := rl_fn_labelLayer) (ER := el_rl_fn_hasLabel) (ES := el_rl_fn_labelLayer) (by decide +kernel) (by decide +kernel)
 /-- `fn:hasLayer ≡ fn:layerAnnoSet⁻` -/
 theorem ax_fn_hasLayer_inv_fn_layerAnnoSet : ∀ x y, fn_hasLayer x y ↔ fn_layerAnnoSet y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_hasLayer) (S := rl_fn_layerAnnoSet) (ER := el_rl_fn_hasLayer) (ES := el_rl_fn_layerAnnoSet) (by decide +kernel) (by decide +kernel)
@@ -366,6 +360,12 @@ theorem ax_fn_annotationSet_status_range : ∀ x v, fn_annotationSet_status x v 
   fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:corpDoc_ID) = xsd:int` -/
 theorem ax_fn_corpDoc_ID_range : ∀ x v, fn_corpDoc_ID x v → xsd_int v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:corpDoc_name) = xsd:string` -/
+theorem ax_fn_corpDoc_name_range : ∀ x v, fn_corpDoc_name x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:definition) = xsd:string` -/
+theorem ax_fn_definition_range : ∀ x v, fn_definition x v → xsd_string v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
 
 end Framester.Core.Model

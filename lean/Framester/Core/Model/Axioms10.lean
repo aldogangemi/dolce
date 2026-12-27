@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `Disjoint(fn:FECoreSet, fn:FrameElement)` -/
-theorem ax_fn_FECoreSet_disj_fn_FrameElement : ∀ x, fn_FECoreSet x → fn_FrameElement x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FrameElement) (by decide +kernel)
-/-- `Disjoint(fn:FECoreSet, fn:FullTextAnnotation)` -/
-theorem ax_fn_FECoreSet_disj_fn_FullTextAnnotation : ∀ x, fn_FECoreSet x → fn_FullTextAnnotation x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_FullTextAnnotation) (by decide +kernel)
 /-- `Disjoint(fn:FECoreSet, fn:Header)` -/
 theorem ax_fn_FECoreSet_disj_fn_Header : ∀ x, fn_FECoreSet x → fn_Header x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_FECoreSet) (B := m_fn_Header) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_fn_isUsedBy_domain : ∀ x y, fn_isUsedBy x y → fn_Frame x :=
 /-- `domain(fn:labelLayer) = fn:Label` -/
 theorem ax_fn_labelLayer_domain : ∀ x y, fn_labelLayer x y → fn_Label x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_labelLayer) (D := m_fn_Label) (by decide +kernel) x y h
+/-- `domain(fn:label_FE) = fn:Label` -/
+theorem ax_fn_label_FE_domain : ∀ x y, fn_label_FE x y → fn_Label x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_label_FE) (D := m_fn_Label) (by decide +kernel) x y h
+/-- `domain(fn:layerAnnoSet) = fn:Layer` -/
+theorem ax_fn_layerAnnoSet_domain : ∀ x y, fn_layerAnnoSet x y → fn_Layer x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_layerAnnoSet) (D := m_fn_Layer) (by decide +kernel) x y h
 
 end Framester.Core.Model

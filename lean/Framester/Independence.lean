@@ -101,4 +101,36 @@ theorem F8_synonyms :
     (by decide +kernel : Core.Model.poOld_oprep prep_sense word_beneath),
     (by decide +kernel : Core.Model.poOld_oprep prep_sense word_underneath), by decide⟩
 
+/-- **Roles classify any entity (DUL 4.6).** One role can classify an object and an event. -/
+theorem role_of_object_and_event :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (r a e : E),
+      fs_SemanticRole r ∧ Object (L := Framester.Literal) a ∧ isClassifiedBy (L := Framester.Literal) a r ∧ Event (L := Framester.Literal) e ∧ isClassifiedBy (L := Framester.Literal) e r :=
+  ⟨Core.Model.E, Core.Model.model, role_theme, solo_walker, solo_event,
+    (by decide +kernel : Core.Model.fs_SemanticRole role_theme),
+    (by decide +kernel : Core.Model.Object solo_walker),
+    (by decide +kernel : Core.Model.isClassifiedBy solo_walker role_theme),
+    (by decide +kernel : Core.Model.Event solo_event),
+    (by decide +kernel : Core.Model.isClassifiedBy solo_event role_theme)⟩
+
+/-- **`playsRoleIn` means "does play".** Being classified by a type that a role selects is not playing a role,
+neither in the frame nor in the role. -/
+theorem selection_does_not_play :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (x c r f : E),
+      isClassifiedBy (L := Framester.Literal) x c ∧ fs_unarySelection r c ∧ fs_semanticRole f r ∧ ¬ fs_playsRoleIn x r ∧ ¬ fs_playsRoleIn x f :=
+  ⟨Core.Model.E, Core.Model.model, anna, type_sentient, role_buyer, frame_buy,
+    (by decide +kernel : Core.Model.isClassifiedBy anna type_sentient),
+    (by decide +kernel : Core.Model.fs_unarySelection role_buyer type_sentient),
+    (by decide +kernel : Core.Model.fs_semanticRole frame_buy role_buyer),
+    (by decide +kernel : ¬ Core.Model.fs_playsRoleIn anna role_buyer),
+    (by decide +kernel : ¬ Core.Model.fs_playsRoleIn anna frame_buy)⟩
+
+/-- **Permissive overlap (DUL 4.6).** An object can overlap a region. -/
+theorem object_overlaps_region :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (a r : E),
+      Object (L := Framester.Literal) a ∧ Region (L := Framester.Literal) r ∧ overlaps (L := Framester.Literal) a r :=
+  ⟨Core.Model.E, Core.Model.model, solo_walker, some_region,
+    (by decide +kernel : Core.Model.Object solo_walker),
+    (by decide +kernel : Core.Model.Region some_region),
+    (by decide +kernel : Core.Model.overlaps solo_walker some_region)⟩
+
 end Framester.Independence

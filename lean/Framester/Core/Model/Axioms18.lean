@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `wn:similarTo ⊑ skos:closeMatch` -/
-theorem ax_wn_similarTo_sub_skos_closeMatch : ∀ x y, wn_similarTo x y → skos_closeMatch x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_similarTo) (S := rl_skos_closeMatch) (by decide +kernel)
-/-- `wn:word ⊑ sem:isExpressedBy` -/
-theorem ax_wn_word_sub_sem_isExpressedBy : ∀ x y, wn_word x y → sem_isExpressedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_word) (S := rl_sem_isExpressedBy) (by decide +kernel)
 /-- `fs:evokedBy ≡ fs:evokes⁻` -/
 theorem ax_fs_evokedBy_inv_fs_evokes : ∀ x y, fs_evokedBy x y ↔ fs_evokes y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fs_evokedBy) (S := rl_fs_evokes) (ER := el_rl_fs_evokedBy) (ES := el_rl_fs_evokes) (by decide +kernel) (by decide +kernel)
@@ -67,9 +61,9 @@ theorem ax_fs_subsumedUnder_trans : ∀ x y z, fs_subsumedUnder x y → fs_subsu
 /-- `Transitive(fs:subsumes)` -/
 theorem ax_fs_subsumes_trans : ∀ x y z, fs_subsumes x y → fs_subsumes y z → fs_subsumes x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_fs_subsumes) (S := rl_fs_subsumes) (T := rl_fs_subsumes) (ER := el_rl_fs_subsumes) (by decide +kernel)
-/-- `isClassifiedBy ∘ fs:projectionOf ⊑ fs:playsRoleIn` -/
-theorem ax_fs_playsRoleIn_chain1 : ∀ x y z, isClassifiedBy x y → fs_projectionOf y z → fs_playsRoleIn x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_isClassifiedBy) (S := rl_fs_projectionOf) (T := rl_fs_playsRoleIn) (ER := el_rl_isClassifiedBy) (by decide +kernel)
+/-- `isClassifiedBy ∘ fs:semanticRoleOf ⊑ fs:playsRoleIn` -/
+theorem ax_fs_playsRoleIn_chain1 : ∀ x y z, isClassifiedBy x y → fs_semanticRoleOf y z → fs_playsRoleIn x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isClassifiedBy) (S := rl_fs_semanticRoleOf) (T := rl_fs_playsRoleIn) (ER := el_rl_isClassifiedBy) (by decide +kernel)
 /-- `ontolex:sense ∘ ontolex:isLexicalizedSenseOf ⊑ ontolex:evokes` -/
 theorem ax_ontolex_evokes_chain1 : ∀ x y z, ontolex_sense x y → ontolex_isLexicalizedSenseOf y z → ontolex_evokes x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_ontolex_sense) (S := rl_ontolex_isLexicalizedSenseOf) (T := rl_ontolex_evokes) (ER := el_rl_ontolex_sense) (by decide +kernel)

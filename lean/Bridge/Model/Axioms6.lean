@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
-theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
-theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(involvesAgent isAgentInvolvedIn)` -/
 theorem ax_involvesAgent_inv_isAgentInvolvedIn : ∀ x y, involvesAgent x y ↔ isAgentInvolvedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_involvesAgent) (S := rl_isAgentInvolvedIn) (ER := el_rl_involvesAgent) (ES := el_rl_isAgentInvolvedIn) (by decide +kernel) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_db_NonAgentivePhysicalObject_sub_db_PhysicalObject : ∀ x, db_NonAge
 /-- `db:NonAgentiveSocialObject ⊑ db:SocialObject` -/
 theorem ax_db_NonAgentiveSocialObject_sub_db_SocialObject : ∀ x, db_NonAgentiveSocialObject x → db_SocialObject x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_db_NonAgentiveSocialObject) (B := m_db_SocialObject) (by decide +kernel) x h
+/-- `db:NonPhysicalEndurant ⊑ ∀db:constantConstituentOf.db:NonPhysicalEndurant` -/
+theorem ax_db_NonPhysicalEndurant_sub_only_db_constantConstituentOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantConstituentOf x y1 → db_NonPhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
+/-- `db:NonPhysicalEndurant ⊑ ∀db:constantConstituentOf⁻.db:NonPhysicalEndurant` -/
+theorem ax_db_NonPhysicalEndurant_sub_only_inv_db_constantConstituentOf_db_NonPhysicalEndurant : ∀ x, db_NonPhysicalEndurant x → (∀ y1, db_constantConstituentOf y1 x → db_NonPhysicalEndurant y1) :=
+  fun x hx y hy => DOLCE.Kit.allInvL (n := N) (A := m_db_NonPhysicalEndurant) (R := rl_db_constantConstituentOf) (D := m_db_NonPhysicalEndurant) (by decide +kernel) x hx y hy
 
 end Bridge.Model

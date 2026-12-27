@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `SubObjectPropertyOf(involvesAgent hasParticipant)` -/
-theorem ax_involvesAgent_sub_hasParticipant : ∀ x y, involvesAgent x y → hasParticipant x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_involvesAgent) (S := rl_hasParticipant) (by decide +kernel)
-/-- `SubObjectPropertyOf(isAbout associatedWith)` -/
-theorem ax_isAbout_sub_associatedWith : ∀ x y, isAbout x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isAbout) (S := rl_associatedWith) (by decide +kernel)
 /-- `SubObjectPropertyOf(isActionIncludedIn hasSetting)` -/
 theorem ax_isActionIncludedIn_sub_hasSetting : ∀ x y, isActionIncludedIn x y → hasSetting x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isActionIncludedIn) (S := rl_hasSetting) (by decide +kernel)
@@ -367,5 +361,11 @@ theorem ax_includesPlace_inv_isPlaceIncludedIn : ∀ x y, includesPlace x y ↔ 
 /-- `InverseObjectProperties(includesTime isTimeIncludedIn)` -/
 theorem ax_includesTime_inv_isTimeIncludedIn : ∀ x y, includesTime x y ↔ isTimeIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesTime) (S := rl_isTimeIncludedIn) (ER := el_rl_includesTime) (ES := el_rl_isTimeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
+theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
+theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
 
 end Framester.Core.Model

@@ -677,9 +677,6 @@ theorem ax_Object_sub_only_hasConstituent_Object : ∀ x, Object x → (∀ y1, 
 /-- `SubClassOf(Object ∀hasPart.Object)` -/
 theorem ax_Object_sub_only_hasPart_Object : ∀ x, Object x → (∀ y1, hasPart x y1 → Object y1) :=
   by decide +kernel
-/-- `SubClassOf(Object ∀isClassifiedBy.Role)` -/
-theorem ax_Object_sub_only_isClassifiedBy_Role : ∀ x, Object x → (∀ y1, isClassifiedBy x y1 → Role y1) :=
-  by decide +kernel
 /-- `SubClassOf(Object Entity)` -/
 theorem ax_Object_sub_Entity : ∀ x, Object x → Entity x :=
   Kit.sub_named (n := N) (A := m_Object) (B := m_Entity) (by decide +kernel)
@@ -805,9 +802,6 @@ theorem ax_Region_sub_only_hasConstituent_Region : ∀ x, Region x → (∀ y1, 
   by decide +kernel
 /-- `SubClassOf(Region ∀hasPart.Region)` -/
 theorem ax_Region_sub_only_hasPart_Region : ∀ x, Region x → (∀ y1, hasPart x y1 → Region y1) :=
-  by decide +kernel
-/-- `SubClassOf(Region ∀overlaps.Region)` -/
-theorem ax_Region_sub_only_overlaps_Region : ∀ x, Region x → (∀ y1, overlaps x y1 → Region y1) :=
   by decide +kernel
 /-- `SubClassOf(Region ∀precedes.Region)` -/
 theorem ax_Region_sub_only_precedes_Region : ∀ x, Region x → (∀ y1, precedes x y1 → Region y1) :=
@@ -2822,7 +2816,6 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   Norm_sub_Description := ax_Norm_sub_Description
   Object_sub_only_hasConstituent_Object := ax_Object_sub_only_hasConstituent_Object
   Object_sub_only_hasPart_Object := ax_Object_sub_only_hasPart_Object
-  Object_sub_only_isClassifiedBy_Role := ax_Object_sub_only_isClassifiedBy_Role
   Object_sub_Entity := ax_Object_sub_Entity
   Object_sub_some_hasLocation_Entity := ax_Object_sub_some_hasLocation_Entity
   Object_sub_some_isParticipantIn_Event := ax_Object_sub_some_isParticipantIn_Event
@@ -2865,7 +2858,6 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   Quality_sub_some_isQualityOf_Entity := ax_Quality_sub_some_isQualityOf_Entity
   Region_sub_only_hasConstituent_Region := ax_Region_sub_only_hasConstituent_Region
   Region_sub_only_hasPart_Region := ax_Region_sub_only_hasPart_Region
-  Region_sub_only_overlaps_Region := ax_Region_sub_only_overlaps_Region
   Region_sub_only_precedes_Region := ax_Region_sub_only_precedes_Region
   Region_sub_Abstract := ax_Region_sub_Abstract
   Relation_sub_Description := ax_Relation_sub_Description

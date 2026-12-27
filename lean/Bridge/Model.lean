@@ -445,7 +445,6 @@ instance model : Bridge.TheoryWithKeysBr E L where
   Norm_sub_Description := ax_Norm_sub_Description
   Object_sub_only_hasConstituent_Object := ax_Object_sub_only_hasConstituent_Object
   Object_sub_only_hasPart_Object := ax_Object_sub_only_hasPart_Object
-  Object_sub_only_isClassifiedBy_Role := ax_Object_sub_only_isClassifiedBy_Role
   Object_sub_Entity := ax_Object_sub_Entity
   Object_sub_some_hasLocation_Entity := ax_Object_sub_some_hasLocation_Entity
   Object_sub_some_isParticipantIn_Event := ax_Object_sub_some_isParticipantIn_Event
@@ -488,7 +487,6 @@ instance model : Bridge.TheoryWithKeysBr E L where
   Quality_sub_some_isQualityOf_Entity := ax_Quality_sub_some_isQualityOf_Entity
   Region_sub_only_hasConstituent_Region := ax_Region_sub_only_hasConstituent_Region
   Region_sub_only_hasPart_Region := ax_Region_sub_only_hasPart_Region
-  Region_sub_only_overlaps_Region := ax_Region_sub_only_overlaps_Region
   Region_sub_only_precedes_Region := ax_Region_sub_only_precedes_Region
   Region_sub_Abstract := ax_Region_sub_Abstract
   Relation_sub_Description := ax_Relation_sub_Description

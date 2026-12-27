@@ -42,14 +42,6 @@ theorem planExecution_is_situation (x : E) (h : PlanExecution (L := L) x) :
   obtain ⟨y, hs, hp⟩ := (PlanExecution_def x).1 h
   exact (Situation_def x).2 ⟨y, hs, Plan_sub_Description y hp⟩
 
-/-- No object overlaps a region, in either direction: `overlaps` is symmetric, regions overlap
-only regions, regions are abstracts, and abstracts are disjoint from objects. -/
-theorem object_never_overlaps_region (o r : E) (ho : Object (L := L) o) (hr : Region (L := L) r) :
-    ¬ overlaps (L := L) o r ∧ ¬ overlaps (L := L) r o := by
-  have key : overlaps (L := L) r o → False := fun h =>
-    Abstract_disj_Object o (Region_sub_Abstract o (Region_sub_only_overlaps_Region r hr o h)) ho
-  exact ⟨fun h => key (overlaps_symm o r h), key⟩
-
 /-- Every agent participates in some event. -/
 theorem agent_participates (a : E) (h : Agent (L := L) a) :
     ∃ e, Event (L := L) e ∧ hasParticipant (L := L) e a := by

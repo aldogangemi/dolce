@@ -2,7 +2,7 @@
 
 `framester.owl` is the Framester schema 1.9.3 by Aldo Gangemi with these changes, proposed as 1.9.4:
 
-1. It imports DUL 4.5 and DOLCE-Zero and uses DUL's terms directly. The content patterns cloned from DUL
+1. It imports DUL 4.6 and DOLCE-Zero and uses DUL's terms directly. The content patterns cloned from DUL
    (`descriptionandsituation`, `coparticipation`, `specialization`, with what they import) are gone:
    `description.owl` makes concepts and descriptions disjoint, which DUL does not. `semiotics.owl` stays;
    the terms it takes from `situation.owl` and `agentrole.owl` are equated to DUL's.
@@ -13,8 +13,10 @@
 5. `fn:hasSemType ⊑ unarySelection` is replaced by a new property `selectionalSemType`, under both, with
    domain `fn:FrameElement`. FrameNet also gives semantic types to frames and lexical units, where they
    select nothing.
-6. `prepont.owl#parent`, the IRI the preposition data use, is equivalent to `prep/prepont/parent`.
-7. The PropBank import points to the file that holds the vocabulary (see the table).
+6. `playsRoleIn` is inferred from `dul:isClassifiedBy ∘ semanticRoleOf` instead of `dul:isClassifiedBy ∘ projectionOf`:
+   it means that the individual did play the role at some time, a reduction of `dul:Classification`.
+7. `prepont.owl#parent`, the IRI the preposition data use, is equivalent to `prep/prepont/parent`.
+8. The PropBank import points to the file that holds the vocabulary (see the table).
 
 `metanet.ttl` also differs from the published file: it uses `dul:Concept` and `dul:Description` in place
 of the patterns' terms.

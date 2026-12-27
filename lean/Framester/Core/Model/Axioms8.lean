@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `domain(wn:causes) = wn:VerbSynset` -/
-theorem ax_wn_causes_domain : ∀ x y, wn_causes x y → wn_VerbSynset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_causes) (D := m_wn_VerbSynset) (by decide +kernel) x y h
-/-- `domain(wn:classifiedBy) = wn:Synset` -/
-theorem ax_wn_classifiedBy_domain : ∀ x y, wn_classifiedBy x y → wn_Synset x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedBy) (D := m_wn_Synset) (by decide +kernel) x y h
 /-- `domain(wn:classifiedByRegion) = wn:Synset` -/
 theorem ax_wn_classifiedByRegion_domain : ∀ x y, wn_classifiedByRegion x y → wn_Synset x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_wn_classifiedByRegion) (D := m_wn_Synset) (by decide +kernel) x y h
@@ -367,5 +361,11 @@ theorem ax_wn_gloss_domain : ∀ x v, wn_gloss x v → wn_Synset x :=
 /-- `domain(wn:lexicalForm) = wn:Word` -/
 theorem ax_wn_lexicalForm_domain : ∀ x v, wn_lexicalForm x v → wn_Word x :=
   fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_lexicalForm) (B := m_wn_Word) (by decide +kernel) x h.1
+/-- `domain(wn:senseKey) = wn:WordSense` -/
+theorem ax_wn_senseKey_domain : ∀ x v, wn_senseKey x v → wn_WordSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_senseKey) (B := m_wn_WordSense) (by decide +kernel) x h.1
+/-- `domain(wn:supersenseId) = wn:SuperSense` -/
+theorem ax_wn_supersenseId_domain : ∀ x v, wn_supersenseId x v → wn_SuperSense x :=
+  fun x _ h => DUL.Kit.sub_named (n := N) (A := md_wn_supersenseId) (B := m_wn_SuperSense) (by decide +kernel) x h.1
 
 end Framester.Core.Model

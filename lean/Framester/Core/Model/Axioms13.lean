@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `range(fn:corpDoc_name) = xsd:string` -/
-theorem ax_fn_corpDoc_name_range : ∀ x v, fn_corpDoc_name x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:definition) = xsd:string` -/
-theorem ax_fn_definition_range : ∀ x v, fn_definition x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:document_ID) = xsd:int` -/
 theorem ax_fn_document_ID_range : ∀ x v, fn_document_ID x v → xsd_int v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
@@ -367,5 +361,11 @@ theorem ax_mn_genericRole_range : ∀ x y, mn_genericRole x y → mn_GenericRole
 /-- `range(mn:hasAsTransitiveSubpart) = mn:Metaphor` -/
 theorem ax_mn_hasAsTransitiveSubpart_range : ∀ x y, mn_hasAsTransitiveSubpart x y → mn_Metaphor y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasAsTransitiveSubpart) (D := m_mn_Metaphor) (by decide +kernel) x y h
+/-- `range(mn:hasMapping) = mn:MetaphoricRoleMapping` -/
+theorem ax_mn_hasMapping_range : ∀ x y, mn_hasMapping x y → mn_MetaphoricRoleMapping y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasMapping) (D := m_mn_MetaphoricRoleMapping) (by decide +kernel) x y h
+/-- `range(mn:hasOppositePerspectivesOnTheSameSourceDomainActivity) = mn:Metaphor` -/
+theorem ax_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity_range : ∀ x y, mn_hasOppositePerspectivesOnTheSameSourceDomainActivity x y → mn_Metaphor y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_mn_hasOppositePerspectivesOnTheSameSourceDomainActivity) (D := m_mn_Metaphor) (by decide +kernel) x y h
 
 end Framester.Core.Model

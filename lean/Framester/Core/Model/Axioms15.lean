@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `fn:Frame ⊑ sem:Meaning` -/
-theorem ax_fn_Frame_sub_sem_Meaning : ∀ x, fn_Frame x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_Frame) (B := m_sem_Meaning) (by decide +kernel) x h
-/-- `fn:FrameElement ⊑ fs:SemanticRole` -/
-theorem ax_fn_FrameElement_sub_fs_SemanticRole : ∀ x, fn_FrameElement x → fs_SemanticRole x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FrameElement) (B := m_fs_SemanticRole) (by decide +kernel) x h
 /-- `fn:FullTextAnnotation ⊑ sem:Meaning` -/
 theorem ax_fn_FullTextAnnotation_sub_sem_Meaning : ∀ x, fn_FullTextAnnotation x → sem_Meaning x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_FullTextAnnotation) (B := m_sem_Meaning) (by decide +kernel) x h
@@ -367,5 +361,11 @@ theorem ax_fs_hasPerspective_domain : ∀ x y, fs_hasPerspective x y → fs_Fram
 /-- `domain(fs:hasProjection) = (fs:BinaryProjection ⊔ fs:Frame)` -/
 theorem ax_fs_hasProjection_domain : ∀ x y, fs_hasProjection x y → (fs_BinaryProjection x ∨ fs_Frame x) :=
   fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_fs_hasProjection) (D := (m_fs_BinaryProjection ||| m_fs_Frame)) (by decide +kernel) x y h))
+/-- `domain(fs:hasUnaryType) = Thing` -/
+theorem ax_fs_hasUnaryType_domain : ∀ x y, fs_hasUnaryType x y → True :=
+  fun _ _ _ => trivial
+/-- `domain(fs:hasUnaryType) = sem:Reference` -/
+theorem ax_fs_hasUnaryType_domain_2 : ∀ x y, fs_hasUnaryType x y → sem_Reference x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fs_hasUnaryType) (D := m_sem_Reference) (by decide +kernel) x y h
 
 end Framester.Core.Model

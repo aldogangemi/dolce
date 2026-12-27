@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `InverseObjectProperties(includesWhole isWholeIncludedIn)` -/
-theorem ax_includesWhole_inv_isWholeIncludedIn : ∀ x y, includesWhole x y ↔ isWholeIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesWhole) (S := rl_isWholeIncludedIn) (ER := el_rl_includesWhole) (ES := el_rl_isWholeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(introduces isIntroducedBy)` -/
-theorem ax_introduces_inv_isIntroducedBy : ∀ x y, introduces x y ↔ isIntroducedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_introduces) (S := rl_isIntroducedBy) (ER := el_rl_introduces) (ES := el_rl_isIntroducedBy) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(involvesAgent isAgentInvolvedIn)` -/
 theorem ax_involvesAgent_inv_isAgentInvolvedIn : ∀ x y, involvesAgent x y ↔ isAgentInvolvedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_involvesAgent) (S := rl_isAgentInvolvedIn) (ER := el_rl_involvesAgent) (ES := el_rl_isAgentInvolvedIn) (by decide +kernel) (by decide +kernel)
@@ -382,5 +376,11 @@ theorem ax_sem_hasConceptualization_range : ∀ x y, sem_hasConceptualization x 
 /-- `range(sem:hasInterpretant) = sem:Meaning` -/
 theorem ax_sem_hasInterpretant_range : ∀ x y, sem_hasInterpretant x y → sem_Meaning y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasInterpretant) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `range(sem:hasManifestation) = sem:Manifestation` -/
+theorem ax_sem_hasManifestation_range : ∀ x y, sem_hasManifestation x y → sem_Manifestation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_hasManifestation) (D := m_sem_Manifestation) (by decide +kernel) x y h
+/-- `range(sem:isConceptualizationOf) = sem:Reference` -/
+theorem ax_sem_isConceptualizationOf_range : ∀ x y, sem_isConceptualizationOf x y → sem_Reference y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_sem_isConceptualizationOf) (D := m_sem_Reference) (by decide +kernel) x y h
 
 end Framester.Core.Model

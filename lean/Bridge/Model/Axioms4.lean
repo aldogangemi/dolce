@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `ObjectPropertyRange(involvesAgent Agent)` -/
-theorem ax_involvesAgent_range : ∀ x y, involvesAgent x y → Agent y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_involvesAgent) (D := m_Agent) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(isAbout Entity)` -/
-theorem ax_isAbout_range : ∀ x y, isAbout x y → Entity y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isAbout) (D := m_Entity) (by decide +kernel) x y h
 /-- `ObjectPropertyRange(isActionIncludedIn Situation)` -/
 theorem ax_isActionIncludedIn_range : ∀ x y, isActionIncludedIn x y → Situation y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_isActionIncludedIn) (D := m_Situation) (by decide +kernel) x y h
@@ -367,5 +361,11 @@ theorem ax_includesWhole_sub_isSettingFor : ∀ x y, includesWhole x y → isSet
 /-- `SubObjectPropertyOf(introduces associatedWith)` -/
 theorem ax_introduces_sub_associatedWith : ∀ x y, introduces x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_introduces) (S := rl_associatedWith) (by decide +kernel)
+/-- `SubObjectPropertyOf(involvesAgent hasParticipant)` -/
+theorem ax_involvesAgent_sub_hasParticipant : ∀ x y, involvesAgent x y → hasParticipant x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_involvesAgent) (S := rl_hasParticipant) (by decide +kernel)
+/-- `SubObjectPropertyOf(isAbout associatedWith)` -/
+theorem ax_isAbout_sub_associatedWith : ∀ x y, isAbout x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isAbout) (S := rl_associatedWith) (by decide +kernel)
 
 end Bridge.Model
