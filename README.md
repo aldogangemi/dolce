@@ -16,4 +16,4 @@ All modules (including LOA's DOLCE ones) have been translated to Lean and machin
 satisfiability, derived theorems and Lean-only mereology axioms. See [lean/README.md](lean/README.md).
 
 `framester/` holds the Framester schema (1.9.4) with its imports. It is
-aligned directly to DUL 4.6 and d0. Its Lean translation is in `lean/Framester/`.
+aligned directly to DUL 4.6 and d0. Its Lean translation is in lean/Framester/.
