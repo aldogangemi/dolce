@@ -137,6 +137,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_LegalParameter := CLO.Model.clo_LegalParameter
   clo_LegalQuality := CLO.Model.clo_LegalQuality
   clo_LegalRole := CLO.Model.clo_LegalRole
+  clo_LegalStatus := CLO.Model.clo_LegalStatus
   clo_LegalSubject := CLO.Model.clo_LegalSubject
   clo_LegalTask := CLO.Model.clo_LegalTask
   clo_LegalText := CLO.Model.clo_LegalText
@@ -1063,6 +1064,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_Crime_sub_clo_LegalCase := ax_clo_Crime_sub_clo_LegalCase
   clo_Crime_sub_some_satisfies_clo_IncriminatingNorm := ax_clo_Crime_sub_some_satisfies_clo_IncriminatingNorm
   clo_ExtenuatingCircumstance_sub_clo_LegallyRelevantCircumstance := ax_clo_ExtenuatingCircumstance_sub_clo_LegallyRelevantCircumstance
+  clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime := ax_clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime
   clo_FreeWill_sub_clo_LegalCognitiveFact := ax_clo_FreeWill_sub_clo_LegalCognitiveFact
   clo_HumanLegalFact_sub_clo_LegalFact := ax_clo_HumanLegalFact_sub_clo_LegalFact
   clo_IncriminatingNorm_sub_clo_RegulativeNorm := ax_clo_IncriminatingNorm_sub_clo_RegulativeNorm
@@ -1118,6 +1120,8 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_LegalRole_sub_Role := ax_clo_LegalRole_sub_Role
   clo_LegalRole_sub_clo_LegalConcept := ax_clo_LegalRole_sub_clo_LegalConcept
   clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition := ax_clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition
+  clo_LegalStatus_sub_clo_LegalRole := ax_clo_LegalStatus_sub_clo_LegalRole
+  clo_LegalStatus_sub_clo_Status := ax_clo_LegalStatus_sub_clo_Status
   clo_LegalSubject_sub_Agent := ax_clo_LegalSubject_sub_Agent
   clo_LegalSubject_sub_NaturalPerson_or_SocialAgent := ax_clo_LegalSubject_sub_NaturalPerson_or_SocialAgent
   clo_LegalTask_sub_Task := ax_clo_LegalTask_sub_Task
@@ -1126,7 +1130,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_LegalText_sub_clo_Text := ax_clo_LegalText_sub_clo_Text
   clo_LegalText_sub_some_expresses_clo_LegalDescription := ax_clo_LegalText_sub_some_expresses_clo_LegalDescription
   clo_LegalText_sub_some_hasRegion_some_isParametrizedBy_clo_LegalParameter := ax_clo_LegalText_sub_some_hasRegion_some_isParametrizedBy_clo_LegalParameter
-  clo_LegalText_sub_some_hasRole_clo_Status := ax_clo_LegalText_sub_some_hasRole_clo_Status
+  clo_LegalText_sub_some_hasRole_clo_LegalStatus := ax_clo_LegalText_sub_some_hasRole_clo_LegalStatus
   clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument := ax_clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument
   clo_LegalTransaction_sub_clo_HumanLegalFact := ax_clo_LegalTransaction_sub_clo_HumanLegalFact
   clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence := ax_clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence
@@ -1161,6 +1165,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_LegalDefinition_def := ax_clo_LegalDefinition_def
   clo_LegalDocument_def := ax_clo_LegalDocument_def
   clo_AgentRole_disj_clo_LegalAsset := ax_clo_AgentRole_disj_clo_LegalAsset
+  clo_HumanLegalFact_disj_clo_NaturalLegalFact := ax_clo_HumanLegalFact_disj_clo_NaturalLegalFact
   clo_adopts_domain := ax_clo_adopts_domain
   clo_isAdoptedBy_domain := ax_clo_isAdoptedBy_domain
   clo_adopts_range := ax_clo_adopts_range
@@ -1445,6 +1450,7 @@ theorem inhabited_clo_LegalNorm : ∃ x, clo_LegalNorm x := by decide +kernel
 theorem inhabited_clo_LegalParameter : ∃ x, clo_LegalParameter x := by decide +kernel
 theorem inhabited_clo_LegalQuality : ∃ x, clo_LegalQuality x := by decide +kernel
 theorem inhabited_clo_LegalRole : ∃ x, clo_LegalRole x := by decide +kernel
+theorem inhabited_clo_LegalStatus : ∃ x, clo_LegalStatus x := by decide +kernel
 theorem inhabited_clo_LegalSubject : ∃ x, clo_LegalSubject x := by decide +kernel
 theorem inhabited_clo_LegalTask : ∃ x, clo_LegalTask x := by decide +kernel
 theorem inhabited_clo_LegalText : ∃ x, clo_LegalText x := by decide +kernel
@@ -1733,6 +1739,8 @@ theorem satisfiable_clo_LegalQuality : ∃ (E : Type) (L : Type) (_ : CLO.Theory
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_LegalQuality⟩
 theorem satisfiable_clo_LegalRole : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_LegalRole (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_LegalRole⟩
+theorem satisfiable_clo_LegalStatus : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_LegalStatus (L := L) x :=
+  ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_LegalStatus⟩
 theorem satisfiable_clo_LegalSubject : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_LegalSubject (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_LegalSubject⟩
 theorem satisfiable_clo_LegalTask : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_LegalTask (L := L) x :=

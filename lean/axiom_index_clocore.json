@@ -36,6 +36,7 @@
   "clo_LegalParameter",
   "clo_LegalQuality",
   "clo_LegalRole",
+  "clo_LegalStatus",
   "clo_LegalSubject",
   "clo_LegalTask",
   "clo_LegalText",
@@ -375,6 +376,26 @@
      [
       "name",
       "clo_LegallyRelevantCircumstance"
+     ]
+    ]
+   },
+   {
+    "name": "clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime",
+    "owl": "clo:ExtenuatingCircumstance \u2291 \u2203hasSetting.clo:Crime",
+    "stmt": "\u2200 x, clo_ExtenuatingCircumstance x \u2192 (\u2203 y1, hasSetting x y1 \u2227 clo_Crime y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_ExtenuatingCircumstance"
+     ],
+     [
+      "some",
+      "hasSetting",
+      [
+       "name",
+       "clo_Crime"
+      ]
      ]
     ]
    },
@@ -1377,6 +1398,38 @@
     ]
    },
    {
+    "name": "clo_LegalStatus_sub_clo_LegalRole",
+    "owl": "clo:LegalStatus \u2291 clo:LegalRole",
+    "stmt": "\u2200 x, clo_LegalStatus x \u2192 clo_LegalRole x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalStatus"
+     ],
+     [
+      "name",
+      "clo_LegalRole"
+     ]
+    ]
+   },
+   {
+    "name": "clo_LegalStatus_sub_clo_Status",
+    "owl": "clo:LegalStatus \u2291 clo:Status",
+    "stmt": "\u2200 x, clo_LegalStatus x \u2192 clo_Status x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalStatus"
+     ],
+     [
+      "name",
+      "clo_Status"
+     ]
+    ]
+   },
+   {
     "name": "clo_LegalSubject_sub_Agent",
     "owl": "clo:LegalSubject \u2291 Agent",
     "stmt": "\u2200 x, clo_LegalSubject x \u2192 Agent x",
@@ -1530,9 +1583,9 @@
     ]
    },
    {
-    "name": "clo_LegalText_sub_some_hasRole_clo_Status",
-    "owl": "clo:LegalText \u2291 \u2203hasRole.clo:Status",
-    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, hasRole x y1 \u2227 clo_Status y1)",
+    "name": "clo_LegalText_sub_some_hasRole_clo_LegalStatus",
+    "owl": "clo:LegalText \u2291 \u2203hasRole.clo:LegalStatus",
+    "stmt": "\u2200 x, clo_LegalText x \u2192 (\u2203 y1, hasRole x y1 \u2227 clo_LegalStatus y1)",
     "ax": [
      "sub",
      [
@@ -1544,7 +1597,7 @@
       "hasRole",
       [
        "name",
-       "clo_Status"
+       "clo_LegalStatus"
       ]
      ]
     ]
@@ -2262,6 +2315,18 @@
      [
       "clo_AgentRole",
       "clo_LegalAsset"
+     ]
+    ]
+   },
+   {
+    "name": "clo_HumanLegalFact_disj_clo_NaturalLegalFact",
+    "owl": "Disjoint(clo:HumanLegalFact, clo:NaturalLegalFact)",
+    "stmt": "\u2200 x, clo_HumanLegalFact x \u2192 clo_NaturalLegalFact x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "clo_HumanLegalFact",
+      "clo_NaturalLegalFact"
      ]
     ]
    }

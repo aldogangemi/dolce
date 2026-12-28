@@ -10,7 +10,7 @@ namespace CLO.Core
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (108 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (111 axioms) -/
 class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where
   /-- `(clo:LegalSubject ⊓ SocialAgent) ⊑ ∃isIntroducedBy.clo:LegalDefinition` -/
   clo_LegalSubject_and_SocialAgent_sub_some_isIntroducedBy_clo_LegalDefinition : ∀ x, (clo_LegalSubject x ∧ SocialAgent x) → (∃ y1, isIntroducedBy x y1 ∧ clo_LegalDefinition y1)
@@ -44,6 +44,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_Crime_sub_some_satisfies_clo_IncriminatingNorm : ∀ x, clo_Crime x → (∃ y1, satisfies x y1 ∧ clo_IncriminatingNorm y1)
   /-- `clo:ExtenuatingCircumstance ⊑ clo:LegallyRelevantCircumstance` -/
   clo_ExtenuatingCircumstance_sub_clo_LegallyRelevantCircumstance : ∀ x, clo_ExtenuatingCircumstance x → clo_LegallyRelevantCircumstance x
+  /-- `clo:ExtenuatingCircumstance ⊑ ∃hasSetting.clo:Crime` -/
+  clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime : ∀ x, clo_ExtenuatingCircumstance x → (∃ y1, hasSetting x y1 ∧ clo_Crime y1)
   /-- `clo:FreeWill ⊑ clo:LegalCognitiveFact` -/
   clo_FreeWill_sub_clo_LegalCognitiveFact : ∀ x, clo_FreeWill x → clo_LegalCognitiveFact x
   /-- `clo:HumanLegalFact ⊑ clo:LegalFact` -/
@@ -154,6 +156,10 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_LegalRole_sub_clo_LegalConcept : ∀ x, clo_LegalRole x → clo_LegalConcept x
   /-- `clo:LegalRole ⊑ ∃isDefinedIn.clo:LegalDefinition` -/
   clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition : ∀ x, clo_LegalRole x → (∃ y1, isDefinedIn x y1 ∧ clo_LegalDefinition y1)
+  /-- `clo:LegalStatus ⊑ clo:LegalRole` -/
+  clo_LegalStatus_sub_clo_LegalRole : ∀ x, clo_LegalStatus x → clo_LegalRole x
+  /-- `clo:LegalStatus ⊑ clo:Status` -/
+  clo_LegalStatus_sub_clo_Status : ∀ x, clo_LegalStatus x → clo_Status x
   /-- `clo:LegalSubject ⊑ Agent` -/
   clo_LegalSubject_sub_Agent : ∀ x, clo_LegalSubject x → Agent x
   /-- `clo:LegalSubject ⊑ (NaturalPerson ⊔ SocialAgent)` -/
@@ -170,8 +176,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_LegalText_sub_some_expresses_clo_LegalDescription : ∀ x, clo_LegalText x → (∃ y1, expresses x y1 ∧ clo_LegalDescription y1)
   /-- `clo:LegalText ⊑ ∃hasRegion.∃isParametrizedBy.clo:LegalParameter` -/
   clo_LegalText_sub_some_hasRegion_some_isParametrizedBy_clo_LegalParameter : ∀ x, clo_LegalText x → (∃ y1, hasRegion x y1 ∧ (∃ y2, isParametrizedBy y1 y2 ∧ clo_LegalParameter y2))
-  /-- `clo:LegalText ⊑ ∃hasRole.clo:Status` -/
-  clo_LegalText_sub_some_hasRole_clo_Status : ∀ x, clo_LegalText x → (∃ y1, hasRole x y1 ∧ clo_Status y1)
+  /-- `clo:LegalText ⊑ ∃hasRole.clo:LegalStatus` -/
+  clo_LegalText_sub_some_hasRole_clo_LegalStatus : ∀ x, clo_LegalText x → (∃ y1, hasRole x y1 ∧ clo_LegalStatus y1)
   /-- `clo:LegalText ⊑ ∃isRealizedBy.clo:LegalDocument` -/
   clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument : ∀ x, clo_LegalText x → (∃ y1, isRealizedBy x y1 ∧ clo_LegalDocument y1)
   /-- `clo:LegalTransaction ⊑ clo:HumanLegalFact` -/
@@ -242,10 +248,12 @@ class DefinitionsCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signat
   /-- `clo:LegalDocument ≡ (InformationRealization ⊓ ∃realizes.clo:LegalText ⊓ ∃hasQuality.clo:LegalQuality)` -/
   clo_LegalDocument_def : ∀ x, clo_LegalDocument x ↔ (InformationRealization x ∧ (∃ y1, realizes x y1 ∧ clo_LegalText y1) ∧ (∃ y2, hasQuality x y2 ∧ clo_LegalQuality y2))
 
-/-- DisjointClasses, AllDisjointClasses and DisjointUnion axioms, pairwise. (1 axioms) -/
+/-- DisjointClasses, AllDisjointClasses and DisjointUnion axioms, pairwise. (2 axioms) -/
 class DisjointnessCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where
   /-- `Disjoint(clo:AgentRole, clo:LegalAsset)` -/
   clo_AgentRole_disj_clo_LegalAsset : ∀ x, clo_AgentRole x → clo_LegalAsset x → False
+  /-- `Disjoint(clo:HumanLegalFact, clo:NaturalLegalFact)` -/
+  clo_HumanLegalFact_disj_clo_NaturalLegalFact : ∀ x, clo_HumanLegalFact x → clo_NaturalLegalFact x → False
 
 /-- ObjectPropertyDomain and ObjectPropertyRange axioms. (4 axioms) -/
 class DomainRangeCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where

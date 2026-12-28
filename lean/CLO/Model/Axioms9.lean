@@ -7,6 +7,18 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `np:hasLiabilityTowards ∘ isDefinedIn ∘ np:isLiabilitySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain4 : ∀ x y z w, np_hasLiabilityTowards x y → isDefinedIn y z → np_isLiabilitySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_4) (S := rl_np_isLiabilitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_4) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasLiabilityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_4) (ER := el_rl_np_hasLiabilityTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasNonRightTowards ∘ isDefinedIn ∘ np:isNonRightSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain5 : ∀ x y z w, np_hasNonRightTowards x y → isDefinedIn y z → np_isNonRightSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_5) (S := rl_np_isNonRightSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_5) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasNonRightTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_5) (ER := el_rl_np_hasNonRightTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasObligationTowards ∘ isDefinedIn ∘ np:isObligationSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain6 : ∀ x y z w, np_hasObligationTowards x y → isDefinedIn y z → np_isObligationSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_6) (S := rl_np_isObligationSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_6) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasObligationTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_6) (ER := el_rl_np_hasObligationTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasPowerTowards ∘ isDefinedIn ∘ np:isPowerSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain7 : ∀ x y z w, np_hasPowerTowards x y → isDefinedIn y z → np_isPowerSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_7) (S := rl_np_isPowerSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_7) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasPowerTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_7) (ER := el_rl_np_hasPowerTowards) (by decide +kernel) x y z h1 h2) h3
 /-- `np:hasPrivilegeTowards ∘ isDefinedIn ∘ np:isPrivilegeSelf ⊑ np:isAssignedPosition` -/
 theorem ax_np_isAssignedPosition_chain8 : ∀ x y z w, np_hasPrivilegeTowards x y → isDefinedIn y z → np_isPrivilegeSelf z w → np_isAssignedPosition x w :=
   fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_8) (S := rl_np_isPrivilegeSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_8) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasPrivilegeTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_8) (ER := el_rl_np_hasPrivilegeTowards) (by decide +kernel) x y z h1 h2) h3

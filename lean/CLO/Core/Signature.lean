@@ -40,7 +40,7 @@ class SignatureCl (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   clo_Crime : E → Prop
   /-- **Extenuating circumstance**
 
-  Situazione considerata nel contesto di un reato che ne attenua la valutazione. -/
+  Situazione considerata nel contesto di un reato che ne attenua la valutazione; ha come contesto (dul:hasSetting) un reato. -/
   clo_ExtenuatingCircumstance : E → Prop
   /-- **Free will**
 
@@ -146,6 +146,10 @@ class SignatureCl (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
 
   Ruolo definito da una definizione legale, svolto da oggetti fisici o sociali. Comprende le funzioni legali (agentive) e i beni giuridici (non agentivi). -/
   clo_LegalRole : E → Prop
+  /-- **Legal status**
+
+  A status defined by the law: e.g. in force, repealed or suspended, for a legal text. In CLO, every clo:LegalText has some legal status. A status that a community grants without a legal definition, such as a courtesy title, is only a clo:Status. -/
+  clo_LegalStatus : E → Prop
   /-- **Legal subject**
 
   Agente che il diritto tratta come titolare di posizioni giuridiche: un essere umano (dul:NaturalPerson) classificato da uno status giuridico, oppure un agente sociale costruito giuridicamente (dul:SocialAgent) e introdotto da una definizione legale, come una società o un ente pubblico. Fino alla 8.5 ogni soggetto giuridico era una persona sociale distinta dall'essere umano che agiva per essa; dalla 8.6 l'essere umano è esso stesso il soggetto giuridico, senza un secondo individuo. Nota terminologica: la «persona fisica» del diritto italiano è l'essere umano in quanto soggetto giuridico (itl:PersonaFisica nel modulo italianlaw), cioè una dul:NaturalPerson che è anche clo:LegalSubject; una dul:NaturalPerson in quanto tale può non essere un soggetto giuridico. -/
@@ -212,7 +216,7 @@ class SignatureCl (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   clo_SocialNorm : E → Prop
   /-- **Status**
 
-  Ruolo che classifica un'entità secondo la sua posizione in un sistema giuridico o sociale: ad es. lo stato di vigenza di un testo (vigente, abrogato, sospeso) o il titolo di una persona. In CLO ogni testo legale ha uno stato. -/
+  Ruolo che classifica un'entità secondo la sua posizione in un sistema giuridico o sociale: ad es. lo stato di vigenza di un testo (vigente, abrogato, sospeso) o il titolo di una persona. Gli stati definiti dal diritto sono clo:LegalStatus. -/
   clo_Status : E → Prop
   /-- **Text**
 

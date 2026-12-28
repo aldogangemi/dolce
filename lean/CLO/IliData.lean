@@ -28,8 +28,8 @@ theorem fn_ne_asset {E : Type u} {L : Type v} [TheoryIli E L] (i : Fin 23) (j : 
     (TheoryIli.fn i : E) ≠ TheoryIli.asset j := fun h =>
   CLO.Theorems.function_not_asset (L := L) (TheoryIli.fn i : E) (TheoryIli.fn_type i) (h ▸ TheoryIli.asset_type j)
 
-def fnDen (i : Fin 23) : CLO.Model.E := (([163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185] : List CLO.Model.E))[i.val]'(by simp [i.isLt])
-def assetDen (i : Fin 6) : CLO.Model.E := (([186, 187, 188, 189, 190, 191] : List CLO.Model.E))[i.val]'(by simp [i.isLt])
+def fnDen (i : Fin 23) : CLO.Model.E := (([164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186] : List CLO.Model.E))[i.val]'(by simp [i.isLt])
+def assetDen (i : Fin 6) : CLO.Model.E := (([187, 188, 189, 190, 191, 192] : List CLO.Model.E))[i.val]'(by simp [i.isLt])
 
 instance iliModel : TheoryIli CLO.Model.E CLO.Model.L :=
   { CLO.Model.model with

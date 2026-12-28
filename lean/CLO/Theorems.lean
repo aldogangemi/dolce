@@ -59,6 +59,31 @@ theorem role_defined_redundant (r : E) (hr : clo_LegalRole (L := L) r) :
   obtain ⟨n, h1, h2⟩ := clo_LegalConcept_sub_some_isDefinedIn_clo_ConstitutiveNorm r (clo_LegalRole_sub_clo_LegalConcept r hr)
   exact ⟨n, h1, (clo_LegalDefinition_def n).2 ⟨h2, .inr ⟨r, (defines_inv_isDefinedIn n r).2 h1, hr⟩⟩⟩
 
+/-- A norm that defines a legal status is a legal definition, hence constitutive (8.7). -/
+theorem status_norm_is_definition (n s : E) (hn : clo_LegalNorm (L := L) n) (h : defines (L := L) n s) (hs : clo_LegalStatus (L := L) s) :
+    clo_LegalDefinition (L := L) n ∧ clo_ConstitutiveNorm (L := L) n :=
+  have hr := clo_LegalStatus_sub_clo_LegalRole s hs
+  have hc := (clo_ConstitutiveNorm_def n).2 ⟨hn, .inl ⟨s, h, clo_LegalRole_sub_clo_LegalConcept s hr⟩⟩
+  ⟨(clo_LegalDefinition_def n).2 ⟨hc, .inr ⟨s, h, hr⟩⟩, hc⟩
+
+/-- Every legal text has a status that some legal definition defines (8.7). -/
+theorem text_has_defined_status (t : E) (ht : clo_LegalText (L := L) t) :
+    ∃ s, hasRole (L := L) t s ∧ clo_LegalStatus (L := L) s ∧ ∃ d, defines (L := L) d s ∧ clo_LegalDefinition (L := L) d := by
+  obtain ⟨s, h1, h2⟩ := clo_LegalText_sub_some_hasRole_clo_LegalStatus t ht
+  obtain ⟨d, h3, h4⟩ := clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition s (clo_LegalStatus_sub_clo_LegalRole s h2)
+  exact ⟨s, h1, h2, d, (defines_inv_isDefinedIn d s).2 h3, h4⟩
+
+/-! ### Circumstances and facts -/
+
+/-- Extenuating and aggravating circumstances both have a crime as setting (8.7). -/
+theorem circumstance_has_crime (c : E) (h : clo_ExtenuatingCircumstance (L := L) c ∨ clo_AggravatingCircumstance (L := L) c) :
+    ∃ s, hasSetting (L := L) c s ∧ clo_Crime (L := L) s :=
+  h.elim (clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime c) (clo_AggravatingCircumstance_sub_some_hasSetting_clo_Crime c)
+
+/-- No legal act is a natural legal fact (8.7). -/
+theorem act_not_natural (f : E) (h : clo_LegalAct (L := L) f) : ¬ clo_NaturalLegalFact (L := L) f :=
+  clo_HumanLegalFact_disj_clo_NaturalLegalFact f (clo_LegalAct_sub_clo_HumanLegalFact f h)
+
 /-! ### Roles, assets, subjects -/
 
 /-- A role that nobody and nothing plays is an `AgentRole`, because the definition is a universal restriction. -/

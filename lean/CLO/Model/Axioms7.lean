@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `clo:LegalAct ⊑ clo:HumanLegalFact` -/
+theorem ax_clo_LegalAct_sub_clo_HumanLegalFact : ∀ x, clo_LegalAct x → clo_HumanLegalFact x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalAct) (B := m_clo_HumanLegalFact) (by decide +kernel) x h
 /-- `clo:LegalAct ⊑ ∃hasComponent.clo:WillEvidence` -/
 theorem ax_clo_LegalAct_sub_some_hasComponent_clo_WillEvidence : ∀ x, clo_LegalAct x → (∃ y1, hasComponent x y1 ∧ clo_WillEvidence y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalAct) (R := rl_hasComponent) (D := m_clo_WillEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
@@ -142,6 +145,12 @@ theorem ax_clo_LegalRole_sub_clo_LegalConcept : ∀ x, clo_LegalRole x → clo_L
 /-- `clo:LegalRole ⊑ ∃isDefinedIn.clo:LegalDefinition` -/
 theorem ax_clo_LegalRole_sub_some_isDefinedIn_clo_LegalDefinition : ∀ x, clo_LegalRole x → (∃ y1, isDefinedIn x y1 ∧ clo_LegalDefinition y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalRole) (R := rl_isDefinedIn) (D := m_clo_LegalDefinition) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:LegalStatus ⊑ clo:LegalRole` -/
+theorem ax_clo_LegalStatus_sub_clo_LegalRole : ∀ x, clo_LegalStatus x → clo_LegalRole x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalStatus) (B := m_clo_LegalRole) (by decide +kernel) x h
+/-- `clo:LegalStatus ⊑ clo:Status` -/
+theorem ax_clo_LegalStatus_sub_clo_Status : ∀ x, clo_LegalStatus x → clo_Status x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalStatus) (B := m_clo_Status) (by decide +kernel) x h
 /-- `clo:LegalSubject ⊑ Agent` -/
 theorem ax_clo_LegalSubject_sub_Agent : ∀ x, clo_LegalSubject x → Agent x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalSubject) (B := m_Agent) (by decide +kernel) x h
@@ -166,9 +175,9 @@ theorem ax_clo_LegalText_sub_some_expresses_clo_LegalDescription : ∀ x, clo_Le
 /-- `clo:LegalText ⊑ ∃hasRegion.∃isParametrizedBy.clo:LegalParameter` -/
 theorem ax_clo_LegalText_sub_some_hasRegion_some_isParametrizedBy_clo_LegalParameter : ∀ x, clo_LegalText x → (∃ y1, hasRegion x y1 ∧ (∃ y2, isParametrizedBy y1 y2 ∧ clo_LegalParameter y2)) :=
   by decide +kernel
-/-- `clo:LegalText ⊑ ∃hasRole.clo:Status` -/
-theorem ax_clo_LegalText_sub_some_hasRole_clo_Status : ∀ x, clo_LegalText x → (∃ y1, hasRole x y1 ∧ clo_Status y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalText) (R := rl_hasRole) (D := m_clo_Status) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:LegalText ⊑ ∃hasRole.clo:LegalStatus` -/
+theorem ax_clo_LegalText_sub_some_hasRole_clo_LegalStatus : ∀ x, clo_LegalText x → (∃ y1, hasRole x y1 ∧ clo_LegalStatus y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalText) (R := rl_hasRole) (D := m_clo_LegalStatus) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:LegalText ⊑ ∃isRealizedBy.clo:LegalDocument` -/
 theorem ax_clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument : ∀ x, clo_LegalText x → (∃ y1, isRealizedBy x y1 ∧ clo_LegalDocument y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalText) (R := rl_isRealizedBy) (D := m_clo_LegalDocument) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
@@ -271,6 +280,9 @@ theorem ax_clo_LegalDocument_def : ∀ x, clo_LegalDocument x ↔ (InformationRe
 /-- `Disjoint(clo:AgentRole, clo:LegalAsset)` -/
 theorem ax_clo_AgentRole_disj_clo_LegalAsset : ∀ x, clo_AgentRole x → clo_LegalAsset x → False :=
   DUL.Kit.disj_named (n := N) (A := m_clo_AgentRole) (B := m_clo_LegalAsset) (by decide +kernel)
+/-- `Disjoint(clo:HumanLegalFact, clo:NaturalLegalFact)` -/
+theorem ax_clo_HumanLegalFact_disj_clo_NaturalLegalFact : ∀ x, clo_HumanLegalFact x → clo_NaturalLegalFact x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_clo_HumanLegalFact) (B := m_clo_NaturalLegalFact) (by decide +kernel)
 /-- `domain(clo:adopts) = Agent` -/
 theorem ax_clo_adopts_domain : ∀ x y, clo_adopts x y → Agent x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_clo_adopts) (D := m_Agent) (by decide +kernel) x y h
@@ -355,17 +367,5 @@ theorem ax_np_Position_sub_clo_LegalModalDescription : ∀ x, np_Position x → 
 /-- `np:Power ⊑ np:Position` -/
 theorem ax_np_Power_sub_np_Position : ∀ x, np_Power x → np_Position x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Power) (B := m_np_Position) (by decide +kernel) x h
-/-- `np:Power ⊑ ∃np:isPowerSelf.Self` -/
-theorem ax_np_Power_sub_self_np_isPowerSelf : ∀ x, np_Power x → np_isPowerSelf x x :=
-  by decide +kernel
-/-- `np:Power ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPowerTargetOf.clo:LegalFunction)` -/
-theorem ax_np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction : ∀ x, np_Power x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPowerTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
-  by decide +kernel
-/-- `np:Privilege ⊑ np:Position` -/
-theorem ax_np_Privilege_sub_np_Position : ∀ x, np_Privilege x → np_Position x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Privilege) (B := m_np_Position) (by decide +kernel) x h
-/-- `np:Privilege ⊑ ∃np:isPrivilegeSelf.Self` -/
-theorem ax_np_Privilege_sub_self_np_isPrivilegeSelf : ∀ x, np_Privilege x → np_isPrivilegeSelf x x :=
-  by decide +kernel
 
 end CLO.Model

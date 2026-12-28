@@ -10,7 +10,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>Core Legal Ontology (CLO)</rdfs:label>
     <owl:versionInfo>8.7</owl:versionInfo>
-    <owl:versionInfo>In 8.7 (2026-12-28): clo:IntentionalityEvidence and clo:WillEvidence are related to the will and to the consciousness they depend on with dul:isSettingFor instead of dul:includesObject, whose range made those situations dul:Objects. New class clo:SocialNorm under dul:Norm, for norms that a community follows without a legal text, such as unwritten customs, which cannot be instances of clo:LegalNorm. Comments of clo:LegalCognitiveFact: the cognitive event that the fact includes may be that of an agent that the fact does not include.</owl:versionInfo>
+    <owl:versionInfo>In 8.7 (2026-12-28): clo:IntentionalityEvidence and clo:WillEvidence are related to the will and to the consciousness they depend on with dul:isSettingFor instead of dul:includesObject, whose range made those situations dul:Objects. New class clo:SocialNorm under dul:Norm, for norms that a community follows without a legal text, such as unwritten customs, which cannot be instances of clo:LegalNorm. Comments of clo:LegalCognitiveFact: the cognitive event that the fact includes may be that of an agent that the fact does not include. New class clo:LegalStatus under clo:Status and clo:LegalRole, for statuses that the law defines, such as in force or repealed: the norm that defines one is a clo:LegalDefinition, and every clo:LegalText has one. clo:Status stays general and covers social titles. clo:ExtenuatingCircumstance has some clo:Crime as setting, as clo:AggravatingCircumstance does. clo:NaturalLegalFact and clo:HumanLegalFact are disjoint.</owl:versionInfo>
     <owl:versionInfo>In 8.6 (2026-12-14): clo:LegalSubject is no longer a social person by definition. It is a dul:Agent that is either a human being (dul:NaturalPerson) or a social agent (dul:SocialAgent); only the social ones are introduced by a legal definition. The human being is itself the legal subject: the second individual of the earlier pattern (a social person acted for by a natural person) is gone. clo:LegalCognitiveFact requires dul:includesAgent some clo:LegalSubject, replacing the natural person that acts for a legal subject. clo:LegalDefinition is a constitutive norm that introduces a social agent or defines a legal role, so that a status such as that of persona fisica can classify human beings without constituting a new individual.</owl:versionInfo>
     <owl:versionInfo>In 8.5 (2026-12-14): clo:ConsciousnessEvidence now requires dul:includesAgent some (clo:RationalAgent and clo:LegalSubject), instead of some clo:RationalAgent: the consciousness is ascribed to the legal subject, while the cognitive events remain those of the human being (dul:NaturalPerson) through whom the subject acts.</owl:versionInfo>
     <owl:versionInfo>In 8.4 (2026-12-14): annotations only. The Italian comments no longer call dul:NaturalPerson a "persona fisica": in law that term (legal English "natural person") names a legal subject, while dul:NaturalPerson is the human being as a physical agent, here "persona naturale". The gloss of clo:RationalAgent now takes legal subjects, not the human beings acting for them, as typical instances. Terminological note added to clo:LegalSubject.</owl:versionInfo>
@@ -43,8 +43,8 @@ In 7.4, removed some classes that are no more in imported ontologies and were wr
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Status">
     <rdfs:label xml:lang="it">Stato</rdfs:label>
-    <rdfs:comment xml:lang="it">Ruolo che classifica un'entità secondo la sua posizione in un sistema giuridico o sociale: ad es. lo stato di vigenza di un testo (vigente, abrogato, sospeso) o il titolo di una persona. In CLO ogni testo legale ha uno stato.</rdfs:comment>
-    <rdfs:comment xml:lang="en">A role classifying an entity according to its standing within a legal or social system: e.g. the validity status of a legal text (in force, repealed, suspended), or the title of a person (see legalili:Title). In CLO, every LegalText has some Status role.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Ruolo che classifica un'entità secondo la sua posizione in un sistema giuridico o sociale: ad es. lo stato di vigenza di un testo (vigente, abrogato, sospeso) o il titolo di una persona. Gli stati definiti dal diritto sono clo:LegalStatus.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A role classifying an entity according to its standing within a legal or social system: e.g. the validity status of a legal text (in force, repealed, suspended), or the title of a person (see legalili:Title). Statuses defined by the law are clo:LegalStatus.</rdfs:comment>
     <rdfs:label xml:lang="en">Status</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -92,6 +92,7 @@ Among legal cognitive facts, (assumed or expressed) Intentionality (to do someth
     <rdfs:label xml:lang="en">Natural legal fact</rdfs:label>
     <rdfs:label xml:lang="it">Fatto legale naturale</rdfs:label>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Natural Legal Facts are facts (e.g. a death), which are dependent on phenomena, but not on (inherently intentional) human actions.</rdfs:comment>
+    <owl:disjointWith rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#HumanLegalFact"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalCase">
     <rdfs:comment xml:lang="it">Fatto giuridico che rientra nell'ambito di una procedura di giudizio: soddisfa una descrizione a sua volta descritta da una procedura di giudizio.</rdfs:comment>
@@ -417,12 +418,13 @@ According to the legal system in which it is contained, a norm can be more or le
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDescribedBy"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#ExtenuatingCircumstance">
-    <rdfs:comment xml:lang="it">Situazione considerata nel contesto di un reato che ne attenua la valutazione.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Situazione considerata nel contesto di un reato che ne attenua la valutazione; ha come contesto (dul:hasSetting) un reato.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="en">Extenuating circumstance</rdfs:label>
     <rdfs:label xml:lang="it">Circostanza attenuante</rdfs:label>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Extenuating circumstances are situations (e.g. being mentally handicapped, etc.) that are considered in the context of a crime situation.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegallyRelevantCircumstance"/>
+    <rdfs:subClassOf rdf:nodeID="Nclo87b"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N43722abe8bf0456b91e833d568474b4d">
     <rdf:rest rdf:nodeID="Nff390db0b19f4301afd1c08b9b02a6ba"/>
@@ -734,7 +736,7 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <owl:intersectionOf rdf:nodeID="Nc50def46e9244b7383bd99f45495c244"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N6976c9c8e95b4b948c4400837a36ada9">
-    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Status"/>
+    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalStatus"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasRole"/>
   </rdf:Description>
@@ -1037,5 +1039,19 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#isAdoptedBy"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#CollectiveAgent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nclo87b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
+    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Crime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Legal status</rdfs:label>
+    <rdfs:label xml:lang="it">Stato legale</rdfs:label>
+    <rdfs:comment xml:lang="en">A status defined by the law: e.g. in force, repealed or suspended, for a legal text. In CLO, every clo:LegalText has some legal status. A status that a community grants without a legal definition, such as a courtesy title, is only a clo:Status.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Stato definito dal diritto: ad es. vigente, abrogato o sospeso, per un testo legale. In CLO ogni clo:LegalText ha uno stato legale. Uno stato attribuito da una comunità senza una definizione legale, come un titolo di cortesia, è soltanto un clo:Status.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#Status"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
   </rdf:Description>
 </rdf:RDF>

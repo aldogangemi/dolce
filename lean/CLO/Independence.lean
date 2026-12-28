@@ -78,29 +78,11 @@ theorem event_of_someone_else :
     (by decide +kernel : Model.clo_CognitiveEvent bobs_thought),
     (by decide +kernel : Model.involvesAgent bobs_thought bob), by decide⟩
 
-/-- **Natural and human facts** are not disjoint, although the comments oppose them. -/
-theorem natural_human_overlap :
-    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (f : E), clo_NaturalLegalFact (L := Lit) f ∧ clo_HumanLegalFact (L := Lit) f :=
-  ⟨Model.E, Model.model, natural_and_human, (by decide +kernel : Model.clo_NaturalLegalFact natural_and_human),
-    (by decide +kernel : Model.clo_HumanLegalFact natural_and_human)⟩
-
-/-- **Definitions of a status.** A legal norm that defines a `Status` need not be constitutive, hence need not be
-a legal definition: `Status` is not under `LegalConcept`. -/
-theorem status_norm_not_constitutive :
-    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (n s : E),
-      clo_LegalNorm (L := Lit) n ∧ defines (L := Lit) n s ∧ clo_Status (L := Lit) s ∧ ¬ clo_ConstitutiveNorm (L := Lit) n ∧
-      ¬ clo_LegalDefinition (L := Lit) n :=
-  ⟨Model.E, Model.model, status_norm, in_force,
-    (by decide +kernel : Model.clo_LegalNorm status_norm), (by decide +kernel : Model.defines status_norm in_force),
-    (by decide +kernel : Model.clo_Status in_force), (by decide +kernel : ¬ Model.clo_ConstitutiveNorm status_norm),
-    (by decide +kernel : ¬ Model.clo_LegalDefinition status_norm)⟩
-
-/-- **Circumstances.** An extenuating circumstance need not have a crime as its setting; an aggravating one must. -/
-theorem extenuating_without_crime :
-    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (c : E),
-      clo_ExtenuatingCircumstance (L := Lit) c ∧ ∀ s, hasSetting (L := Lit) c s → ¬ clo_Crime (L := Lit) s :=
-  ⟨Model.E, Model.model, extenuating, (by decide +kernel : Model.clo_ExtenuatingCircumstance extenuating),
-    (by decide +kernel : ∀ s, Model.hasSetting extenuating s → ¬ Model.clo_Crime s)⟩
+/-- **Statuses.** A `Status`, such as a courtesy title, need not be a legal status. -/
+theorem status_not_legal :
+    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (s : E), clo_Status (L := Lit) s ∧ ¬ clo_LegalStatus (L := Lit) s :=
+  ⟨Model.E, Model.model, courtesy_title, (by decide +kernel : Model.clo_Status courtesy_title),
+    (by decide +kernel : ¬ Model.clo_LegalStatus courtesy_title)⟩
 
 /-- **Institutions.** A legally constructed institution need not be a legal subject. -/
 theorem institution_not_subject :

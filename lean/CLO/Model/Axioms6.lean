@@ -337,6 +337,9 @@ theorem ax_clo_Crime_sub_some_satisfies_clo_IncriminatingNorm : ∀ x, clo_Crime
 /-- `clo:ExtenuatingCircumstance ⊑ clo:LegallyRelevantCircumstance` -/
 theorem ax_clo_ExtenuatingCircumstance_sub_clo_LegallyRelevantCircumstance : ∀ x, clo_ExtenuatingCircumstance x → clo_LegallyRelevantCircumstance x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_ExtenuatingCircumstance) (B := m_clo_LegallyRelevantCircumstance) (by decide +kernel) x h
+/-- `clo:ExtenuatingCircumstance ⊑ ∃hasSetting.clo:Crime` -/
+theorem ax_clo_ExtenuatingCircumstance_sub_some_hasSetting_clo_Crime : ∀ x, clo_ExtenuatingCircumstance x → (∃ y1, hasSetting x y1 ∧ clo_Crime y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_ExtenuatingCircumstance) (R := rl_hasSetting) (D := m_clo_Crime) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:FreeWill ⊑ clo:LegalCognitiveFact` -/
 theorem ax_clo_FreeWill_sub_clo_LegalCognitiveFact : ∀ x, clo_FreeWill x → clo_LegalCognitiveFact x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_FreeWill) (B := m_clo_LegalCognitiveFact) (by decide +kernel) x h
@@ -364,8 +367,5 @@ theorem ax_clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatis
 /-- `clo:JudicialDecision ⊑ clo:LegalDescription` -/
 theorem ax_clo_JudicialDecision_sub_clo_LegalDescription : ∀ x, clo_JudicialDecision x → clo_LegalDescription x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudicialDecision) (B := m_clo_LegalDescription) (by decide +kernel) x h
-/-- `clo:LegalAct ⊑ clo:HumanLegalFact` -/
-theorem ax_clo_LegalAct_sub_clo_HumanLegalFact : ∀ x, clo_LegalAct x → clo_HumanLegalFact x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalAct) (B := m_clo_HumanLegalFact) (by decide +kernel) x h
 
 end CLO.Model

@@ -178,7 +178,7 @@ is checked against DUL 4.6.
 
 | Module | Suffix, prefix | Classes | Object properties | Axioms |
 |---|---|---|---|---|
-| `CLO.Core` (corelegal.owl 8.7) | `Cl`, `clo_` | 52 | 2 | 121 |
+| `CLO.Core` (corelegal.owl 8.7) | `Cl`, `clo_` | 53 | 2 | 125 |
 | `CLO.Positions` (normativepositions.owl 8.2) | `Np`, `np_` | 10 | 33 | 147 |
 | `CLO.Ili` (legalili.owl 8.3) | `Li`, `lili_` | 9 | 0 | 13, plus 29 individuals in `CLO.IliData` |
 
@@ -186,7 +186,7 @@ is checked against DUL 4.6.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 163 classes satisfiable together (245 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 164 classes satisfiable together (248 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
 | The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
 | A human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
 | A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
@@ -217,9 +217,9 @@ The findings on 8.6:
 | L2 | Will and consciousness evidences became DUL `Object`s | resolved with `isSettingFor`: `Independence.will_not_object` |
 | L3 | Every legal norm has a legal text and document, so an unwritten custom is no `LegalNorm` | intended (`Theorems.norm_has_document`); customs are `SocialNorm`s and can be members of `lili:Law`: `Independence.custom_is_social_norm` |
 | L4 | The cognitive event in a legal cognitive fact may be that of a person who is not in the fact | intended: `Independence.event_of_someone_else` |
-| L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition | open: `Independence.status_norm_not_constitutive` |
-| L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | open: `Independence.extenuating_without_crime` |
-| L7 | Natural and human legal facts can overlap | open: `Independence.natural_human_overlap` |
+| L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition | resolved with `clo:LegalStatus`: `Theorems.status_norm_is_definition`, `text_has_defined_status`; a social title stays a mere `Status`: `Independence.status_not_legal` |
+| L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | resolved, both need a crime: `Theorems.circumstance_has_crime` |
+| L7 | Natural and human legal facts can overlap | resolved, declared disjoint: `Theorems.act_not_natural` |
 | L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | open: `Theorems.unplayed_role_is_agentRole`, `asset_needs_nonagent` |
 | L9 | A judgment procedure exists only if some legal case does | open: `Theorems.procedure_has_case` |
 | L10 | A legally constructed institution need not be a legal subject | open: `Independence.institution_not_subject` |
