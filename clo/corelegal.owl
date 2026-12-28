@@ -10,7 +10,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>Core Legal Ontology (CLO)</rdfs:label>
     <owl:versionInfo>8.7</owl:versionInfo>
-    <owl:versionInfo>In 8.7 (2026-12-28): clo:IntentionalityEvidence and clo:WillEvidence are related to the will and to the consciousness they depend on with dul:isSettingFor instead of dul:includesObject, whose range made those situations dul:Objects. New class clo:SocialNorm under dul:Norm, for norms that a community follows without a legal text, such as unwritten customs, which cannot be instances of clo:LegalNorm. Comments of clo:LegalCognitiveFact: the cognitive event that the fact includes may be that of an agent that the fact does not include. New class clo:LegalStatus under clo:Status and clo:LegalRole, for statuses that the law defines, such as in force or repealed: the norm that defines one is a clo:LegalDefinition, and every clo:LegalText has one. clo:Status stays general and covers social titles. clo:ExtenuatingCircumstance has some clo:Crime as setting, as clo:AggravatingCircumstance does. clo:NaturalLegalFact and clo:HumanLegalFact are disjoint.</owl:versionInfo>
+    <owl:versionInfo>In 8.7 (2026-12-28): clo:IntentionalityEvidence and clo:WillEvidence are related to the will and to the consciousness they depend on with dul:isSettingFor instead of dul:includesObject, whose range made those situations dul:Objects. New class clo:SocialNorm under dul:Norm, for norms that a community follows without a legal text, such as unwritten customs, which cannot be instances of clo:LegalNorm. Comments of clo:LegalCognitiveFact: the cognitive event that the fact includes may be that of an agent that the fact does not include. New class clo:LegalStatus under clo:Status and clo:LegalRole, for statuses that the law defines, such as in force or repealed: the norm that defines one is a clo:LegalDefinition, and every clo:LegalText has one. clo:Status stays general and covers social titles. clo:ExtenuatingCircumstance has some clo:Crime as setting, as clo:AggravatingCircumstance does. clo:NaturalLegalFact and clo:HumanLegalFact are disjoint. clo:AgentRole is no longer defined by its players: only agents play an agent role, but a role that nobody plays yet, such as a new kind of clo:LegalAsset, is not thereby an agent role. A clo:JudgmentProcedure describes some clo:LegalDescription, which a clo:LegalCase may satisfy, so a procedure can exist before any case does. clo:LegallyConstructedInstitution is under clo:LegalSubject.</owl:versionInfo>
     <owl:versionInfo>In 8.6 (2026-12-14): clo:LegalSubject is no longer a social person by definition. It is a dul:Agent that is either a human being (dul:NaturalPerson) or a social agent (dul:SocialAgent); only the social ones are introduced by a legal definition. The human being is itself the legal subject: the second individual of the earlier pattern (a social person acted for by a natural person) is gone. clo:LegalCognitiveFact requires dul:includesAgent some clo:LegalSubject, replacing the natural person that acts for a legal subject. clo:LegalDefinition is a constitutive norm that introduces a social agent or defines a legal role, so that a status such as that of persona fisica can classify human beings without constituting a new individual.</owl:versionInfo>
     <owl:versionInfo>In 8.5 (2026-12-14): clo:ConsciousnessEvidence now requires dul:includesAgent some (clo:RationalAgent and clo:LegalSubject), instead of some clo:RationalAgent: the consciousness is ascribed to the legal subject, while the cognitive events remain those of the human being (dul:NaturalPerson) through whom the subject acts.</owl:versionInfo>
     <owl:versionInfo>In 8.4 (2026-12-14): annotations only. The Italian comments no longer call dul:NaturalPerson a "persona fisica": in law that term (legal English "natural person") names a legal subject, while dul:NaturalPerson is the human being as a physical agent, here "persona naturale". The gloss of clo:RationalAgent now takes legal subjects, not the human beings acting for them, as typical instances. Terminological note added to clo:LegalSubject.</owl:versionInfo>
@@ -113,10 +113,6 @@ It is not a kind of (evidenced) will, since being in a free will position does n
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalCognitiveFact"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd94d0ed028c04da8aa25806f700915fc">
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    <rdf:first rdf:nodeID="Nd47a82e63ca6466b8edb4f18446561dc"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#HumanLegalFact">
     <rdfs:comment xml:lang="it">Fatto giuridico che dipende da azioni umane coscienti e intenzionali: comprende i fatti istituzionali, gli atti giuridici (che dipendono dalla volontà di un agente) e i negozi giuridici (che dipendono dalla sua intenzionalità).</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFact"/>
@@ -218,10 +214,6 @@ Regulative Norms have as proper parts a Legal Behaviour, i.e. the description of
     <rdfs:subClassOf rdf:nodeID="Ndce8ed506ca041d09fe0e9f406d8a639"/>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalConcept"/>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A task defined by a legal description (not necessarily by a dedicated legal definition?).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nda10ae712cd9402bb41ac472d2d2ea94">
-    <rdf:rest rdf:nodeID="Nd94d0ed028c04da8aa25806f700915fc"/>
-    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nac448d91ed4b47b98f67657e42f1c643">
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Norm"/>
@@ -355,13 +347,13 @@ Among legal functions, so-called Primary Functions (e.g. Son, Heir, Citizen) are
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A parameter defined by a legal description.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#JudgmentProcedure">
-    <rdfs:comment xml:lang="it">Descrizione legale che stabilisce le azioni da compiere in reazione a un comportamento rientrante nell'ambito del giudizio; descrive descrizioni soddisfatte da casi legali.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Descrizione legale che stabilisce le azioni da compiere in reazione a un comportamento rientrante nell'ambito del giudizio; descrive almeno una descrizione legale, che un caso legale può soddisfare.</rdfs:comment>
     <rdfs:label xml:lang="it">Procedura di giudizio</rdfs:label>
     <rdfs:label xml:lang="en">Judgment procedure</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
     <rdfs:subClassOf rdf:nodeID="Nf18580b78c474b46bb64f7cfe325e461"/>
-    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A legal description stating the actions to be carried out to react to some behaviour that is in the scope of the judgment.</rdfs:comment>
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A legal description stating the actions to be carried out to react to some behaviour that is in the scope of the judgment. It describes at least one legal description, which a legal case may satisfy.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf75e18c5997b449590aaa4fa5f522539">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -462,7 +454,7 @@ A Legal Subject needs to fit requirements set by law, such as birth, age, capaci
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
     <rdfs:comment>A Role that classifies an Agent</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="N0266d26635054f1f88ab2004b6fc6bc6"/>
+    <rdfs:subClassOf rdf:nodeID="N057d71d2d34842fe9b7b57cbe4b5d014"/>
     <owl:disjointWith rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N057d71d2d34842fe9b7b57cbe4b5d014">
@@ -490,7 +482,7 @@ A Legal Subject needs to fit requirements set by law, such as birth, age, capaci
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf18580b78c474b46bb64f7cfe325e461">
-    <owl:someValuesFrom rdf:nodeID="Nafa5edf96e324b5d886e40e067a0c8a0"/>
+    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#describes"/>
   </rdf:Description>
@@ -707,11 +699,6 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDefinition"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd47a82e63ca6466b8edb4f18446561dc">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSatisfiedBy"/>
-    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalCase"/>
-  </rdf:Description>
   <rdf:Description rdf:nodeID="N07933c53de4146708248a36d70e74937">
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesObject"/>
     <owl:someValuesFrom rdf:nodeID="Nca675a7804684920ad4882910f3cf2e2"/>
@@ -730,10 +717,6 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
   <rdf:Description rdf:nodeID="Nb3802dff98174f61ab89b60cc42560b6">
     <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N0266d26635054f1f88ab2004b6fc6bc6">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nc50def46e9244b7383bd99f45495c244"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N6976c9c8e95b4b948c4400837a36ada9">
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalStatus"/>
@@ -799,10 +782,6 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#describes"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFigure"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5aed922af568436abe71c19d57fa9731">
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    <rdf:first rdf:nodeID="N057d71d2d34842fe9b7b57cbe4b5d014"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N99930c256d64410ea59107f1f20bae43">
     <rdf:first rdf:nodeID="Nclo86b"/>
@@ -884,10 +863,6 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <rdf:first rdf:nodeID="Ne75584422bce45da8446667463a4fd3b"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nc50def46e9244b7383bd99f45495c244">
-    <rdf:rest rdf:nodeID="N5aed922af568436abe71c19d57fa9731"/>
-    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
-  </rdf:Description>
   <rdf:Description rdf:nodeID="Nb5d13d7a7f284b10a07729faa7572830">
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#defines"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -930,6 +905,7 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <rdfs:subClassOf rdf:nodeID="Ne6073fdd9663457f8e1bb032e0273bdb"/>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legally-constructed Institutions (e.g. Ministries, Bodies, Societies, Agencies) are legal agents that perform legal acts, on behalf of powers conferred by means of power-conferring norms. They are created by constitutive norms that justify their existence and validity. An important subclass of them includes Institutional Powers.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalSubject"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N3712d8e6570e4f1b9ad05976fdda2858">
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#NaturalPerson"/>
@@ -1006,10 +982,6 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#WillEvidence"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nafa5edf96e324b5d886e40e067a0c8a0">
-    <owl:intersectionOf rdf:nodeID="Nda10ae712cd9402bb41ac472d2d2ea94"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N2ee2bbacfebe40279b3cfa5f0e35776b">
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent"/>

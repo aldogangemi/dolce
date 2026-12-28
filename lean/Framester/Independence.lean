@@ -148,19 +148,14 @@ theorem object_overlaps_region :
     (by decide +kernel : Core.Model.Region some_region),
     (by decide +kernel : Core.Model.overlaps solo_walker some_region)⟩
 
-/-- **The alignment goes one way.** A semiotic expression need be neither an information object nor an information
-realization of DUL. -/
-theorem expression_neither_object_nor_realization :
-    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E), ∃ x : E,
-      sem_Expression x ∧ ¬ InformationObject (L := Framester.Literal) x ∧ ¬ InformationRealization (L := Framester.Literal) x :=
-  ⟨Core.Model.E, Core.Model.model, (by decide +kernel :
-    ∃ x, Core.Model.sem_Expression x ∧ ¬ Core.Model.InformationObject x ∧ ¬ Core.Model.InformationRealization x)⟩
-
-/-- A manifestation in the semiotics pattern need not realize, in DUL, what it is a manifestation of. -/
-theorem manifestation_not_realization :
-    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E), ∃ x y : E,
-      sem_isManifestationOf x y ∧ ¬ realizes (L := Framester.Literal) x y :=
-  ⟨Core.Model.E, Core.Model.model, (by decide +kernel :
-    ∃ x y, Core.Model.sem_isManifestationOf x y ∧ ¬ Core.Model.realizes x y)⟩
+/-- **The two `expresses` are not aligned.** Neither `dul:expresses ⊑ sem:expresses` nor its converse is
+entailed. The schema only links the two with `skos:closeMatch`. -/
+theorem expresses_not_aligned :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E),
+      (∃ x y : E, expresses (L := Framester.Literal) x y ∧ ¬ sem_expresses x y) ∧
+      ∃ x y : E, sem_expresses x y ∧ ¬ expresses (L := Framester.Literal) x y :=
+  ⟨Core.Model.E, Core.Model.model,
+    (by decide +kernel : ∃ x y, Core.Model.expresses x y ∧ ¬ Core.Model.sem_expresses x y),
+    (by decide +kernel : ∃ x y, Core.Model.sem_expresses x y ∧ ¬ Core.Model.expresses x y)⟩
 
 end Framester.Independence

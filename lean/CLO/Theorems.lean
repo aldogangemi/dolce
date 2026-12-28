@@ -32,10 +32,11 @@ theorem unwritten_not_norm (n : E) (h : ∀ t : E, isExpressedBy (L := L) n t �
   let ⟨t, h1, h2⟩ := clo_LegalNorm_sub_some_isExpressedBy_clo_LegalText n hn
   h t h1 h2
 
-/-- A judgment procedure exists only together with a legal case. -/
-theorem procedure_has_case (p : E) (hp : clo_JudgmentProcedure (L := L) p) : ∃ c : E, clo_LegalCase (L := L) c :=
-  let ⟨_, _, _, c, _, hc⟩ := clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase p hp
-  ⟨c, hc⟩
+/-- A fact that satisfies something a judgment procedure describes is a legal case. The procedure itself needs no case
+since 8.7 (`Independence.procedure_without_case`). -/
+theorem case_of_procedure (p d s : E) (hp : clo_JudgmentProcedure (L := L) p) (h : describes (L := L) p d)
+    (hd : Description (L := L) d) (hs : satisfies (L := L) s d) : clo_LegalCase (L := L) s :=
+  (clo_LegalCase_def s).2 ⟨d, hs, hd, p, (describes_inv_isDescribedBy p d).1 h, hp⟩
 
 /-- The norm that introduces a legally constructed institution is a legal definition. -/
 theorem institution_by_definition (i : E) (hi : clo_LegallyConstructedInstitution (L := L) i) :
@@ -86,14 +87,9 @@ theorem act_not_natural (f : E) (h : clo_LegalAct (L := L) f) : ¬ clo_NaturalLe
 
 /-! ### Roles, assets, subjects -/
 
-/-- A role that nobody and nothing plays is an `AgentRole`, because the definition is a universal restriction. -/
-theorem unplayed_role_is_agentRole (r : E) (hr : Role (L := L) r) (h : ∀ y : E, ¬ isRoleOf (L := L) r y) :
-    clo_AgentRole (L := L) r := (clo_AgentRole_def r).2 ⟨hr, fun y hy => absurd hy (h y)⟩
-
-/-- So a legal asset cannot be unplayed, nor played by agents only: something that is not an agent plays it. -/
-theorem asset_needs_nonagent (r : E) (hr : clo_LegalAsset (L := L) r) : ¬ ∀ y : E, isRoleOf (L := L) r y → Agent (L := L) y :=
-  fun h => clo_AgentRole_disj_clo_LegalAsset r
-    ((clo_AgentRole_def r).2 ⟨clo_LegalRole_sub_Role r (clo_LegalAsset_sub_clo_LegalRole r hr), h⟩) hr
+/-- Only agents play an agent role. The converse is no longer stated since 8.7 (`Independence.unplayed_asset`). -/
+theorem agentRole_players (r y : E) (hr : clo_AgentRole (L := L) r) (h : isRoleOf (L := L) r y) : Agent (L := L) y :=
+  clo_AgentRole_sub_only_isRoleOf_Agent r hr y h
 
 /-- Legal functions and legal assets are disjoint. -/
 theorem function_not_asset (r : E) (hf : clo_LegalFunction (L := L) r) (ha : clo_LegalAsset (L := L) r) : False :=
@@ -209,11 +205,9 @@ theorem function_of_Obligation (p : E) (hp : np_Obligation (L := L) p) :
   let ⟨t, h1, _, r, h2, h3⟩ := np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction p hp
   ⟨r, h3, assigned_Obligation r t p ((np_hasObligationTowards_inv_np_isObligationTargetOf r t).2 h2) h1 hp⟩
 
-/-- Legal assets have no positions, although the domain `LegalRole` does not exclude them: something that is not an
-agent would have to be a legal subject. -/
-theorem asset_no_position (r p : E) (hr : clo_LegalAsset (L := L) r) : ¬ np_isAssignedPosition (L := L) r p := fun hp =>
-  asset_needs_nonagent r hr fun y hy => clo_LegalSubject_sub_Agent y
-    (classified_holds y r p (hasRole_sub_isClassifiedBy y r ((hasRole_inv_isRoleOf y r).2 hy)) hp).2
+/-- Legal assets have no positions, although the domain `LegalRole` does not exclude them. An axiom since 8.7. -/
+theorem asset_no_position (r p : E) (hr : clo_LegalAsset (L := L) r) : ¬ np_isAssignedPosition (L := L) r p :=
+  clo_LegalAsset_sub_only_np_isAssignedPosition_Nothing r hr p
 
 /-! ### Correlatives -/
 

@@ -154,8 +154,10 @@ individuals are not translated.
 | Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
 | All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
 | `sem:InformationEntity ≡ dul:InformationEntity` (final 1.9.4): every DUL information entity is an expression or a manifestation, and denotes a reference or has a meaning | `informationEntity_expression_or_manifestation`, `informationEntity_meaningful` |
-| `InformationObject ⊑ sem:Expression`, `InformationRealization ⊑ sem:Manifestation`, `realizes ⊑ sem:isManifestationOf` (1.9.5): every information object expresses a meaning, and its realizations denote what it denotes | `informationObject_expression`, `informationRealization_manifestation`, `realizes_manifestation` |
-| The alignment goes one way: an expression need be neither an `InformationObject` nor an `InformationRealization`, and a manifestation need not realize what it manifests | `Independence.expression_neither_object_nor_realization`, `manifestation_not_realization` |
+| `InformationObject ≡ sem:Expression`, `InformationRealization ≡ sem:Manifestation`, `realizes ≡ sem:isManifestationOf` (1.9.5): objects and realizations depend on each other, and `InformationEntity` is exactly their union, which DUL alone does not state | `informationObject_iff_expression`, `object_realization_dependence`, `informationEntity_iff` |
+| The third equivalence narrows the range of `isManifestationOf` from information entities to information objects, so a manifestation has no manifestation | `manifestation_of_informationObject` |
+| A linguistic act is a DUL situation, the setting for an information object, a realization, a meaning, a reference and an agent | `linguisticAct_corners` |
+| `dul:expresses` and `sem:expresses` are not aligned extensionally, only linked by `skos:closeMatch` (left out of the Lean theory, as it relates the properties as individuals) | `Independence.expresses_not_aligned` |
 | The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
 
 `Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
@@ -168,7 +170,7 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 33 intended readings with it.
+`tools/check_intended.py` checks 39 intended readings with it.
 
 ## Core Legal Ontology 8.7
 
@@ -178,15 +180,15 @@ is checked against DUL 4.6.
 
 | Module | Suffix, prefix | Classes | Object properties | Axioms |
 |---|---|---|---|---|
-| `CLO.Core` (corelegal.owl 8.7) | `Cl`, `clo_` | 53 | 2 | 125 |
-| `CLO.Positions` (normativepositions.owl 8.2) | `Np`, `np_` | 10 | 33 | 147 |
+| `CLO.Core` (corelegal.owl 8.7) | `Cl`, `clo_` | 53 | 2 | 126 |
+| `CLO.Positions` (normativepositions.owl 8.2) | `Np`, `np_` | 10 | 33 | 148 |
 | `CLO.Ili` (legalili.owl 8.3) | `Li`, `lili_` | 9 | 0 | 13, plus 29 individuals in `CLO.IliData` |
 
 `CLO.TheoryClo` joins them with DUL and d0; `CLO.TheoryWithKeysClo` adds DUL's keys.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 164 classes satisfiable together (248 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 164 classes satisfiable together (244 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
 | The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
 | A human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
 | A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
@@ -220,9 +222,9 @@ The findings on 8.6:
 | L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition | resolved with `clo:LegalStatus`: `Theorems.status_norm_is_definition`, `text_has_defined_status`; a social title stays a mere `Status`: `Independence.status_not_legal` |
 | L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | resolved, both need a crime: `Theorems.circumstance_has_crime` |
 | L7 | Natural and human legal facts can overlap | resolved, declared disjoint: `Theorems.act_not_natural` |
-| L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | open: `Theorems.unplayed_role_is_agentRole`, `asset_needs_nonagent` |
-| L9 | A judgment procedure exists only if some legal case does | open: `Theorems.procedure_has_case` |
-| L10 | A legally constructed institution need not be a legal subject | open: `Independence.institution_not_subject` |
+| L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | resolved, only agents play an agent role but the converse is dropped: `Theorems.agentRole_players`, `Independence.unplayed_asset`. That assets have no position is now an axiom |
+| L9 | A judgment procedure exists only if some legal case does | resolved, a procedure describes some legal description: `Theorems.case_of_procedure`, `Independence.procedure_without_case` |
+| L10 | A legally constructed institution need not be a legal subject | resolved with a subclass axiom |
 | L11 | Correlatives were described only in comments | resolved, as above |
 
 **Hohfeld** (`CLO/Hohfeld.lean`, Lean-only). With holder, counterparty and task, the correlatives hold by

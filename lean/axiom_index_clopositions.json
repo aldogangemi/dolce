@@ -52,6 +52,26 @@
  "groups": {
   "Taxonomy": [
    {
+    "name": "clo_LegalAsset_sub_only_np_isAssignedPosition_Nothing",
+    "owl": "clo:LegalAsset \u2291 \u2200np:isAssignedPosition.Nothing",
+    "stmt": "\u2200 x, clo_LegalAsset x \u2192 (\u2200 y1, np_isAssignedPosition x y1 \u2192 False)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalAsset"
+     ],
+     [
+      "all",
+      "np_isAssignedPosition",
+      [
+       "name",
+       "Nothing"
+      ]
+     ]
+    ]
+   },
+   {
     "name": "clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole",
     "owl": "clo:PowerConferringRule \u2291 \u2203defines.(clo:LegalTask \u2293 \u2203np:isPowerTargetOf.clo:LegalRole)",
     "stmt": "\u2200 x, clo_PowerConferringRule x \u2192 (\u2203 y1, defines x y1 \u2227 (clo_LegalTask y1 \u2227 (\u2203 y2, np_isPowerTargetOf y1 y2 \u2227 clo_LegalRole y2)))",

@@ -84,12 +84,18 @@ theorem status_not_legal :
   ⟨Model.E, Model.model, courtesy_title, (by decide +kernel : Model.clo_Status courtesy_title),
     (by decide +kernel : ¬ Model.clo_LegalStatus courtesy_title)⟩
 
-/-- **Institutions.** A legally constructed institution need not be a legal subject. -/
-theorem institution_not_subject :
-    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (i : E),
-      clo_LegallyConstructedInstitution (L := Lit) i ∧ ¬ clo_LegalSubject (L := Lit) i :=
-  ⟨Model.E, Model.model, ministry, (by decide +kernel : Model.clo_LegallyConstructedInstitution ministry),
-    (by decide +kernel : ¬ Model.clo_LegalSubject ministry)⟩
+/-- **Assets.** A legal asset, such as a new kind of carbon credit, can exist before anything plays it. -/
+theorem unplayed_asset :
+    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (r : E), clo_LegalAsset (L := Lit) r ∧ ∀ y, ¬ isRoleOf (L := Lit) r y :=
+  ⟨Model.E, Model.model, carbon_credit, (by decide +kernel : Model.clo_LegalAsset carbon_credit),
+    (by decide +kernel : ∀ y, ¬ Model.isRoleOf carbon_credit y)⟩
+
+/-- **Procedures.** A judgment procedure can exist while nothing satisfies the legal descriptions it describes. -/
+theorem procedure_without_case :
+    ∃ (E : Type) (_ : TheoryWithKeysClo E Lit) (p : E),
+      clo_JudgmentProcedure (L := Lit) p ∧ ∀ d, describes (L := Lit) p d → ∀ s, ¬ satisfies (L := Lit) s d :=
+  ⟨Model.E, Model.model, class_action, (by decide +kernel : Model.clo_JudgmentProcedure class_action),
+    (by decide +kernel : ∀ d, Model.describes class_action d → ∀ s, ¬ Model.satisfies s d)⟩
 
 /-- **Custom.** An unwritten custom is a social norm and not a legal norm, and can be part of the law
 (`lili:Law`). -/

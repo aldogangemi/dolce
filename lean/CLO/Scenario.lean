@@ -53,10 +53,13 @@ abbrev ministry : CLO.Model.E := ⟨210, by decide⟩
 abbrev natural_fact : CLO.Model.E := ⟨211, by decide⟩
 abbrev custom : CLO.Model.E := ⟨212, by decide⟩
 abbrev proverb : CLO.Model.E := ⟨213, by decide⟩
-abbrev law_of_the_land : CLO.Model.E := ⟨214, by decide⟩
-abbrev ox : CLO.Model.E := ⟨215, by decide⟩
-abbrev company : CLO.Model.E := ⟨216, by decide⟩
-abbrev regulative_only : CLO.Model.E := ⟨217, by decide⟩
-abbrev statute : CLO.Model.E := ⟨218, by decide⟩
+abbrev carbon_credit : CLO.Model.E := ⟨214, by decide⟩
+abbrev class_action : CLO.Model.E := ⟨215, by decide⟩
+abbrev mass_tort : CLO.Model.E := ⟨216, by decide⟩
+abbrev law_of_the_land : CLO.Model.E := ⟨217, by decide⟩
+abbrev ox : CLO.Model.E := ⟨218, by decide⟩
+abbrev company : CLO.Model.E := ⟨219, by decide⟩
+abbrev regulative_only : CLO.Model.E := ⟨220, by decide⟩
+abbrev statute : CLO.Model.E := ⟨221, by decide⟩
 
 end CLO.Scenario

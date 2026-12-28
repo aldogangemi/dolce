@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `clo:JudicialDecision ⊑ clo:LegalDescription` -/
+theorem ax_clo_JudicialDecision_sub_clo_LegalDescription : ∀ x, clo_JudicialDecision x → clo_LegalDescription x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudicialDecision) (B := m_clo_LegalDescription) (by decide +kernel) x h
 /-- `clo:LegalAct ⊑ clo:HumanLegalFact` -/
 theorem ax_clo_LegalAct_sub_clo_HumanLegalFact : ∀ x, clo_LegalAct x → clo_HumanLegalFact x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalAct) (B := m_clo_HumanLegalFact) (by decide +kernel) x h
@@ -190,6 +193,9 @@ theorem ax_clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence
 /-- `clo:LegallyConstructedInstitution ⊑ Organization` -/
 theorem ax_clo_LegallyConstructedInstitution_sub_Organization : ∀ x, clo_LegallyConstructedInstitution x → Organization x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegallyConstructedInstitution) (B := m_Organization) (by decide +kernel) x h
+/-- `clo:LegallyConstructedInstitution ⊑ clo:LegalSubject` -/
+theorem ax_clo_LegallyConstructedInstitution_sub_clo_LegalSubject : ∀ x, clo_LegallyConstructedInstitution x → clo_LegalSubject x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegallyConstructedInstitution) (B := m_clo_LegalSubject) (by decide +kernel) x h
 /-- `clo:LegallyConstructedInstitution ⊑ ∃isDescribedBy.clo:PowerConferringRule` -/
 theorem ax_clo_LegallyConstructedInstitution_sub_some_isDescribedBy_clo_PowerConferringRule : ∀ x, clo_LegallyConstructedInstitution x → (∃ y1, isDescribedBy x y1 ∧ clo_PowerConferringRule y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegallyConstructedInstitution) (R := rl_isDescribedBy) (D := m_clo_PowerConferringRule) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
@@ -262,9 +268,6 @@ theorem ax_clo_WillEvidence_sub_clo_LegalCognitiveFact : ∀ x, clo_WillEvidence
 /-- `clo:WillEvidence ⊑ ∃isSettingFor.clo:ConsciousnessEvidence` -/
 theorem ax_clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence : ∀ x, clo_WillEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_ConsciousnessEvidence y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_WillEvidence) (R := rl_isSettingFor) (D := m_clo_ConsciousnessEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `clo:AgentRole ≡ (Role ⊓ ∀isRoleOf.Agent)` -/
-theorem ax_clo_AgentRole_def : ∀ x, clo_AgentRole x ↔ (Role x ∧ (∀ y1, isRoleOf x y1 → Agent y1)) :=
-  by decide +kernel
 /-- `clo:ConstitutiveNorm ≡ (clo:LegalNorm ⊓ (∃defines.clo:LegalConcept ⊔ ∃introduces.clo:LegalSubject ⊔ ∃describes.clo:LegalFigure))` -/
 theorem ax_clo_ConstitutiveNorm_def : ∀ x, clo_ConstitutiveNorm x ↔ (clo_LegalNorm x ∧ ((∃ y1, defines x y1 ∧ clo_LegalConcept y1) ∨ (∃ y2, introduces x y2 ∧ clo_LegalSubject y2) ∨ (∃ y3, describes x y3 ∧ clo_LegalFigure y3))) :=
   by decide +kernel
@@ -304,6 +307,9 @@ theorem ax_clo_isAdoptedBy_sub_isConceptualizedBy : ∀ x y, clo_isAdoptedBy x y
 /-- `clo:adopts ≡ clo:isAdoptedBy⁻` -/
 theorem ax_clo_adopts_inv_clo_isAdoptedBy : ∀ x y, clo_adopts x y ↔ clo_isAdoptedBy y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_clo_adopts) (S := rl_clo_isAdoptedBy) (ER := el_rl_clo_adopts) (ES := el_rl_clo_isAdoptedBy) (by decide +kernel) (by decide +kernel)
+/-- `clo:LegalAsset ⊑ ∀np:isAssignedPosition.Nothing` -/
+theorem ax_clo_LegalAsset_sub_only_np_isAssignedPosition_Nothing : ∀ x, clo_LegalAsset x → (∀ y1, np_isAssignedPosition x y1 → False) :=
+  by decide +kernel
 /-- `clo:PowerConferringRule ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPowerTargetOf.clo:LegalRole)` -/
 theorem ax_clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole : ∀ x, clo_PowerConferringRule x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPowerTargetOf y1 y2 ∧ clo_LegalRole y2))) :=
   by decide +kernel
@@ -361,11 +367,5 @@ theorem ax_np_Obligation_sub_self_np_isObligationSelf : ∀ x, np_Obligation x �
 /-- `np:Obligation ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isObligationTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction : ∀ x, np_Obligation x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isObligationTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Position ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Position_sub_clo_LegalModalDescription : ∀ x, np_Position x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Position) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
-/-- `np:Power ⊑ np:Position` -/
-theorem ax_np_Power_sub_np_Position : ∀ x, np_Power x → np_Position x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Power) (B := m_np_Position) (by decide +kernel) x h
 
 end CLO.Model

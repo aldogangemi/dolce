@@ -241,6 +241,9 @@ theorem ax_poOld_ss_equiv_po_ss : ∀ x y, poOld_ss x y ↔ po_ss x y :=
 /-- `poOld:sup ≡ po:sup` -/
 theorem ax_poOld_sup_equiv_po_sup : ∀ x y, poOld_sup x y ↔ po_sup x y :=
   fun x y => ⟨DOLCE.Kit.subpropL (n := N) (R := rl_poOld_sup) (S := rl_po_sup) (by decide +kernel) x y, DOLCE.Kit.subpropL (n := N) (R := rl_po_sup) (S := rl_poOld_sup) (by decide +kernel) x y⟩
+/-- `realizes ≡ sem:isManifestationOf` -/
+theorem ax_realizes_equiv_sem_isManifestationOf : ∀ x y, realizes x y ↔ sem_isManifestationOf x y :=
+  fun x y => ⟨DOLCE.Kit.subpropL (n := N) (R := rl_realizes) (S := rl_sem_isManifestationOf) (by decide +kernel) x y, DOLCE.Kit.subpropL (n := N) (R := rl_sem_isManifestationOf) (S := rl_realizes) (by decide +kernel) x y⟩
 /-- `sit:hasSetting ≡ hasSetting` -/
 theorem ax_sit_hasSetting_equiv_hasSetting : ∀ x y, sit_hasSetting x y ↔ hasSetting x y :=
   fun x y => ⟨DOLCE.Kit.subpropL (n := N) (R := rl_sit_hasSetting) (S := rl_hasSetting) (by decide +kernel) x y, DOLCE.Kit.subpropL (n := N) (R := rl_hasSetting) (S := rl_sit_hasSetting) (by decide +kernel) x y⟩
@@ -364,8 +367,5 @@ theorem ax_fn_isUsedBy_sub_fs_intensionalComponentOf : ∀ x y, fn_isUsedBy x y 
 /-- `fn:labelLayer ⊑ sem:denotes` -/
 theorem ax_fn_labelLayer_sub_sem_denotes : ∀ x y, fn_labelLayer x y → sem_denotes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_labelLayer) (S := rl_sem_denotes) (by decide +kernel)
-/-- `fn:label_FE ⊑ sem:denotes` -/
-theorem ax_fn_label_FE_sub_sem_denotes : ∀ x y, fn_label_FE x y → sem_denotes x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_label_FE) (S := rl_sem_denotes) (by decide +kernel)
 
 end Framester.Core.Model

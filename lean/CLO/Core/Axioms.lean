@@ -10,10 +10,12 @@ namespace CLO.Core
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (111 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (113 axioms) -/
 class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where
   /-- `(clo:LegalSubject ⊓ SocialAgent) ⊑ ∃isIntroducedBy.clo:LegalDefinition` -/
   clo_LegalSubject_and_SocialAgent_sub_some_isIntroducedBy_clo_LegalDefinition : ∀ x, (clo_LegalSubject x ∧ SocialAgent x) → (∃ y1, isIntroducedBy x y1 ∧ clo_LegalDefinition y1)
+  /-- `clo:AgentRole ⊑ ∀isRoleOf.Agent` -/
+  clo_AgentRole_sub_only_isRoleOf_Agent : ∀ x, clo_AgentRole x → (∀ y1, isRoleOf x y1 → Agent y1)
   /-- `clo:AgentRole ⊑ Role` -/
   clo_AgentRole_sub_Role : ∀ x, clo_AgentRole x → Role x
   /-- `clo:AggravatingCircumstance ⊑ clo:LegallyRelevantCircumstance` -/
@@ -60,8 +62,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence : ∀ x, clo_IntentionalityEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_WillEvidence y1)
   /-- `clo:JudgmentProcedure ⊑ clo:LegalDescription` -/
   clo_JudgmentProcedure_sub_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → clo_LegalDescription x
-  /-- `clo:JudgmentProcedure ⊑ ∃describes.(Description ⊓ ∃isSatisfiedBy.clo:LegalCase)` -/
-  clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ (Description y1 ∧ (∃ y2, isSatisfiedBy y1 y2 ∧ clo_LegalCase y2)))
+  /-- `clo:JudgmentProcedure ⊑ ∃describes.clo:LegalDescription` -/
+  clo_JudgmentProcedure_sub_some_describes_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ clo_LegalDescription y1)
   /-- `clo:JudicialDecision ⊑ clo:LegalDescription` -/
   clo_JudicialDecision_sub_clo_LegalDescription : ∀ x, clo_JudicialDecision x → clo_LegalDescription x
   /-- `clo:LegalAct ⊑ clo:HumanLegalFact` -/
@@ -186,6 +188,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence : ∀ x, clo_LegalTransaction x → (∃ y1, hasComponent x y1 ∧ clo_IntentionalityEvidence y1)
   /-- `clo:LegallyConstructedInstitution ⊑ Organization` -/
   clo_LegallyConstructedInstitution_sub_Organization : ∀ x, clo_LegallyConstructedInstitution x → Organization x
+  /-- `clo:LegallyConstructedInstitution ⊑ clo:LegalSubject` -/
+  clo_LegallyConstructedInstitution_sub_clo_LegalSubject : ∀ x, clo_LegallyConstructedInstitution x → clo_LegalSubject x
   /-- `clo:LegallyConstructedInstitution ⊑ ∃isDescribedBy.clo:PowerConferringRule` -/
   clo_LegallyConstructedInstitution_sub_some_isDescribedBy_clo_PowerConferringRule : ∀ x, clo_LegallyConstructedInstitution x → (∃ y1, isDescribedBy x y1 ∧ clo_PowerConferringRule y1)
   /-- `clo:LegallyConstructedInstitution ⊑ ∃isIntroducedBy.clo:ConstitutiveNorm` -/
@@ -235,10 +239,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   /-- `clo:WillEvidence ⊑ ∃isSettingFor.clo:ConsciousnessEvidence` -/
   clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence : ∀ x, clo_WillEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_ConsciousnessEvidence y1)
 
-/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (5 axioms) -/
+/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (4 axioms) -/
 class DefinitionsCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where
-  /-- `clo:AgentRole ≡ (Role ⊓ ∀isRoleOf.Agent)` -/
-  clo_AgentRole_def : ∀ x, clo_AgentRole x ↔ (Role x ∧ (∀ y1, isRoleOf x y1 → Agent y1))
   /-- `clo:ConstitutiveNorm ≡ (clo:LegalNorm ⊓ (∃defines.clo:LegalConcept ⊔ ∃introduces.clo:LegalSubject ⊔ ∃describes.clo:LegalFigure))` -/
   clo_ConstitutiveNorm_def : ∀ x, clo_ConstitutiveNorm x ↔ (clo_LegalNorm x ∧ ((∃ y1, defines x y1 ∧ clo_LegalConcept y1) ∨ (∃ y2, introduces x y2 ∧ clo_LegalSubject y2) ∨ (∃ y3, describes x y3 ∧ clo_LegalFigure y3)))
   /-- `clo:LegalCase ≡ ∃satisfies.(Description ⊓ ∃isDescribedBy.clo:JudgmentProcedure)` -/

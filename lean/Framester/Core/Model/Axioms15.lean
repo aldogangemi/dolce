@@ -7,12 +7,6 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `bn:Synset ⊑ skos:Concept` -/
-theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
-/-- `fn:AnnotationSet ⊑ sem:Meaning` -/
-theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
 /-- `fn:CorpDoc ⊑ sem:InformationEntity` -/
 theorem ax_fn_CorpDoc_sub_sem_InformationEntity : ∀ x, fn_CorpDoc x → sem_InformationEntity x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_CorpDoc) (B := m_sem_InformationEntity) (by decide +kernel) x h
@@ -322,6 +316,12 @@ theorem ax_wn_WordSense_sub_fs_Sense : ∀ x, wn_WordSense x → fs_Sense x :=
 /-- `wn:WordSense ⊑ ontolex:LexicalSense` -/
 theorem ax_wn_WordSense_sub_ontolex_LexicalSense : ∀ x, wn_WordSense x → ontolex_LexicalSense x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_wn_WordSense) (B := m_ontolex_LexicalSense) (by decide +kernel) x h
+/-- `InformationObject ≡ sem:Expression` -/
+theorem ax_InformationObject_def : ∀ x, InformationObject x ↔ sem_Expression x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_InformationObject) (U := m_sem_Expression) (by decide +kernel)
+/-- `InformationRealization ≡ sem:Manifestation` -/
+theorem ax_InformationRealization_def : ∀ x, InformationRealization x ↔ sem_Manifestation x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_InformationRealization) (U := m_sem_Manifestation) (by decide +kernel)
 /-- `agr:Agent ≡ Agent` -/
 theorem ax_agr_Agent_def : ∀ x, agr_Agent x ↔ Agent x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_agr_Agent) (U := m_Agent) (by decide +kernel)

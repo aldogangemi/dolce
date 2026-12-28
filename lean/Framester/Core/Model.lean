@@ -2383,8 +2383,6 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   Concept_sub_sem_Meaning := ax_Concept_sub_sem_Meaning
   Description_sub_sem_Meaning := ax_Description_sub_sem_Meaning
   Event_sub_sem_Reference := ax_Event_sub_sem_Reference
-  InformationObject_sub_sem_Expression := ax_InformationObject_sub_sem_Expression
-  InformationRealization_sub_sem_Manifestation := ax_InformationRealization_sub_sem_Manifestation
   Object_sub_sem_Reference := ax_Object_sub_sem_Reference
   Situation_sub_sem_Reference := ax_Situation_sub_sem_Reference
   bn_Sense_sub_fs_Sense := ax_bn_Sense_sub_fs_Sense
@@ -2497,6 +2495,8 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   wn_Word_sub_ontolex_LexicalEntry := ax_wn_Word_sub_ontolex_LexicalEntry
   wn_WordSense_sub_fs_Sense := ax_wn_WordSense_sub_fs_Sense
   wn_WordSense_sub_ontolex_LexicalSense := ax_wn_WordSense_sub_ontolex_LexicalSense
+  InformationObject_def := ax_InformationObject_def
+  InformationRealization_def := ax_InformationRealization_def
   agr_Agent_def := ax_agr_Agent_def
   fnOld_FrameElement_def := ax_fnOld_FrameElement_def
   fs_CompositionalFrame_def := ax_fs_CompositionalFrame_def
@@ -2590,6 +2590,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   poOld_srtype_equiv_po_srtype := ax_poOld_srtype_equiv_po_srtype
   poOld_ss_equiv_po_ss := ax_poOld_ss_equiv_po_ss
   poOld_sup_equiv_po_sup := ax_poOld_sup_equiv_po_sup
+  realizes_equiv_sem_isManifestationOf := ax_realizes_equiv_sem_isManifestationOf
   sit_hasSetting_equiv_hasSetting := ax_sit_hasSetting_equiv_hasSetting
   sit_isSettingFor_equiv_isSettingFor := ax_sit_isSettingFor_equiv_isSettingFor
   vnOld_containsVerbSense_equiv_vn_containsVerbSense := ax_vnOld_containsVerbSense_equiv_vn_containsVerbSense
@@ -2714,7 +2715,6 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   po_ss_sub_fs_hasTopic := ax_po_ss_sub_fs_hasTopic
   po_sup_sub_fs_subsumedUnder := ax_po_sup_sub_fs_subsumedUnder
   rdf_type_sub_fs_hasUnaryType := ax_rdf_type_sub_fs_hasUnaryType
-  realizes_sub_sem_isManifestationOf := ax_realizes_sub_sem_isManifestationOf
   skos_closeMatch_sub_sem_relatedMeaning := ax_skos_closeMatch_sub_sem_relatedMeaning
   skos_semanticRelation_sub_sem_relatedMeaning := ax_skos_semanticRelation_sub_sem_relatedMeaning
   specializes_sub_fs_subsumedUnder := ax_specializes_sub_fs_subsumedUnder

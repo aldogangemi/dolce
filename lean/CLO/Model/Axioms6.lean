@@ -292,6 +292,9 @@ theorem ax_d0_hasFocus_inv_d0_isFocusOf : ∀ x y, d0_hasFocus x y ↔ d0_isFocu
 /-- `(clo:LegalSubject ⊓ SocialAgent) ⊑ ∃isIntroducedBy.clo:LegalDefinition` -/
 theorem ax_clo_LegalSubject_and_SocialAgent_sub_some_isIntroducedBy_clo_LegalDefinition : ∀ x, (clo_LegalSubject x ∧ SocialAgent x) → (∃ y1, isIntroducedBy x y1 ∧ clo_LegalDefinition y1) :=
   by decide +kernel
+/-- `clo:AgentRole ⊑ ∀isRoleOf.Agent` -/
+theorem ax_clo_AgentRole_sub_only_isRoleOf_Agent : ∀ x, clo_AgentRole x → (∀ y1, isRoleOf x y1 → Agent y1) :=
+  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_clo_AgentRole) (R := rl_isRoleOf) (D := m_Agent) (by decide +kernel) x hx y hy
 /-- `clo:AgentRole ⊑ Role` -/
 theorem ax_clo_AgentRole_sub_Role : ∀ x, clo_AgentRole x → Role x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_AgentRole) (B := m_Role) (by decide +kernel) x h
@@ -361,11 +364,8 @@ theorem ax_clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence : �
 /-- `clo:JudgmentProcedure ⊑ clo:LegalDescription` -/
 theorem ax_clo_JudgmentProcedure_sub_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → clo_LegalDescription x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudgmentProcedure) (B := m_clo_LegalDescription) (by decide +kernel) x h
-/-- `clo:JudgmentProcedure ⊑ ∃describes.(Description ⊓ ∃isSatisfiedBy.clo:LegalCase)` -/
-theorem ax_clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ (Description y1 ∧ (∃ y2, isSatisfiedBy y1 y2 ∧ clo_LegalCase y2))) :=
-  by decide +kernel
-/-- `clo:JudicialDecision ⊑ clo:LegalDescription` -/
-theorem ax_clo_JudicialDecision_sub_clo_LegalDescription : ∀ x, clo_JudicialDecision x → clo_LegalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudicialDecision) (B := m_clo_LegalDescription) (by decide +kernel) x h
+/-- `clo:JudgmentProcedure ⊑ ∃describes.clo:LegalDescription` -/
+theorem ax_clo_JudgmentProcedure_sub_some_describes_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ clo_LegalDescription y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_JudgmentProcedure) (R := rl_describes) (D := m_clo_LegalDescription) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end CLO.Model

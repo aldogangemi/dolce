@@ -93,6 +93,26 @@
     ]
    },
    {
+    "name": "clo_AgentRole_sub_only_isRoleOf_Agent",
+    "owl": "clo:AgentRole \u2291 \u2200isRoleOf.Agent",
+    "stmt": "\u2200 x, clo_AgentRole x \u2192 (\u2200 y1, isRoleOf x y1 \u2192 Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_AgentRole"
+     ],
+     [
+      "all",
+      "isRoleOf",
+      [
+       "name",
+       "Agent"
+      ]
+     ]
+    ]
+   },
+   {
     "name": "clo_AgentRole_sub_Role",
     "owl": "clo:AgentRole \u2291 Role",
     "stmt": "\u2200 x, clo_AgentRole x \u2192 Role x",
@@ -516,9 +536,9 @@
     ]
    },
    {
-    "name": "clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase",
-    "owl": "clo:JudgmentProcedure \u2291 \u2203describes.(Description \u2293 \u2203isSatisfiedBy.clo:LegalCase)",
-    "stmt": "\u2200 x, clo_JudgmentProcedure x \u2192 (\u2203 y1, describes x y1 \u2227 (Description y1 \u2227 (\u2203 y2, isSatisfiedBy y1 y2 \u2227 clo_LegalCase y2)))",
+    "name": "clo_JudgmentProcedure_sub_some_describes_clo_LegalDescription",
+    "owl": "clo:JudgmentProcedure \u2291 \u2203describes.clo:LegalDescription",
+    "stmt": "\u2200 x, clo_JudgmentProcedure x \u2192 (\u2203 y1, describes x y1 \u2227 clo_LegalDescription y1)",
     "ax": [
      "sub",
      [
@@ -529,21 +549,8 @@
       "some",
       "describes",
       [
-       "and",
-       [
-        [
-         "name",
-         "Description"
-        ],
-        [
-         "some",
-         "isSatisfiedBy",
-         [
-          "name",
-          "clo_LegalCase"
-         ]
-        ]
-       ]
+       "name",
+       "clo_LegalDescription"
       ]
      ]
     ]
@@ -1675,6 +1682,22 @@
     ]
    },
    {
+    "name": "clo_LegallyConstructedInstitution_sub_clo_LegalSubject",
+    "owl": "clo:LegallyConstructedInstitution \u2291 clo:LegalSubject",
+    "stmt": "\u2200 x, clo_LegallyConstructedInstitution x \u2192 clo_LegalSubject x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegallyConstructedInstitution"
+     ],
+     [
+      "name",
+      "clo_LegalSubject"
+     ]
+    ]
+   },
+   {
     "name": "clo_LegallyConstructedInstitution_sub_some_isDescribedBy_clo_PowerConferringRule",
     "owl": "clo:LegallyConstructedInstitution \u2291 \u2203isDescribedBy.clo:PowerConferringRule",
     "stmt": "\u2200 x, clo_LegallyConstructedInstitution x \u2192 (\u2203 y1, isDescribedBy x y1 \u2227 clo_PowerConferringRule y1)",
@@ -2113,35 +2136,6 @@
    }
   ],
   "Definitions": [
-   {
-    "name": "clo_AgentRole_def",
-    "owl": "clo:AgentRole \u2261 (Role \u2293 \u2200isRoleOf.Agent)",
-    "stmt": "\u2200 x, clo_AgentRole x \u2194 (Role x \u2227 (\u2200 y1, isRoleOf x y1 \u2192 Agent y1))",
-    "ax": [
-     "equiv",
-     [
-      "name",
-      "clo_AgentRole"
-     ],
-     [
-      "and",
-      [
-       [
-        "name",
-        "Role"
-       ],
-       [
-        "all",
-        "isRoleOf",
-        [
-         "name",
-         "Agent"
-        ]
-       ]
-      ]
-     ]
-    ]
-   },
    {
     "name": "clo_ConstitutiveNorm_def",
     "owl": "clo:ConstitutiveNorm \u2261 (clo:LegalNorm \u2293 (\u2203defines.clo:LegalConcept \u2294 \u2203introduces.clo:LegalSubject \u2294 \u2203describes.clo:LegalFigure))",

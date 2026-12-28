@@ -206,38 +206,6 @@
     ]
    },
    {
-    "name": "InformationObject_sub_sem_Expression",
-    "owl": "InformationObject \u2291 sem:Expression",
-    "stmt": "\u2200 x, InformationObject x \u2192 sem_Expression x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "InformationObject"
-     ],
-     [
-      "name",
-      "sem_Expression"
-     ]
-    ]
-   },
-   {
-    "name": "InformationRealization_sub_sem_Manifestation",
-    "owl": "InformationRealization \u2291 sem:Manifestation",
-    "stmt": "\u2200 x, InformationRealization x \u2192 sem_Manifestation x",
-    "ax": [
-     "sub",
-     [
-      "name",
-      "InformationRealization"
-     ],
-     [
-      "name",
-      "sem_Manifestation"
-     ]
-    ]
-   },
-   {
     "name": "Object_sub_sem_Reference",
     "owl": "Object \u2291 sem:Reference",
     "stmt": "\u2200 x, Object x \u2192 sem_Reference x",
@@ -2073,6 +2041,38 @@
   ],
   "Definitions": [
    {
+    "name": "InformationObject_def",
+    "owl": "InformationObject \u2261 sem:Expression",
+    "stmt": "\u2200 x, InformationObject x \u2194 sem_Expression x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "InformationObject"
+     ],
+     [
+      "name",
+      "sem_Expression"
+     ]
+    ]
+   },
+   {
+    "name": "InformationRealization_def",
+    "owl": "InformationRealization \u2261 sem:Manifestation",
+    "stmt": "\u2200 x, InformationRealization x \u2194 sem_Manifestation x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "InformationRealization"
+     ],
+     [
+      "name",
+      "sem_Manifestation"
+     ]
+    ]
+   },
+   {
     "name": "agr_Agent_def",
     "owl": "agr:Agent \u2261 Agent",
     "stmt": "\u2200 x, agr_Agent x \u2194 Agent x",
@@ -3341,6 +3341,16 @@
     ]
    },
    {
+    "name": "realizes_equiv_sem_isManifestationOf",
+    "owl": "realizes \u2261 sem:isManifestationOf",
+    "stmt": "\u2200 x y, realizes x y \u2194 sem_isManifestationOf x y",
+    "ax": [
+     "pequiv",
+     "realizes",
+     "sem_isManifestationOf"
+    ]
+   },
+   {
     "name": "sit_hasSetting_equiv_hasSetting",
     "owl": "sit:hasSetting \u2261 hasSetting",
     "stmt": "\u2200 x y, sit_hasSetting x y \u2194 hasSetting x y",
@@ -4578,16 +4588,6 @@
      "subprop",
      "rdf_type",
      "fs_hasUnaryType"
-    ]
-   },
-   {
-    "name": "realizes_sub_sem_isManifestationOf",
-    "owl": "realizes \u2291 sem:isManifestationOf",
-    "stmt": "\u2200 x y, realizes x y \u2192 sem_isManifestationOf x y",
-    "ax": [
-     "subprop",
-     "realizes",
-     "sem_isManifestationOf"
     ]
    },
    {

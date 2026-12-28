@@ -139,20 +139,53 @@ theorem evoker_informationEntity {x f : E} (h : fs_evokes x f) : InformationEnti
 
 /-! ### The notions below it, aligned in 1.9.5 -/
 
-/-- An information object of DUL is a semiotic expression, so it expresses a meaning. -/
-theorem informationObject_expression {x : E} (h : InformationObject (L := Lit) x) :
-    sem_Expression x ∧ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
-  have e := T.InformationObject_sub_sem_Expression x h
-  ⟨e, (T.sem_Expression_def x).1 e⟩
+/-- The information objects of DUL are the semiotic expressions, and each expresses a meaning. -/
+theorem informationObject_iff_expression {x : E} :
+    InformationObject (L := Lit) x ↔ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
+  (T.InformationObject_def x).trans (T.sem_Expression_def x)
 
-/-- An information realization of DUL is a semiotic manifestation. -/
-theorem informationRealization_manifestation {x : E} (h : InformationRealization (L := Lit) x) : sem_Manifestation x :=
-  T.InformationRealization_sub_sem_Manifestation x h
+/-- **Mutual dependence.** Every information object has a realization, and every realization realizes an information
+object. DUL states only the second, `semiotics.owl` only the first. -/
+theorem object_realization_dependence {x : E} :
+    (InformationObject (L := Lit) x → ∃ y, realizes (L := Lit) y x) ∧
+    (InformationRealization (L := Lit) x → ∃ y, realizes (L := Lit) x y ∧ InformationObject (L := Lit) y) := by
+  refine ⟨fun h => ?_, T.InformationRealization_sub_some_realizes_InformationObject x⟩
+  obtain ⟨y, hy, _⟩ := T.sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation x ((T.InformationObject_def x).1 h)
+  exact ⟨y, (T.realizes_equiv_sem_isManifestationOf y x).2 ((T.sem_hasManifestation_inv_sem_isManifestationOf x y).1 hy)⟩
 
-/-- What realizes an information object is its manifestation, and denotes whatever the information object denotes. -/
-theorem realizes_manifestation {x y : E} (h : realizes (L := Lit) x y) :
-    sem_isManifestationOf x y ∧ ∀ r, sem_denotes y r → sem_denotes x r :=
-  have m := T.realizes_sub_sem_isManifestationOf x y h
-  ⟨m, fun r => T.sem_denotes_chain1 x y r m⟩
+/-- DUL's information entities are exactly the information objects and the realizations, as in `semiotics.owl`. DUL alone
+states only one inclusion. -/
+theorem informationEntity_iff {x : E} :
+    InformationEntity (L := Lit) x ↔ InformationObject (L := Lit) x ∨ InformationRealization (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).symm.trans ((T.sem_InformationEntity_def x).trans
+    (or_congr (T.InformationObject_def x).symm (T.InformationRealization_def x).symm))
+
+/-- What a manifestation manifests is an information object, although the range in `semiotics.owl` is any information
+entity. -/
+theorem manifestation_of_informationObject {x y : E} (h : sem_isManifestationOf x y) : InformationObject (L := Lit) y :=
+  T.realizes_range x y ((T.realizes_equiv_sem_isManifestationOf x y).2 h)
+
+/-- A realization denotes whatever its information object denotes. -/
+theorem realizes_denotes {x y r : E} (h : realizes (L := Lit) x y) (hr : sem_denotes y r) : sem_denotes x r :=
+  T.sem_denotes_chain1 x y r ((T.realizes_equiv_sem_isManifestationOf x y).1 h) hr
+
+/-- **The sign function.** A linguistic act is a DUL situation, the setting for an information object, a realization, a
+meaning, a reference and an agent. -/
+theorem linguisticAct_corners {a : E} (h : sem_LinguisticAct a) :
+    Situation (L := Lit) a ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ InformationObject (L := Lit) x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ InformationRealization (L := Lit) x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ sem_Meaning x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ sem_Reference x) ∧
+    ∃ x, isSettingFor (L := Lit) a x ∧ Agent (L := Lit) x := by
+  have s : ∀ x, sit_isSettingFor a x → isSettingFor (L := Lit) a x := fun x => (T.sit_isSettingFor_equiv_isSettingFor a x).1
+  obtain ⟨e, he, he'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Expression a h
+  obtain ⟨m, hm, hm'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Manifestation a h
+  obtain ⟨n, hn, hn'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Meaning a h
+  obtain ⟨r, hr, hr'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Reference a h
+  obtain ⟨g, hg, hg'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_agr_Agent a h
+  exact ⟨(T.sit_Situation_def a).1 (T.sem_LinguisticAct_sub_sit_Situation a h),
+    ⟨e, s e he, (T.InformationObject_def e).2 he'⟩, ⟨m, s m hm, (T.InformationRealization_def m).2 hm'⟩,
+    ⟨n, s n hn, hn'⟩, ⟨r, s r hr, hr'⟩, ⟨g, s g hg, (T.agr_Agent_def g).1 hg'⟩⟩
 
 end Framester.Theorems

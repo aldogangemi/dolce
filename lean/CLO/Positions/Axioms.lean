@@ -10,8 +10,10 @@ namespace CLO.Positions
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (37 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (38 axioms) -/
 class TaxonomyNp (E : Type u) (L : outParam (Type v)) extends CLO.Positions.SignatureNp E L where
+  /-- `clo:LegalAsset ⊑ ∀np:isAssignedPosition.Nothing` -/
+  clo_LegalAsset_sub_only_np_isAssignedPosition_Nothing : ∀ x, clo_LegalAsset x → (∀ y1, np_isAssignedPosition x y1 → False)
   /-- `clo:PowerConferringRule ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPowerTargetOf.clo:LegalRole)` -/
   clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole : ∀ x, clo_PowerConferringRule x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPowerTargetOf y1 y2 ∧ clo_LegalRole y2)))
   /-- `np:Disability ⊑ np:Position` -/

@@ -37,15 +37,20 @@ POSSIBLE = {
     'being buyer at a time does not classify the time or the role': ':cl a dul:Classification ; dul:includesEntity :carl ; dul:includesConcept :r3 ; dul:includesTime :t3 . :r3 a fs:SemanticRole . '
         + NOT(':t3', 'dul:isClassifiedBy', ':r3') + NOT(':r3', 'dul:isClassifiedBy', ':r3'),
     'a classification is a setting for a concept it does not classify by': ':cl4 a dul:Classification ; dul:isSettingFor :c4 . :c4 a dul:Concept . ' + NOT(':cl4', 'dul:includesConcept', ':c4'),
-    'a semiotic expression that is neither information object nor realization of DUL': ':page a sem:Expression . '
-        + NOTC(':page', 'dul:InformationObject') + NOTC(':page', 'dul:InformationRealization'),
-    'a manifestation of something it does not realize': ':copy sem:isManifestationOf :page2 . ' + NOT(':copy', 'dul:realizes', ':page2'),
+    'a photocopy realizes the text of the page it copies': ':copy dul:realizes :text ; dul:associatedWith :page . :page a dul:PhysicalObject ; dul:realizes :text .',
+    'an expression has another expression as its meaning': ':gloss a sem:Expression . :term sem:expresses :gloss .',
+    'an information object expresses in DUL something that is no meaning': ':io dul:expresses :so . ' + NOTC(':so', 'sem:Meaning'),
     'an object overlaps a region': ':o1 a dul:Object ; dul:overlaps :area . :area a dul:Region .',
 }
 IMPOSSIBLE = {
     'a DUL information object is no semiotic information entity': ':i a dul:InformationObject . ' + NOTC(':i', 'sem:InformationEntity'),
     'an expression is no DUL information entity': ':i a sem:Expression . ' + NOTC(':i', 'dul:InformationEntity'),
     'a DUL information object is no semiotic expression': ':i a dul:InformationObject . ' + NOTC(':i', 'sem:Expression'),
+    'a semiotic expression is no DUL information object': ':i a sem:Expression . ' + NOTC(':i', 'dul:InformationObject'),
+    'a semiotic manifestation is no DUL realization': ':i a sem:Manifestation . ' + NOTC(':i', 'dul:InformationRealization'),
+    'a manifestation does not realize what it manifests': ':i sem:isManifestationOf :j . ' + NOT(':i', 'dul:realizes', ':j'),
+    'a manifestation of a physical page': ':i sem:isManifestationOf :j . :j a dul:PhysicalObject .',
+    'an information entity is neither object nor realization': ':i a dul:InformationEntity . ' + NOTC(':i', 'dul:InformationObject') + NOTC(':i', 'dul:InformationRealization'),
     'a DUL information object expresses no meaning': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty sem:expresses ; owl:maxCardinality 0 ] .',
     'a DUL realization is no semiotic manifestation': ':i a dul:InformationRealization . ' + NOTC(':i', 'sem:Manifestation'),
     'a realization is no manifestation of what it realizes': ':i dul:realizes :j . ' + NOT(':i', 'sem:isManifestationOf', ':j'),

@@ -11,7 +11,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>CLO Normative Positions</rdfs:label>
     <owl:versionInfo>8.2</owl:versionInfo>
-    <owl:versionInfo>In 8.2 (2026-12-28): positions of roles and of legal subjects are kept apart. normpos:hasLegalAttitudeTowards and its sub-properties hold only between a clo:LegalRole and a task: up to 8.1 their domain also named dul:SocialAgent, which dul:hasTask (domain dul:Role) excluded. New class normpos:Position, the superclass of the nine positions. New properties: normpos:isAssignedPosition (from a legal role to a position, inferred from the attitude of the role towards a task that the position defines) and normpos:holdsPosition (from a legal subject to a position, inferred when a role that is assigned the position classifies the subject), with their inverses, and nine auxiliary properties used only in the property chains. Hohfeld's correlatives are axiomatised: a task is the target of a right iff it is the target of a duty, and likewise for privilege and non-right, power and liability, immunity and disability. Opposites are not declared disjoint, because these properties do not mention the counterparty.</owl:versionInfo>
+    <owl:versionInfo>In 8.2 (2026-12-28): positions of roles and of legal subjects are kept apart. normpos:hasLegalAttitudeTowards and its sub-properties hold only between a clo:LegalRole and a task: up to 8.1 their domain also named dul:SocialAgent, which dul:hasTask (domain dul:Role) excluded. New class normpos:Position, the superclass of the nine positions. New properties: normpos:isAssignedPosition (from a legal role to a position, inferred from the attitude of the role towards a task that the position defines) and normpos:holdsPosition (from a legal subject to a position, inferred when a role that is assigned the position classifies the subject), with their inverses, and nine auxiliary properties used only in the property chains. Hohfeld's correlatives are axiomatised: a task is the target of a right iff it is the target of a duty, and likewise for privilege and non-right, power and liability, immunity and disability. Opposites are not declared disjoint, because these properties do not mention the counterparty. A clo:LegalAsset is assigned no position.</owl:versionInfo>
     <owl:versionInfo>In 8.1 (2026-12-14): normpos:Obligation receives the restriction that Duty, Right and Power already had (it defines a legal task that is the obligation target of some legal function). The comment of normpos:Power now describes the Hohfeldian power; legal capacity is itl:CapacitaGiuridica in the italianlaw module.</owl:versionInfo>
     <owl:versionInfo>In 8.0 (2026-12-13): extracted from CoreLegal.owl 7.4 as a separate module importing corelegal.owl. hasObligationTowards/isObligationTargetOf moved here from the core namespace. The restriction on clo:PowerConferringRule that uses isPowerTargetOf is asserted here, so that the core does not depend on this module.</owl:versionInfo>
     <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions-8.2.owl"/>
@@ -924,5 +924,13 @@ It is also different from an elementary duty, since obligations usually have
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilityTargetOf"/>
     <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
     <rdfs:subClassOf rdf:nodeID="Nnp82kImmunity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset">
+    <rdfs:subClassOf rdf:nodeID="Nnp82asset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82asset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isAssignedPosition"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Nothing"/>
   </rdf:Description>
 </rdf:RDF>

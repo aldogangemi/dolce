@@ -10,7 +10,7 @@ namespace Framester.Core
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (119 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (117 axioms) -/
 class TaxonomyFs (E : Type u) extends Framester.Core.SignatureFs E where
   /-- `(fn:FrameElement ⊓ ∃fn:hasSemType.fn:SemType) ⊑ ∃fs:unarySelection.fn:SemType` -/
   fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType : ∀ x, (fn_FrameElement x ∧ (∃ y1, fn_hasSemType x y1 ∧ fn_SemType y1)) → (∃ y2, fs_unarySelection x y2 ∧ fn_SemType y2)
@@ -22,10 +22,6 @@ class TaxonomyFs (E : Type u) extends Framester.Core.SignatureFs E where
   Description_sub_sem_Meaning : ∀ x, Description x → sem_Meaning x
   /-- `Event ⊑ sem:Reference` -/
   Event_sub_sem_Reference : ∀ x, Event x → sem_Reference x
-  /-- `InformationObject ⊑ sem:Expression` -/
-  InformationObject_sub_sem_Expression : ∀ x, InformationObject x → sem_Expression x
-  /-- `InformationRealization ⊑ sem:Manifestation` -/
-  InformationRealization_sub_sem_Manifestation : ∀ x, InformationRealization x → sem_Manifestation x
   /-- `Object ⊑ sem:Reference` -/
   Object_sub_sem_Reference : ∀ x, Object x → sem_Reference x
   /-- `Situation ⊑ sem:Reference` -/
@@ -251,8 +247,12 @@ class TaxonomyFs (E : Type u) extends Framester.Core.SignatureFs E where
   /-- `wn:WordSense ⊑ ontolex:LexicalSense` -/
   wn_WordSense_sub_ontolex_LexicalSense : ∀ x, wn_WordSense x → ontolex_LexicalSense x
 
-/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (16 axioms) -/
+/-- EquivalentClasses and DisjointUnion axioms (necessary and sufficient conditions). (18 axioms) -/
 class DefinitionsFs (E : Type u) extends Framester.Core.SignatureFs E where
+  /-- `InformationObject ≡ sem:Expression` -/
+  InformationObject_def : ∀ x, InformationObject x ↔ sem_Expression x
+  /-- `InformationRealization ≡ sem:Manifestation` -/
+  InformationRealization_def : ∀ x, InformationRealization x ↔ sem_Manifestation x
   /-- `agr:Agent ≡ Agent` -/
   agr_Agent_def : ∀ x, agr_Agent x ↔ Agent x
   /-- `fnOld:FrameElement ≡ fn:FrameElement` -/
@@ -448,6 +448,8 @@ class PropertyHierarchyFs (E : Type u) extends Framester.Core.SignatureFs E wher
   poOld_ss_equiv_po_ss : ∀ x y, poOld_ss x y ↔ po_ss x y
   /-- `poOld:sup ≡ po:sup` -/
   poOld_sup_equiv_po_sup : ∀ x y, poOld_sup x y ↔ po_sup x y
+  /-- `realizes ≡ sem:isManifestationOf` -/
+  realizes_equiv_sem_isManifestationOf : ∀ x y, realizes x y ↔ sem_isManifestationOf x y
   /-- `sit:hasSetting ≡ hasSetting` -/
   sit_hasSetting_equiv_hasSetting : ∀ x y, sit_hasSetting x y ↔ hasSetting x y
   /-- `sit:isSettingFor ≡ isSettingFor` -/
@@ -696,8 +698,6 @@ class PropertyHierarchyFs (E : Type u) extends Framester.Core.SignatureFs E wher
   po_sup_sub_fs_subsumedUnder : ∀ x y, po_sup x y → fs_subsumedUnder x y
   /-- `rdf_type ⊑ fs:hasUnaryType` -/
   rdf_type_sub_fs_hasUnaryType : ∀ x y, rdf_type x y → fs_hasUnaryType x y
-  /-- `realizes ⊑ sem:isManifestationOf` -/
-  realizes_sub_sem_isManifestationOf : ∀ x y, realizes x y → sem_isManifestationOf x y
   /-- `skos:closeMatch ⊑ sem:relatedMeaning` -/
   skos_closeMatch_sub_sem_relatedMeaning : ∀ x y, skos_closeMatch x y → sem_relatedMeaning x y
   /-- `skos:semanticRelation ⊑ sem:relatedMeaning` -/

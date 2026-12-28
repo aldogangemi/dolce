@@ -64,7 +64,7 @@ class SignatureCl (E : Type u) (L : outParam (Type v)) extends DUL.Signature E L
   clo_IntentionalityEvidence : E → Prop
   /-- **Judgment procedure**
 
-  Descrizione legale che stabilisce le azioni da compiere in reazione a un comportamento rientrante nell'ambito del giudizio; descrive descrizioni soddisfatte da casi legali. -/
+  Descrizione legale che stabilisce le azioni da compiere in reazione a un comportamento rientrante nell'ambito del giudizio; descrive almeno una descrizione legale, che un caso legale può soddisfare. -/
   clo_JudgmentProcedure : E → Prop
   /-- **Judicial decision**
 
