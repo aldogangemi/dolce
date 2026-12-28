@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4) entails, joined to DUL 4.6 and d0. Hand-written. Every
+  What the Framester schema (1.9.5) entails, joined to DUL 4.6 and d0. Hand-written. Every
   theorem holds in all models of `Framester.Core.TheoryFs`. The labels F1-F9 are the findings about
   version 1.9.3; `Independence.lean` shows which of the old consequences are gone.
 -/
@@ -136,5 +136,23 @@ theorem expression_informationEntity {x : E} (h : sem_Expression x) : Informatio
 
 theorem evoker_informationEntity {x f : E} (h : fs_evokes x f) : InformationEntity (L := Lit) x :=
   (T.sem_InformationEntity_def_3 x).1 (T.fs_evokes_domain x f h)
+
+/-! ### The notions below it, aligned in 1.9.5 -/
+
+/-- An information object of DUL is a semiotic expression, so it expresses a meaning. -/
+theorem informationObject_expression {x : E} (h : InformationObject (L := Lit) x) :
+    sem_Expression x ∧ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
+  have e := T.InformationObject_sub_sem_Expression x h
+  ⟨e, (T.sem_Expression_def x).1 e⟩
+
+/-- An information realization of DUL is a semiotic manifestation. -/
+theorem informationRealization_manifestation {x : E} (h : InformationRealization (L := Lit) x) : sem_Manifestation x :=
+  T.InformationRealization_sub_sem_Manifestation x h
+
+/-- What realizes an information object is its manifestation, and denotes whatever the information object denotes. -/
+theorem realizes_manifestation {x y : E} (h : realizes (L := Lit) x y) :
+    sem_isManifestationOf x y ∧ ∀ r, sem_denotes y r → sem_denotes x r :=
+  have m := T.realizes_sub_sem_isManifestationOf x y h
+  ⟨m, fun r => T.sem_denotes_chain1 x y r m⟩
 
 end Framester.Theorems

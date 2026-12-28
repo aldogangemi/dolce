@@ -341,6 +341,12 @@ theorem ax_Description_sub_sem_Meaning : ∀ x, Description x → sem_Meaning x 
 /-- `Event ⊑ sem:Reference` -/
 theorem ax_Event_sub_sem_Reference : ∀ x, Event x → sem_Reference x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Event) (B := m_sem_Reference) (by decide +kernel) x h
+/-- `InformationObject ⊑ sem:Expression` -/
+theorem ax_InformationObject_sub_sem_Expression : ∀ x, InformationObject x → sem_Expression x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationObject) (B := m_sem_Expression) (by decide +kernel) x h
+/-- `InformationRealization ⊑ sem:Manifestation` -/
+theorem ax_InformationRealization_sub_sem_Manifestation : ∀ x, InformationRealization x → sem_Manifestation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_InformationRealization) (B := m_sem_Manifestation) (by decide +kernel) x h
 /-- `Object ⊑ sem:Reference` -/
 theorem ax_Object_sub_sem_Reference : ∀ x, Object x → sem_Reference x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_Object) (B := m_sem_Reference) (by decide +kernel) x h
@@ -362,11 +368,5 @@ theorem ax_bn_Synset_sub_fs_Synset : ∀ x, bn_Synset x → fs_Synset x :=
 /-- `bn:Synset ⊑ ontolex:LexicalConcept` -/
 theorem ax_bn_Synset_sub_ontolex_LexicalConcept : ∀ x, bn_Synset x → ontolex_LexicalConcept x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `bn:Synset ⊑ skos:Concept` -/
-theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
-/-- `fn:AnnotationSet ⊑ sem:Meaning` -/
-theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
 
 end Framester.Core.Model

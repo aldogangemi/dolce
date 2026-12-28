@@ -38,7 +38,8 @@
         <owl:imports rdf:resource="https://w3id.org/framester/vn/schema/"/>
         <owl:imports rdf:resource="https://w3id.org/framester/wn/wn30/schema/"/>
         <rdfs:comment>The schema for Framester data. It provides a foundational OWL ontology for the schemas from WordNet, VerbNet, FrameNet, BabelNet, Propbank, Preposition Project, etc., using the descriptionandsituation.owl and semiotics.owl ontology design patterns. It is also compatible (and aligned) to SKOS, Lemon and Ontolex-Lemon.</rdfs:comment>
-        <owl:versionInfo>1.9.4, 12-27-2026. Imports DUL 4.6 and DOLCE-Zero, and uses their terms directly instead of the content patterns cloned from DUL (descriptionandsituation, coparticipation, specialization), whose disjointness between concepts and descriptions DUL does not have; only semiotics.owl is still imported, with the terms it takes from situation.owl and agentrole.owl equated to DUL. Removed the property chain of dul:sameSettingAs, which DUL provides. Semantic roles are DUL concepts; playsRoleIn is inferred from semantic roles only, not from any projection; binary projections may have any number of unary selections (alternatives, read as a union). Added selectionalSemType for the semantic types of frame elements, in place of the axiom that made every fn:hasSemType a unary selection. Removed the subproperty axioms fn:hasFERelation under subsumes, po:oprep under ontolex:isSenseOf, and own2dul:d0 under ontolex:reference. Added the equivalence for the old IRI of the parent property of the Preposition Project ontology.
+        <owl:versionInfo>1.9.5, 12-28-2026. Aligned the notions of DUL below information entity to semiotics.owl: dul:InformationObject under Expression, dul:InformationRealization under Manifestation, dul:realizes under isManifestationOf.
+1.9.4, 12-27-2026. Imports DUL 4.6 and DOLCE-Zero, and uses their terms directly instead of the content patterns cloned from DUL (descriptionandsituation, coparticipation, specialization), whose disjointness between concepts and descriptions DUL does not have; only semiotics.owl is still imported, with the terms it takes from situation.owl and agentrole.owl equated to DUL. Removed the property chain of dul:sameSettingAs, which DUL provides. Semantic roles are DUL concepts; playsRoleIn is inferred from semantic roles only, not from any projection; binary projections may have any number of unary selections (alternatives, read as a union). Added selectionalSemType for the semantic types of frame elements, in place of the axiom that made every fn:hasSemType a unary selection. Removed the subproperty axioms fn:hasFERelation under subsumes, po:oprep under ontolex:isSenseOf, and own2dul:d0 under ontolex:reference. Added the equivalence for the old IRI of the parent property of the Preposition Project ontology.
 1.9.3, 05-19-2025. Fixed inconsistencies due to a rogue property chain for semanticRole, and a subproperty axiom for sameSettingAs. Added equivalences for double IRIs of WordNet, VerbNet, PrepOnto and other vocabularies&apos; classes and properties (to be fixed in data!).
 1.9.2, 05-25-2023. Added disjointness axioms between Frame, FrameOccurrence, and WordExpression.
 1.9.1, 05-24-2023 by Aldo Gangemi. Added some classes (WordExpression, Synset, Sense), properties, restrictions, and comments for the Framester Core schema.
@@ -111,6 +112,14 @@
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#isSettingFor">
         <owl:equivalentProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
     </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizes -->
+
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizes">
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#isManifestationOf"/>
+    </rdf:Description>
     
 
 
@@ -1810,6 +1819,22 @@ It is currently deprecated because of new criteria to design Framester core role
 
     <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Reference"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject -->
+
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationObject">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Expression"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationRealization -->
+
+    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationRealization">
+        <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Manifestation"/>
     </rdf:Description>
     
 

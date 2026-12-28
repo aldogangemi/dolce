@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:lexUnitFrame ⊑ fs:subsumedUnder` -/
+theorem ax_fn_lexUnitFrame_sub_fs_subsumedUnder : ∀ x y, fn_lexUnitFrame x y → fs_subsumedUnder x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_fs_subsumedUnder) (by decide +kernel)
+/-- `fn:lexUnitFrame ⊑ ontolex:isLexicalizedSenseOf` -/
+theorem ax_fn_lexUnitFrame_sub_ontolex_isLexicalizedSenseOf : ∀ x y, fn_lexUnitFrame x y → ontolex_isLexicalizedSenseOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_ontolex_isLexicalizedSenseOf) (by decide +kernel)
 /-- `fn:lexemeLU ⊑ sem:expresses` -/
 theorem ax_fn_lexemeLU_sub_sem_expresses : ∀ x y, fn_lexemeLU x y → sem_expresses x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexemeLU) (S := rl_sem_expresses) (by decide +kernel)
@@ -247,6 +253,9 @@ theorem ax_po_sup_sub_fs_subsumedUnder : ∀ x y, po_sup x y → fs_subsumedUnde
 /-- `rdf_type ⊑ fs:hasUnaryType` -/
 theorem ax_rdf_type_sub_fs_hasUnaryType : ∀ x y, rdf_type x y → fs_hasUnaryType x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_rdf_type) (S := rl_fs_hasUnaryType) (by decide +kernel)
+/-- `realizes ⊑ sem:isManifestationOf` -/
+theorem ax_realizes_sub_sem_isManifestationOf : ∀ x y, realizes x y → sem_isManifestationOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_realizes) (S := rl_sem_isManifestationOf) (by decide +kernel)
 /-- `skos:closeMatch ⊑ sem:relatedMeaning` -/
 theorem ax_skos_closeMatch_sub_sem_relatedMeaning : ∀ x y, skos_closeMatch x y → sem_relatedMeaning x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_skos_closeMatch) (S := rl_sem_relatedMeaning) (by decide +kernel)
@@ -358,14 +367,5 @@ theorem ax_wn_holonymOf_sub_sem_relatedMeaning : ∀ x y, wn_holonymOf x y → s
 /-- `wn:hypernymOf ⊑ isSpecializedBy` -/
 theorem ax_wn_hypernymOf_sub_isSpecializedBy : ∀ x y, wn_hypernymOf x y → isSpecializedBy x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_hypernymOf) (S := rl_isSpecializedBy) (by decide +kernel)
-/-- `wn:hyponymOf ⊑ fs:subsumedUnder` -/
-theorem ax_wn_hyponymOf_sub_fs_subsumedUnder : ∀ x y, wn_hyponymOf x y → fs_subsumedUnder x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_hyponymOf) (S := rl_fs_subsumedUnder) (by decide +kernel)
-/-- `wn:hyponymOf ⊑ specializes` -/
-theorem ax_wn_hyponymOf_sub_specializes : ∀ x y, wn_hyponymOf x y → specializes x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_hyponymOf) (S := rl_specializes) (by decide +kernel)
-/-- `wn:instanceOf ⊑ sem:hasConceptualization` -/
-theorem ax_wn_instanceOf_sub_sem_hasConceptualization : ∀ x y, wn_instanceOf x y → sem_hasConceptualization x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_instanceOf) (S := rl_sem_hasConceptualization) (by decide +kernel)
 
 end Framester.Core.Model

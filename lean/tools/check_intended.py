@@ -37,12 +37,19 @@ POSSIBLE = {
     'being buyer at a time does not classify the time or the role': ':cl a dul:Classification ; dul:includesEntity :carl ; dul:includesConcept :r3 ; dul:includesTime :t3 . :r3 a fs:SemanticRole . '
         + NOT(':t3', 'dul:isClassifiedBy', ':r3') + NOT(':r3', 'dul:isClassifiedBy', ':r3'),
     'a classification is a setting for a concept it does not classify by': ':cl4 a dul:Classification ; dul:isSettingFor :c4 . :c4 a dul:Concept . ' + NOT(':cl4', 'dul:includesConcept', ':c4'),
-    'an information object of DUL that is no semiotic expression': ':page a dul:InformationObject . ' + NOTC(':page', 'sem:Expression'),
+    'a semiotic expression that is neither information object nor realization of DUL': ':page a sem:Expression . '
+        + NOTC(':page', 'dul:InformationObject') + NOTC(':page', 'dul:InformationRealization'),
+    'a manifestation of something it does not realize': ':copy sem:isManifestationOf :page2 . ' + NOT(':copy', 'dul:realizes', ':page2'),
     'an object overlaps a region': ':o1 a dul:Object ; dul:overlaps :area . :area a dul:Region .',
 }
 IMPOSSIBLE = {
     'a DUL information object is no semiotic information entity': ':i a dul:InformationObject . ' + NOTC(':i', 'sem:InformationEntity'),
     'an expression is no DUL information entity': ':i a sem:Expression . ' + NOTC(':i', 'dul:InformationEntity'),
+    'a DUL information object is no semiotic expression': ':i a dul:InformationObject . ' + NOTC(':i', 'sem:Expression'),
+    'a DUL information object expresses no meaning': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty sem:expresses ; owl:maxCardinality 0 ] .',
+    'a DUL realization is no semiotic manifestation': ':i a dul:InformationRealization . ' + NOTC(':i', 'sem:Manifestation'),
+    'a realization is no manifestation of what it realizes': ':i dul:realizes :j . ' + NOT(':i', 'sem:isManifestationOf', ':j'),
+    'a realization does not denote what its information object denotes': ':i dul:realizes :j . :j sem:denotes :k . ' + NOT(':i', 'sem:denotes', ':k'),
     'a DUL information object without reference or meaning': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty sem:denotes ; owl:maxCardinality 0 ] , '
         '[ a owl:Restriction ; owl:onProperty sem:hasInterpretant ; owl:maxCardinality 0 ] .',
     'a role is no concept': ':r a fs:SemanticRole . ' + NOTC(':r', 'dul:Concept'),

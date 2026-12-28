@@ -41,7 +41,7 @@ MODULES = {
                    keys_parent='DUL.D0.TheoryWithKeysD0 E L'),
 }
 
-# Framester 1.9.4 and its imports (../framester). Data values live in `Framester.Literal`.
+# Framester 1.9.5 and its imports (../framester). Data values live in `Framester.Literal`.
 FR = '../framester'
 FS_SRC = {
     'fspatterns': [f'{FR}/{x}.ttl' for x in ('situation', 'semiotics')],
@@ -67,7 +67,7 @@ for _m, (_sfx, _d, _t, _src) in _mods.items():
 MODULES['fscore'] = dict(
     sfx='Fs', ns='Framester.Core', dir='Framester/Core', srcs=FS_SRC['fscore'],
     prev=['../DUL.owl', '../d0.owl'] + sum((FS_SRC[m] for m in _parts), []),
-    title='Framester schema 1.9.4, with DUL 4.6 and d0 1.7', src='https://w3id.org/framester/schema/',
+    title='Framester schema 1.9.5, with DUL 4.6 and d0 1.7', src='https://w3id.org/framester/schema/',
     sig_parent=', '.join(f"Framester.{_mods[m][1]}.Signature{_mods[m][0]} E" for m in _parts)
     + ', DUL.D0.SignatureD0 E Framester.Literal',
     th_parent=', '.join(f"Framester.{_mods[m][1]}.Theory{_mods[m][0]} E" for m in _parts)

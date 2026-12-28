@@ -1,4 +1,4 @@
-# DUL 4.6, DOLCE-Zero 1.7, Framester 1.9.4 and CLO 8.7 in Lean 4
+# DUL 4.6, DOLCE-Zero 1.7, Framester 1.9.5 and CLO 8.7 in Lean 4
 
 A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.6) and `../d0.owl` (DOLCE-Zero 1.7,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
@@ -120,7 +120,7 @@ inverses, symmetry, asymmetry, chains and `range ⊑ ∃` over the edges only, u
 row as a witness (`row = orAll edges`). Generated model files are split into a `Defs` module and
 chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
-## Framester schema 1.9.4
+## Framester schema 1.9.5
 
 `../framester/` holds the schema with the changes agreed with its author (see its README) and all its
 imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
@@ -133,8 +133,8 @@ import closure, over DUL 4.6 and d0:
 | `Framester.WordNet` | `Wn`: `wn_` | 188 |
 | `Framester.FrameNet` | `Fn`: `fn_` | 497 |
 | `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 189 |
-| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 406 |
-| Total, besides DUL and d0: 130 classes, 257 object and 69 data properties | | 1378 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 409 |
+| Total, besides DUL and d0: 130 classes, 257 object and 69 data properties | | 1381 |
 
 `...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
 Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
@@ -154,7 +154,8 @@ individuals are not translated.
 | Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
 | All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
 | `sem:InformationEntity ≡ dul:InformationEntity` (final 1.9.4): every DUL information entity is an expression or a manifestation, and denotes a reference or has a meaning | `informationEntity_expression_or_manifestation`, `informationEntity_meaningful` |
-| Only the top class is shared: an expression need be neither an `InformationObject` nor an `InformationRealization`, and what `realizes` an information object need not be its manifestation | `Independence.expression_neither_object_nor_realization`, `realization_not_manifestation` |
+| `InformationObject ⊑ sem:Expression`, `InformationRealization ⊑ sem:Manifestation`, `realizes ⊑ sem:isManifestationOf` (1.9.5): every information object expresses a meaning, and its realizations denote what it denotes | `informationObject_expression`, `informationRealization_manifestation`, `realizes_manifestation` |
+| The alignment goes one way: an expression need be neither an `InformationObject` nor an `InformationRealization`, and a manifestation need not realize what it manifests | `Independence.expression_neither_object_nor_realization`, `manifestation_not_realization` |
 | The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
 
 `Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
@@ -167,9 +168,7 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 27 intended readings with it. HermiT also finds these three axioms consistent with the schema, with no
-unsatisfiable class: `InformationObject ⊑ sem:Expression`, `InformationRealization ⊑ sem:Manifestation`, `realizes ⊑ sem:isManifestationOf`.
-They would align the classes below the top one; they are not part of 1.9.4.
+`tools/check_intended.py` checks 33 intended readings with it.
 
 ## Core Legal Ontology 8.7
 

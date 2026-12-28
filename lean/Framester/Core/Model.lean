@@ -2383,6 +2383,8 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   Concept_sub_sem_Meaning := ax_Concept_sub_sem_Meaning
   Description_sub_sem_Meaning := ax_Description_sub_sem_Meaning
   Event_sub_sem_Reference := ax_Event_sub_sem_Reference
+  InformationObject_sub_sem_Expression := ax_InformationObject_sub_sem_Expression
+  InformationRealization_sub_sem_Manifestation := ax_InformationRealization_sub_sem_Manifestation
   Object_sub_sem_Reference := ax_Object_sub_sem_Reference
   Situation_sub_sem_Reference := ax_Situation_sub_sem_Reference
   bn_Sense_sub_fs_Sense := ax_bn_Sense_sub_fs_Sense
@@ -2712,6 +2714,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   po_ss_sub_fs_hasTopic := ax_po_ss_sub_fs_hasTopic
   po_sup_sub_fs_subsumedUnder := ax_po_sup_sub_fs_subsumedUnder
   rdf_type_sub_fs_hasUnaryType := ax_rdf_type_sub_fs_hasUnaryType
+  realizes_sub_sem_isManifestationOf := ax_realizes_sub_sem_isManifestationOf
   skos_closeMatch_sub_sem_relatedMeaning := ax_skos_closeMatch_sub_sem_relatedMeaning
   skos_semanticRelation_sub_sem_relatedMeaning := ax_skos_semanticRelation_sub_sem_relatedMeaning
   specializes_sub_fs_subsumedUnder := ax_specializes_sub_fs_subsumedUnder

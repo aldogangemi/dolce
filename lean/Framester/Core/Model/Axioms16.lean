@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `wnOld:Synset ≡ wn:Synset` -/
+theorem ax_wnOld_Synset_def : ∀ x, wnOld_Synset x ↔ wn_Synset x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_wnOld_Synset) (U := m_wn_Synset) (by decide +kernel)
+/-- `Disjoint(fs:Frame, fs:FrameOccurrence)` -/
+theorem ax_fs_Frame_disj_fs_FrameOccurrence : ∀ x, fs_Frame x → fs_FrameOccurrence x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_FrameOccurrence) (by decide +kernel)
 /-- `Disjoint(fs:Frame, fs:WordExpression)` -/
 theorem ax_fs_Frame_disj_fs_WordExpression : ∀ x, fs_Frame x → fs_WordExpression x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_WordExpression) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_fn_labelLayer_sub_sem_denotes : ∀ x y, fn_labelLayer x y → sem_de
 /-- `fn:label_FE ⊑ sem:denotes` -/
 theorem ax_fn_label_FE_sub_sem_denotes : ∀ x y, fn_label_FE x y → sem_denotes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_label_FE) (S := rl_sem_denotes) (by decide +kernel)
-/-- `fn:lexUnitFrame ⊑ fs:subsumedUnder` -/
-theorem ax_fn_lexUnitFrame_sub_fs_subsumedUnder : ∀ x y, fn_lexUnitFrame x y → fs_subsumedUnder x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_fs_subsumedUnder) (by decide +kernel)
-/-- `fn:lexUnitFrame ⊑ ontolex:isLexicalizedSenseOf` -/
-theorem ax_fn_lexUnitFrame_sub_ontolex_isLexicalizedSenseOf : ∀ x y, fn_lexUnitFrame x y → ontolex_isLexicalizedSenseOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_ontolex_isLexicalizedSenseOf) (by decide +kernel)
 
 end Framester.Core.Model

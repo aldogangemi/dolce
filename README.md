@@ -15,7 +15,7 @@ All modules (including LOA's DOLCE ones) have been translated to Lean and machin
 `lean/` contains a Lean 4 translation of DUL and d0 with machine-checked consistency, class
 satisfiability, derived theorems and Lean-only mereology axioms. See [lean/README.md](lean/README.md).
 
-`framester/` holds the Framester schema (1.9.4) with its imports. It is
+`framester/` holds the Framester schema (1.9.5) with its imports. It is
 aligned directly to DUL 4.6 and d0. Its Lean translation is in lean/Framester/.
 
 `clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.

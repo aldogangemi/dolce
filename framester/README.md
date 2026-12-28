@@ -1,6 +1,7 @@
 # Framester schema and its imports
 
-`framester.owl` is the Framester schema 1.9.4 by Aldo Gangemi (28 December 2026). Changes from 1.9.3:
+`framester.owl` is the Framester schema 1.9.5 by Aldo Gangemi (28 December 2026). Items 1 to 9 are the
+changes of 1.9.4 from 1.9.3, item 10 is new in 1.9.5:
 
 1. It imports DUL 4.6 and DOLCE-Zero and uses DUL's terms directly. The content patterns cloned from DUL
    (`descriptionandsituation`, `coparticipation`, `specialization`, with what they import) are gone:
@@ -18,6 +19,10 @@
 7. `prepont.owl#parent`, the IRI the preposition data use, is equivalent to `prep/prepont/parent`.
 8. The PropBank import points to the file that holds the vocabulary (see the table).
 9. `semiotics.owl#InformationEntity` is equivalent to `dul:InformationEntity`.
+10. The notions below it are aligned too: `dul:InformationObject ⊑ sem:Expression`,
+    `dul:InformationRealization ⊑ sem:Manifestation`, `dul:realizes ⊑ sem:isManifestationOf`. So every DUL
+    information object expresses a meaning, and what realizes it denotes whatever it denotes. The converses
+    are not stated.
 
 `metanet.ttl` also differs from the published file: it uses `dul:Concept` and `dul:Description` in place
 of the patterns' terms.

@@ -7,6 +7,15 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `wn:hyponymOf ⊑ fs:subsumedUnder` -/
+theorem ax_wn_hyponymOf_sub_fs_subsumedUnder : ∀ x y, wn_hyponymOf x y → fs_subsumedUnder x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_hyponymOf) (S := rl_fs_subsumedUnder) (by decide +kernel)
+/-- `wn:hyponymOf ⊑ specializes` -/
+theorem ax_wn_hyponymOf_sub_specializes : ∀ x y, wn_hyponymOf x y → specializes x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_hyponymOf) (S := rl_specializes) (by decide +kernel)
+/-- `wn:instanceOf ⊑ sem:hasConceptualization` -/
+theorem ax_wn_instanceOf_sub_sem_hasConceptualization : ∀ x y, wn_instanceOf x y → sem_hasConceptualization x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_instanceOf) (S := rl_sem_hasConceptualization) (by decide +kernel)
 /-- `wn:lexname ⊑ fs:subsumedUnder` -/
 theorem ax_wn_lexname_sub_fs_subsumedUnder : ∀ x y, wn_lexname x y → fs_subsumedUnder x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_lexname) (S := rl_fs_subsumedUnder) (by decide +kernel)

@@ -24,7 +24,7 @@ python3 $T/gen_model2.py models/model_dolce_naryrel.json DOLCE/NaryRel/Model.lea
 I=$I,axiom_index_epistemic.json
 python3 $T/gen_model2.py models/model_dolce_epistemic.json DOLCE/Epistemic/Model.lean DOLCE.Epistemic.Model DOLCE.Epistemic.TheoryDe $I
 python3 $T/gen_model2.py models/model_bridge.json Bridge/Model.lean Bridge.Model Bridge.TheoryWithKeysBr axiom_index.json,axiom_index_d0.json,$I,axiom_index_bridge.json
-# Framester 1.9.4 and its imports (../framester), with DUL 4.6 and d0
+# Framester 1.9.5 and its imports (../framester), with DUL 4.6 and d0
 python3 $T/gen_lean.py fspatterns fsskos fswordnet fsframenet fslexica fscore
 F=../framester
 S=../DUL.owl,../d0.owl,$F/situation.ttl,$F/semiotics.ttl,$F/skos.rdf,$F/wn.ttl,$F/fn.ttl,$F/vn.ttl,$F/prep.ttl,$F/own2dul.ttl,$F/pb.ttl,$F/metanet.ttl,$F/framester.owl

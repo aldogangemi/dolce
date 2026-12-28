@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4) does not entail, and what it allows, shown on the finite
+  What the Framester schema (1.9.5) does not entail, and what it allows, shown on the finite
   model `Framester/Core/Model.lean`. Hand-written. The named elements come from
   `models/scenario_framester.json`. The labels F1-F9 are the findings about version 1.9.3.
 -/
@@ -148,7 +148,7 @@ theorem object_overlaps_region :
     (by decide +kernel : Core.Model.Region some_region),
     (by decide +kernel : Core.Model.overlaps solo_walker some_region)⟩
 
-/-- **Only the top class is shared.** A semiotic expression need be neither an information object nor an information
+/-- **The alignment goes one way.** A semiotic expression need be neither an information object nor an information
 realization of DUL. -/
 theorem expression_neither_object_nor_realization :
     ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E), ∃ x : E,
@@ -156,11 +156,11 @@ theorem expression_neither_object_nor_realization :
   ⟨Core.Model.E, Core.Model.model, (by decide +kernel :
     ∃ x, Core.Model.sem_Expression x ∧ ¬ Core.Model.InformationObject x ∧ ¬ Core.Model.InformationRealization x)⟩
 
-/-- What realizes an information object in DUL need not be its manifestation in the semiotics pattern. -/
-theorem realization_not_manifestation :
+/-- A manifestation in the semiotics pattern need not realize, in DUL, what it is a manifestation of. -/
+theorem manifestation_not_realization :
     ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E), ∃ x y : E,
-      realizes (L := Framester.Literal) x y ∧ ¬ sem_isManifestationOf x y ∧ ¬ sem_Manifestation x :=
+      sem_isManifestationOf x y ∧ ¬ realizes (L := Framester.Literal) x y :=
   ⟨Core.Model.E, Core.Model.model, (by decide +kernel :
-    ∃ x y, Core.Model.realizes x y ∧ ¬ Core.Model.sem_isManifestationOf x y ∧ ¬ Core.Model.sem_Manifestation x)⟩
+    ∃ x y, Core.Model.sem_isManifestationOf x y ∧ ¬ Core.Model.realizes x y)⟩
 
 end Framester.Independence
