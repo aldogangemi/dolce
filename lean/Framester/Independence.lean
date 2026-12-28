@@ -158,4 +158,22 @@ theorem expresses_not_aligned :
     (by decide +kernel : ∃ x y, Core.Model.expresses x y ∧ ¬ Core.Model.sem_expresses x y),
     (by decide +kernel : ∃ x y, Core.Model.sem_expresses x y ∧ ¬ Core.Model.expresses x y)⟩
 
+/-- **Photocopy.** A manifestation can manifest another concrete one, which `realizes` excludes, without realizing the
+same information object. -/
+theorem photocopy :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (c p t : E),
+      sem_isManifestationOf c p ∧ PhysicalObject (L := Framester.Literal) p ∧ ¬ realizes (L := Framester.Literal) c p ∧
+      realizes (L := Framester.Literal) p t ∧ ¬ realizes (L := Framester.Literal) c t :=
+  ⟨Core.Model.E, Core.Model.model, photocopy_of_page, page, page_text,
+    (by decide +kernel : Core.Model.sem_isManifestationOf photocopy_of_page page),
+    (by decide +kernel : Core.Model.PhysicalObject page), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page),
+    (by decide +kernel : Core.Model.realizes page page_text), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page_text)⟩
+
+/-- An information object can have manifestations and no realization in the sense of DUL. -/
+theorem object_without_realization :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (t : E),
+      InformationObject (L := Framester.Literal) t ∧ ∀ y, ¬ realizes (L := Framester.Literal) y t :=
+  ⟨Core.Model.E, Core.Model.model, unrealized_text,
+    (by decide +kernel : Core.Model.InformationObject unrealized_text), (by decide +kernel : ∀ y, ¬ Core.Model.realizes y unrealized_text)⟩
+
 end Framester.Independence

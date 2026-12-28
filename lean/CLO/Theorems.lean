@@ -91,6 +91,10 @@ theorem act_not_natural (f : E) (h : clo_LegalAct (L := L) f) : ¬ clo_NaturalLe
 theorem agentRole_players (r y : E) (hr : clo_AgentRole (L := L) r) (h : isRoleOf (L := L) r y) : Agent (L := L) y :=
   clo_AgentRole_sub_only_isRoleOf_Agent r hr y h
 
+/-- No agent plays a legal asset. An axiom since 8.7. -/
+theorem asset_players_not_agents (r y : E) (hr : clo_LegalAsset (L := L) r) (h : isRoleOf (L := L) r y) : ¬ Agent (L := L) y :=
+  clo_LegalAsset_sub_only_isRoleOf_not_Agent r hr y h
+
 /-- Legal functions and legal assets are disjoint. -/
 theorem function_not_asset (r : E) (hf : clo_LegalFunction (L := L) r) (ha : clo_LegalAsset (L := L) r) : False :=
   clo_AgentRole_disj_clo_LegalAsset r (clo_LegalFunction_sub_clo_AgentRole r hf) ha

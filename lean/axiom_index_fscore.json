@@ -3341,16 +3341,6 @@
     ]
    },
    {
-    "name": "realizes_equiv_sem_isManifestationOf",
-    "owl": "realizes \u2261 sem:isManifestationOf",
-    "stmt": "\u2200 x y, realizes x y \u2194 sem_isManifestationOf x y",
-    "ax": [
-     "pequiv",
-     "realizes",
-     "sem_isManifestationOf"
-    ]
-   },
-   {
     "name": "sit_hasSetting_equiv_hasSetting",
     "owl": "sit:hasSetting \u2261 hasSetting",
     "stmt": "\u2200 x y, sit_hasSetting x y \u2194 hasSetting x y",
@@ -4588,6 +4578,16 @@
      "subprop",
      "rdf_type",
      "fs_hasUnaryType"
+    ]
+   },
+   {
+    "name": "realizes_sub_sem_isManifestationOf",
+    "owl": "realizes \u2291 sem:isManifestationOf",
+    "stmt": "\u2200 x y, realizes x y \u2192 sem_isManifestationOf x y",
+    "ax": [
+     "subprop",
+     "realizes",
+     "sem_isManifestationOf"
     ]
    },
    {

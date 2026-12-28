@@ -34,5 +34,11 @@ abbrev solo_event : Framester.Core.Model.E := ⟨249, by decide⟩
 abbrev solo_walker : Framester.Core.Model.E := ⟨250, by decide⟩
 abbrev class_d0 : Framester.Core.Model.E := ⟨251, by decide⟩
 abbrev class_dul : Framester.Core.Model.E := ⟨252, by decide⟩
+abbrev page : Framester.Core.Model.E := ⟨253, by decide⟩
+abbrev page_text : Framester.Core.Model.E := ⟨254, by decide⟩
+abbrev photocopy_of_page : Framester.Core.Model.E := ⟨255, by decide⟩
+abbrev copy_text : Framester.Core.Model.E := ⟨256, by decide⟩
+abbrev unrealized_text : Framester.Core.Model.E := ⟨257, by decide⟩
+abbrev odd_manifestation : Framester.Core.Model.E := ⟨258, by decide⟩
 
 end Framester.Core.Scenario

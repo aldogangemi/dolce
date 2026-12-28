@@ -2590,7 +2590,6 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   poOld_srtype_equiv_po_srtype := ax_poOld_srtype_equiv_po_srtype
   poOld_ss_equiv_po_ss := ax_poOld_ss_equiv_po_ss
   poOld_sup_equiv_po_sup := ax_poOld_sup_equiv_po_sup
-  realizes_equiv_sem_isManifestationOf := ax_realizes_equiv_sem_isManifestationOf
   sit_hasSetting_equiv_hasSetting := ax_sit_hasSetting_equiv_hasSetting
   sit_isSettingFor_equiv_isSettingFor := ax_sit_isSettingFor_equiv_isSettingFor
   vnOld_containsVerbSense_equiv_vn_containsVerbSense := ax_vnOld_containsVerbSense_equiv_vn_containsVerbSense
@@ -2715,6 +2714,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   po_ss_sub_fs_hasTopic := ax_po_ss_sub_fs_hasTopic
   po_sup_sub_fs_subsumedUnder := ax_po_sup_sub_fs_subsumedUnder
   rdf_type_sub_fs_hasUnaryType := ax_rdf_type_sub_fs_hasUnaryType
+  realizes_sub_sem_isManifestationOf := ax_realizes_sub_sem_isManifestationOf
   skos_closeMatch_sub_sem_relatedMeaning := ax_skos_closeMatch_sub_sem_relatedMeaning
   skos_semanticRelation_sub_sem_relatedMeaning := ax_skos_semanticRelation_sub_sem_relatedMeaning
   specializes_sub_fs_subsumedUnder := ax_specializes_sub_fs_subsumedUnder

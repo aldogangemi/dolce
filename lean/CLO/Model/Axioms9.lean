@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `np:hasDisabilityTowards ∘ isDefinedIn ∘ np:isDisabilitySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain1 : ∀ x y z w, np_hasDisabilityTowards x y → isDefinedIn y z → np_isDisabilitySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition) (S := rl_np_isDisabilitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasDisabilityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition) (ER := el_rl_np_hasDisabilityTowards) (by decide +kernel) x y z h1 h2) h3
 /-- `np:hasDutyTowards ∘ isDefinedIn ∘ np:isDutySelf ⊑ np:isAssignedPosition` -/
 theorem ax_np_isAssignedPosition_chain2 : ∀ x y z w, np_hasDutyTowards x y → isDefinedIn y z → np_isDutySelf z w → np_isAssignedPosition x w :=
   fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_2) (S := rl_np_isDutySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_2) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasDutyTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_2) (ER := el_rl_np_hasDutyTowards) (by decide +kernel) x y z h1 h2) h3

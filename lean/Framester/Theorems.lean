@@ -144,14 +144,15 @@ theorem informationObject_iff_expression {x : E} :
     InformationObject (L := Lit) x ↔ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
   (T.InformationObject_def x).trans (T.sem_Expression_def x)
 
-/-- **Mutual dependence.** Every information object has a realization, and every realization realizes an information
-object. DUL states only the second, `semiotics.owl` only the first. -/
+/-- **Mutual dependence.** Every information object has a manifestation, which is a realization of some information
+object, and every realization realizes an information object. The manifestation of the first need not realize it
+(`Independence.object_without_realization`). -/
 theorem object_realization_dependence {x : E} :
-    (InformationObject (L := Lit) x → ∃ y, realizes (L := Lit) y x) ∧
+    (InformationObject (L := Lit) x → ∃ y, sem_isManifestationOf y x ∧ InformationRealization (L := Lit) y) ∧
     (InformationRealization (L := Lit) x → ∃ y, realizes (L := Lit) x y ∧ InformationObject (L := Lit) y) := by
   refine ⟨fun h => ?_, T.InformationRealization_sub_some_realizes_InformationObject x⟩
-  obtain ⟨y, hy, _⟩ := T.sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation x ((T.InformationObject_def x).1 h)
-  exact ⟨y, (T.realizes_equiv_sem_isManifestationOf y x).2 ((T.sem_hasManifestation_inv_sem_isManifestationOf x y).1 hy)⟩
+  obtain ⟨y, hy, hm⟩ := T.sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation x ((T.InformationObject_def x).1 h)
+  exact ⟨y, (T.sem_hasManifestation_inv_sem_isManifestationOf x y).1 hy, (T.InformationRealization_def y).2 hm⟩
 
 /-- DUL's information entities are exactly the information objects and the realizations, as in `semiotics.owl`. DUL alone
 states only one inclusion. -/
@@ -160,14 +161,16 @@ theorem informationEntity_iff {x : E} :
   (T.sem_InformationEntity_def_3 x).symm.trans ((T.sem_InformationEntity_def x).trans
     (or_congr (T.InformationObject_def x).symm (T.InformationRealization_def x).symm))
 
-/-- What a manifestation manifests is an information object, although the range in `semiotics.owl` is any information
-entity. -/
-theorem manifestation_of_informationObject {x y : E} (h : sem_isManifestationOf x y) : InformationObject (L := Lit) y :=
-  T.realizes_range x y ((T.realizes_equiv_sem_isManifestationOf x y).2 h)
+/-- `realizes` data can be queried with `sem:isManifestationOf`, the more general relation. -/
+theorem realizes_manifestation {x y : E} (h : realizes (L := Lit) x y) : sem_isManifestationOf x y :=
+  T.realizes_sub_sem_isManifestationOf x y h
 
-/-- A realization denotes whatever its information object denotes. -/
-theorem realizes_denotes {x y r : E} (h : realizes (L := Lit) x y) (hr : sem_denotes y r) : sem_denotes x r :=
-  T.sem_denotes_chain1 x y r ((T.realizes_equiv_sem_isManifestationOf x y).1 h) hr
+/-- **Transposition.** A manifestation of a manifestation, such as a photocopy of a page, denotes what the page denotes,
+and realizes some information object, not necessarily the same (`Independence.photocopy`). -/
+theorem transposition {x y : E} (h : sem_isManifestationOf x y) :
+    (∀ r, sem_denotes y r → sem_denotes x r) ∧ ∃ t, realizes (L := Lit) x t ∧ InformationObject (L := Lit) t :=
+  ⟨fun r => T.sem_denotes_chain1 x y r h, T.InformationRealization_sub_some_realizes_InformationObject x
+    ((T.InformationRealization_def x).2 (T.sem_isManifestationOf_domain x y h))⟩
 
 /-- **The sign function.** A linguistic act is a DUL situation, the setting for an information object, a realization, a
 meaning, a reference and an agent. -/

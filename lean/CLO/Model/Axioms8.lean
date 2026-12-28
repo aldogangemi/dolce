@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `np:Obligation ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isObligationTargetOf.clo:LegalFunction)` -/
+theorem ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction : ∀ x, np_Obligation x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isObligationTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
+  by decide +kernel
 /-- `np:Position ⊑ clo:LegalModalDescription` -/
 theorem ax_np_Position_sub_clo_LegalModalDescription : ∀ x, np_Position x → clo_LegalModalDescription x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Position) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
@@ -380,8 +383,5 @@ theorem ax_np_isAssignedPosition_inv_np_isPositionAssignedTo : ∀ x y, np_isAss
 /-- `isClassifiedBy ∘ np:isAssignedPosition ⊑ np:holdsPosition` -/
 theorem ax_np_holdsPosition_chain1 : ∀ x y z, isClassifiedBy x y → np_isAssignedPosition y z → np_holdsPosition x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isClassifiedBy) (S := rl_np_isAssignedPosition) (T := rl_np_holdsPosition) (ER := el_rl_isClassifiedBy) (by decide +kernel)
-/-- `np:hasDisabilityTowards ∘ isDefinedIn ∘ np:isDisabilitySelf ⊑ np:isAssignedPosition` -/
-theorem ax_np_isAssignedPosition_chain1 : ∀ x y z w, np_hasDisabilityTowards x y → isDefinedIn y z → np_isDisabilitySelf z w → np_isAssignedPosition x w :=
-  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition) (S := rl_np_isDisabilitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasDisabilityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition) (ER := el_rl_np_hasDisabilityTowards) (by decide +kernel) x y z h1 h2) h3
 
 end CLO.Model

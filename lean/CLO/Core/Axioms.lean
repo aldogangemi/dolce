@@ -10,7 +10,7 @@ namespace CLO.Core
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (113 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (114 axioms) -/
 class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.SignatureCl E L where
   /-- `(clo:LegalSubject ⊓ SocialAgent) ⊑ ∃isIntroducedBy.clo:LegalDefinition` -/
   clo_LegalSubject_and_SocialAgent_sub_some_isIntroducedBy_clo_LegalDefinition : ∀ x, (clo_LegalSubject x ∧ SocialAgent x) → (∃ y1, isIntroducedBy x y1 ∧ clo_LegalDefinition y1)
@@ -70,6 +70,8 @@ class TaxonomyCl (E : Type u) (L : outParam (Type v)) extends CLO.Core.Signature
   clo_LegalAct_sub_clo_HumanLegalFact : ∀ x, clo_LegalAct x → clo_HumanLegalFact x
   /-- `clo:LegalAct ⊑ ∃hasComponent.clo:WillEvidence` -/
   clo_LegalAct_sub_some_hasComponent_clo_WillEvidence : ∀ x, clo_LegalAct x → (∃ y1, hasComponent x y1 ∧ clo_WillEvidence y1)
+  /-- `clo:LegalAsset ⊑ ∀isRoleOf.¬Agent` -/
+  clo_LegalAsset_sub_only_isRoleOf_not_Agent : ∀ x, clo_LegalAsset x → (∀ y1, isRoleOf x y1 → ¬ Agent y1)
   /-- `clo:LegalAsset ⊑ clo:LegalRole` -/
   clo_LegalAsset_sub_clo_LegalRole : ∀ x, clo_LegalAsset x → clo_LegalRole x
   /-- `clo:LegalBehaviour ⊑ clo:LegalDescription` -/

@@ -16,6 +16,9 @@ theorem ax_clo_LegalAct_sub_clo_HumanLegalFact : ∀ x, clo_LegalAct x → clo_H
 /-- `clo:LegalAct ⊑ ∃hasComponent.clo:WillEvidence` -/
 theorem ax_clo_LegalAct_sub_some_hasComponent_clo_WillEvidence : ∀ x, clo_LegalAct x → (∃ y1, hasComponent x y1 ∧ clo_WillEvidence y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_LegalAct) (R := rl_hasComponent) (D := m_clo_WillEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:LegalAsset ⊑ ∀isRoleOf.¬Agent` -/
+theorem ax_clo_LegalAsset_sub_only_isRoleOf_not_Agent : ∀ x, clo_LegalAsset x → (∀ y1, isRoleOf x y1 → ¬ Agent y1) :=
+  by decide +kernel
 /-- `clo:LegalAsset ⊑ clo:LegalRole` -/
 theorem ax_clo_LegalAsset_sub_clo_LegalRole : ∀ x, clo_LegalAsset x → clo_LegalRole x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_LegalAsset) (B := m_clo_LegalRole) (by decide +kernel) x h
@@ -363,9 +366,6 @@ theorem ax_np_Obligation_sub_np_Position : ∀ x, np_Obligation x → np_Positio
   fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Obligation) (B := m_np_Position) (by decide +kernel) x h
 /-- `np:Obligation ⊑ ∃np:isObligationSelf.Self` -/
 theorem ax_np_Obligation_sub_self_np_isObligationSelf : ∀ x, np_Obligation x → np_isObligationSelf x x :=
-  by decide +kernel
-/-- `np:Obligation ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isObligationTargetOf.clo:LegalFunction)` -/
-theorem ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction : ∀ x, np_Obligation x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isObligationTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
 
 end CLO.Model

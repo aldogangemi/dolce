@@ -19,10 +19,9 @@ changes of 1.9.4 from 1.9.3, items 10 and 11 are new in 1.9.5:
 7. `prepont.owl#parent`, the IRI the preposition data use, is equivalent to `prep/prepont/parent`.
 8. The PropBank import points to the file that holds the vocabulary (see the table).
 9. `semiotics.owl#InformationEntity` is equivalent to `dul:InformationEntity`.
-10. The notions below it are equivalent too: `dul:InformationObject ≡ sem:Expression`,
-    `dul:InformationRealization ≡ sem:Manifestation`, `dul:realizes ≡ sem:isManifestationOf`. The last one
-    narrows the range of `isManifestationOf` to information objects: a photocopy realizes the text, and is no
-    manifestation of the page.
+10. The classes below it are equivalent too: `dul:InformationObject ≡ sem:Expression`,
+    `dul:InformationRealization ≡ sem:Manifestation`. `dul:realizes ⊑ sem:isManifestationOf`, which is more
+    general: it also holds when a concrete information is transposed into another, as in a photocopy of a page.
 11. `dul:expresses skos:closeMatch sem:expresses`: an intensional mapping only. `dul:expresses` reaches any
     social object, so their extensions overlap and neither includes the other.
 

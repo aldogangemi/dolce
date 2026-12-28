@@ -448,8 +448,6 @@ class PropertyHierarchyFs (E : Type u) extends Framester.Core.SignatureFs E wher
   poOld_ss_equiv_po_ss : ∀ x y, poOld_ss x y ↔ po_ss x y
   /-- `poOld:sup ≡ po:sup` -/
   poOld_sup_equiv_po_sup : ∀ x y, poOld_sup x y ↔ po_sup x y
-  /-- `realizes ≡ sem:isManifestationOf` -/
-  realizes_equiv_sem_isManifestationOf : ∀ x y, realizes x y ↔ sem_isManifestationOf x y
   /-- `sit:hasSetting ≡ hasSetting` -/
   sit_hasSetting_equiv_hasSetting : ∀ x y, sit_hasSetting x y ↔ hasSetting x y
   /-- `sit:isSettingFor ≡ isSettingFor` -/
@@ -698,6 +696,8 @@ class PropertyHierarchyFs (E : Type u) extends Framester.Core.SignatureFs E wher
   po_sup_sub_fs_subsumedUnder : ∀ x y, po_sup x y → fs_subsumedUnder x y
   /-- `rdf_type ⊑ fs:hasUnaryType` -/
   rdf_type_sub_fs_hasUnaryType : ∀ x y, rdf_type x y → fs_hasUnaryType x y
+  /-- `realizes ⊑ sem:isManifestationOf` -/
+  realizes_sub_sem_isManifestationOf : ∀ x y, realizes x y → sem_isManifestationOf x y
   /-- `skos:closeMatch ⊑ sem:relatedMeaning` -/
   skos_closeMatch_sub_sem_relatedMeaning : ∀ x y, skos_closeMatch x y → sem_relatedMeaning x y
   /-- `skos:semanticRelation ⊑ sem:relatedMeaning` -/

@@ -1077,6 +1077,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_JudicialDecision_sub_clo_LegalDescription := ax_clo_JudicialDecision_sub_clo_LegalDescription
   clo_LegalAct_sub_clo_HumanLegalFact := ax_clo_LegalAct_sub_clo_HumanLegalFact
   clo_LegalAct_sub_some_hasComponent_clo_WillEvidence := ax_clo_LegalAct_sub_some_hasComponent_clo_WillEvidence
+  clo_LegalAsset_sub_only_isRoleOf_not_Agent := ax_clo_LegalAsset_sub_only_isRoleOf_not_Agent
   clo_LegalAsset_sub_clo_LegalRole := ax_clo_LegalAsset_sub_clo_LegalRole
   clo_LegalBehaviour_sub_clo_LegalDescription := ax_clo_LegalBehaviour_sub_clo_LegalDescription
   clo_LegalBehaviour_sub_some_isComponentOf_clo_RegulativeNorm := ax_clo_LegalBehaviour_sub_some_isComponentOf_clo_RegulativeNorm

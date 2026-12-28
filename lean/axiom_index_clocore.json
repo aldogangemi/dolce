@@ -608,6 +608,29 @@
     ]
    },
    {
+    "name": "clo_LegalAsset_sub_only_isRoleOf_not_Agent",
+    "owl": "clo:LegalAsset \u2291 \u2200isRoleOf.\u00acAgent",
+    "stmt": "\u2200 x, clo_LegalAsset x \u2192 (\u2200 y1, isRoleOf x y1 \u2192 \u00ac Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_LegalAsset"
+     ],
+     [
+      "all",
+      "isRoleOf",
+      [
+       "not",
+       [
+        "name",
+        "Agent"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
     "name": "clo_LegalAsset_sub_clo_LegalRole",
     "owl": "clo:LegalAsset \u2291 clo:LegalRole",
     "stmt": "\u2200 x, clo_LegalAsset x \u2192 clo_LegalRole x",
