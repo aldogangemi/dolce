@@ -2225,6 +2225,22 @@
     ]
    },
    {
+    "name": "sem_InformationEntity_def_3",
+    "owl": "sem:InformationEntity \u2261 InformationEntity",
+    "stmt": "\u2200 x, sem_InformationEntity x \u2194 InformationEntity x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_InformationEntity"
+     ],
+     [
+      "name",
+      "InformationEntity"
+     ]
+    ]
+   },
+   {
     "name": "sit_Situation_def",
     "owl": "sit:Situation \u2261 Situation",
     "stmt": "\u2200 x, sit_Situation x \u2194 Situation x",
@@ -5273,6 +5289,7 @@
  "untyped": [
   "Agent",
   "Event",
+  "InformationEntity",
   "Object",
   "coparticipatesWith",
   "fnOld_FrameElement",

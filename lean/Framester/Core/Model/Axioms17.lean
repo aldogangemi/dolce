@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:lexemeLU ⊑ sem:expresses` -/
+theorem ax_fn_lexemeLU_sub_sem_expresses : ∀ x y, fn_lexemeLU x y → sem_expresses x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexemeLU) (S := rl_sem_expresses) (by decide +kernel)
 /-- `fn:perspectiveOn ⊑ fs:perspectiveOn` -/
 theorem ax_fn_perspectiveOn_sub_fs_perspectiveOn : ∀ x y, fn_perspectiveOn x y → fs_perspectiveOn x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_perspectiveOn) (S := rl_fs_perspectiveOn) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_wn_hyponymOf_sub_specializes : ∀ x y, wn_hyponymOf x y → speciali
 /-- `wn:instanceOf ⊑ sem:hasConceptualization` -/
 theorem ax_wn_instanceOf_sub_sem_hasConceptualization : ∀ x y, wn_instanceOf x y → sem_hasConceptualization x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_instanceOf) (S := rl_sem_hasConceptualization) (by decide +kernel)
-/-- `wn:lexname ⊑ fs:subsumedUnder` -/
-theorem ax_wn_lexname_sub_fs_subsumedUnder : ∀ x y, wn_lexname x y → fs_subsumedUnder x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_lexname) (S := rl_fs_subsumedUnder) (by decide +kernel)
 
 end Framester.Core.Model

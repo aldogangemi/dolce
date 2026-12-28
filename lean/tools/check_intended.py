@@ -18,7 +18,7 @@ SRC = [os.path.join(ROOT, 'DUL.owl'), os.path.join(ROOT, 'd0.owl')] + [os.path.j
 P = """@prefix : <urn:test:> . @prefix fs: <https://w3id.org/framester/schema/> . @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix fn: <https://w3id.org/framester/framenet/tbox/> . @prefix po: <https://w3id.org/framester/prep/prepont/> .
 @prefix o2d: <http://www.ontologydesignpatterns.org/ont/own3/own2dul.owl#> . @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sem: <http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 """
 NOT = lambda s, p, o: f'[] a owl:NegativePropertyAssertion ; owl:sourceIndividual {s} ; owl:assertionProperty {p} ; owl:targetIndividual {o} .\n'
 NOTC = lambda s, c: f'{s} a [ a owl:Class ; owl:complementOf {c} ] .\n'
@@ -37,9 +37,14 @@ POSSIBLE = {
     'being buyer at a time does not classify the time or the role': ':cl a dul:Classification ; dul:includesEntity :carl ; dul:includesConcept :r3 ; dul:includesTime :t3 . :r3 a fs:SemanticRole . '
         + NOT(':t3', 'dul:isClassifiedBy', ':r3') + NOT(':r3', 'dul:isClassifiedBy', ':r3'),
     'a classification is a setting for a concept it does not classify by': ':cl4 a dul:Classification ; dul:isSettingFor :c4 . :c4 a dul:Concept . ' + NOT(':cl4', 'dul:includesConcept', ':c4'),
+    'an information object of DUL that is no semiotic expression': ':page a dul:InformationObject . ' + NOTC(':page', 'sem:Expression'),
     'an object overlaps a region': ':o1 a dul:Object ; dul:overlaps :area . :area a dul:Region .',
 }
 IMPOSSIBLE = {
+    'a DUL information object is no semiotic information entity': ':i a dul:InformationObject . ' + NOTC(':i', 'sem:InformationEntity'),
+    'an expression is no DUL information entity': ':i a sem:Expression . ' + NOTC(':i', 'dul:InformationEntity'),
+    'a DUL information object without reference or meaning': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty sem:denotes ; owl:maxCardinality 0 ] , '
+        '[ a owl:Restriction ; owl:onProperty sem:hasInterpretant ; owl:maxCardinality 0 ] .',
     'a role is no concept': ':r a fs:SemanticRole . ' + NOTC(':r', 'dul:Concept'),
     'a frame used as a type is no concept': f':o {TYPE} :f . :f a fs:Frame . ' + NOTC(':f', 'dul:Concept'),
     'a sub-element is not subsumed': ':super fn:hasSubFE :sub . ' + NOT(':super', 'fs:subsumes', ':sub'),

@@ -3,36 +3,36 @@ import Framester.Core.Model
 
 namespace Framester.Core.Scenario
 
-abbrev frame_buy : Framester.Core.Model.E := ⟨223, by decide⟩
-abbrev role_buyer : Framester.Core.Model.E := ⟨224, by decide⟩
-abbrev role_goods : Framester.Core.Model.E := ⟨225, by decide⟩
-abbrev type_sentient : Framester.Core.Model.E := ⟨226, by decide⟩
-abbrev type_organization : Framester.Core.Model.E := ⟨227, by decide⟩
-abbrev type_state : Framester.Core.Model.E := ⟨228, by decide⟩
-abbrev type_non_lexical : Framester.Core.Model.E := ⟨229, by decide⟩
-abbrev occurrence : Framester.Core.Model.E := ⟨230, by decide⟩
-abbrev occurrence_2 : Framester.Core.Model.E := ⟨231, by decide⟩
-abbrev john : Framester.Core.Model.E := ⟨232, by decide⟩
-abbrev saxophone : Framester.Core.Model.E := ⟨233, by decide⟩
-abbrev word_buy : Framester.Core.Model.E := ⟨234, by decide⟩
-abbrev sense_buy : Framester.Core.Model.E := ⟨235, by decide⟩
-abbrev synset_buy : Framester.Core.Model.E := ⟨236, by decide⟩
-abbrev prep_child : Framester.Core.Model.E := ⟨237, by decide⟩
-abbrev prep_parent : Framester.Core.Model.E := ⟨238, by decide⟩
-abbrev prep_any : Framester.Core.Model.E := ⟨239, by decide⟩
-abbrev prep_topic : Framester.Core.Model.E := ⟨240, by decide⟩
-abbrev prep_sense : Framester.Core.Model.E := ⟨241, by decide⟩
-abbrev word_beneath : Framester.Core.Model.E := ⟨242, by decide⟩
-abbrev word_underneath : Framester.Core.Model.E := ⟨243, by decide⟩
-abbrev anna : Framester.Core.Model.E := ⟨244, by decide⟩
-abbrev role_theme : Framester.Core.Model.E := ⟨245, by decide⟩
-abbrev some_region : Framester.Core.Model.E := ⟨246, by decide⟩
-abbrev carl : Framester.Core.Model.E := ⟨247, by decide⟩
-abbrev being_buyer : Framester.Core.Model.E := ⟨248, by decide⟩
-abbrev last_week : Framester.Core.Model.E := ⟨249, by decide⟩
-abbrev solo_event : Framester.Core.Model.E := ⟨250, by decide⟩
-abbrev solo_walker : Framester.Core.Model.E := ⟨251, by decide⟩
-abbrev class_d0 : Framester.Core.Model.E := ⟨252, by decide⟩
-abbrev class_dul : Framester.Core.Model.E := ⟨253, by decide⟩
+abbrev frame_buy : Framester.Core.Model.E := ⟨222, by decide⟩
+abbrev role_buyer : Framester.Core.Model.E := ⟨223, by decide⟩
+abbrev role_goods : Framester.Core.Model.E := ⟨224, by decide⟩
+abbrev type_sentient : Framester.Core.Model.E := ⟨225, by decide⟩
+abbrev type_organization : Framester.Core.Model.E := ⟨226, by decide⟩
+abbrev type_state : Framester.Core.Model.E := ⟨227, by decide⟩
+abbrev type_non_lexical : Framester.Core.Model.E := ⟨228, by decide⟩
+abbrev occurrence : Framester.Core.Model.E := ⟨229, by decide⟩
+abbrev occurrence_2 : Framester.Core.Model.E := ⟨230, by decide⟩
+abbrev john : Framester.Core.Model.E := ⟨231, by decide⟩
+abbrev saxophone : Framester.Core.Model.E := ⟨232, by decide⟩
+abbrev word_buy : Framester.Core.Model.E := ⟨233, by decide⟩
+abbrev sense_buy : Framester.Core.Model.E := ⟨234, by decide⟩
+abbrev synset_buy : Framester.Core.Model.E := ⟨235, by decide⟩
+abbrev prep_child : Framester.Core.Model.E := ⟨236, by decide⟩
+abbrev prep_parent : Framester.Core.Model.E := ⟨237, by decide⟩
+abbrev prep_any : Framester.Core.Model.E := ⟨238, by decide⟩
+abbrev prep_topic : Framester.Core.Model.E := ⟨239, by decide⟩
+abbrev prep_sense : Framester.Core.Model.E := ⟨240, by decide⟩
+abbrev word_beneath : Framester.Core.Model.E := ⟨241, by decide⟩
+abbrev word_underneath : Framester.Core.Model.E := ⟨242, by decide⟩
+abbrev anna : Framester.Core.Model.E := ⟨243, by decide⟩
+abbrev role_theme : Framester.Core.Model.E := ⟨244, by decide⟩
+abbrev some_region : Framester.Core.Model.E := ⟨245, by decide⟩
+abbrev carl : Framester.Core.Model.E := ⟨246, by decide⟩
+abbrev being_buyer : Framester.Core.Model.E := ⟨247, by decide⟩
+abbrev last_week : Framester.Core.Model.E := ⟨248, by decide⟩
+abbrev solo_event : Framester.Core.Model.E := ⟨249, by decide⟩
+abbrev solo_walker : Framester.Core.Model.E := ⟨250, by decide⟩
+abbrev class_d0 : Framester.Core.Model.E := ⟨251, by decide⟩
+abbrev class_dul : Framester.Core.Model.E := ⟨252, by decide⟩
 
 end Framester.Core.Scenario

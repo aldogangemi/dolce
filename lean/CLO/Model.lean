@@ -15,6 +15,7 @@ import CLO.Model.Axioms5
 import CLO.Model.Axioms6
 import CLO.Model.Axioms7
 import CLO.Model.Axioms8
+import CLO.Model.Axioms9
 
 namespace CLO.Model
 open DUL.Kit DOLCE.Kit
@@ -151,6 +152,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_RationalAgent := CLO.Model.clo_RationalAgent
   clo_Regulation := CLO.Model.clo_Regulation
   clo_RegulativeNorm := CLO.Model.clo_RegulativeNorm
+  clo_SocialNorm := CLO.Model.clo_SocialNorm
   clo_Status := CLO.Model.clo_Status
   clo_Text := CLO.Model.clo_Text
   clo_WillEvidence := CLO.Model.clo_WillEvidence
@@ -179,6 +181,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_Liability := CLO.Model.np_Liability
   np_NonRight := CLO.Model.np_NonRight
   np_Obligation := CLO.Model.np_Obligation
+  np_Position := CLO.Model.np_Position
   np_Power := CLO.Model.np_Power
   np_Privilege := CLO.Model.np_Privilege
   np_Right := CLO.Model.np_Right
@@ -310,15 +313,28 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_hasPowerTowards := CLO.Model.np_hasPowerTowards
   np_hasPrivilegeTowards := CLO.Model.np_hasPrivilegeTowards
   np_hasRightTowards := CLO.Model.np_hasRightTowards
+  np_holdsPosition := CLO.Model.np_holdsPosition
+  np_isAssignedPosition := CLO.Model.np_isAssignedPosition
+  np_isDisabilitySelf := CLO.Model.np_isDisabilitySelf
   np_isDisabilityTargetOf := CLO.Model.np_isDisabilityTargetOf
+  np_isDutySelf := CLO.Model.np_isDutySelf
   np_isDutyTargetOf := CLO.Model.np_isDutyTargetOf
+  np_isImmunitySelf := CLO.Model.np_isImmunitySelf
   np_isImmunityTargetOf := CLO.Model.np_isImmunityTargetOf
   np_isLegalAttitudeTargetOf := CLO.Model.np_isLegalAttitudeTargetOf
+  np_isLiabilitySelf := CLO.Model.np_isLiabilitySelf
   np_isLiabilityTargetOf := CLO.Model.np_isLiabilityTargetOf
+  np_isNonRightSelf := CLO.Model.np_isNonRightSelf
   np_isNonRightTargetOf := CLO.Model.np_isNonRightTargetOf
+  np_isObligationSelf := CLO.Model.np_isObligationSelf
   np_isObligationTargetOf := CLO.Model.np_isObligationTargetOf
+  np_isPositionAssignedTo := CLO.Model.np_isPositionAssignedTo
+  np_isPositionHeldBy := CLO.Model.np_isPositionHeldBy
+  np_isPowerSelf := CLO.Model.np_isPowerSelf
   np_isPowerTargetOf := CLO.Model.np_isPowerTargetOf
+  np_isPrivilegeSelf := CLO.Model.np_isPrivilegeSelf
   np_isPrivilegeTargetOf := CLO.Model.np_isPrivilegeTargetOf
+  np_isRightSelf := CLO.Model.np_isRightSelf
   np_isRightTargetOf := CLO.Model.np_isRightTargetOf
   overlaps := CLO.Model.overlaps
   parametrizes := CLO.Model.parametrizes
@@ -1052,7 +1068,7 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_IncriminatingNorm_sub_clo_RegulativeNorm := ax_clo_IncriminatingNorm_sub_clo_RegulativeNorm
   clo_InstitutionalFact_sub_clo_HumanLegalFact := ax_clo_InstitutionalFact_sub_clo_HumanLegalFact
   clo_IntentionalityEvidence_sub_clo_LegalCognitiveFact := ax_clo_IntentionalityEvidence_sub_clo_LegalCognitiveFact
-  clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence := ax_clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence
+  clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence := ax_clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence
   clo_JudgmentProcedure_sub_clo_LegalDescription := ax_clo_JudgmentProcedure_sub_clo_LegalDescription
   clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase := ax_clo_JudgmentProcedure_sub_some_describes_Description_and_some_isSatisfiedBy_clo_LegalCase
   clo_JudicialDecision_sub_clo_LegalDescription := ax_clo_JudicialDecision_sub_clo_LegalDescription
@@ -1133,10 +1149,12 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_RegulativeNorm_sub_clo_LegalNorm := ax_clo_RegulativeNorm_sub_clo_LegalNorm
   clo_RegulativeNorm_sub_some_hasComponent_clo_LegalBehaviour := ax_clo_RegulativeNorm_sub_some_hasComponent_clo_LegalBehaviour
   clo_RegulativeNorm_sub_some_hasComponent_clo_LegalModalDescription := ax_clo_RegulativeNorm_sub_some_hasComponent_clo_LegalModalDescription
+  clo_SocialNorm_sub_Norm := ax_clo_SocialNorm_sub_Norm
+  clo_SocialNorm_sub_some_clo_isAdoptedBy_CollectiveAgent := ax_clo_SocialNorm_sub_some_clo_isAdoptedBy_CollectiveAgent
   clo_Status_sub_Role := ax_clo_Status_sub_Role
   clo_Text_sub_InformationObject := ax_clo_Text_sub_InformationObject
   clo_WillEvidence_sub_clo_LegalCognitiveFact := ax_clo_WillEvidence_sub_clo_LegalCognitiveFact
-  clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence := ax_clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence
+  clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence := ax_clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence
   clo_AgentRole_def := ax_clo_AgentRole_def
   clo_ConstitutiveNorm_def := ax_clo_ConstitutiveNorm_def
   clo_LegalCase_def := ax_clo_LegalCase_def
@@ -1151,24 +1169,42 @@ instance model : CLO.TheoryWithKeysClo E L where
   clo_isAdoptedBy_sub_isConceptualizedBy := ax_clo_isAdoptedBy_sub_isConceptualizedBy
   clo_adopts_inv_clo_isAdoptedBy := ax_clo_adopts_inv_clo_isAdoptedBy
   clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole := ax_clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole
-  np_Disability_sub_clo_LegalModalDescription := ax_np_Disability_sub_clo_LegalModalDescription
+  np_Disability_sub_np_Position := ax_np_Disability_sub_np_Position
+  np_Disability_sub_self_np_isDisabilitySelf := ax_np_Disability_sub_self_np_isDisabilitySelf
   np_Disability_sub_some_defines_clo_LegalTask_and_some_np_isDisabilityTargetOf_clo_LegalFunction := ax_np_Disability_sub_some_defines_clo_LegalTask_and_some_np_isDisabilityTargetOf_clo_LegalFunction
-  np_Duty_sub_clo_LegalModalDescription := ax_np_Duty_sub_clo_LegalModalDescription
+  np_Duty_sub_np_Position := ax_np_Duty_sub_np_Position
+  np_Duty_sub_self_np_isDutySelf := ax_np_Duty_sub_self_np_isDutySelf
   np_Duty_sub_some_defines_clo_LegalTask_and_some_np_isDutyTargetOf_clo_LegalFunction := ax_np_Duty_sub_some_defines_clo_LegalTask_and_some_np_isDutyTargetOf_clo_LegalFunction
-  np_Immunity_sub_clo_LegalModalDescription := ax_np_Immunity_sub_clo_LegalModalDescription
+  np_Immunity_sub_np_Position := ax_np_Immunity_sub_np_Position
+  np_Immunity_sub_self_np_isImmunitySelf := ax_np_Immunity_sub_self_np_isImmunitySelf
   np_Immunity_sub_some_defines_clo_LegalTask_and_some_np_isImmunityTargetOf_clo_LegalFunction := ax_np_Immunity_sub_some_defines_clo_LegalTask_and_some_np_isImmunityTargetOf_clo_LegalFunction
-  np_Liability_sub_clo_LegalModalDescription := ax_np_Liability_sub_clo_LegalModalDescription
+  np_Liability_sub_np_Position := ax_np_Liability_sub_np_Position
+  np_Liability_sub_self_np_isLiabilitySelf := ax_np_Liability_sub_self_np_isLiabilitySelf
   np_Liability_sub_some_defines_clo_LegalTask_and_some_np_isLiabilityTargetOf_clo_LegalFunction := ax_np_Liability_sub_some_defines_clo_LegalTask_and_some_np_isLiabilityTargetOf_clo_LegalFunction
-  np_NonRight_sub_clo_LegalModalDescription := ax_np_NonRight_sub_clo_LegalModalDescription
+  np_NonRight_sub_np_Position := ax_np_NonRight_sub_np_Position
+  np_NonRight_sub_self_np_isNonRightSelf := ax_np_NonRight_sub_self_np_isNonRightSelf
   np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction := ax_np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction
-  np_Obligation_sub_clo_LegalModalDescription := ax_np_Obligation_sub_clo_LegalModalDescription
+  np_Obligation_sub_np_Position := ax_np_Obligation_sub_np_Position
+  np_Obligation_sub_self_np_isObligationSelf := ax_np_Obligation_sub_self_np_isObligationSelf
   np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction := ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction
-  np_Power_sub_clo_LegalModalDescription := ax_np_Power_sub_clo_LegalModalDescription
+  np_Position_sub_clo_LegalModalDescription := ax_np_Position_sub_clo_LegalModalDescription
+  np_Power_sub_np_Position := ax_np_Power_sub_np_Position
+  np_Power_sub_self_np_isPowerSelf := ax_np_Power_sub_self_np_isPowerSelf
   np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction := ax_np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction
-  np_Privilege_sub_clo_LegalModalDescription := ax_np_Privilege_sub_clo_LegalModalDescription
+  np_Privilege_sub_np_Position := ax_np_Privilege_sub_np_Position
+  np_Privilege_sub_self_np_isPrivilegeSelf := ax_np_Privilege_sub_self_np_isPrivilegeSelf
   np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction := ax_np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction
-  np_Right_sub_clo_LegalModalDescription := ax_np_Right_sub_clo_LegalModalDescription
+  np_Right_sub_np_Position := ax_np_Right_sub_np_Position
+  np_Right_sub_self_np_isRightSelf := ax_np_Right_sub_self_np_isRightSelf
   np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction := ax_np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction
+  some_np_isDisabilityTargetOf_Thing_sub_some_np_isImmunityTargetOf_Thing := ax_some_np_isDisabilityTargetOf_Thing_sub_some_np_isImmunityTargetOf_Thing
+  some_np_isDutyTargetOf_Thing_sub_some_np_isRightTargetOf_Thing := ax_some_np_isDutyTargetOf_Thing_sub_some_np_isRightTargetOf_Thing
+  some_np_isImmunityTargetOf_Thing_sub_some_np_isDisabilityTargetOf_Thing := ax_some_np_isImmunityTargetOf_Thing_sub_some_np_isDisabilityTargetOf_Thing
+  some_np_isLiabilityTargetOf_Thing_sub_some_np_isPowerTargetOf_Thing := ax_some_np_isLiabilityTargetOf_Thing_sub_some_np_isPowerTargetOf_Thing
+  some_np_isNonRightTargetOf_Thing_sub_some_np_isPrivilegeTargetOf_Thing := ax_some_np_isNonRightTargetOf_Thing_sub_some_np_isPrivilegeTargetOf_Thing
+  some_np_isPowerTargetOf_Thing_sub_some_np_isLiabilityTargetOf_Thing := ax_some_np_isPowerTargetOf_Thing_sub_some_np_isLiabilityTargetOf_Thing
+  some_np_isPrivilegeTargetOf_Thing_sub_some_np_isNonRightTargetOf_Thing := ax_some_np_isPrivilegeTargetOf_Thing_sub_some_np_isNonRightTargetOf_Thing
+  some_np_isRightTargetOf_Thing_sub_some_np_isDutyTargetOf_Thing := ax_some_np_isRightTargetOf_Thing_sub_some_np_isDutyTargetOf_Thing
   np_hasDisabilityTowards_domain := ax_np_hasDisabilityTowards_domain
   np_hasDutyTowards_domain := ax_np_hasDutyTowards_domain
   np_hasImmunityTowards_domain := ax_np_hasImmunityTowards_domain
@@ -1179,12 +1215,16 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_hasPowerTowards_domain := ax_np_hasPowerTowards_domain
   np_hasPrivilegeTowards_domain := ax_np_hasPrivilegeTowards_domain
   np_hasRightTowards_domain := ax_np_hasRightTowards_domain
+  np_holdsPosition_domain := ax_np_holdsPosition_domain
+  np_isAssignedPosition_domain := ax_np_isAssignedPosition_domain
   np_isDisabilityTargetOf_domain := ax_np_isDisabilityTargetOf_domain
   np_isDutyTargetOf_domain := ax_np_isDutyTargetOf_domain
   np_isImmunityTargetOf_domain := ax_np_isImmunityTargetOf_domain
   np_isLiabilityTargetOf_domain := ax_np_isLiabilityTargetOf_domain
   np_isNonRightTargetOf_domain := ax_np_isNonRightTargetOf_domain
   np_isObligationTargetOf_domain := ax_np_isObligationTargetOf_domain
+  np_isPositionAssignedTo_domain := ax_np_isPositionAssignedTo_domain
+  np_isPositionHeldBy_domain := ax_np_isPositionHeldBy_domain
   np_isPowerTargetOf_domain := ax_np_isPowerTargetOf_domain
   np_isPrivilegeTargetOf_domain := ax_np_isPrivilegeTargetOf_domain
   np_isRightTargetOf_domain := ax_np_isRightTargetOf_domain
@@ -1197,6 +1237,8 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_hasPowerTowards_range := ax_np_hasPowerTowards_range
   np_hasPrivilegeTowards_range := ax_np_hasPrivilegeTowards_range
   np_hasRightTowards_range := ax_np_hasRightTowards_range
+  np_holdsPosition_range := ax_np_holdsPosition_range
+  np_isAssignedPosition_range := ax_np_isAssignedPosition_range
   np_isDisabilityTargetOf_range := ax_np_isDisabilityTargetOf_range
   np_isDutyTargetOf_range := ax_np_isDutyTargetOf_range
   np_isImmunityTargetOf_range := ax_np_isImmunityTargetOf_range
@@ -1204,6 +1246,8 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_isLiabilityTargetOf_range := ax_np_isLiabilityTargetOf_range
   np_isNonRightTargetOf_range := ax_np_isNonRightTargetOf_range
   np_isObligationTargetOf_range := ax_np_isObligationTargetOf_range
+  np_isPositionAssignedTo_range := ax_np_isPositionAssignedTo_range
+  np_isPositionHeldBy_range := ax_np_isPositionHeldBy_range
   np_isPowerTargetOf_range := ax_np_isPowerTargetOf_range
   np_isPrivilegeTargetOf_range := ax_np_isPrivilegeTargetOf_range
   np_isRightTargetOf_range := ax_np_isRightTargetOf_range
@@ -1226,6 +1270,8 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_hasPrivilegeTowards_sub_np_hasLegalAttitudeTowards := ax_np_hasPrivilegeTowards_sub_np_hasLegalAttitudeTowards
   np_hasRightTowards_sub_hasTask := ax_np_hasRightTowards_sub_hasTask
   np_hasRightTowards_sub_np_hasLegalAttitudeTowards := ax_np_hasRightTowards_sub_np_hasLegalAttitudeTowards
+  np_holdsPosition_sub_associatedWith := ax_np_holdsPosition_sub_associatedWith
+  np_isAssignedPosition_sub_associatedWith := ax_np_isAssignedPosition_sub_associatedWith
   np_isDisabilityTargetOf_sub_isTaskOf := ax_np_isDisabilityTargetOf_sub_isTaskOf
   np_isDisabilityTargetOf_sub_np_isLegalAttitudeTargetOf := ax_np_isDisabilityTargetOf_sub_np_isLegalAttitudeTargetOf
   np_isDutyTargetOf_sub_isTaskOf := ax_np_isDutyTargetOf_sub_isTaskOf
@@ -1239,6 +1285,8 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_isNonRightTargetOf_sub_np_isLegalAttitudeTargetOf := ax_np_isNonRightTargetOf_sub_np_isLegalAttitudeTargetOf
   np_isObligationTargetOf_sub_isTaskOf := ax_np_isObligationTargetOf_sub_isTaskOf
   np_isObligationTargetOf_sub_np_isLegalAttitudeTargetOf := ax_np_isObligationTargetOf_sub_np_isLegalAttitudeTargetOf
+  np_isPositionAssignedTo_sub_associatedWith := ax_np_isPositionAssignedTo_sub_associatedWith
+  np_isPositionHeldBy_sub_associatedWith := ax_np_isPositionHeldBy_sub_associatedWith
   np_isPowerTargetOf_sub_isTaskOf := ax_np_isPowerTargetOf_sub_isTaskOf
   np_isPowerTargetOf_sub_np_isLegalAttitudeTargetOf := ax_np_isPowerTargetOf_sub_np_isLegalAttitudeTargetOf
   np_isPrivilegeTargetOf_sub_isTaskOf := ax_np_isPrivilegeTargetOf_sub_isTaskOf
@@ -1255,13 +1303,25 @@ instance model : CLO.TheoryWithKeysClo E L where
   np_hasPowerTowards_inv_np_isPowerTargetOf := ax_np_hasPowerTowards_inv_np_isPowerTargetOf
   np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf := ax_np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf
   np_hasRightTowards_inv_np_isRightTargetOf := ax_np_hasRightTowards_inv_np_isRightTargetOf
+  np_holdsPosition_inv_np_isPositionHeldBy := ax_np_holdsPosition_inv_np_isPositionHeldBy
+  np_isAssignedPosition_inv_np_isPositionAssignedTo := ax_np_isAssignedPosition_inv_np_isPositionAssignedTo
+  np_holdsPosition_chain1 := ax_np_holdsPosition_chain1
+  np_isAssignedPosition_chain1 := ax_np_isAssignedPosition_chain1
+  np_isAssignedPosition_chain2 := ax_np_isAssignedPosition_chain2
+  np_isAssignedPosition_chain3 := ax_np_isAssignedPosition_chain3
+  np_isAssignedPosition_chain4 := ax_np_isAssignedPosition_chain4
+  np_isAssignedPosition_chain5 := ax_np_isAssignedPosition_chain5
+  np_isAssignedPosition_chain6 := ax_np_isAssignedPosition_chain6
+  np_isAssignedPosition_chain7 := ax_np_isAssignedPosition_chain7
+  np_isAssignedPosition_chain8 := ax_np_isAssignedPosition_chain8
+  np_isAssignedPosition_chain9 := ax_np_isAssignedPosition_chain9
   clo_Legislation_sub_lili_Law := ax_clo_Legislation_sub_lili_Law
   lili_Condition_sub_clo_LegalModalDescription := ax_lili_Condition_sub_clo_LegalModalDescription
   lili_Decree_sub_clo_JudicialDecision := ax_lili_Decree_sub_clo_JudicialDecision
   lili_Decree_sub_lili_Provision := ax_lili_Decree_sub_lili_Provision
   lili_EmploymentConditions_sub_clo_RegulativeNorm := ax_lili_EmploymentConditions_sub_clo_RegulativeNorm
   lili_InstitutionalPower_sub_clo_LegalModalDescription := ax_lili_InstitutionalPower_sub_clo_LegalModalDescription
-  lili_Law_sub_only_hasMember_clo_LegalDescription := ax_lili_Law_sub_only_hasMember_clo_LegalDescription
+  lili_Law_sub_only_hasMember_clo_LegalDescription_or_clo_SocialNorm := ax_lili_Law_sub_only_hasMember_clo_LegalDescription_or_clo_SocialNorm
   lili_Law_sub_Collection := ax_lili_Law_sub_Collection
   lili_Law_sub_some_hasMember_clo_LegalDescription := ax_lili_Law_sub_some_hasMember_clo_LegalDescription
   lili_Measure_sub_clo_LegalAct := ax_lili_Measure_sub_clo_LegalAct
@@ -1400,6 +1460,7 @@ theorem inhabited_clo_PrincipleOfLaw : ∃ x, clo_PrincipleOfLaw x := by decide 
 theorem inhabited_clo_RationalAgent : ∃ x, clo_RationalAgent x := by decide +kernel
 theorem inhabited_clo_Regulation : ∃ x, clo_Regulation x := by decide +kernel
 theorem inhabited_clo_RegulativeNorm : ∃ x, clo_RegulativeNorm x := by decide +kernel
+theorem inhabited_clo_SocialNorm : ∃ x, clo_SocialNorm x := by decide +kernel
 theorem inhabited_clo_Status : ∃ x, clo_Status x := by decide +kernel
 theorem inhabited_clo_Text : ∃ x, clo_Text x := by decide +kernel
 theorem inhabited_clo_WillEvidence : ∃ x, clo_WillEvidence x := by decide +kernel
@@ -1428,6 +1489,7 @@ theorem inhabited_np_Immunity : ∃ x, np_Immunity x := by decide +kernel
 theorem inhabited_np_Liability : ∃ x, np_Liability x := by decide +kernel
 theorem inhabited_np_NonRight : ∃ x, np_NonRight x := by decide +kernel
 theorem inhabited_np_Obligation : ∃ x, np_Obligation x := by decide +kernel
+theorem inhabited_np_Position : ∃ x, np_Position x := by decide +kernel
 theorem inhabited_np_Power : ∃ x, np_Power x := by decide +kernel
 theorem inhabited_np_Privilege : ∃ x, np_Privilege x := by decide +kernel
 theorem inhabited_np_Right : ∃ x, np_Right x := by decide +kernel
@@ -1701,6 +1763,8 @@ theorem satisfiable_clo_Regulation : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWi
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_Regulation⟩
 theorem satisfiable_clo_RegulativeNorm : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_RegulativeNorm (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_RegulativeNorm⟩
+theorem satisfiable_clo_SocialNorm : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_SocialNorm (L := L) x :=
+  ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_SocialNorm⟩
 theorem satisfiable_clo_Status : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_Status (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_clo_Status⟩
 theorem satisfiable_clo_Text : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Core.SignatureCl.clo_Text (L := L) x :=
@@ -1757,6 +1821,8 @@ theorem satisfiable_np_NonRight : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithK
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_np_NonRight⟩
 theorem satisfiable_np_Obligation : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Positions.SignatureNp.np_Obligation (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_np_Obligation⟩
+theorem satisfiable_np_Position : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Positions.SignatureNp.np_Position (L := L) x :=
+  ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_np_Position⟩
 theorem satisfiable_np_Power : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Positions.SignatureNp.np_Power (L := L) x :=
   ⟨CLO.Model.E, CLO.Model.L, CLO.Model.model, CLO.Model.inhabited_np_Power⟩
 theorem satisfiable_np_Privilege : ∃ (E : Type) (L : Type) (_ : CLO.TheoryWithKeysClo E L) (x : E), CLO.Positions.SignatureNp.np_Privilege (L := L) x :=

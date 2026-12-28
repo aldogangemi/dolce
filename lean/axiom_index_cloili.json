@@ -113,9 +113,9 @@
     ]
    },
    {
-    "name": "lili_Law_sub_only_hasMember_clo_LegalDescription",
-    "owl": "lili:Law \u2291 \u2200hasMember.clo:LegalDescription",
-    "stmt": "\u2200 x, lili_Law x \u2192 (\u2200 y1, hasMember x y1 \u2192 clo_LegalDescription y1)",
+    "name": "lili_Law_sub_only_hasMember_clo_LegalDescription_or_clo_SocialNorm",
+    "owl": "lili:Law \u2291 \u2200hasMember.(clo:LegalDescription \u2294 clo:SocialNorm)",
+    "stmt": "\u2200 x, lili_Law x \u2192 (\u2200 y1, hasMember x y1 \u2192 (clo_LegalDescription y1 \u2228 clo_SocialNorm y1))",
     "ax": [
      "sub",
      [
@@ -126,8 +126,17 @@
       "all",
       "hasMember",
       [
-       "name",
-       "clo_LegalDescription"
+       "or",
+       [
+        [
+         "name",
+         "clo_LegalDescription"
+        ],
+        [
+         "name",
+         "clo_SocialNorm"
+        ]
+       ]
       ]
      ]
     ]

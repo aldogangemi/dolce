@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(fs:Frame, fs:WordExpression)` -/
+theorem ax_fs_Frame_disj_fs_WordExpression : ∀ x, fs_Frame x → fs_WordExpression x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_WordExpression) (by decide +kernel)
 /-- `Disjoint(fs:FrameOccurrence, fs:WordExpression)` -/
 theorem ax_fs_FrameOccurrence_disj_fs_WordExpression : ∀ x, fs_FrameOccurrence x → fs_WordExpression x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fs_FrameOccurrence) (B := m_fs_WordExpression) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_fn_lexUnitFrame_sub_fs_subsumedUnder : ∀ x y, fn_lexUnitFrame x y �
 /-- `fn:lexUnitFrame ⊑ ontolex:isLexicalizedSenseOf` -/
 theorem ax_fn_lexUnitFrame_sub_ontolex_isLexicalizedSenseOf : ∀ x y, fn_lexUnitFrame x y → ontolex_isLexicalizedSenseOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_ontolex_isLexicalizedSenseOf) (by decide +kernel)
-/-- `fn:lexemeLU ⊑ sem:expresses` -/
-theorem ax_fn_lexemeLU_sub_sem_expresses : ∀ x y, fn_lexemeLU x y → sem_expresses x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexemeLU) (S := rl_sem_expresses) (by decide +kernel)
 
 end Framester.Core.Model

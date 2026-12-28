@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4, proposed) entails, joined to DUL 4.6 and d0. Hand-written. Every
+  What the Framester schema (1.9.4) entails, joined to DUL 4.6 and d0. Hand-written. Every
   theorem holds in all models of `Framester.Core.TheoryFs`. The labels F1-F9 are the findings about
   version 1.9.3; `Independence.lean` shows which of the old consequences are gone.
 -/
@@ -115,5 +115,26 @@ theorem F4_synset_is_sense {s c : E} (h : o2d_dul s c) : ontolex_LexicalSense s 
 
 theorem F9_parent_subsumed {a b : E} (h : poOld_parent a b) : fs_subsumedUnder a b :=
   T.po_parent_sub_fs_subsumedUnder a b ((T.poOld_parent_equiv_po_parent a b).1 h)
+
+/-! ### The two notions of information entity (`sem:InformationEntity ≡ dul:InformationEntity`, final 1.9.4) -/
+
+/-- Every DUL information entity (so every information object and realization) is a semiotic expression or a
+manifestation. -/
+theorem informationEntity_expression_or_manifestation {x : E} (h : InformationEntity (L := Lit) x) :
+    sem_Expression x ∨ sem_Manifestation x :=
+  (T.sem_InformationEntity_def x).1 ((T.sem_InformationEntity_def_3 x).2 h)
+
+/-- Every DUL information entity denotes a reference or has a meaning as interpretant: there is no meaningless
+information object. -/
+theorem informationEntity_meaningful {x : E} (h : InformationEntity (L := Lit) x) :
+    (∃ r, sem_denotes x r ∧ sem_Reference r) ∨ ∃ m, sem_hasInterpretant x m ∧ sem_Meaning m :=
+  (T.sem_InformationEntity_def_2 x).1 ((T.sem_InformationEntity_def_3 x).2 h)
+
+/-- In the other direction, expressions, and what evokes a frame, are DUL information entities. -/
+theorem expression_informationEntity {x : E} (h : sem_Expression x) : InformationEntity (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).1 (T.sem_Expression_sub_sem_InformationEntity x h)
+
+theorem evoker_informationEntity {x f : E} (h : fs_evokes x f) : InformationEntity (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).1 (T.fs_evokes_domain x f h)
 
 end Framester.Theorems

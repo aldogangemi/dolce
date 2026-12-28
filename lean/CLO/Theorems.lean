@@ -25,7 +25,8 @@ theorem norm_has_document (n : E) (hn : clo_LegalNorm (L := L) n) :
   obtain ⟨d, h3, h4⟩ := clo_LegalText_sub_some_isRealizedBy_clo_LegalDocument t h2
   exact ⟨t, d, h1, h2, h3, h4⟩
 
-/-- So a description that no legal text expresses is not a legal norm. -/
+/-- So a description that no legal text expresses, such as an unwritten custom, is not a legal norm. Since 8.7 it can
+be a `SocialNorm` (`Independence.custom_is_social_norm`). -/
 theorem unwritten_not_norm (n : E) (h : ∀ t : E, isExpressedBy (L := L) n t → ¬ clo_LegalText (L := L) t) :
     ¬ clo_LegalNorm (L := L) n := fun hn =>
   let ⟨t, h1, h2⟩ := clo_LegalNorm_sub_some_isExpressedBy_clo_LegalText n hn
@@ -86,28 +87,14 @@ theorem subject_cases (x : E) (h : clo_LegalSubject (L := L) x) :
 
 /-! ### Cognitive facts -/
 
-/-- **Situations as objects.** `includesObject` has range `Object`, so the will evidence that an intentionality
-evidence includes is a DUL `Object` besides being a `Situation`. -/
-theorem included_will_is_object (i : E) (hi : clo_IntentionalityEvidence (L := L) i) :
-    ∃ w : E, clo_WillEvidence (L := L) w ∧ Situation (L := L) w ∧ Object (L := L) w :=
-  let ⟨w, h1, h2⟩ := clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence i hi
-  ⟨w, h2, clo_LegalFact_sub_Situation w (clo_LegalCognitiveFact_sub_clo_LegalFact w
-    (clo_WillEvidence_sub_clo_LegalCognitiveFact w h2)), includesObject_range i w h1⟩
-
-/-- The same holds for the consciousness evidence that a will evidence includes. -/
-theorem included_consciousness_is_object (w : E) (hw : clo_WillEvidence (L := L) w) :
-    ∃ c : E, clo_ConsciousnessEvidence (L := L) c ∧ Object (L := L) c :=
-  let ⟨c, h1, h2⟩ := clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence w hw
-  ⟨c, h2, includesObject_range w c h1⟩
-
 /-- The chain behind a legal transaction: intentionality, will, consciousness, and a rational legal subject. -/
 theorem transaction_chain (t : E) (ht : clo_LegalTransaction (L := L) t) :
-    ∃ i w c a, hasComponent (L := L) t i ∧ clo_IntentionalityEvidence (L := L) i ∧ includesObject (L := L) i w ∧
-      clo_WillEvidence (L := L) w ∧ includesObject (L := L) w c ∧ clo_ConsciousnessEvidence (L := L) c ∧
+    ∃ i w c a, hasComponent (L := L) t i ∧ clo_IntentionalityEvidence (L := L) i ∧ isSettingFor (L := L) i w ∧
+      clo_WillEvidence (L := L) w ∧ isSettingFor (L := L) w c ∧ clo_ConsciousnessEvidence (L := L) c ∧
       includesAgent (L := L) c a ∧ clo_RationalAgent (L := L) a ∧ clo_LegalSubject (L := L) a := by
   obtain ⟨i, h1, h2⟩ := clo_LegalTransaction_sub_some_hasComponent_clo_IntentionalityEvidence t ht
-  obtain ⟨w, h3, h4⟩ := clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence i h2
-  obtain ⟨c, h5, h6⟩ := clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence w h4
+  obtain ⟨w, h3, h4⟩ := clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence i h2
+  obtain ⟨c, h5, h6⟩ := clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence w h4
   obtain ⟨a, h7, h8, h9⟩ := clo_ConsciousnessEvidence_sub_some_includesAgent_clo_RationalAgent_and_clo_LegalSubject c h6
   exact ⟨i, w, c, a, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
 
@@ -115,20 +102,120 @@ end Core
 
 section Positions
 variable {E : Type u} {L : Type v} [CLO.Positions.TheoryNp E L]
-open DUL.Signature DUL.Disjointness DUL.DomainRange DUL.Taxonomy
-open CLO.Core.SignatureCl CLO.Positions.SignatureNp CLO.Positions.PropertyHierarchyNp CLO.Positions.DomainRangeNp
+open DUL.Signature DUL.Disjointness DUL.DomainRange DUL.Taxonomy DUL.PropertyHierarchy DUL.Inverses
+open CLO.Core.SignatureCl CLO.Core.TaxonomyCl CLO.Positions.SignatureNp CLO.Positions.TaxonomyNp
+  CLO.Positions.PropertyHierarchyNp CLO.Positions.DomainRangeNp CLO.Positions.InversesNp CLO.Positions.ChainsNp
 
-/-- **Agents hold no positions.** The declared domain is `AgentRole ⊔ SocialAgent`, but every position is a
-`hasTask`, whose domain is `Role`, and concepts are disjoint from social agents. Only roles are left. -/
-theorem positions_only_of_roles (a t : E) (h : np_hasLegalAttitudeTowards (L := L) a t) : clo_AgentRole (L := L) a :=
-  (np_hasLegalAttitudeTowards_domain a t h).elim id fun s =>
-    (Concept_disj_SocialAgent a (Role_sub_Concept a
-      (hasTask_domain a t (np_hasLegalAttitudeTowards_sub_hasTask a t h))) s).elim
+/-! ### Roles have attitudes and are assigned positions; legal subjects hold them -/
 
-/-- In particular no social agent has a right, or any other position. -/
-theorem socialAgent_no_position (a t : E) (hs : SocialAgent (L := L) a) : ¬ np_hasLegalAttitudeTowards (L := L) a t :=
-  fun h => Concept_disj_SocialAgent a (Role_sub_Concept a
-    (hasTask_domain a t (np_hasLegalAttitudeTowards_sub_hasTask a t h))) hs
+/-- No agent of the social kind has an attitude towards a task: only roles have. -/
+theorem socialAgent_no_attitude (a t : E) (hs : SocialAgent (L := L) a) : ¬ np_hasLegalAttitudeTowards (L := L) a t :=
+  fun h => Concept_disj_SocialAgent a (Role_sub_Concept a (clo_LegalRole_sub_Role a (np_hasLegalAttitudeTowards_domain a t h))) hs
+
+/-- Whatever a role with a position classifies holds that position, and is a legal subject. -/
+theorem classified_holds (x r p : E) (h : isClassifiedBy (L := L) x r) (hp : np_isAssignedPosition (L := L) r p) :
+    np_holdsPosition (L := L) x p ∧ clo_LegalSubject (L := L) x :=
+  have hh := np_holdsPosition_chain1 x r p h hp
+  ⟨hh, np_holdsPosition_domain x p hh⟩
+
+theorem assigned_Right (r t p : E) (h : np_hasRightTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Right (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain9 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Right_sub_self_np_isRightSelf p hp)
+theorem assigned_Duty (r t p : E) (h : np_hasDutyTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Duty (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain2 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Duty_sub_self_np_isDutySelf p hp)
+theorem assigned_Privilege (r t p : E) (h : np_hasPrivilegeTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Privilege (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain8 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Privilege_sub_self_np_isPrivilegeSelf p hp)
+theorem assigned_NonRight (r t p : E) (h : np_hasNonRightTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_NonRight (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain5 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_NonRight_sub_self_np_isNonRightSelf p hp)
+theorem assigned_Power (r t p : E) (h : np_hasPowerTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Power (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain7 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Power_sub_self_np_isPowerSelf p hp)
+theorem assigned_Liability (r t p : E) (h : np_hasLiabilityTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Liability (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain4 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Liability_sub_self_np_isLiabilitySelf p hp)
+theorem assigned_Immunity (r t p : E) (h : np_hasImmunityTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Immunity (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain3 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Immunity_sub_self_np_isImmunitySelf p hp)
+theorem assigned_Disability (r t p : E) (h : np_hasDisabilityTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Disability (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain1 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Disability_sub_self_np_isDisabilitySelf p hp)
+theorem assigned_Obligation (r t p : E) (h : np_hasObligationTowards (L := L) r t) (hd : defines (L := L) p t) (hp : np_Obligation (L := L) p) :
+    np_isAssignedPosition (L := L) r p :=
+  np_isAssignedPosition_chain6 r t p p h ((defines_inv_isDefinedIn p t).1 hd) (np_Obligation_sub_self_np_isObligationSelf p hp)
+
+/-! Every position is assigned to some legal function. -/
+theorem function_of_Right (p : E) (hp : np_Right (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Right r t p ((np_hasRightTowards_inv_np_isRightTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Duty (p : E) (hp : np_Duty (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Duty_sub_some_defines_clo_LegalTask_and_some_np_isDutyTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Duty r t p ((np_hasDutyTowards_inv_np_isDutyTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Privilege (p : E) (hp : np_Privilege (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Privilege r t p ((np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_NonRight (p : E) (hp : np_NonRight (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_NonRight r t p ((np_hasNonRightTowards_inv_np_isNonRightTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Power (p : E) (hp : np_Power (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Power r t p ((np_hasPowerTowards_inv_np_isPowerTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Liability (p : E) (hp : np_Liability (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Liability_sub_some_defines_clo_LegalTask_and_some_np_isLiabilityTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Liability r t p ((np_hasLiabilityTowards_inv_np_isLiabilityTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Immunity (p : E) (hp : np_Immunity (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Immunity_sub_some_defines_clo_LegalTask_and_some_np_isImmunityTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Immunity r t p ((np_hasImmunityTowards_inv_np_isImmunityTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Disability (p : E) (hp : np_Disability (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Disability_sub_some_defines_clo_LegalTask_and_some_np_isDisabilityTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Disability r t p ((np_hasDisabilityTowards_inv_np_isDisabilityTargetOf r t).2 h2) h1 hp⟩
+theorem function_of_Obligation (p : E) (hp : np_Obligation (L := L) p) :
+    ∃ r, clo_LegalFunction (L := L) r ∧ np_isAssignedPosition (L := L) r p :=
+  let ⟨t, h1, _, r, h2, h3⟩ := np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction p hp
+  ⟨r, h3, assigned_Obligation r t p ((np_hasObligationTowards_inv_np_isObligationTargetOf r t).2 h2) h1 hp⟩
+
+/-- Legal assets have no positions, although the domain `LegalRole` does not exclude them: something that is not an
+agent would have to be a legal subject. -/
+theorem asset_no_position (r p : E) (hr : clo_LegalAsset (L := L) r) : ¬ np_isAssignedPosition (L := L) r p := fun hp =>
+  asset_needs_nonagent r hr fun y hy => clo_LegalSubject_sub_Agent y
+    (classified_holds y r p (hasRole_sub_isClassifiedBy y r ((hasRole_inv_isRoleOf y r).2 hy)) hp).2
+
+/-! ### Correlatives -/
+
+theorem right_has_duty (r t : E) (h : np_hasRightTowards (L := L) r t) : ∃ r' : E, np_hasDutyTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isRightTargetOf_Thing_sub_some_np_isDutyTargetOf_Thing t ⟨r, (np_hasRightTowards_inv_np_isRightTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasDutyTowards_inv_np_isDutyTargetOf r' t).2 h'⟩
+theorem duty_has_right (r t : E) (h : np_hasDutyTowards (L := L) r t) : ∃ r' : E, np_hasRightTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isDutyTargetOf_Thing_sub_some_np_isRightTargetOf_Thing t ⟨r, (np_hasDutyTowards_inv_np_isDutyTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasRightTowards_inv_np_isRightTargetOf r' t).2 h'⟩
+theorem privilege_has_nonright (r t : E) (h : np_hasPrivilegeTowards (L := L) r t) : ∃ r' : E, np_hasNonRightTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isPrivilegeTargetOf_Thing_sub_some_np_isNonRightTargetOf_Thing t ⟨r, (np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasNonRightTowards_inv_np_isNonRightTargetOf r' t).2 h'⟩
+theorem nonright_has_privilege (r t : E) (h : np_hasNonRightTowards (L := L) r t) : ∃ r' : E, np_hasPrivilegeTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isNonRightTargetOf_Thing_sub_some_np_isPrivilegeTargetOf_Thing t ⟨r, (np_hasNonRightTowards_inv_np_isNonRightTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf r' t).2 h'⟩
+theorem power_has_liability (r t : E) (h : np_hasPowerTowards (L := L) r t) : ∃ r' : E, np_hasLiabilityTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isPowerTargetOf_Thing_sub_some_np_isLiabilityTargetOf_Thing t ⟨r, (np_hasPowerTowards_inv_np_isPowerTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasLiabilityTowards_inv_np_isLiabilityTargetOf r' t).2 h'⟩
+theorem liability_has_power (r t : E) (h : np_hasLiabilityTowards (L := L) r t) : ∃ r' : E, np_hasPowerTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isLiabilityTargetOf_Thing_sub_some_np_isPowerTargetOf_Thing t ⟨r, (np_hasLiabilityTowards_inv_np_isLiabilityTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasPowerTowards_inv_np_isPowerTargetOf r' t).2 h'⟩
+theorem immunity_has_disability (r t : E) (h : np_hasImmunityTowards (L := L) r t) : ∃ r' : E, np_hasDisabilityTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isImmunityTargetOf_Thing_sub_some_np_isDisabilityTargetOf_Thing t ⟨r, (np_hasImmunityTowards_inv_np_isImmunityTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasDisabilityTowards_inv_np_isDisabilityTargetOf r' t).2 h'⟩
+theorem disability_has_immunity (r t : E) (h : np_hasDisabilityTowards (L := L) r t) : ∃ r' : E, np_hasImmunityTowards (L := L) r' t :=
+  let ⟨r', h', _⟩ := some_np_isDisabilityTargetOf_Thing_sub_some_np_isImmunityTargetOf_Thing t ⟨r, (np_hasDisabilityTowards_inv_np_isDisabilityTargetOf r t).1 h, trivial⟩
+  ⟨r', (np_hasImmunityTowards_inv_np_isImmunityTargetOf r' t).2 h'⟩
 
 end Positions
 end CLO.Theorems

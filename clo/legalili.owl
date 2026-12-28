@@ -11,12 +11,13 @@
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>CLO Legal ILI</rdfs:label>
-    <owl:versionInfo>8.2</owl:versionInfo>
+    <owl:versionInfo>8.3</owl:versionInfo>
+    <owl:versionInfo>In 8.3 (2026-12-28): the members of lili:Law can be social norms (clo:SocialNorm, corelegal 8.7) besides legal descriptions, so that the class covers the customary rules that its comment mentions.</owl:versionInfo>
     <owl:versionInfo>In 8.2 (2026-12-14): comments only. clo:Law is now clo:LegislativeAct (corelegal 8.2).</owl:versionInfo>
     <owl:versionInfo>In 8.1 (2026-12-14): lili:Law relabelled as the law in the objective sense (body of rules), with clo:Legislation as subclass. lili:Decree and lili:Order relabelled by their glosses (judicial procedural order; administrative order); their inherited synonym labels moved to skos:altLabel, and the synonym "judgment" of lili:Order dropped. lili:Decree is also a clo:JudicialDecision.</owl:versionInfo>
     <owl:versionInfo>In 8.0 (2026-12-13): extracted from CoreLegal.owl 7.4 as a separate module importing corelegal.owl. Individual IRIs kept lowercase as in 7.4.</owl:versionInfo>
-    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.2.owl"/>
-    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.1.owl"/>
+    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.3.owl"/>
+    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/legalili-8.2.owl"/>
     <rdfs:comment>Legal classes and individuals (legal functions and legal assets) anchoring the LOIS Legal Inter-Lingual Index (ILI) to the Core Legal Ontology (CLO).</rdfs:comment>
     <dc:creator>Aldo Gangemi</dc:creator>
     <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl"/>
@@ -96,7 +97,7 @@
     <owl:distinctMembers rdf:nodeID="N3870da6330ce44b49d149b2fed4a1cc5"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#Law">
-    <rdfs:comment xml:lang="it">Il complesso delle regole legislative o consuetudinarie che disciplinano i rapporti sociali, modellato come collezione di descrizioni legali. È il diritto in senso oggettivo: clo:Legislation (la legislazione di un settore) ne è sottoclasse, mentre il singolo atto legislativo è clo:LegislativeAct.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Il complesso delle regole legislative o consuetudinarie che disciplinano i rapporti sociali, modellato come collezione di descrizioni legali e di norme sociali (le consuetudini). È il diritto in senso oggettivo: clo:Legislation (la legislazione di un settore) ne è sottoclasse, mentre il singolo atto legislativo è clo:LegislativeAct.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the body of legislative or customary rules regulating social relations</rdfs:comment>
     <rdfs:label xml:lang="en">Law (body of rules)</rdfs:label>
@@ -209,7 +210,7 @@ Each of the spheres of legal/institutional functions conferred to a person/body 
   </rdf:Description>
   <rdf:Description rdf:nodeID="N82ee5c964df244a2b2ea998c7943beb9">
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasMember"/>
-    <owl:allValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
+    <owl:allValuesFrom rdf:nodeID="Nlili83a"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/legalili.owl#principal">
@@ -452,5 +453,17 @@ Each of the spheres of legal/institutional functions conferred to a person/body 
     <rdfs:comment xml:lang="it">Ruolo di bene giuridico che classifica una somma di denaro o altri beni destinati e amministrati per uno scopo specifico, eventualmente con un regime giuridico autonomo (ad es. fondo pensione, fondo di investimento). Vedi italianlaw:fondo-patrimoniale.</rdfs:comment>
     <rdfs:comment xml:lang="en">The legal asset role classifying a sum of money, or other assets, set aside and administered for a specific purpose, possibly with an autonomous legal treatment, e.g. a pension or an investment fund (Italian: fondo).</rdfs:comment>
     <rdf:type rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalAsset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nlili83a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="Nlili83l0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nlili83l0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
+    <rdf:rest rdf:nodeID="Nlili83l1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nlili83l1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#SocialNorm"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
 </rdf:RDF>

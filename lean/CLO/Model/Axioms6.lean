@@ -352,9 +352,9 @@ theorem ax_clo_InstitutionalFact_sub_clo_HumanLegalFact : ∀ x, clo_Institution
 /-- `clo:IntentionalityEvidence ⊑ clo:LegalCognitiveFact` -/
 theorem ax_clo_IntentionalityEvidence_sub_clo_LegalCognitiveFact : ∀ x, clo_IntentionalityEvidence x → clo_LegalCognitiveFact x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_IntentionalityEvidence) (B := m_clo_LegalCognitiveFact) (by decide +kernel) x h
-/-- `clo:IntentionalityEvidence ⊑ ∃includesObject.clo:WillEvidence` -/
-theorem ax_clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence : ∀ x, clo_IntentionalityEvidence x → (∃ y1, includesObject x y1 ∧ clo_WillEvidence y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_IntentionalityEvidence) (R := rl_includesObject) (D := m_clo_WillEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:IntentionalityEvidence ⊑ ∃isSettingFor.clo:WillEvidence` -/
+theorem ax_clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence : ∀ x, clo_IntentionalityEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_WillEvidence y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_IntentionalityEvidence) (R := rl_isSettingFor) (D := m_clo_WillEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:JudgmentProcedure ⊑ clo:LegalDescription` -/
 theorem ax_clo_JudgmentProcedure_sub_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → clo_LegalDescription x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudgmentProcedure) (B := m_clo_LegalDescription) (by decide +kernel) x h

@@ -51,6 +51,7 @@
   "clo_RationalAgent",
   "clo_Regulation",
   "clo_RegulativeNorm",
+  "clo_SocialNorm",
   "clo_Status",
   "clo_Text",
   "clo_WillEvidence"
@@ -458,9 +459,9 @@
     ]
    },
    {
-    "name": "clo_IntentionalityEvidence_sub_some_includesObject_clo_WillEvidence",
-    "owl": "clo:IntentionalityEvidence \u2291 \u2203includesObject.clo:WillEvidence",
-    "stmt": "\u2200 x, clo_IntentionalityEvidence x \u2192 (\u2203 y1, includesObject x y1 \u2227 clo_WillEvidence y1)",
+    "name": "clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence",
+    "owl": "clo:IntentionalityEvidence \u2291 \u2203isSettingFor.clo:WillEvidence",
+    "stmt": "\u2200 x, clo_IntentionalityEvidence x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 clo_WillEvidence y1)",
     "ax": [
      "sub",
      [
@@ -469,7 +470,7 @@
      ],
      [
       "some",
-      "includesObject",
+      "isSettingFor",
       [
        "name",
        "clo_WillEvidence"
@@ -1954,6 +1955,42 @@
     ]
    },
    {
+    "name": "clo_SocialNorm_sub_Norm",
+    "owl": "clo:SocialNorm \u2291 Norm",
+    "stmt": "\u2200 x, clo_SocialNorm x \u2192 Norm x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_SocialNorm"
+     ],
+     [
+      "name",
+      "Norm"
+     ]
+    ]
+   },
+   {
+    "name": "clo_SocialNorm_sub_some_clo_isAdoptedBy_CollectiveAgent",
+    "owl": "clo:SocialNorm \u2291 \u2203clo:isAdoptedBy.CollectiveAgent",
+    "stmt": "\u2200 x, clo_SocialNorm x \u2192 (\u2203 y1, clo_isAdoptedBy x y1 \u2227 CollectiveAgent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "clo_SocialNorm"
+     ],
+     [
+      "some",
+      "clo_isAdoptedBy",
+      [
+       "name",
+       "CollectiveAgent"
+      ]
+     ]
+    ]
+   },
+   {
     "name": "clo_Status_sub_Role",
     "owl": "clo:Status \u2291 Role",
     "stmt": "\u2200 x, clo_Status x \u2192 Role x",
@@ -2002,9 +2039,9 @@
     ]
    },
    {
-    "name": "clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence",
-    "owl": "clo:WillEvidence \u2291 \u2203includesObject.clo:ConsciousnessEvidence",
-    "stmt": "\u2200 x, clo_WillEvidence x \u2192 (\u2203 y1, includesObject x y1 \u2227 clo_ConsciousnessEvidence y1)",
+    "name": "clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence",
+    "owl": "clo:WillEvidence \u2291 \u2203isSettingFor.clo:ConsciousnessEvidence",
+    "stmt": "\u2200 x, clo_WillEvidence x \u2192 (\u2203 y1, isSettingFor x y1 \u2227 clo_ConsciousnessEvidence y1)",
     "ax": [
      "sub",
      [
@@ -2013,7 +2050,7 @@
      ],
      [
       "some",
-      "includesObject",
+      "isSettingFor",
       [
        "name",
        "clo_ConsciousnessEvidence"

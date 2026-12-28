@@ -18,5 +18,5 @@ satisfiability, derived theorems and Lean-only mereology axioms. See [lean/READM
 `framester/` holds the Framester schema (1.9.4) with its imports. It is
 aligned directly to DUL 4.6 and d0. Its Lean translation is in lean/Framester/.
 
-`clo/` holds copies of the Core Legal Ontology (8.6) and its two extensions, normative positions and legal ILI.
+`clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.
 Their Lean translation is in lean/CLO/.

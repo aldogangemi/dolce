@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `wn:lexname ⊑ fs:subsumedUnder` -/
+theorem ax_wn_lexname_sub_fs_subsumedUnder : ∀ x y, wn_lexname x y → fs_subsumedUnder x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_wn_lexname) (S := rl_fs_subsumedUnder) (by decide +kernel)
 /-- `wn:meronymOf ⊑ fs:intensionalComponentOf` -/
 theorem ax_wn_meronymOf_sub_fs_intensionalComponentOf : ∀ x y, wn_meronymOf x y → fs_intensionalComponentOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_meronymOf) (S := rl_fs_intensionalComponentOf) (by decide +kernel)

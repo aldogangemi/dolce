@@ -7,12 +7,94 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
-/-- `domain(np:hasPrivilegeTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasPrivilegeTowards_domain : ∀ x y, np_hasPrivilegeTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasPrivilegeTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasRightTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasRightTowards_domain : ∀ x y, np_hasRightTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasRightTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
+/-- `np:Privilege ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPrivilegeTargetOf.clo:LegalFunction)` -/
+theorem ax_np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction : ∀ x, np_Privilege x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPrivilegeTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
+  by decide +kernel
+/-- `np:Right ⊑ np:Position` -/
+theorem ax_np_Right_sub_np_Position : ∀ x, np_Right x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Right) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Right ⊑ ∃np:isRightSelf.Self` -/
+theorem ax_np_Right_sub_self_np_isRightSelf : ∀ x, np_Right x → np_isRightSelf x x :=
+  by decide +kernel
+/-- `np:Right ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isRightTargetOf.clo:LegalFunction)` -/
+theorem ax_np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction : ∀ x, np_Right x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isRightTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
+  by decide +kernel
+/-- `∃np:isDisabilityTargetOf.Thing ⊑ ∃np:isImmunityTargetOf.Thing` -/
+theorem ax_some_np_isDisabilityTargetOf_Thing_sub_some_np_isImmunityTargetOf_Thing : ∀ x, (∃ y1, np_isDisabilityTargetOf x y1 ∧ True) → (∃ y2, np_isImmunityTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isDisabilityTargetOf) (R := rl_np_isImmunityTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isDisabilityTargetOf) (R := rl_np_isDisabilityTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isDutyTargetOf.Thing ⊑ ∃np:isRightTargetOf.Thing` -/
+theorem ax_some_np_isDutyTargetOf_Thing_sub_some_np_isRightTargetOf_Thing : ∀ x, (∃ y1, np_isDutyTargetOf x y1 ∧ True) → (∃ y2, np_isRightTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isDutyTargetOf) (R := rl_np_isRightTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isDutyTargetOf) (R := rl_np_isDutyTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isImmunityTargetOf.Thing ⊑ ∃np:isDisabilityTargetOf.Thing` -/
+theorem ax_some_np_isImmunityTargetOf_Thing_sub_some_np_isDisabilityTargetOf_Thing : ∀ x, (∃ y1, np_isImmunityTargetOf x y1 ∧ True) → (∃ y2, np_isDisabilityTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isImmunityTargetOf) (R := rl_np_isDisabilityTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isImmunityTargetOf) (R := rl_np_isImmunityTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isLiabilityTargetOf.Thing ⊑ ∃np:isPowerTargetOf.Thing` -/
+theorem ax_some_np_isLiabilityTargetOf_Thing_sub_some_np_isPowerTargetOf_Thing : ∀ x, (∃ y1, np_isLiabilityTargetOf x y1 ∧ True) → (∃ y2, np_isPowerTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isLiabilityTargetOf) (R := rl_np_isPowerTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isLiabilityTargetOf) (R := rl_np_isLiabilityTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isNonRightTargetOf.Thing ⊑ ∃np:isPrivilegeTargetOf.Thing` -/
+theorem ax_some_np_isNonRightTargetOf_Thing_sub_some_np_isPrivilegeTargetOf_Thing : ∀ x, (∃ y1, np_isNonRightTargetOf x y1 ∧ True) → (∃ y2, np_isPrivilegeTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isNonRightTargetOf) (R := rl_np_isPrivilegeTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isNonRightTargetOf) (R := rl_np_isNonRightTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isPowerTargetOf.Thing ⊑ ∃np:isLiabilityTargetOf.Thing` -/
+theorem ax_some_np_isPowerTargetOf_Thing_sub_some_np_isLiabilityTargetOf_Thing : ∀ x, (∃ y1, np_isPowerTargetOf x y1 ∧ True) → (∃ y2, np_isLiabilityTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isPowerTargetOf) (R := rl_np_isLiabilityTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isPowerTargetOf) (R := rl_np_isPowerTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isPrivilegeTargetOf.Thing ⊑ ∃np:isNonRightTargetOf.Thing` -/
+theorem ax_some_np_isPrivilegeTargetOf_Thing_sub_some_np_isNonRightTargetOf_Thing : ∀ x, (∃ y1, np_isPrivilegeTargetOf x y1 ∧ True) → (∃ y2, np_isNonRightTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isPrivilegeTargetOf) (R := rl_np_isNonRightTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isPrivilegeTargetOf) (R := rl_np_isPrivilegeTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `∃np:isRightTargetOf.Thing ⊑ ∃np:isDutyTargetOf.Thing` -/
+theorem ax_some_np_isRightTargetOf_Thing_sub_some_np_isDutyTargetOf_Thing : ∀ x, (∃ y1, np_isRightTargetOf x y1 ∧ True) → (∃ y2, np_isDutyTargetOf x y2 ∧ True) :=
+  fun x h => (DOLCE.Kit.someL (n := N) (A := m_dom_np_isRightTargetOf) (R := rl_np_isDutyTargetOf) (D := m_Top) (by decide +kernel) (by decide +kernel) x
+    (DOLCE.Kit.someRevL (n := N) (C := m_dom_np_isRightTargetOf) (R := rl_np_isRightTargetOf) (D := m_Top) (by decide +kernel) x
+      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩
+/-- `domain(np:hasDisabilityTowards) = clo:LegalRole` -/
+theorem ax_np_hasDisabilityTowards_domain : ∀ x y, np_hasDisabilityTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasDisabilityTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasDutyTowards) = clo:LegalRole` -/
+theorem ax_np_hasDutyTowards_domain : ∀ x y, np_hasDutyTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasDutyTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasImmunityTowards) = clo:LegalRole` -/
+theorem ax_np_hasImmunityTowards_domain : ∀ x y, np_hasImmunityTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasImmunityTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasLegalAttitudeTowards) = clo:LegalRole` -/
+theorem ax_np_hasLegalAttitudeTowards_domain : ∀ x y, np_hasLegalAttitudeTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasLegalAttitudeTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasLiabilityTowards) = clo:LegalRole` -/
+theorem ax_np_hasLiabilityTowards_domain : ∀ x y, np_hasLiabilityTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasLiabilityTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasNonRightTowards) = clo:LegalRole` -/
+theorem ax_np_hasNonRightTowards_domain : ∀ x y, np_hasNonRightTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasNonRightTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasObligationTowards) = clo:LegalRole` -/
+theorem ax_np_hasObligationTowards_domain : ∀ x y, np_hasObligationTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasObligationTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasPowerTowards) = clo:LegalRole` -/
+theorem ax_np_hasPowerTowards_domain : ∀ x y, np_hasPowerTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasPowerTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasPrivilegeTowards) = clo:LegalRole` -/
+theorem ax_np_hasPrivilegeTowards_domain : ∀ x y, np_hasPrivilegeTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasPrivilegeTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:hasRightTowards) = clo:LegalRole` -/
+theorem ax_np_hasRightTowards_domain : ∀ x y, np_hasRightTowards x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_hasRightTowards) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `domain(np:holdsPosition) = clo:LegalSubject` -/
+theorem ax_np_holdsPosition_domain : ∀ x y, np_holdsPosition x y → clo_LegalSubject x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_holdsPosition) (D := m_clo_LegalSubject) (by decide +kernel) x y h
+/-- `domain(np:isAssignedPosition) = clo:LegalRole` -/
+theorem ax_np_isAssignedPosition_domain : ∀ x y, np_isAssignedPosition x y → clo_LegalRole x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isAssignedPosition) (D := m_clo_LegalRole) (by decide +kernel) x y h
 /-- `domain(np:isDisabilityTargetOf) = Task` -/
 theorem ax_np_isDisabilityTargetOf_domain : ∀ x y, np_isDisabilityTargetOf x y → Task x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isDisabilityTargetOf) (D := m_Task) (by decide +kernel) x y h
@@ -31,6 +113,12 @@ theorem ax_np_isNonRightTargetOf_domain : ∀ x y, np_isNonRightTargetOf x y →
 /-- `domain(np:isObligationTargetOf) = Task` -/
 theorem ax_np_isObligationTargetOf_domain : ∀ x y, np_isObligationTargetOf x y → Task x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isObligationTargetOf) (D := m_Task) (by decide +kernel) x y h
+/-- `domain(np:isPositionAssignedTo) = np:Position` -/
+theorem ax_np_isPositionAssignedTo_domain : ∀ x y, np_isPositionAssignedTo x y → np_Position x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isPositionAssignedTo) (D := m_np_Position) (by decide +kernel) x y h
+/-- `domain(np:isPositionHeldBy) = np:Position` -/
+theorem ax_np_isPositionHeldBy_domain : ∀ x y, np_isPositionHeldBy x y → np_Position x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isPositionHeldBy) (D := m_np_Position) (by decide +kernel) x y h
 /-- `domain(np:isPowerTargetOf) = Task` -/
 theorem ax_np_isPowerTargetOf_domain : ∀ x y, np_isPowerTargetOf x y → Task x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_np_isPowerTargetOf) (D := m_Task) (by decide +kernel) x y h
@@ -67,36 +155,48 @@ theorem ax_np_hasPrivilegeTowards_range : ∀ x y, np_hasPrivilegeTowards x y �
 /-- `range(np:hasRightTowards) = Task` -/
 theorem ax_np_hasRightTowards_range : ∀ x y, np_hasRightTowards x y → Task y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_hasRightTowards) (D := m_Task) (by decide +kernel) x y h
-/-- `range(np:isDisabilityTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isDisabilityTargetOf_range : ∀ x y, np_isDisabilityTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isDisabilityTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isDutyTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isDutyTargetOf_range : ∀ x y, np_isDutyTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isDutyTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isImmunityTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isImmunityTargetOf_range : ∀ x y, np_isImmunityTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isImmunityTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isLegalAttitudeTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isLegalAttitudeTargetOf_range : ∀ x y, np_isLegalAttitudeTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isLegalAttitudeTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isLiabilityTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isLiabilityTargetOf_range : ∀ x y, np_isLiabilityTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isLiabilityTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isNonRightTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isNonRightTargetOf_range : ∀ x y, np_isNonRightTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isNonRightTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isObligationTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isObligationTargetOf_range : ∀ x y, np_isObligationTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isObligationTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isPowerTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isPowerTargetOf_range : ∀ x y, np_isPowerTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isPowerTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isPrivilegeTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isPrivilegeTargetOf_range : ∀ x y, np_isPrivilegeTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isPrivilegeTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `range(np:isRightTargetOf) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_isRightTargetOf_range : ∀ x y, np_isRightTargetOf x y → (clo_AgentRole y ∨ SocialAgent y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_np_isRightTargetOf) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
+/-- `range(np:holdsPosition) = np:Position` -/
+theorem ax_np_holdsPosition_range : ∀ x y, np_holdsPosition x y → np_Position y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_holdsPosition) (D := m_np_Position) (by decide +kernel) x y h
+/-- `range(np:isAssignedPosition) = np:Position` -/
+theorem ax_np_isAssignedPosition_range : ∀ x y, np_isAssignedPosition x y → np_Position y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isAssignedPosition) (D := m_np_Position) (by decide +kernel) x y h
+/-- `range(np:isDisabilityTargetOf) = clo:LegalRole` -/
+theorem ax_np_isDisabilityTargetOf_range : ∀ x y, np_isDisabilityTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isDisabilityTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isDutyTargetOf) = clo:LegalRole` -/
+theorem ax_np_isDutyTargetOf_range : ∀ x y, np_isDutyTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isDutyTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isImmunityTargetOf) = clo:LegalRole` -/
+theorem ax_np_isImmunityTargetOf_range : ∀ x y, np_isImmunityTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isImmunityTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isLegalAttitudeTargetOf) = clo:LegalRole` -/
+theorem ax_np_isLegalAttitudeTargetOf_range : ∀ x y, np_isLegalAttitudeTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isLegalAttitudeTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isLiabilityTargetOf) = clo:LegalRole` -/
+theorem ax_np_isLiabilityTargetOf_range : ∀ x y, np_isLiabilityTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isLiabilityTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isNonRightTargetOf) = clo:LegalRole` -/
+theorem ax_np_isNonRightTargetOf_range : ∀ x y, np_isNonRightTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isNonRightTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isObligationTargetOf) = clo:LegalRole` -/
+theorem ax_np_isObligationTargetOf_range : ∀ x y, np_isObligationTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isObligationTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isPositionAssignedTo) = clo:LegalRole` -/
+theorem ax_np_isPositionAssignedTo_range : ∀ x y, np_isPositionAssignedTo x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isPositionAssignedTo) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isPositionHeldBy) = clo:LegalSubject` -/
+theorem ax_np_isPositionHeldBy_range : ∀ x y, np_isPositionHeldBy x y → clo_LegalSubject y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isPositionHeldBy) (D := m_clo_LegalSubject) (by decide +kernel) x y h
+/-- `range(np:isPowerTargetOf) = clo:LegalRole` -/
+theorem ax_np_isPowerTargetOf_range : ∀ x y, np_isPowerTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isPowerTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isPrivilegeTargetOf) = clo:LegalRole` -/
+theorem ax_np_isPrivilegeTargetOf_range : ∀ x y, np_isPrivilegeTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isPrivilegeTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
+/-- `range(np:isRightTargetOf) = clo:LegalRole` -/
+theorem ax_np_isRightTargetOf_range : ∀ x y, np_isRightTargetOf x y → clo_LegalRole y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_np_isRightTargetOf) (D := m_clo_LegalRole) (by decide +kernel) x y h
 /-- `np:hasDisabilityTowards ⊑ hasTask` -/
 theorem ax_np_hasDisabilityTowards_sub_hasTask : ∀ x y, np_hasDisabilityTowards x y → hasTask x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_np_hasDisabilityTowards) (S := rl_hasTask) (by decide +kernel)
@@ -154,6 +254,12 @@ theorem ax_np_hasRightTowards_sub_hasTask : ∀ x y, np_hasRightTowards x y → 
 /-- `np:hasRightTowards ⊑ np:hasLegalAttitudeTowards` -/
 theorem ax_np_hasRightTowards_sub_np_hasLegalAttitudeTowards : ∀ x y, np_hasRightTowards x y → np_hasLegalAttitudeTowards x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_np_hasRightTowards) (S := rl_np_hasLegalAttitudeTowards) (by decide +kernel)
+/-- `np:holdsPosition ⊑ associatedWith` -/
+theorem ax_np_holdsPosition_sub_associatedWith : ∀ x y, np_holdsPosition x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_np_holdsPosition) (S := rl_associatedWith) (by decide +kernel)
+/-- `np:isAssignedPosition ⊑ associatedWith` -/
+theorem ax_np_isAssignedPosition_sub_associatedWith : ∀ x y, np_isAssignedPosition x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_np_isAssignedPosition) (S := rl_associatedWith) (by decide +kernel)
 /-- `np:isDisabilityTargetOf ⊑ isTaskOf` -/
 theorem ax_np_isDisabilityTargetOf_sub_isTaskOf : ∀ x y, np_isDisabilityTargetOf x y → isTaskOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_np_isDisabilityTargetOf) (S := rl_isTaskOf) (by decide +kernel)
@@ -193,6 +299,12 @@ theorem ax_np_isObligationTargetOf_sub_isTaskOf : ∀ x y, np_isObligationTarget
 /-- `np:isObligationTargetOf ⊑ np:isLegalAttitudeTargetOf` -/
 theorem ax_np_isObligationTargetOf_sub_np_isLegalAttitudeTargetOf : ∀ x y, np_isObligationTargetOf x y → np_isLegalAttitudeTargetOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_np_isObligationTargetOf) (S := rl_np_isLegalAttitudeTargetOf) (by decide +kernel)
+/-- `np:isPositionAssignedTo ⊑ associatedWith` -/
+theorem ax_np_isPositionAssignedTo_sub_associatedWith : ∀ x y, np_isPositionAssignedTo x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_np_isPositionAssignedTo) (S := rl_associatedWith) (by decide +kernel)
+/-- `np:isPositionHeldBy ⊑ associatedWith` -/
+theorem ax_np_isPositionHeldBy_sub_associatedWith : ∀ x y, np_isPositionHeldBy x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_np_isPositionHeldBy) (S := rl_associatedWith) (by decide +kernel)
 /-- `np:isPowerTargetOf ⊑ isTaskOf` -/
 theorem ax_np_isPowerTargetOf_sub_isTaskOf : ∀ x y, np_isPowerTargetOf x y → isTaskOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_np_isPowerTargetOf) (S := rl_isTaskOf) (by decide +kernel)
@@ -241,44 +353,35 @@ theorem ax_np_hasPrivilegeTowards_inv_np_isPrivilegeTargetOf : ∀ x y, np_hasPr
 /-- `np:hasRightTowards ≡ np:isRightTargetOf⁻` -/
 theorem ax_np_hasRightTowards_inv_np_isRightTargetOf : ∀ x y, np_hasRightTowards x y ↔ np_isRightTargetOf y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_np_hasRightTowards) (S := rl_np_isRightTargetOf) (ER := el_rl_np_hasRightTowards) (ES := el_rl_np_isRightTargetOf) (by decide +kernel) (by decide +kernel)
-/-- `clo:Legislation ⊑ lili:Law` -/
-theorem ax_clo_Legislation_sub_lili_Law : ∀ x, clo_Legislation x → lili_Law x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_Legislation) (B := m_lili_Law) (by decide +kernel) x h
-/-- `lili:Condition ⊑ clo:LegalModalDescription` -/
-theorem ax_lili_Condition_sub_clo_LegalModalDescription : ∀ x, lili_Condition x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Condition) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
-/-- `lili:Decree ⊑ clo:JudicialDecision` -/
-theorem ax_lili_Decree_sub_clo_JudicialDecision : ∀ x, lili_Decree x → clo_JudicialDecision x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Decree) (B := m_clo_JudicialDecision) (by decide +kernel) x h
-/-- `lili:Decree ⊑ lili:Provision` -/
-theorem ax_lili_Decree_sub_lili_Provision : ∀ x, lili_Decree x → lili_Provision x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Decree) (B := m_lili_Provision) (by decide +kernel) x h
-/-- `lili:EmploymentConditions ⊑ clo:RegulativeNorm` -/
-theorem ax_lili_EmploymentConditions_sub_clo_RegulativeNorm : ∀ x, lili_EmploymentConditions x → clo_RegulativeNorm x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_EmploymentConditions) (B := m_clo_RegulativeNorm) (by decide +kernel) x h
-/-- `lili:InstitutionalPower ⊑ clo:LegalModalDescription` -/
-theorem ax_lili_InstitutionalPower_sub_clo_LegalModalDescription : ∀ x, lili_InstitutionalPower x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_InstitutionalPower) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
-/-- `lili:Law ⊑ ∀hasMember.clo:LegalDescription` -/
-theorem ax_lili_Law_sub_only_hasMember_clo_LegalDescription : ∀ x, lili_Law x → (∀ y1, hasMember x y1 → clo_LegalDescription y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_lili_Law) (R := rl_hasMember) (D := m_clo_LegalDescription) (by decide +kernel) x hx y hy
-/-- `lili:Law ⊑ Collection` -/
-theorem ax_lili_Law_sub_Collection : ∀ x, lili_Law x → Collection x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Law) (B := m_Collection) (by decide +kernel) x h
-/-- `lili:Law ⊑ ∃hasMember.clo:LegalDescription` -/
-theorem ax_lili_Law_sub_some_hasMember_clo_LegalDescription : ∀ x, lili_Law x → (∃ y1, hasMember x y1 ∧ clo_LegalDescription y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_lili_Law) (R := rl_hasMember) (D := m_clo_LegalDescription) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `lili:Measure ⊑ clo:LegalAct` -/
-theorem ax_lili_Measure_sub_clo_LegalAct : ∀ x, lili_Measure x → clo_LegalAct x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Measure) (B := m_clo_LegalAct) (by decide +kernel) x h
-/-- `lili:Order ⊑ clo:RegulativeNorm` -/
-theorem ax_lili_Order_sub_clo_RegulativeNorm : ∀ x, lili_Order x → clo_RegulativeNorm x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Order) (B := m_clo_RegulativeNorm) (by decide +kernel) x h
-/-- `lili:Provision ⊑ clo:RegulativeNorm` -/
-theorem ax_lili_Provision_sub_clo_RegulativeNorm : ∀ x, lili_Provision x → clo_RegulativeNorm x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Provision) (B := m_clo_RegulativeNorm) (by decide +kernel) x h
-/-- `lili:Title ⊑ clo:Status` -/
-theorem ax_lili_Title_sub_clo_Status : ∀ x, lili_Title x → clo_Status x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_lili_Title) (B := m_clo_Status) (by decide +kernel) x h
+/-- `np:holdsPosition ≡ np:isPositionHeldBy⁻` -/
+theorem ax_np_holdsPosition_inv_np_isPositionHeldBy : ∀ x y, np_holdsPosition x y ↔ np_isPositionHeldBy y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_np_holdsPosition) (S := rl_np_isPositionHeldBy) (ER := el_rl_np_holdsPosition) (ES := el_rl_np_isPositionHeldBy) (by decide +kernel) (by decide +kernel)
+/-- `np:isAssignedPosition ≡ np:isPositionAssignedTo⁻` -/
+theorem ax_np_isAssignedPosition_inv_np_isPositionAssignedTo : ∀ x y, np_isAssignedPosition x y ↔ np_isPositionAssignedTo y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_np_isAssignedPosition) (S := rl_np_isPositionAssignedTo) (ER := el_rl_np_isAssignedPosition) (ES := el_rl_np_isPositionAssignedTo) (by decide +kernel) (by decide +kernel)
+/-- `isClassifiedBy ∘ np:isAssignedPosition ⊑ np:holdsPosition` -/
+theorem ax_np_holdsPosition_chain1 : ∀ x y z, isClassifiedBy x y → np_isAssignedPosition y z → np_holdsPosition x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isClassifiedBy) (S := rl_np_isAssignedPosition) (T := rl_np_holdsPosition) (ER := el_rl_isClassifiedBy) (by decide +kernel)
+/-- `np:hasDisabilityTowards ∘ isDefinedIn ∘ np:isDisabilitySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain1 : ∀ x y z w, np_hasDisabilityTowards x y → isDefinedIn y z → np_isDisabilitySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition) (S := rl_np_isDisabilitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasDisabilityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition) (ER := el_rl_np_hasDisabilityTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasDutyTowards ∘ isDefinedIn ∘ np:isDutySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain2 : ∀ x y z w, np_hasDutyTowards x y → isDefinedIn y z → np_isDutySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_2) (S := rl_np_isDutySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_2) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasDutyTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_2) (ER := el_rl_np_hasDutyTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasImmunityTowards ∘ isDefinedIn ∘ np:isImmunitySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain3 : ∀ x y z w, np_hasImmunityTowards x y → isDefinedIn y z → np_isImmunitySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_3) (S := rl_np_isImmunitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_3) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasImmunityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_3) (ER := el_rl_np_hasImmunityTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasLiabilityTowards ∘ isDefinedIn ∘ np:isLiabilitySelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain4 : ∀ x y z w, np_hasLiabilityTowards x y → isDefinedIn y z → np_isLiabilitySelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_4) (S := rl_np_isLiabilitySelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_4) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasLiabilityTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_4) (ER := el_rl_np_hasLiabilityTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasNonRightTowards ∘ isDefinedIn ∘ np:isNonRightSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain5 : ∀ x y z w, np_hasNonRightTowards x y → isDefinedIn y z → np_isNonRightSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_5) (S := rl_np_isNonRightSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_5) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasNonRightTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_5) (ER := el_rl_np_hasNonRightTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasObligationTowards ∘ isDefinedIn ∘ np:isObligationSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain6 : ∀ x y z w, np_hasObligationTowards x y → isDefinedIn y z → np_isObligationSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_6) (S := rl_np_isObligationSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_6) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasObligationTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_6) (ER := el_rl_np_hasObligationTowards) (by decide +kernel) x y z h1 h2) h3
+/-- `np:hasPowerTowards ∘ isDefinedIn ∘ np:isPowerSelf ⊑ np:isAssignedPosition` -/
+theorem ax_np_isAssignedPosition_chain7 : ∀ x y z w, np_hasPowerTowards x y → isDefinedIn y z → np_isPowerSelf z w → np_isAssignedPosition x w :=
+  fun x y z w h1 h2 h3 => DOLCE.Kit.chainE (n := N) (R := rl_aux_np_isAssignedPosition_7) (S := rl_np_isPowerSelf) (T := rl_np_isAssignedPosition) (ER := el_rl_aux_np_isAssignedPosition_7) (by decide +kernel) x z w (DOLCE.Kit.chainE (n := N) (R := rl_np_hasPowerTowards) (S := rl_isDefinedIn) (T := rl_aux_np_isAssignedPosition_7) (ER := el_rl_np_hasPowerTowards) (by decide +kernel) x y z h1 h2) h3
 
 end CLO.Model

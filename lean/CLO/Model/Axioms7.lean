@@ -235,6 +235,12 @@ theorem ax_clo_RegulativeNorm_sub_some_hasComponent_clo_LegalBehaviour : ∀ x, 
 /-- `clo:RegulativeNorm ⊑ ∃hasComponent.clo:LegalModalDescription` -/
 theorem ax_clo_RegulativeNorm_sub_some_hasComponent_clo_LegalModalDescription : ∀ x, clo_RegulativeNorm x → (∃ y1, hasComponent x y1 ∧ clo_LegalModalDescription y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_RegulativeNorm) (R := rl_hasComponent) (D := m_clo_LegalModalDescription) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:SocialNorm ⊑ Norm` -/
+theorem ax_clo_SocialNorm_sub_Norm : ∀ x, clo_SocialNorm x → Norm x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_SocialNorm) (B := m_Norm) (by decide +kernel) x h
+/-- `clo:SocialNorm ⊑ ∃clo:isAdoptedBy.CollectiveAgent` -/
+theorem ax_clo_SocialNorm_sub_some_clo_isAdoptedBy_CollectiveAgent : ∀ x, clo_SocialNorm x → (∃ y1, clo_isAdoptedBy x y1 ∧ CollectiveAgent y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_SocialNorm) (R := rl_clo_isAdoptedBy) (D := m_CollectiveAgent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:Status ⊑ Role` -/
 theorem ax_clo_Status_sub_Role : ∀ x, clo_Status x → Role x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_Status) (B := m_Role) (by decide +kernel) x h
@@ -244,9 +250,9 @@ theorem ax_clo_Text_sub_InformationObject : ∀ x, clo_Text x → InformationObj
 /-- `clo:WillEvidence ⊑ clo:LegalCognitiveFact` -/
 theorem ax_clo_WillEvidence_sub_clo_LegalCognitiveFact : ∀ x, clo_WillEvidence x → clo_LegalCognitiveFact x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_WillEvidence) (B := m_clo_LegalCognitiveFact) (by decide +kernel) x h
-/-- `clo:WillEvidence ⊑ ∃includesObject.clo:ConsciousnessEvidence` -/
-theorem ax_clo_WillEvidence_sub_some_includesObject_clo_ConsciousnessEvidence : ∀ x, clo_WillEvidence x → (∃ y1, includesObject x y1 ∧ clo_ConsciousnessEvidence y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_WillEvidence) (R := rl_includesObject) (D := m_clo_ConsciousnessEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `clo:WillEvidence ⊑ ∃isSettingFor.clo:ConsciousnessEvidence` -/
+theorem ax_clo_WillEvidence_sub_some_isSettingFor_clo_ConsciousnessEvidence : ∀ x, clo_WillEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_ConsciousnessEvidence y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_WillEvidence) (R := rl_isSettingFor) (D := m_clo_ConsciousnessEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:AgentRole ≡ (Role ⊓ ∀isRoleOf.Agent)` -/
 theorem ax_clo_AgentRole_def : ∀ x, clo_AgentRole x ↔ (Role x ∧ (∀ y1, isRoleOf x y1 → Agent y1)) :=
   by decide +kernel
@@ -289,83 +295,77 @@ theorem ax_clo_adopts_inv_clo_isAdoptedBy : ∀ x y, clo_adopts x y ↔ clo_isAd
 /-- `clo:PowerConferringRule ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPowerTargetOf.clo:LegalRole)` -/
 theorem ax_clo_PowerConferringRule_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalRole : ∀ x, clo_PowerConferringRule x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPowerTargetOf y1 y2 ∧ clo_LegalRole y2))) :=
   by decide +kernel
-/-- `np:Disability ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Disability_sub_clo_LegalModalDescription : ∀ x, np_Disability x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Disability) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Disability ⊑ np:Position` -/
+theorem ax_np_Disability_sub_np_Position : ∀ x, np_Disability x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Disability) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Disability ⊑ ∃np:isDisabilitySelf.Self` -/
+theorem ax_np_Disability_sub_self_np_isDisabilitySelf : ∀ x, np_Disability x → np_isDisabilitySelf x x :=
+  by decide +kernel
 /-- `np:Disability ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isDisabilityTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Disability_sub_some_defines_clo_LegalTask_and_some_np_isDisabilityTargetOf_clo_LegalFunction : ∀ x, np_Disability x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isDisabilityTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Duty ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Duty_sub_clo_LegalModalDescription : ∀ x, np_Duty x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Duty) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Duty ⊑ np:Position` -/
+theorem ax_np_Duty_sub_np_Position : ∀ x, np_Duty x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Duty) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Duty ⊑ ∃np:isDutySelf.Self` -/
+theorem ax_np_Duty_sub_self_np_isDutySelf : ∀ x, np_Duty x → np_isDutySelf x x :=
+  by decide +kernel
 /-- `np:Duty ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isDutyTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Duty_sub_some_defines_clo_LegalTask_and_some_np_isDutyTargetOf_clo_LegalFunction : ∀ x, np_Duty x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isDutyTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Immunity ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Immunity_sub_clo_LegalModalDescription : ∀ x, np_Immunity x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Immunity) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Immunity ⊑ np:Position` -/
+theorem ax_np_Immunity_sub_np_Position : ∀ x, np_Immunity x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Immunity) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Immunity ⊑ ∃np:isImmunitySelf.Self` -/
+theorem ax_np_Immunity_sub_self_np_isImmunitySelf : ∀ x, np_Immunity x → np_isImmunitySelf x x :=
+  by decide +kernel
 /-- `np:Immunity ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isImmunityTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Immunity_sub_some_defines_clo_LegalTask_and_some_np_isImmunityTargetOf_clo_LegalFunction : ∀ x, np_Immunity x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isImmunityTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Liability ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Liability_sub_clo_LegalModalDescription : ∀ x, np_Liability x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Liability) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Liability ⊑ np:Position` -/
+theorem ax_np_Liability_sub_np_Position : ∀ x, np_Liability x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Liability) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Liability ⊑ ∃np:isLiabilitySelf.Self` -/
+theorem ax_np_Liability_sub_self_np_isLiabilitySelf : ∀ x, np_Liability x → np_isLiabilitySelf x x :=
+  by decide +kernel
 /-- `np:Liability ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isLiabilityTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Liability_sub_some_defines_clo_LegalTask_and_some_np_isLiabilityTargetOf_clo_LegalFunction : ∀ x, np_Liability x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isLiabilityTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:NonRight ⊑ clo:LegalModalDescription` -/
-theorem ax_np_NonRight_sub_clo_LegalModalDescription : ∀ x, np_NonRight x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_NonRight) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:NonRight ⊑ np:Position` -/
+theorem ax_np_NonRight_sub_np_Position : ∀ x, np_NonRight x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_NonRight) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:NonRight ⊑ ∃np:isNonRightSelf.Self` -/
+theorem ax_np_NonRight_sub_self_np_isNonRightSelf : ∀ x, np_NonRight x → np_isNonRightSelf x x :=
+  by decide +kernel
 /-- `np:NonRight ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isNonRightTargetOf.clo:LegalFunction)` -/
 theorem ax_np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction : ∀ x, np_NonRight x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isNonRightTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Obligation ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Obligation_sub_clo_LegalModalDescription : ∀ x, np_Obligation x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Obligation) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Obligation ⊑ np:Position` -/
+theorem ax_np_Obligation_sub_np_Position : ∀ x, np_Obligation x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Obligation) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Obligation ⊑ ∃np:isObligationSelf.Self` -/
+theorem ax_np_Obligation_sub_self_np_isObligationSelf : ∀ x, np_Obligation x → np_isObligationSelf x x :=
+  by decide +kernel
 /-- `np:Obligation ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isObligationTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction : ∀ x, np_Obligation x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isObligationTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Power ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Power_sub_clo_LegalModalDescription : ∀ x, np_Power x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Power) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Position ⊑ clo:LegalModalDescription` -/
+theorem ax_np_Position_sub_clo_LegalModalDescription : ∀ x, np_Position x → clo_LegalModalDescription x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Position) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
+/-- `np:Power ⊑ np:Position` -/
+theorem ax_np_Power_sub_np_Position : ∀ x, np_Power x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Power) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Power ⊑ ∃np:isPowerSelf.Self` -/
+theorem ax_np_Power_sub_self_np_isPowerSelf : ∀ x, np_Power x → np_isPowerSelf x x :=
+  by decide +kernel
 /-- `np:Power ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPowerTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Power_sub_some_defines_clo_LegalTask_and_some_np_isPowerTargetOf_clo_LegalFunction : ∀ x, np_Power x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPowerTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
-/-- `np:Privilege ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Privilege_sub_clo_LegalModalDescription : ∀ x, np_Privilege x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Privilege) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
-/-- `np:Privilege ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isPrivilegeTargetOf.clo:LegalFunction)` -/
-theorem ax_np_Privilege_sub_some_defines_clo_LegalTask_and_some_np_isPrivilegeTargetOf_clo_LegalFunction : ∀ x, np_Privilege x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isPrivilegeTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
+/-- `np:Privilege ⊑ np:Position` -/
+theorem ax_np_Privilege_sub_np_Position : ∀ x, np_Privilege x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Privilege) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Privilege ⊑ ∃np:isPrivilegeSelf.Self` -/
+theorem ax_np_Privilege_sub_self_np_isPrivilegeSelf : ∀ x, np_Privilege x → np_isPrivilegeSelf x x :=
   by decide +kernel
-/-- `np:Right ⊑ clo:LegalModalDescription` -/
-theorem ax_np_Right_sub_clo_LegalModalDescription : ∀ x, np_Right x → clo_LegalModalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Right) (B := m_clo_LegalModalDescription) (by decide +kernel) x h
-/-- `np:Right ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isRightTargetOf.clo:LegalFunction)` -/
-theorem ax_np_Right_sub_some_defines_clo_LegalTask_and_some_np_isRightTargetOf_clo_LegalFunction : ∀ x, np_Right x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isRightTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
-  by decide +kernel
-/-- `domain(np:hasDisabilityTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasDisabilityTowards_domain : ∀ x y, np_hasDisabilityTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasDisabilityTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasDutyTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasDutyTowards_domain : ∀ x y, np_hasDutyTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasDutyTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasImmunityTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasImmunityTowards_domain : ∀ x y, np_hasImmunityTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasImmunityTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasLegalAttitudeTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasLegalAttitudeTowards_domain : ∀ x y, np_hasLegalAttitudeTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasLegalAttitudeTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasLiabilityTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasLiabilityTowards_domain : ∀ x y, np_hasLiabilityTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasLiabilityTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasNonRightTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasNonRightTowards_domain : ∀ x y, np_hasNonRightTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasNonRightTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasObligationTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasObligationTowards_domain : ∀ x y, np_hasObligationTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasObligationTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
-/-- `domain(np:hasPowerTowards) = (clo:AgentRole ⊔ SocialAgent)` -/
-theorem ax_np_hasPowerTowards_domain : ∀ x y, np_hasPowerTowards x y → (clo_AgentRole x ∨ SocialAgent x) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_np_hasPowerTowards) (D := (m_clo_AgentRole ||| m_SocialAgent)) (by decide +kernel) x y h))
 
 end CLO.Model

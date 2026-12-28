@@ -349,6 +349,9 @@ theorem ax_poOld_PrepWord_def : ∀ x, poOld_PrepWord x ↔ po_PrepWord x :=
 /-- `poOld:TopPrepType ≡ po:TopPrepType` -/
 theorem ax_poOld_TopPrepType_def : ∀ x, poOld_TopPrepType x ↔ po_TopPrepType x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_poOld_TopPrepType) (U := m_po_TopPrepType) (by decide +kernel)
+/-- `sem:InformationEntity ≡ InformationEntity` -/
+theorem ax_sem_InformationEntity_def_3 : ∀ x, sem_InformationEntity x ↔ InformationEntity x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_sem_InformationEntity) (U := m_InformationEntity) (by decide +kernel)
 /-- `sit:Situation ≡ Situation` -/
 theorem ax_sit_Situation_def : ∀ x, sit_Situation x ↔ Situation x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_sit_Situation) (U := m_Situation) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_wnOld_Synset_def : ∀ x, wnOld_Synset x ↔ wn_Synset x :=
 /-- `Disjoint(fs:Frame, fs:FrameOccurrence)` -/
 theorem ax_fs_Frame_disj_fs_FrameOccurrence : ∀ x, fs_Frame x → fs_FrameOccurrence x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_FrameOccurrence) (by decide +kernel)
-/-- `Disjoint(fs:Frame, fs:WordExpression)` -/
-theorem ax_fs_Frame_disj_fs_WordExpression : ∀ x, fs_Frame x → fs_WordExpression x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fs_Frame) (B := m_fs_WordExpression) (by decide +kernel)
 
 end Framester.Core.Model

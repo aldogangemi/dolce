@@ -1,5 +1,6 @@
 /-
-  Hohfeld's correlatives and opposites. Hand-written; Lean-only, nothing here is in the OWL files.
+  Hohfeld's correlatives and opposites. Hand-written; Lean-only. normativepositions.owl 8.2 has the
+  correlatives on tasks (`System.has_right_duty` and the others) as axioms.
 
   Part 1 states the positions as relations between a holder, a counterparty and a task, which is how the
   comments of normativepositions.owl explain them. Part 2 relates them to the binary (role, task)

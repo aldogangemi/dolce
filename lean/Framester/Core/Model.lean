@@ -194,7 +194,6 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   ontolex_LexicalSense := Framester.Core.Model.ontolex_LexicalSense
   ontolex_OntologyEntity := Framester.Core.Model.ontolex_OntologyEntity
   ontolex_SenseRelation := Framester.Core.Model.ontolex_SenseRelation
-  ontos_dolceclass := Framester.Core.Model.ontos_dolceclass
   owl_Class := Framester.Core.Model.owl_Class
   pb_AMR_RoleType := Framester.Core.Model.pb_AMR_RoleType
   pb_Alias := Framester.Core.Model.pb_Alias
@@ -2507,6 +2506,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   poOld_PrepType_def := ax_poOld_PrepType_def
   poOld_PrepWord_def := ax_poOld_PrepWord_def
   poOld_TopPrepType_def := ax_poOld_TopPrepType_def
+  sem_InformationEntity_def_3 := ax_sem_InformationEntity_def_3
   sit_Situation_def := ax_sit_Situation_def
   vnOld_VerbClass_def := ax_vnOld_VerbClass_def
   vnOld_VerbSense_def := ax_vnOld_VerbSense_def
@@ -2949,7 +2949,6 @@ theorem inhabited_ontolex_LexicalEntry : ∃ x, ontolex_LexicalEntry x := by dec
 theorem inhabited_ontolex_LexicalSense : ∃ x, ontolex_LexicalSense x := by decide +kernel
 theorem inhabited_ontolex_OntologyEntity : ∃ x, ontolex_OntologyEntity x := by decide +kernel
 theorem inhabited_ontolex_SenseRelation : ∃ x, ontolex_SenseRelation x := by decide +kernel
-theorem inhabited_ontos_dolceclass : ∃ x, ontos_dolceclass x := by decide +kernel
 theorem inhabited_owl_Class : ∃ x, owl_Class x := by decide +kernel
 theorem inhabited_pb_AMR_RoleType : ∃ x, pb_AMR_RoleType x := by decide +kernel
 theorem inhabited_pb_Alias : ∃ x, pb_Alias x := by decide +kernel
@@ -3345,8 +3344,6 @@ theorem satisfiable_ontolex_OntologyEntity : ∃ (E : Type) (_ : Framester.Core.
   ⟨Framester.Core.Model.E, Framester.Core.Model.model, Framester.Core.Model.inhabited_ontolex_OntologyEntity⟩
 theorem satisfiable_ontolex_SenseRelation : ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (x : E), Framester.Core.SignatureFs.ontolex_SenseRelation x :=
   ⟨Framester.Core.Model.E, Framester.Core.Model.model, Framester.Core.Model.inhabited_ontolex_SenseRelation⟩
-theorem satisfiable_ontos_dolceclass : ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (x : E), Framester.Lexica.SignatureLx.ontos_dolceclass x :=
-  ⟨Framester.Core.Model.E, Framester.Core.Model.model, Framester.Core.Model.inhabited_ontos_dolceclass⟩
 theorem satisfiable_owl_Class : ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (x : E), Framester.Lexica.SignatureLx.owl_Class x :=
   ⟨Framester.Core.Model.E, Framester.Core.Model.model, Framester.Core.Model.inhabited_owl_Class⟩
 theorem satisfiable_pb_AMR_RoleType : ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (x : E), Framester.Lexica.SignatureLx.pb_AMR_RoleType x :=

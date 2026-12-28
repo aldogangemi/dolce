@@ -65,8 +65,9 @@ def lower(axioms):
         if t == 'pequiv':
             out += [('subprop', a[1], a[2]), ('subprop', a[2], a[1])]
         elif t == 'chain' and len(a[1]) == 3:
-            x = f"aux_{a[2]}"
-            assert x not in aux
+            x, k = f"aux_{a[2]}", 2
+            while x in aux:                  # several chains of three into the same property
+                x, k = f"aux_{a[2]}_{k}", k + 1
             aux[x] = [a[1][0], a[1][1]]
             out += [('chain', a[1][:2], x), ('chain', [x, a[1][2]], a[2])]
         elif t == 'sub' and a[1][0] != 'name':
@@ -368,6 +369,9 @@ def fulfil(m, x, ce):
             if not m.ok(c, y) and attempt(m, lambda y=y: m.impose(c, y)): return
     if missing == 1:
         cands = [y for y in range(m.n) if m.ok(c, y) and y not in m.succ(P, x) and y not in m.reserved]
+        if k == 'some' and c == THING and not isinstance(P, tuple):
+            # any successor will do, so take one that is already in the range: others would be relabelled
+            cands = [y for y in cands if all(m.sat(r, y) for r in m.th.rng[P])]
         if SPREAD:      # share witnesses evenly, which keeps cliques (e.g. co-participation) small
             cands.sort(key=lambda y: (len(m.succ(flip(P), y)), len(m.lab[y]), y))
         else:

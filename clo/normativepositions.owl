@@ -10,12 +10,13 @@
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>CLO Normative Positions</rdfs:label>
-    <owl:versionInfo>8.1</owl:versionInfo>
+    <owl:versionInfo>8.2</owl:versionInfo>
+    <owl:versionInfo>In 8.2 (2026-12-28): positions of roles and of legal subjects are kept apart. normpos:hasLegalAttitudeTowards and its sub-properties hold only between a clo:LegalRole and a task: up to 8.1 their domain also named dul:SocialAgent, which dul:hasTask (domain dul:Role) excluded. New class normpos:Position, the superclass of the nine positions. New properties: normpos:isAssignedPosition (from a legal role to a position, inferred from the attitude of the role towards a task that the position defines) and normpos:holdsPosition (from a legal subject to a position, inferred when a role that is assigned the position classifies the subject), with their inverses, and nine auxiliary properties used only in the property chains. Hohfeld's correlatives are axiomatised: a task is the target of a right iff it is the target of a duty, and likewise for privilege and non-right, power and liability, immunity and disability. Opposites are not declared disjoint, because these properties do not mention the counterparty.</owl:versionInfo>
     <owl:versionInfo>In 8.1 (2026-12-14): normpos:Obligation receives the restriction that Duty, Right and Power already had (it defines a legal task that is the obligation target of some legal function). The comment of normpos:Power now describes the Hohfeldian power; legal capacity is itl:CapacitaGiuridica in the italianlaw module.</owl:versionInfo>
     <owl:versionInfo>In 8.0 (2026-12-13): extracted from CoreLegal.owl 7.4 as a separate module importing corelegal.owl. hasObligationTowards/isObligationTargetOf moved here from the core namespace. The restriction on clo:PowerConferringRule that uses isPowerTargetOf is asserted here, so that the core does not depend on this module.</owl:versionInfo>
-    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions-8.1.owl"/>
-    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions-8.0.owl"/>
-    <rdfs:comment>Hohfeldian normative positions (right, duty, privilege, non-right, power, liability, immunity, disability) and obligation, as legal modal descriptions defining legal tasks, together with the attitude properties linking agentive roles or social agents to the tasks. Module of the Core Legal Ontology (CLO).</rdfs:comment>
+    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions-8.2.owl"/>
+    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions-8.1.owl"/>
+    <rdfs:comment>Hohfeldian normative positions (right, duty, privilege, non-right, power, liability, immunity, disability) and obligation, as legal modal descriptions defining legal tasks, together with the attitude properties linking legal roles to the tasks. Module of the Core Legal Ontology (CLO).</rdfs:comment>
     <dc:creator>Aldo Gangemi</dc:creator>
     <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl"/>
   </rdf:Description>
@@ -57,7 +58,8 @@ In DnS terms, an obligation is different from a plan in the sense that while
 It is also different from an elementary duty, since obligations usually have 
     other descriptions (at least one duty, one plan, one goal, and -legally- 
     one sanction) as proper parts.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sObligation"/>
     <rdfs:label xml:lang="en">Obligation</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
@@ -77,7 +79,8 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Duty">
     <rdfs:label xml:lang="it">Dovere</rdfs:label>
     <rdfs:comment xml:lang="it">Descrizione modale legale che definisce un compito legale che una funzione legale è tenuta a compiere (o a non compiere) (il 'duty' di Hohfeld). È correlativa della pretesa e opposta alla libertà. Esempio: il conduttore ha il dovere di pagare il canone.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sDuty"/>
     <rdfs:subClassOf rdf:nodeID="N1b8e0ed90f1f45a88fb62419af41cf36"/>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the obligation to do a given thing</rdfs:comment>
     <rdfs:label xml:lang="en">Duty</rdfs:label>
@@ -85,9 +88,9 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasDisabilityTowards">
     <rdfs:label xml:lang="it">è incompetente verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito con cui non può modificare dati rapporti giuridici, mancandone il potere, come definito da una descrizione di tipo Disability. È correlativa di hasImmunityTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task by which it cannot change given legal relations, lacking the corresponding power, as defined by a Disability description. Correlative of hasImmunityTowards. E.g. a third-party role has a disability towards the task of transferring someone else's property.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito con cui non può modificare dati rapporti giuridici, mancandone il potere, come definito da una descrizione di tipo Disability. È correlativa di hasImmunityTowards.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task by which it cannot change given legal relations, lacking the corresponding power, as defined by a Disability description. Correlative of hasImmunityTowards. E.g. a third-party role has a disability towards the task of transferring someone else's property.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <rdfs:label xml:lang="en">has disability towards</rdfs:label>
@@ -121,18 +124,19 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:label xml:lang="it">Potere</rdfs:label>
     <rdfs:comment xml:lang="it">Descrizione modale legale che definisce un compito legale mediante il quale una funzione legale può modificare rapporti giuridici, propri o altrui (il 'power' di Hohfeld). È correlativa della soggezione e opposta all'incompetenza. Non va confusa con la capacità giuridica (art. 1 c.c.), che è una qualità del soggetto e nel modulo italianlaw è itl:CapacitaGiuridica.</rdfs:comment>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A legal modal description under which the holder of a legal function can, by a legal act, create, modify or extinguish legal positions of its own or of others (the power of Hohfeld; correlative: liability; opposite: disability). Until 8.0 this comment read "the fact of being capable of having rights and duties", which describes legal capacity instead.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sPower"/>
     <rdfs:subClassOf rdf:nodeID="Ne9ed0077c6dc432584bee3b124d2a480"/>
     <rdfs:label xml:lang="en">Power</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasNonRightTowards">
     <rdfs:label xml:lang="it">non ha pretesa verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito rispetto al quale non ha pretese sulla condotta altrui, come definito da una descrizione di tipo NonRight. È correlativa di hasPrivilegeTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task concerning which it has no claim against another party's conduct, as defined by a NonRight description. Correlative of hasPrivilegeTowards. E.g. the neighbour role has a non-right towards the owner's task of entering her land.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito rispetto al quale non ha pretese sulla condotta altrui, come definito da una descrizione di tipo NonRight. È correlativa di hasPrivilegeTowards.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task concerning which it has no claim against another party's conduct, as defined by a NonRight description. Correlative of hasPrivilegeTowards. E.g. the neighbour role has a non-right towards the owner's task of entering her land.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightTargetOf"/>
     <rdfs:label xml:lang="en">has non right towards</rdfs:label>
@@ -144,7 +148,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:comment xml:lang="en">A legal modal description that defines a legal task which some legal function is free to do or not to do, i.e. it is under no duty to the contrary (Hohfeld's 'privilege', also called liberty). Privilege is the correlative of NonRight and the opposite of Duty. E.g. an owner has a privilege towards entering her own land.</rdfs:comment>
     <rdfs:label xml:lang="en">Privilege</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sPrivilege"/>
     <rdfs:subClassOf rdf:nodeID="N19771b4703fe46fea5aca546ffce324a"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N67b3a383429246ef9af3589d4cd1397e">
@@ -154,11 +159,11 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isRightTargetOf">
     <rdfs:label xml:lang="it">è oggetto della pretesa di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasRightTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasRightTowards: it relates a task to the agentive role or social agent holding a right towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasRightTowards: it relates a task to the legal role holding a right towards it.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:label xml:lang="en">is right target of</rdfs:label>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasRightTowards"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -183,20 +188,20 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilityTargetOf">
     <rdfs:label xml:lang="it">è oggetto della soggezione di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasLiabilityTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasLiabilityTowards: it relates a task to the agentive role or social agent having a liability towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasLiabilityTowards: it relates a task to the legal role having a liability towards it.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLiabilityTowards"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdfs:label xml:lang="en">is liability target of</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasImmunityTowards">
     <rdfs:label xml:lang="it">ha un'immunità verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito con cui altri non possono modificarne i rapporti giuridici, come definito da una descrizione di tipo Immunity. È correlativa di hasDisabilityTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task by which other parties cannot change its legal relations, as defined by an Immunity description. Correlative of hasDisabilityTowards. E.g. the owner role has an immunity towards a third party's task of transferring her property.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito con cui altri non possono modificarne i rapporti giuridici, come definito da una descrizione di tipo Immunity. È correlativa di hasDisabilityTowards.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task by which other parties cannot change its legal relations, as defined by an Immunity description. Correlative of hasDisabilityTowards. E.g. the owner role has an immunity towards a third party's task of transferring her property.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
@@ -206,9 +211,9 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasObligationTowards">
     <rdfs:label xml:lang="it">ha un obbligo verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito che è obbligato a compiere in forza di un obbligo (descrizione complessa con dovere, piano, obiettivo e sanzione). Dalla 8.1 la restrizione su Obligation usa la sua inversa. Esempio: il venditore ha un obbligo verso la consegna della cosa.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task it is obliged to perform under an Obligation, i.e. a complex description that usually includes a duty, a plan, a goal and a sanction, and that can only be executed if the obliged agent adopts it. Since 8.1 the restriction on Obligation uses its inverse. E.g. the seller role has an obligation towards the task of delivering the goods.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito che è obbligato a compiere in forza di un obbligo (descrizione complessa con dovere, piano, obiettivo e sanzione). Dalla 8.1 la restrizione su Obligation usa la sua inversa. Esempio: il venditore ha un obbligo verso la consegna della cosa.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task it is obliged to perform under an Obligation, i.e. a complex description that usually includes a duty, a plan, a goal and a sanction, and that can only be executed if the obliged agent adopts it. Since 8.1 the restriction on Obligation uses its inverse. E.g. the seller role has an obligation towards the task of delivering the goods.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <rdfs:label xml:lang="en">has obligation towards</rdfs:label>
@@ -223,9 +228,9 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilityTargetOf">
     <rdfs:label xml:lang="it">è oggetto dell'incompetenza di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasDisabilityTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasDisabilityTowards: it relates a task to the agentive role or social agent having a disability towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasDisabilityTowards: it relates a task to the legal role having a disability towards it.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:label xml:lang="en">is disability target of</rdfs:label>
@@ -235,21 +240,21 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutyTargetOf">
     <rdfs:label xml:lang="it">è oggetto del dovere di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasDutyTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasDutyTowards: it relates a task to the agentive role or social agent having a duty towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasDutyTowards: it relates a task to the legal role having a duty towards it.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdfs:label xml:lang="en">is duty target of</rdfs:label>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasDutyTowards"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards">
     <rdfs:label xml:lang="it">ha un atteggiamento giuridico verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Relazione generica tra un ruolo agentivo (o un agente sociale) e un compito, verso il quale una descrizione modale legale gli assegna una posizione normativa. Le sottoproprietà ne specificano il tipo. È sottoproprietà di dul:hasTask: vale tra concetti e agenti classificati in una descrizione, non tra persone e azioni di una situazione concreta.</rdfs:comment>
-    <rdfs:comment xml:lang="en">The generic relation between an agentive role (clo:AgentRole) or a social agent, and a task towards which a legal modal description assigns it some normative position. Its sub-properties specialise the kind of position (Hohfeldian positions and obligation). It is a sub-property of dul:hasTask: the attitude holds between concepts and agents as classified within a description, not between the persons and actions in a concrete situation.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Relazione generica tra un ruolo legale (clo:LegalRole) e un compito, verso il quale una descrizione modale legale gli assegna una posizione normativa. Le sottoproprietà ne specificano il tipo. È sottoproprietà di dul:hasTask: vale tra concetti, non tra persone e azioni di una situazione concreta. I soggetti giuridici classificati dal ruolo hanno la posizione corrispondente (normpos:holdsPosition).</rdfs:comment>
+    <rdfs:comment xml:lang="en">The generic relation between a legal role (clo:LegalRole) and a task towards which a legal modal description assigns it some normative position. Its sub-properties specialise the kind of position (Hohfeldian positions and obligation). It is a sub-property of dul:hasTask: the attitude holds between concepts, not between the persons and actions in a concrete situation. The legal subjects that the role classifies hold the corresponding position (normpos:holdsPosition).</rdfs:comment>
     <rdfs:label xml:lang="en">has legal attitude towards</rdfs:label>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
@@ -263,10 +268,6 @@ It is also different from an elementary duty, since obligations usually have
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#defines"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:someValuesFrom rdf:nodeID="Nc5d796ee0eb0437dac04cd7192ac7006"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N816b39724646403493c09438a1081fd8">
-    <rdf:rest rdf:nodeID="N0654870869224fafac021ce080a5c2ee"/>
-    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#AgentRole"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nc4b98587835144ba8650dd1b6a520ea1">
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilityTargetOf"/>
@@ -283,7 +284,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:comment xml:lang="it">Descrizione modale legale che definisce un compito legale per effetto del quale i rapporti giuridici di una funzione legale possono essere modificati dall'esercizio del potere di un'altra parte (la 'liability' di Hohfeld). È correlativa del potere e opposta all'immunità. Non va confusa con la responsabilità civile o penale (vedi legalili:liable-person).</rdfs:comment>
     <rdfs:comment xml:lang="en">A legal modal description that defines a legal task by which the legal relations of some legal function can be changed through another party's exercise of a power (Hohfeld's 'liability', i.e. subjection). Liability is the correlative of Power and the opposite of Immunity. It should not be confused with liability in the ordinary sense of being answerable for a harm (see legalili:liable-person). E.g. an offeree is liable to have a contract formed upon accepting, as a consequence of the offeror's power.</rdfs:comment>
     <rdfs:label xml:lang="en">Liability</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sLiability"/>
     <rdfs:subClassOf rdf:nodeID="N099ef8e37caa411c84c5c823713c6750"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
@@ -294,20 +296,20 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPowerTargetOf">
     <rdfs:label xml:lang="it">è oggetto del potere di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasPowerTowards; usata anche nella restrizione su clo:PowerConferringRule asserita in questo modulo.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasPowerTowards: it relates a task to the agentive role or social agent having a power towards it. It is also used in the restriction on clo:PowerConferringRule asserted in this module.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasPowerTowards: it relates a task to the legal role having a power towards it. It is also used in the restriction on clo:PowerConferringRule asserted in this module.</rdfs:comment>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPowerTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:label xml:lang="en">is power target of</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasRightTowards">
     <rdfs:label xml:lang="it">ha una pretesa verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale al compito sul quale ha una pretesa, come definito da una descrizione di tipo Right. È correlativa di hasDutyTowards sullo stesso compito. Esempio: il locatore ha una pretesa verso il pagamento del canone.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task on which it holds a right, i.e. a claim that another party performs (or refrains from) that task, as defined by a Right description. Correlative of hasDutyTowards on the same task, held by the other party. E.g. the landlord role has a right towards the task of paying the rent.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale al compito sul quale ha una pretesa, come definito da una descrizione di tipo Right. È correlativa di hasDutyTowards sullo stesso compito. Esempio: il locatore ha una pretesa verso il pagamento del canone.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task on which it holds a right, i.e. a claim that another party performs (or refrains from) that task, as defined by a Right description. Correlative of hasDutyTowards on the same task, held by the other party. E.g. the landlord role has a right towards the task of paying the rent.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
@@ -323,9 +325,9 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeTargetOf">
     <rdfs:label xml:lang="it">è oggetto della libertà di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasPrivilegeTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasPrivilegeTowards: it relates a task to the agentive role or social agent having a privilege towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasPrivilegeTowards: it relates a task to the legal role having a privilege towards it.</rdfs:comment>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPrivilegeTowards"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="en">is privilege target of</rdfs:label>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
@@ -335,12 +337,12 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightTargetOf">
     <rdfs:label xml:lang="it">è oggetto della non-pretesa di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasNonRightTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasNonRightTowards: it relates a task to the agentive role or social agent having a non-right towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasNonRightTowards: it relates a task to the legal role having a non-right towards it.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
     <rdfs:label xml:lang="en">is non-right target of</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasNonRightTowards"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
   </rdf:Description>
@@ -351,11 +353,11 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isImmunityTargetOf">
     <rdfs:label xml:lang="it">è oggetto dell'immunità di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasImmunityTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasImmunityTowards: it relates a task to the agentive role or social agent having an immunity towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasImmunityTowards: it relates a task to the legal role having an immunity towards it.</rdfs:comment>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasImmunityTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:label xml:lang="en">is immunity target of</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -366,7 +368,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:comment xml:lang="en">A legal modal description that defines a legal task with respect to which some legal function has no claim against another party's conduct (Hohfeld's 'no-right'). NonRight is the correlative of Privilege and the opposite of Right. E.g. a neighbour has a non-right towards the owner's entering her own land.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:nodeID="N662c0d0e28f94b2192e76c19633f4a7f"/>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sNonRight"/>
     <rdfs:label xml:lang="en">Non-right</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf5c0496e72884d60b7a75df1eb775d7f">
@@ -380,12 +383,12 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isObligationTargetOf">
     <rdfs:label xml:lang="it">è oggetto dell'obbligo di</rdfs:label>
     <rdfs:comment xml:lang="it">Inversa di hasObligationTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasObligationTowards: it relates a task to the agentive role or social agent having an obligation towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasObligationTowards: it relates a task to the legal role having an obligation towards it.</rdfs:comment>
     <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="en">is obligation target of</rdfs:label>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasObligationTowards"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
   </rdf:Description>
@@ -404,12 +407,12 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasDutyTowards">
     <rdfs:label xml:lang="it">ha un dovere verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale al compito che è tenuto a compiere (o a non compiere), come definito da una descrizione di tipo Duty. È correlativa di hasRightTowards. Esempio: il conduttore ha un dovere verso il pagamento del canone.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task it is legally bound to perform (or to refrain from), as defined by a Duty description. Correlative of hasRightTowards on the same task, held by the other party. E.g. the tenant role has a duty towards the task of paying the rent.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale al compito che è tenuto a compiere (o a non compiere), come definito da una descrizione di tipo Duty. È correlativa di hasRightTowards. Esempio: il conduttore ha un dovere verso il pagamento del canone.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task it is legally bound to perform (or to refrain from), as defined by a Duty description. Correlative of hasRightTowards on the same task, held by the other party. E.g. the tenant role has a duty towards the task of paying the rent.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutyTargetOf"/>
     <rdfs:label xml:lang="en">has duty towards</rdfs:label>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
@@ -418,7 +421,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:label xml:lang="it">Incompetenza (disability hohfeldiana)</rdfs:label>
     <rdfs:comment xml:lang="it">Descrizione modale legale che definisce un compito legale che una funzione legale non può giuridicamente compiere per modificare un dato rapporto, mancandone il potere (la 'disability' di Hohfeld). È correlativa dell'immunità e opposta al potere. Non va confusa con la disabilità della persona né con l'incapacità di agire.</rdfs:comment>
     <rdfs:comment xml:lang="en">A legal modal description that defines a legal task which some legal function cannot legally bring about, i.e. it lacks the power to change a given legal relation by its own acts (Hohfeld's 'disability'). Disability is the correlative of Immunity (if A has an immunity, B has a disability towards the same task) and the opposite of Power. E.g. a third party has a disability towards transferring the ownership of goods it does not own.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sDisability"/>
     <rdfs:subClassOf rdf:nodeID="N0eadf00c45964d5cb39d55d9940cb6a8"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="en">Disability</rdfs:label>
@@ -434,13 +438,13 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPrivilegeTowards">
     <rdfs:label xml:lang="it">ha una libertà verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito che è libero di compiere o meno, come definito da una descrizione di tipo Privilege. È correlativa di hasNonRightTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task it is free to perform or not, being under no duty to the contrary, as defined by a Privilege description. Correlative of hasNonRightTowards. E.g. the owner role has a privilege towards the task of entering her land.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito che è libero di compiere o meno, come definito da una descrizione di tipo Privilege. È correlativa di hasNonRightTowards.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task it is free to perform or not, being under no duty to the contrary, as defined by a Privilege description. Correlative of hasNonRightTowards. E.g. the owner role has a privilege towards the task of entering her land.</rdfs:comment>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeTargetOf"/>
     <rdfs:label xml:lang="en">has privilege towards</rdfs:label>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
   </rdf:Description>
@@ -449,21 +453,17 @@ It is also different from an elementary duty, since obligations usually have
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilityTargetOf"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalFunction"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N0654870869224fafac021ce080a5c2ee">
-    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SocialAgent"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
   <rdf:Description rdf:nodeID="N00615b33bd0b44349eafd8a0937fcd3b">
     <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalTask"/>
     <rdf:rest rdf:nodeID="Nf5c0496e72884d60b7a75df1eb775d7f"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLegalAttitudeTargetOf">
     <rdfs:label xml:lang="it">è oggetto di un atteggiamento giuridico di</rdfs:label>
-    <rdfs:comment xml:lang="it">Inversa di hasLegalAttitudeTowards: collega un compito al ruolo agentivo o all'agente sociale che ha una posizione normativa verso di esso.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Inverse of hasLegalAttitudeTowards: it relates a task to the agentive role or social agent that holds some normative position towards it.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Inversa di hasLegalAttitudeTowards: collega un compito al ruolo legale che ha una posizione normativa verso di esso.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Inverse of hasLegalAttitudeTowards: it relates a task to the legal role that holds some normative position towards it.</rdfs:comment>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskOf"/>
-    <rdfs:range rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:label xml:lang="en">is legal attitude target of</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
   </rdf:Description>
@@ -491,9 +491,9 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPowerTowards">
     <rdfs:label xml:lang="it">ha un potere verso</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito mediante il quale può modificare rapporti giuridici, come definito da una descrizione di tipo Power. È correlativa di hasLiabilityTowards. Esempio: il proprietario ha un potere verso il trasferimento della proprietà.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task by whose performance it can change legal relations (its own or others'), as defined by a Power description. Correlative of hasLiabilityTowards. E.g. the owner role has a power towards the task of transferring ownership.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito mediante il quale può modificare rapporti giuridici, come definito da una descrizione di tipo Power. È correlativa di hasLiabilityTowards. Esempio: il proprietario ha un potere verso il trasferimento della proprietà.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task by whose performance it can change legal relations (its own or others'), as defined by a Power description. Correlative of hasLiabilityTowards. E.g. the owner role has a power towards the task of transferring ownership.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
     <rdfs:label xml:lang="en">has power towards</rdfs:label>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLegalAttitudeTowards"/>
@@ -516,7 +516,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:comment xml:lang="it">Descrizione modale legale che definisce un compito legale sul quale una funzione legale ha una pretesa, cioè il diritto che un'altra parte compia (o non compia) quel compito (il 'right' o 'claim' di Hohfeld). È correlativa del dovere e opposta alla non-pretesa. È più ristretta del diritto soggettivo della dottrina italiana, che può includere anche libertà, poteri e immunità.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:nodeID="N57f65bbad6934c2eb45957b6d43aea07"/>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sRight"/>
     <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">an abstract idea of that which is due to a person or governmental body by law, agreements, tradition or nature</rdfs:comment>
     <rdfs:label xml:lang="en">Right</rdfs:label>
   </rdf:Description>
@@ -534,7 +535,8 @@ It is also different from an elementary duty, since obligations usually have
     <rdfs:comment xml:lang="en">A legal modal description that defines a legal task by which the legal relations of some legal function cannot be changed through another party's act (Hohfeld's 'immunity'). Immunity is the correlative of Disability and the opposite of Liability. E.g. an owner has an immunity towards a third party's transfer of her property.</rdfs:comment>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="en">Immunity</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82sImmunity"/>
     <rdfs:subClassOf rdf:nodeID="N1a9f3bb47cd141589bd9a9d7d6a6cfba"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nd216f7fe257c41898c4b8d3cdbd36c5a">
@@ -543,9 +545,9 @@ It is also different from an elementary duty, since obligations usually have
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLiabilityTowards">
     <rdfs:label xml:lang="it">è soggetto a</rdfs:label>
-    <rdfs:comment xml:lang="it">Collega un ruolo agentivo o un agente sociale a un compito con cui un'altra parte, titolare di un potere, può modificarne i rapporti giuridici, come definito da una descrizione di tipo Liability (in senso hohfeldiano). È correlativa di hasPowerTowards.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Relates an agentive role or a social agent to a task by whose performance, by another party holding a power, its own legal relations can be changed, as defined by a Liability description (Hohfeldian sense). Correlative of hasPowerTowards. E.g. the debtor role has a liability towards the task of seizing assets executed under the creditor's power.</rdfs:comment>
-    <rdfs:domain rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6"/>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a un compito con cui un'altra parte, titolare di un potere, può modificarne i rapporti giuridici, come definito da una descrizione di tipo Liability (in senso hohfeldiano). È correlativa di hasPowerTowards.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a legal role to a task by whose performance, by another party holding a power, its own legal relations can be changed, as defined by a Liability description (Hohfeldian sense). Correlative of hasPowerTowards. E.g. the debtor role has a liability towards the task of seizing assets executed under the creditor's power.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
     <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilityTargetOf"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasTask"/>
@@ -583,10 +585,6 @@ It is also different from an elementary duty, since obligations usually have
     <owl:someValuesFrom rdf:nodeID="Nb4fa8646822440de8782b9629649eb75"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N840a37f826ec4626ac6be70e611dcbd6">
-    <owl:unionOf rdf:nodeID="N816b39724646403493c09438a1081fd8"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
   <rdf:Description rdf:nodeID="Ne714d88a818644d5902b9baa8b2082b5">
     <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalTask"/>
     <rdf:rest rdf:nodeID="Naa4a46ede47342a7901db540537200f9"/>
@@ -594,5 +592,337 @@ It is also different from an elementary duty, since obligations usually have
   <rdf:Description rdf:nodeID="N2aef19b3e7e74a1ea61e9d9cd4335ba6">
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
     <rdf:first rdf:nodeID="N236a14b616314d2db6eb561285cf1eb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isRightSelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isRightSelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is right (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è pretesa (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Right to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Right a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sDuty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutySelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutySelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is duty (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è dovere (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Duty to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Duty a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sPrivilege">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeSelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeSelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is privilege (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è privilegio (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Privilege to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Privilege a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sNonRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightSelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightSelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is non-right (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è non-pretesa (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:NonRight to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:NonRight a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sPower">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPowerSelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPowerSelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is power (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è potere (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Power to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Power a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sLiability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilitySelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilitySelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is liability (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è soggezione (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Liability to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Liability a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sImmunity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isImmunitySelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isImmunitySelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is immunity (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è immunità (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Immunity to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Immunity a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sDisability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilitySelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilitySelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is disability (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è incapacità (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Disability to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Disability a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82sObligation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isObligationSelf"/>
+    <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isObligationSelf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is obligation (self)</rdfs:label>
+    <rdfs:label xml:lang="it">è obbligo (riflessiva)</rdfs:label>
+    <rdfs:comment xml:lang="en">Auxiliary property that relates every normpos:Obligation to itself. It selects the descriptions of this kind in the property chain of normpos:isAssignedPosition, and is not meant to be asserted in data.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Proprietà ausiliaria che collega ogni normpos:Obligation a sé stessa. Seleziona le descrizioni di questo tipo nella catena di normpos:isAssignedPosition; non va asserita nei dati.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Normative position</rdfs:label>
+    <rdfs:label xml:lang="it">Posizione normativa</rdfs:label>
+    <rdfs:comment xml:lang="en">A legal modal description that places a legal role, and the legal subjects it classifies, in a normative relation to a legal task: one of the eight positions of Hohfeld, or an obligation. Roles are assigned positions (normpos:isAssignedPosition), legal subjects hold them (normpos:holdsPosition).</rdfs:comment>
+    <rdfs:comment xml:lang="it">Descrizione modale legale che pone un ruolo legale, e i soggetti giuridici che esso classifica, in una relazione normativa con un compito legale: una delle otto posizioni di Hohfeld, o un obbligo. Ai ruoli sono assegnate posizioni (normpos:isAssignedPosition), i soggetti giuridici le hanno (normpos:holdsPosition).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalModalDescription"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isAssignedPosition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is assigned position</rdfs:label>
+    <rdfs:label xml:lang="it">ha assegnata la posizione</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a legal role to a normative position. It is inferred, for each kind of position, when the role has the attitude of that kind towards a task that a position of the same kind defines: e.g. the landlord role has a right towards the task of paying the rent, and some normpos:Right defines that task. The tenant role, which has a duty towards the same task, is assigned the duty and not the right.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Collega un ruolo legale a una posizione normativa. È inferita, per ogni tipo di posizione, quando il ruolo ha l'atteggiamento di quel tipo verso un compito definito da una posizione dello stesso tipo: ad es. il locatore ha una pretesa verso il pagamento del canone, e una normpos:Right definisce quel compito. Al conduttore, che ha un dovere verso lo stesso compito, è assegnato il dovere e non la pretesa.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPositionAssignedTo"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cRight0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cDuty0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cPrivilege0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cNonRight0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cPower0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cLiability0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cImmunity0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cDisability0"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82cObligation0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPositionAssignedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is position assigned to</rdfs:label>
+    <rdfs:label xml:lang="it">è posizione assegnata a</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of isAssignedPosition: it relates a normative position to a legal role that has it.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Inversa di isAssignedPosition.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#holdsPosition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">holds position</rdfs:label>
+    <rdfs:label xml:lang="it">ha la posizione</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a legal subject, either a human being or a social agent, to a normative position that it holds. It is inferred when a legal role that is assigned the position classifies the subject (dul:isClassifiedBy): e.g. a company that is classified by the landlord role holds the right to the payment of the rent. Subjects do not have attitudes towards tasks directly: only roles have them.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Collega un soggetto giuridico, essere umano o agente sociale, a una posizione normativa che ha. È inferita quando un ruolo legale a cui è assegnata la posizione classifica il soggetto (dul:isClassifiedBy): ad es. una società classificata dal ruolo di locatore ha la pretesa al pagamento del canone. I soggetti non hanno atteggiamenti diretti verso i compiti: li hanno solo i ruoli.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalSubject"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPositionHeldBy"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nnp82h0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPositionHeldBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is position held by</rdfs:label>
+    <rdfs:label xml:lang="it">è posizione di</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of holdsPosition: it relates a normative position to a legal subject that holds it.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Inversa di holdsPosition.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+    <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#Position"/>
+    <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalSubject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82h0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
+    <rdf:rest rdf:nodeID="Nnp82h1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82h1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isAssignedPosition"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cRight0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasRightTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cRight1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cRight1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cRight2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cRight2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isRightSelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDuty0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasDutyTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cDuty1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDuty1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cDuty2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDuty2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutySelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPrivilege0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPrivilegeTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cPrivilege1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPrivilege1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cPrivilege2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPrivilege2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeSelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cNonRight0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasNonRightTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cNonRight1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cNonRight1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cNonRight2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cNonRight2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightSelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPower0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasPowerTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cPower1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPower1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cPower2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cPower2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPowerSelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cLiability0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasLiabilityTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cLiability1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cLiability1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cLiability2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cLiability2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilitySelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cImmunity0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasImmunityTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cImmunity1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cImmunity1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cImmunity2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cImmunity2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isImmunitySelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDisability0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasDisabilityTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cDisability1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDisability1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cDisability2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cDisability2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilitySelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cObligation0">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#hasObligationTowards"/>
+    <rdf:rest rdf:nodeID="Nnp82cObligation1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cObligation1">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+    <rdf:rest rdf:nodeID="Nnp82cObligation2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82cObligation2">
+    <rdf:first rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isObligationSelf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isRightTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kDuty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kDuty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDutyTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kRight"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kPrivilege">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPrivilegeTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kNonRight"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kNonRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isNonRightTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kPrivilege"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kPower">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isPowerTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kLiability"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kLiability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isLiabilityTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kPower"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kImmunity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isImmunityTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kDisability"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nnp82kDisability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/normativepositions.owl#isDisabilityTargetOf"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:subClassOf rdf:nodeID="Nnp82kImmunity"/>
   </rdf:Description>
 </rdf:RDF>

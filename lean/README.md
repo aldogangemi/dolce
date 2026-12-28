@@ -1,4 +1,4 @@
-# DUL 4.6, DOLCE-Zero 1.7 and Framester 1.9.4 (proposed) in Lean 4
+# DUL 4.6, DOLCE-Zero 1.7, Framester 1.9.4 and CLO 8.7 in Lean 4
 
 A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.6) and `../d0.owl` (DOLCE-Zero 1.7,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
@@ -7,13 +7,13 @@ non-entailments, and two Lean-only mereology axioms.
 The project uses Lean 4.33.0 and only Lean's core library, with no Mathlib. A clean `lake build`
 takes about 20 minutes, almost all of it spent checking the models. On a machine with 16 GB of
 memory or less, build the large models one at a time: `DUL.Model`, `DUL.D0.Model`, then
-`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, then `lake build`. To build only Framester or only the
-Core Legal Ontology, run `lake build Framester` or `lake build CLO` (about 2 minutes).
+`Bridge.Model.Defs`, `Bridge.Model.Axioms1` … `Axioms11`, and `CLO.Model.Axioms5` … `Axioms8`, then `lake build`. To build only Framester or only the
+Core Legal Ontology, run `lake build Framester` or `lake build CLO` (the latter takes about 5 minutes).
 
 The same pipeline also translates three DOLCE branch modules (DOLCE-basic, n-ary relations,
 epistemic) and a draft DUL–DOLCE alignment; see [DOLCE branches and the bridge](#dolce-branches-and-the-dul-dolce-bridge).
-It also translates the [Framester schema](#framester-schema-194-proposed) with its lexical vocabularies, and the
-[Core Legal Ontology](#core-legal-ontology-86) with its two extensions.
+It also translates the [Framester schema](#framester-schema-194) with its lexical vocabularies, and the
+[Core Legal Ontology](#core-legal-ontology-87) with its two extensions.
 
 ## What is translated
 
@@ -120,7 +120,7 @@ inverses, symmetry, asymmetry, chains and `range ⊑ ∃` over the edges only, u
 row as a witness (`row = orAll edges`). Generated model files are split into a `Defs` module and
 chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
-## Framester schema 1.9.4 (proposed)
+## Framester schema 1.9.4
 
 `../framester/` holds the schema with the changes agreed with its author (see its README) and all its
 imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
@@ -133,8 +133,8 @@ import closure, over DUL 4.6 and d0:
 | `Framester.WordNet` | `Wn`: `wn_` | 188 |
 | `Framester.FrameNet` | `Fn`: `fn_` | 497 |
 | `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 189 |
-| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 405 |
-| Total, besides DUL and d0: 131 classes, 257 object and 69 data properties | | 1377 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 406 |
+| Total, besides DUL and d0: 130 classes, 257 object and 69 data properties | | 1378 |
 
 `...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
 Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
@@ -146,13 +146,15 @@ individuals are not translated.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 223 classes satisfiable together (268 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 222 classes satisfiable together (267 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
 | A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
 | A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
 | One role can classify an object and an event (since DUL 4.6) | `Independence.role_of_object_and_event` |
 | Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
 | All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
+| `sem:InformationEntity ≡ dul:InformationEntity` (final 1.9.4): every DUL information entity is an expression or a manifestation, and denotes a reference or has a meaning | `informationEntity_expression_or_manifestation`, `informationEntity_meaningful` |
+| Only the top class is shared: an expression need be neither an `InformationObject` nor an `InformationRealization`, and what `realizes` an information object need not be its manifestation | `Independence.expression_neither_object_nor_realization`, `realization_not_manifestation` |
 | The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
 
 `Framester/Projective.lean` states the projective semantics on relations, independently of the OWL schema:
@@ -165,58 +167,73 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 23 intended readings with it.
+`tools/check_intended.py` checks 27 intended readings with it. HermiT also finds these three axioms consistent with the schema, with no
+unsatisfiable class: `InformationObject ⊑ sem:Expression`, `InformationRealization ⊑ sem:Manifestation`, `realizes ⊑ sem:isManifestationOf`.
+They would align the classes below the top one; they are not part of 1.9.4.
 
-## Core Legal Ontology 8.6
+## Core Legal Ontology 8.7
 
-`../clo/` holds copies of the three files of [corelegalontology](https://github.com/aldogangemi/corelegalontology).
-CLO asks for DUL 4.3; here it is checked against DUL 4.6.
+`../clo/` holds copies of the three files of [corelegalontology](https://github.com/aldogangemi/corelegalontology),
+with the changes decided by its author on 28 December 2026 after the first verification (of 8.6). CLO asks for DUL 4.3; here it
+is checked against DUL 4.6.
 
 | Module | Suffix, prefix | Classes | Object properties | Axioms |
 |---|---|---|---|---|
-| `CLO.Core` (corelegal.owl 8.6) | `Cl`, `clo_` | 51 | 2 | 119 |
-| `CLO.Positions` (normativepositions.owl 8.1) | `Np`, `np_` | 9 | 20 | 105 |
-| `CLO.Ili` (legalili.owl 8.2) | `Li`, `lili_` | 9 | 0 | 13, plus 29 individuals in `CLO.IliData` |
+| `CLO.Core` (corelegal.owl 8.7) | `Cl`, `clo_` | 52 | 2 | 121 |
+| `CLO.Positions` (normativepositions.owl 8.2) | `Np`, `np_` | 10 | 33 | 147 |
+| `CLO.Ili` (legalili.owl 8.3) | `Li`, `lili_` | 9 | 0 | 13, plus 29 individuals in `CLO.IliData` |
 
 `CLO.TheoryClo` joins them with DUL and d0; `CLO.TheoryWithKeysClo` adds DUL's keys.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 161 classes satisfiable together (238 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 163 classes satisfiable together (245 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
 | The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
-| The 8.6 pattern works: a human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
+| A human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
 | A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
 | Two axioms are redundant: `LegalConcept ⊑ ∃isConceptUsedIn.LegalNorm`, `LegalRole ⊑ ∃isDefinedIn.LegalDefinition` | `Theorems.concept_used_redundant`, `role_defined_redundant` |
 
-Where the axioms and the comments part:
+**Positions.** Roles have attitudes towards tasks, a role is assigned the positions that define those tasks, and the legal subjects
+it classifies hold them:
 
-| | Finding | Where |
+    hasRightTowards ∘ isDefinedIn ∘ isRightSelf ⊑ isAssignedPosition        (and so for the other eight kinds)
+    isClassifiedBy ∘ isAssignedPosition ⊑ holdsPosition
+
+`isRightSelf` relates each `Right` to itself, so the chain ends only in rights. Without it, the tenant, whose duty is about the
+same task as the landlord's right, would be assigned that right too.
+
+| Result | Where |
+|---|---|
+| Whatever a role with a position classifies holds it, and is a legal subject | `Theorems.classified_holds`, `assigned_*` |
+| A company classified by the landlord role can hold the right and not the duty, and a human tenant the duty and not the right | `Independence.right_and_duty_holders` |
+| Every position is assigned to some legal function | `Theorems.function_of_*` |
+| Social agents have no attitude directly; legal assets are assigned no position | `Theorems.socialAgent_no_attitude`, `asset_no_position` |
+| Correlatives: a role has a right towards a task only if some role has a duty towards it, and so on, both ways | `Theorems.right_has_duty`, ... |
+
+The findings on 8.6:
+
+| | Finding | Status in 8.7 |
 |---|---|---|
-| L1 | Only roles can hold a position. The domain of `hasLegalAttitudeTowards` and its sub-properties names social agents too, but they are under `hasTask`, whose domain is `Role` | `Theorems.positions_only_of_roles`, `socialAgent_no_position` |
-| L2 | The will evidence and consciousness evidence included with `includesObject` become DUL `Object`s, besides being situations | `Theorems.included_will_is_object`, `included_consciousness_is_object` |
-| L3 | Every legal norm has a legal text and a legal document, so an unwritten custom is not a `LegalNorm`; `lili:Law` mentions "customary rules" | `Theorems.norm_has_document`, `unwritten_not_norm` |
-| L4 | The cognitive event in a legal cognitive fact may be that of a person who is not in the fact | `Independence.event_of_someone_else` |
-| L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition: `Status` is not a `LegalConcept` | `Independence.status_norm_not_constitutive` |
-| L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | `Independence.extenuating_without_crime` |
-| L7 | Natural and human legal facts can overlap | `Independence.natural_human_overlap` |
-| L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | `Theorems.unplayed_role_is_agentRole`, `asset_needs_nonagent` |
-| L9 | A judgment procedure exists only if some legal case does | `Theorems.procedure_has_case` |
-| L10 | A legally constructed institution need not be a legal subject | `Independence.institution_not_subject` |
-| L11 | Correlatives are described only in comments: a right can exist with no duty on the task | `Independence.right_without_duty` |
+| L1 | Only roles could hold a position, although the domain named social agents | resolved, as above |
+| L2 | Will and consciousness evidences became DUL `Object`s | resolved with `isSettingFor`: `Independence.will_not_object` |
+| L3 | Every legal norm has a legal text and document, so an unwritten custom is no `LegalNorm` | intended (`Theorems.norm_has_document`); customs are `SocialNorm`s and can be members of `lili:Law`: `Independence.custom_is_social_norm` |
+| L4 | The cognitive event in a legal cognitive fact may be that of a person who is not in the fact | intended: `Independence.event_of_someone_else` |
+| L5 | A norm that defines a `Status` is not thereby constitutive or a legal definition | open: `Independence.status_norm_not_constitutive` |
+| L6 | An extenuating circumstance need not be in the setting of a crime; an aggravating one must | open: `Independence.extenuating_without_crime` |
+| L7 | Natural and human legal facts can overlap | open: `Independence.natural_human_overlap` |
+| L8 | A role that nothing plays is an `AgentRole`, so a `LegalAsset` needs a non-agent that plays it | open: `Theorems.unplayed_role_is_agentRole`, `asset_needs_nonagent` |
+| L9 | A judgment procedure exists only if some legal case does | open: `Theorems.procedure_has_case` |
+| L10 | A legally constructed institution need not be a legal subject | open: `Independence.institution_not_subject` |
+| L11 | Correlatives were described only in comments | resolved, as above |
 
 **Hohfeld** (`CLO/Hohfeld.lean`, Lean-only). With holder, counterparty and task, the correlatives hold by
 definition. The opposites need care: duty is opposed to the privilege of *not* doing the task, and
 opposing duty and privilege on the same task would exclude every duty (`same_task_opposites_absurd`).
 The ontology's binary properties drop the counterparty. Correlativity survives this projection
 (`has_right_duty` and the others), opposition does not (`has_power_and_disability`), so the binary
-properties should not be declared disjoint. `CLO/Correlatives.lean` adds the four correlativity axioms and shows that
-any model can be given them by changing only the position properties (`correlative`, `correlative_core`).
+properties are not declared disjoint (`Independence.power_and_disability`).
 
-`tools/check_clo_proposals.py` applies possible repairs to a copy: `isSettingFor` in place of
-`includesObject` (L2), the chain `includesEvent ∘ involvesAgent ⊑ includesAgent` (L4), `ExtenuatingCircumstance ⊑
-∃hasSetting.Crime` (L6), disjoint natural and human facts (L7), the correlatives (L11). HermiT 1.4.5 finds all
-of them together consistent with DUL 4.6, d0 and an instance of every CLO class. Lean has not checked this patched version.
-HermiT also finds the unchanged modules consistent, with no unsatisfiable class.
+HermiT 1.4.5 also finds the three modules with DUL 4.6 and d0 consistent, with no unsatisfiable class.
 
 ## How the models are checked
 
@@ -260,7 +277,7 @@ Bridge/Axioms.lean, Bridge/Model/          generated: bridge axioms and the join
 Bridge/Theorems.lean, Bridge/Frictions.lean, hand-written: bridge entailments, friction points,
   Bridge/Independence.lean                   and their non-entailment
 CLO/{Core,Positions,Ili}/, CLO/Model/      generated: CLO vocabulary, axioms, model
-CLO/Correlatives.lean, CLO/IliData.lean    generated by tools/gen_clo.py
+CLO/IliData.lean                           generated by tools/gen_clo.py
 CLO/Joint, Theorems, Independence, Hohfeld hand-written
 Framester/                                 generated, except Literal, Projective, TimeIndexed, Theorems, Independence
 tools/                                     generators (Python, needs rdflib; HermiT scripts need owlready2 + Java)

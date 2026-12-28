@@ -196,7 +196,15 @@ class Gen:
         t = a[0]
         if t == 'sub': return self.sub(a[1], a[2])
         if t == 'equiv': return self.equiv(a[1], a[2])
-        if t == 'gsub' and a[1][1][1][0] != 'some':
+        if t == 'gsub' and a[1][0] == a[2][0] == 'some' and a[1][2] == a[2][2] == ('name', 'Thing') \
+                and not isinstance(a[1][1], tuple) and not isinstance(a[2][1], tuple):
+            P, Q = a[1][1], a[2][1]          # ∃P.⊤ ⊑ ∃Q.⊤
+            m_ = f"m_dom_{P}"
+            self.masks[m_], self.masks['m_Top'] = self.sat(a[1]), range(self.N)
+            return (f"fun x h => ({K}.someL (n := N) (A := {m_}) (R := rl_{Q}) (D := m_Top) {CHK} {CHK} x\n"
+                    f"    ({K}.someRevL (n := N) (C := {m_}) (R := rl_{P}) (D := m_Top) {CHK} x\n"
+                    f"      (h.imp fun y hy => ⟨hy.1, (by decide +kernel : ∀ z : E, m_Top.testBit z.val = true) y⟩))).imp fun _ hy => ⟨hy.1, trivial⟩")
+        if t == 'gsub' and (a[1][0] != 'and' or a[1][1][1][0] != 'some'):
             return None
         if t == 'gsub':
             ((_, A), (_, P, (_, D))), (_, Q, (_, F)) = a[1][1], a[2]
@@ -255,8 +263,8 @@ class Gen:
                     f"((tinv_{p} z x).mpr h1) ((tinv_{p} z y).mpr h2)")
         if t == 'chain':
             if len(a[1]) == 3:
-                (P1, P2, P3), T, X = a[1], a[2], f"aux_{a[2]}"
-                assert self.aux[X] == [P1, P2]
+                (P1, P2, P3), T = a[1], a[2]
+                X = next(x for x, c in self.aux.items() if x.startswith(f"aux_{T}") and c == [P1, P2])
                 self.els.update([f"rl_{P1}", f"rl_{X}"])
                 return (f"fun x y z w h1 h2 h3 => {K}.chainE (n := N) (R := rl_{X}) (S := rl_{P3}) (T := rl_{T}) (ER := el_rl_{X}) {CHK} x z w "
                         f"({K}.chainE (n := N) (R := rl_{P1}) (S := rl_{P2}) (T := rl_{X}) (ER := el_rl_{P1}) {CHK} x y z h1 h2) h3")

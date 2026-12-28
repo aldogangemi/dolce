@@ -9,7 +9,8 @@
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>Core Legal Ontology (CLO)</rdfs:label>
-    <owl:versionInfo>8.6</owl:versionInfo>
+    <owl:versionInfo>8.7</owl:versionInfo>
+    <owl:versionInfo>In 8.7 (2026-12-28): clo:IntentionalityEvidence and clo:WillEvidence are related to the will and to the consciousness they depend on with dul:isSettingFor instead of dul:includesObject, whose range made those situations dul:Objects. New class clo:SocialNorm under dul:Norm, for norms that a community follows without a legal text, such as unwritten customs, which cannot be instances of clo:LegalNorm. Comments of clo:LegalCognitiveFact: the cognitive event that the fact includes may be that of an agent that the fact does not include.</owl:versionInfo>
     <owl:versionInfo>In 8.6 (2026-12-14): clo:LegalSubject is no longer a social person by definition. It is a dul:Agent that is either a human being (dul:NaturalPerson) or a social agent (dul:SocialAgent); only the social ones are introduced by a legal definition. The human being is itself the legal subject: the second individual of the earlier pattern (a social person acted for by a natural person) is gone. clo:LegalCognitiveFact requires dul:includesAgent some clo:LegalSubject, replacing the natural person that acts for a legal subject. clo:LegalDefinition is a constitutive norm that introduces a social agent or defines a legal role, so that a status such as that of persona fisica can classify human beings without constituting a new individual.</owl:versionInfo>
     <owl:versionInfo>In 8.5 (2026-12-14): clo:ConsciousnessEvidence now requires dul:includesAgent some (clo:RationalAgent and clo:LegalSubject), instead of some clo:RationalAgent: the consciousness is ascribed to the legal subject, while the cognitive events remain those of the human being (dul:NaturalPerson) through whom the subject acts.</owl:versionInfo>
     <owl:versionInfo>In 8.4 (2026-12-14): annotations only. The Italian comments no longer call dul:NaturalPerson a "persona fisica": in law that term (legal English "natural person") names a legal subject, while dul:NaturalPerson is the human being as a physical agent, here "persona naturale". The gloss of clo:RationalAgent now takes legal subjects, not the human beings acting for them, as typical instances. Terminological note added to clo:LegalSubject.</owl:versionInfo>
@@ -21,8 +22,8 @@ In 7.4, removed some classes that are no more in imported ontologies and were wr
 7.3 simplifies some restrictions; also required a fix on DOLCE-Ultralite.
 7.2 fixes some dead ends in obsolete imports, as well as the compatibility of clo:LegalSubject with dul:Person.
 7.1 improves on the cognitive aspects of legal facts.</owl:versionInfo>
-    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal-8.6.owl"/>
-    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal-8.5.owl"/>
+    <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal-8.7.owl"/>
+    <owl:priorVersion rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal-8.6.owl"/>
     <rdfs:comment>The Core Legal Ontology: legal descriptions (norms, constitutive and regulative; principles; contracts; judicial decisions), legal concepts (roles, functions, assets, tasks, parameters), legal subjects, legal facts (natural, institutional, acts, transactions, cognitive facts, cases, crimes) and legal texts/documents, as a specialisation of DOLCE+DnS Ultralite (DUL). Hohfeldian normative positions are in normativepositions.owl; lexical anchors from the LOIS Legal Inter-Lingual Index are in legalili.owl.</rdfs:comment>
     <dc:creator>Aldo Gangemi</dc:creator>
     <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
@@ -49,7 +50,7 @@ In 7.4, removed some classes that are no more in imported ontologies and were wr
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalCognitiveFact">
-    <rdfs:comment xml:lang="it">Fatto giuridico (ad es. volontà, accordo, errore) che fa da contesto a un soggetto giuridico a cui il fatto è ascritto, a un essere umano (dul:NaturalPerson) di cui è l'evento cognitivo (lo stesso individuo, quando il soggetto è una persona fisica), a un contenuto mentale (descrizione o concetto), ad almeno un oggetto informativo che lo esprime e a un evento cognitivo di quella persona. È rilevante quando rientra nell'ambito di una norma; l'intenzionalità dipende dalla volontà, che dipende dalla consapevolezza.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Fatto giuridico (ad es. volontà, accordo, errore) che fa da contesto a un soggetto giuridico a cui il fatto è ascritto, a un essere umano (dul:NaturalPerson) (lo stesso individuo, quando il soggetto è una persona fisica), a un contenuto mentale (descrizione o concetto), ad almeno un oggetto informativo che lo esprime e a un evento cognitivo, di norma di quella persona, ma che può essere anche di un'altra persona, non necessariamente inclusa nel fatto. È rilevante quando rientra nell'ambito di una norma; l'intenzionalità dipende dalla volontà, che dipende dalla consapevolezza.</rdfs:comment>
     <rdfs:label xml:lang="it">Fatto legale cognitivo</rdfs:label>
     <rdfs:label xml:lang="en">Legal cognitive fact</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -60,7 +61,7 @@ In 7.4, removed some classes that are no more in imported ontologies and were wr
     <rdfs:subClassOf rdf:nodeID="N2de3a76f80774be5b8accf73405438f3"/>
     <rdfs:subClassOf rdf:nodeID="N2ee2bbacfebe40279b3cfa5f0e35776b"/>
     <rdfs:subClassOf rdf:nodeID="N07933c53de4146708248a36d70e74937"/>
-    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legal Cognitive Facts (e.g. Will, Agreements, Mistakes) are legal facts, which are settings for a NaturalPerson, some Description or Concept, at least one InformationObject, and some CognitiveEvent of that NaturalPerson.
+    <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legal Cognitive Facts (e.g. Will, Agreements, Mistakes) are legal facts, which are settings for a NaturalPerson, some Description or Concept, at least one InformationObject, and some CognitiveEvent, usually of that NaturalPerson. The event can also be that of another person, whom the fact need not include (since 8.7 this is stated explicitly).
 In other words, cognitive facts are assumed to be contexts for some mental content (Description, Concept, etc.), which is expressed by some InformationObject, and conceptualized by an Agent during a CognitiveEvent. 
 Moreover, a cognitive fact is legally relevant when it falls under the scope of some Norm.
 Cognitive facts either satisfy (parts of) existing social and legal norms, or are cases of non-conformity.
@@ -380,7 +381,7 @@ Among legal functions, so-called Primary Functions (e.g. Son, Heir, Citizen) are
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalNorm">
-    <rdfs:comment xml:lang="it">Regolamentazione che ha un'obbligazione di un agente come parte: guida esplicita alla condotta, pubblica ed esigibile, che i membri di una comunità sono tenuti a seguire. È espressa da un testo legale, descritta da un principio di diritto e adottata da un agente collettivo. Nota: l'espressione testuale obbligatoria esclude le consuetudini non scritte.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Regolamentazione che ha un'obbligazione di un agente come parte: guida esplicita alla condotta, pubblica ed esigibile, che i membri di una comunità sono tenuti a seguire. È espressa da un testo legale, descritta da un principio di diritto e adottata da un agente collettivo. Nota: l'espressione testuale obbligatoria esclude le consuetudini non scritte, che sono clo:SocialNorm.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
     <rdfs:subClassOf rdf:nodeID="Ne279b7da9d90454c9e309976d024f20b"/>
     <rdfs:subClassOf rdf:nodeID="N1fa86e9039e7417590aff564f87175cb"/>
@@ -767,7 +768,7 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
   <rdf:Description rdf:nodeID="Ncfecfb52b19041f8bdaa10e9fcf1f346">
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#ConsciousnessEvidence"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesObject"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nece0e451bf1341779d17fe17e3ee1e3f">
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
@@ -1000,7 +1001,7 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Ncbea9d77f04541bfb4a8c1d8de4a3724">
-    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesObject"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#WillEvidence"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
   </rdf:Description>
@@ -1022,5 +1023,19 @@ Here this is modelled as a quality q-located at some region 'admitted by' a lega
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#LegalDescription"/>
     <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDefinedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#SocialNorm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Social norm</rdfs:label>
+    <rdfs:label xml:lang="it">Norma sociale</rdfs:label>
+    <rdfs:comment xml:lang="en">A norm that the members of a community follow, and expect each other to follow, by shared practice or conviction, without needing a legal text that expresses it: customs, usages, conventions, rules of etiquette. An unwritten custom is a social norm and cannot be a clo:LegalNorm, which has to be expressed by a clo:LegalText. The two classes are not disjoint: a social norm that is received or codified in a legal text can be a legal norm too. Added in CLO 8.7.</rdfs:comment>
+    <rdfs:comment xml:lang="it">Norma che i membri di una comunità seguono, e si aspettano che gli altri seguano, per pratica o convinzione condivisa, senza bisogno di un testo legale che la esprima: consuetudini, usi, convenzioni, regole di etichetta. Una consuetudine non scritta è una norma sociale e non può essere una clo:LegalNorm, che deve essere espressa da un clo:LegalText. Le due classi non sono disgiunte: una norma sociale recepita o codificata in un testo legale può essere anche una norma legale. Aggiunta in CLO 8.7.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Norm"/>
+    <rdfs:subClassOf rdf:nodeID="Nclo87a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nclo87a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl#isAdoptedBy"/>
+    <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#CollectiveAgent"/>
   </rdf:Description>
 </rdf:RDF>
