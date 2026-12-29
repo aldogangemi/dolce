@@ -34,9 +34,8 @@
   "page_text": ["InformationObject"],
   "photocopy_of_page": ["PhysicalObject"],
   "copy_text": ["InformationObject"],
-  "unrealized_text": ["InformationObject"],
   "odd_manifestation": ["PhysicalObject"]},
- "reserved": ["carl", "being_buyer", "last_week", "solo_event", "solo_walker", "anna", "role_theme", "some_region", "occurrence", "occurrence_2", "john", "saxophone", "role_buyer", "role_goods", "frame_buy", "page", "page_text", "photocopy_of_page", "copy_text", "unrealized_text", "odd_manifestation"],
+ "reserved": ["carl", "being_buyer", "last_week", "solo_event", "solo_walker", "anna", "role_theme", "some_region", "occurrence", "occurrence_2", "john", "saxophone", "role_buyer", "role_goods", "frame_buy", "page", "page_text", "photocopy_of_page", "copy_text", "odd_manifestation"],
  "edges": [
   ["hasParticipant", "solo_event", "solo_walker"],
   ["isClassifiedBy", "solo_event", "role_theme"],
@@ -72,5 +71,5 @@
   ["realizes", "page", "page_text"],
   ["sem_isManifestationOf", "photocopy_of_page", "page"],
   ["realizes", "photocopy_of_page", "copy_text"],
-  ["sem_isManifestationOf", "odd_manifestation", "unrealized_text"],
+  ["sem_isManifestationOf", "odd_manifestation", "page_text"],
   ["realizes", "odd_manifestation", "copy_text"]]}

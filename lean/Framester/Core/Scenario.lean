@@ -38,7 +38,6 @@ abbrev page : Framester.Core.Model.E := ⟨253, by decide⟩
 abbrev page_text : Framester.Core.Model.E := ⟨254, by decide⟩
 abbrev photocopy_of_page : Framester.Core.Model.E := ⟨255, by decide⟩
 abbrev copy_text : Framester.Core.Model.E := ⟨256, by decide⟩
-abbrev unrealized_text : Framester.Core.Model.E := ⟨257, by decide⟩
-abbrev odd_manifestation : Framester.Core.Model.E := ⟨258, by decide⟩
+abbrev odd_manifestation : Framester.Core.Model.E := ⟨257, by decide⟩
 
 end Framester.Core.Scenario

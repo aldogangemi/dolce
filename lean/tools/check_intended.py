@@ -50,6 +50,7 @@ IMPOSSIBLE = {
     'a semiotic expression is no DUL information object': ':i a sem:Expression . ' + NOTC(':i', 'dul:InformationObject'),
     'a semiotic manifestation is no DUL realization': ':i a sem:Manifestation . ' + NOTC(':i', 'dul:InformationRealization'),
     'a photocopy does not denote what the page denotes': ':i sem:isManifestationOf :j . :j a dul:PhysicalObject ; sem:denotes :k . ' + NOT(':i', 'sem:denotes', ':k'),
+    'an information object without realization': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty dul:isRealizedBy ; owl:maxCardinality 0 ] .',
     'a realization of a physical page': ':i dul:realizes :j . :j a dul:PhysicalObject .',
     'an information entity is neither object nor realization': ':i a dul:InformationEntity . ' + NOTC(':i', 'dul:InformationObject') + NOTC(':i', 'dul:InformationRealization'),
     'a DUL information object expresses no meaning': ':i a dul:InformationObject , [ a owl:Restriction ; owl:onProperty sem:expresses ; owl:maxCardinality 0 ] .',

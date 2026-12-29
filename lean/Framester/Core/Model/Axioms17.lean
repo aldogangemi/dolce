@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:label_FE ⊑ sem:denotes` -/
+theorem ax_fn_label_FE_sub_sem_denotes : ∀ x y, fn_label_FE x y → sem_denotes x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_label_FE) (S := rl_sem_denotes) (by decide +kernel)
 /-- `fn:lexUnitFrame ⊑ fs:subsumedUnder` -/
 theorem ax_fn_lexUnitFrame_sub_fs_subsumedUnder : ∀ x y, fn_lexUnitFrame x y → fs_subsumedUnder x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_lexUnitFrame) (S := rl_fs_subsumedUnder) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_wn_holonymOf_sub_fs_intensionalComponent : ∀ x y, wn_holonymOf x y 
 /-- `wn:holonymOf ⊑ sem:relatedMeaning` -/
 theorem ax_wn_holonymOf_sub_sem_relatedMeaning : ∀ x y, wn_holonymOf x y → sem_relatedMeaning x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_holonymOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:hypernymOf ⊑ isSpecializedBy` -/
-theorem ax_wn_hypernymOf_sub_isSpecializedBy : ∀ x y, wn_hypernymOf x y → isSpecializedBy x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_hypernymOf) (S := rl_isSpecializedBy) (by decide +kernel)
 
 end Framester.Core.Model

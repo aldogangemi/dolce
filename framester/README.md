@@ -22,6 +22,8 @@ changes of 1.9.4 from 1.9.3, items 10 and 11 are new in 1.9.5:
 10. The classes below it are equivalent too: `dul:InformationObject ≡ sem:Expression`,
     `dul:InformationRealization ≡ sem:Manifestation`. `dul:realizes ⊑ sem:isManifestationOf`, which is more
     general: it also holds when a concrete information is transposed into another, as in a photocopy of a page.
+    `dul:InformationObject ⊑ ∃isRealizedBy.InformationRealization`: every information object has a realization,
+    not only a manifestation.
 11. `dul:expresses skos:closeMatch sem:expresses`: an intensional mapping only. `dul:expresses` reaches any
     social object, so their extensions overlap and neither includes the other.
 

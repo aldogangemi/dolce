@@ -133,8 +133,8 @@ import closure, over DUL 4.6 and d0:
 | `Framester.WordNet` | `Wn`: `wn_` | 188 |
 | `Framester.FrameNet` | `Fn`: `fn_` | 497 |
 | `Framester.Lexica` (VerbNet, Preposition Project, OntoWordNet-to-DUL, PropBank, MetaNet) | `Lx`: `vn_ poOld_ o2d_ pb_ mn_` | 189 |
-| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 409 |
-| Total, besides DUL and d0: 130 classes, 257 object and 69 data properties | | 1381 |
+| `Framester.Core` (the schema itself, with OntoLex, Lemon and BabelNet terms) | `Fs`: `fs_ ontolex_ lemon_ bn_ trope_ po_` | 410 |
+| Total, besides DUL and d0: 130 classes, 257 object and 69 data properties | | 1382 |
 
 `...Old_` marks ontologydesignpatterns.org IRIs that the schema equates with its w3id.org ones.
 Data values live in `Framester.Literal`, where the datatypes are definitions with disjoint value
@@ -146,7 +146,7 @@ individuals are not translated.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 222 classes satisfiable together (273 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 222 classes satisfiable together (272 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
 | A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
 | A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
@@ -154,9 +154,9 @@ individuals are not translated.
 | Playing a role at a time, stated as a `Classification`, implies `playsRoleIn`; the time interval and the role are not classified by it | `TimeIndexed.playsRoleIn_of_at`, `Independence.buyer_at_a_time` |
 | All entities included in one `Classification` are classified by all its concepts, so it should include one of each | `TimeIndexed.classification_crosses` |
 | `sem:InformationEntity ≡ dul:InformationEntity` (final 1.9.4): every DUL information entity is an expression or a manifestation, and denotes a reference or has a meaning | `informationEntity_expression_or_manifestation`, `informationEntity_meaningful` |
-| `InformationObject ≡ sem:Expression`, `InformationRealization ≡ sem:Manifestation` (1.9.5): every information object has a manifestation, every realization realizes an information object, and `InformationEntity` is exactly their union, which DUL alone does not state | `informationObject_iff_expression`, `object_realization_dependence`, `informationEntity_iff` |
+| `InformationObject ≡ sem:Expression`, `InformationRealization ≡ sem:Manifestation`, `InformationObject ⊑ ∃isRealizedBy.InformationRealization` (1.9.5): information objects and realizations depend on each other, and `InformationEntity` is exactly their union; DUL alone states neither in full | `informationObject_iff_expression`, `object_realization_dependence`, `informationEntity_iff` |
 | `realizes ⊑ sem:isManifestationOf` (1.9.5): the semiotic relation also covers the transposition of a concrete information into another. A photocopy of a page denotes what the page denotes and realizes some information object, not necessarily the same | `realizes_manifestation`, `transposition`, `Independence.photocopy` |
-| An information object can have manifestations without any realization | `Independence.object_without_realization` |
+| A manifestation of an information object need not realize it; that rule would make the property hierarchy cyclic, outside OWL 2 DL | `Independence.manifestation_of_object_not_realization` |
 | A linguistic act is a DUL situation, the setting for an information object, a realization, a meaning, a reference and an agent | `linguisticAct_corners` |
 | `dul:expresses` and `sem:expresses` are not aligned extensionally, only linked by `skos:closeMatch` (left out of the Lean theory, as it relates the properties as individuals) | `Independence.expresses_not_aligned` |
 | The findings on 1.9.3 that are resolved: F1–F9 and A2 | `Framester/Independence.lean`, `F3_*`, `F9_*` |
@@ -171,7 +171,7 @@ individuals are not translated.
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
 HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
-`tools/check_intended.py` checks 40 intended readings with it.
+`tools/check_intended.py` checks 41 intended readings with it.
 
 ## Core Legal Ontology 8.7
 

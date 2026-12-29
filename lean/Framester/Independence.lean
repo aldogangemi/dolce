@@ -169,11 +169,14 @@ theorem photocopy :
     (by decide +kernel : Core.Model.PhysicalObject page), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page),
     (by decide +kernel : Core.Model.realizes page page_text), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page_text)⟩
 
-/-- An information object can have manifestations and no realization in the sense of DUL. -/
-theorem object_without_realization :
-    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (t : E),
-      InformationObject (L := Framester.Literal) t ∧ ∀ y, ¬ realizes (L := Framester.Literal) y t :=
-  ⟨Core.Model.E, Core.Model.model, unrealized_text,
-    (by decide +kernel : Core.Model.InformationObject unrealized_text), (by decide +kernel : ∀ y, ¬ Core.Model.realizes y unrealized_text)⟩
+/-- A manifestation of an information object need not be a realization of it. The rule that it is cannot be stated in
+OWL 2 DL together with `realizes ⊑ sem:isManifestationOf`, because the property hierarchy would be cyclic. -/
+theorem manifestation_of_object_not_realization :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (m t : E),
+      InformationObject (L := Framester.Literal) t ∧ sem_isManifestationOf m t ∧ ¬ realizes (L := Framester.Literal) m t :=
+  ⟨Core.Model.E, Core.Model.model, odd_manifestation, page_text,
+    (by decide +kernel : Core.Model.InformationObject page_text),
+    (by decide +kernel : Core.Model.sem_isManifestationOf odd_manifestation page_text),
+    (by decide +kernel : ¬ Core.Model.realizes odd_manifestation page_text)⟩
 
 end Framester.Independence

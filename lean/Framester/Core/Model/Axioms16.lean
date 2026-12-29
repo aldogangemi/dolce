@@ -7,6 +7,9 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `vnOld:VerbSense ≡ vn:VerbSense` -/
+theorem ax_vnOld_VerbSense_def : ∀ x, vnOld_VerbSense x ↔ vn_VerbSense x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbSense) (U := m_vn_VerbSense) (by decide +kernel)
 /-- `wnOld:Synset ≡ wn:Synset` -/
 theorem ax_wnOld_Synset_def : ∀ x, wnOld_Synset x ↔ wn_Synset x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_wnOld_Synset) (U := m_wn_Synset) (by decide +kernel)
@@ -364,8 +367,5 @@ theorem ax_fn_isUsedBy_sub_fs_intensionalComponentOf : ∀ x y, fn_isUsedBy x y 
 /-- `fn:labelLayer ⊑ sem:denotes` -/
 theorem ax_fn_labelLayer_sub_sem_denotes : ∀ x y, fn_labelLayer x y → sem_denotes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_labelLayer) (S := rl_sem_denotes) (by decide +kernel)
-/-- `fn:label_FE ⊑ sem:denotes` -/
-theorem ax_fn_label_FE_sub_sem_denotes : ∀ x y, fn_label_FE x y → sem_denotes x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_label_FE) (S := rl_sem_denotes) (by decide +kernel)
 
 end Framester.Core.Model

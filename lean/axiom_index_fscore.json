@@ -206,6 +206,26 @@
     ]
    },
    {
+    "name": "InformationObject_sub_some_isRealizedBy_InformationRealization",
+    "owl": "InformationObject \u2291 \u2203isRealizedBy.InformationRealization",
+    "stmt": "\u2200 x, InformationObject x \u2192 (\u2203 y1, isRealizedBy x y1 \u2227 InformationRealization y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "InformationObject"
+     ],
+     [
+      "some",
+      "isRealizedBy",
+      [
+       "name",
+       "InformationRealization"
+      ]
+     ]
+    ]
+   },
+   {
     "name": "Object_sub_sem_Reference",
     "owl": "Object \u2291 sem:Reference",
     "stmt": "\u2200 x, Object x \u2192 sem_Reference x",
@@ -5381,6 +5401,7 @@
   "isClassifiedBy",
   "isConceptUsedIn",
   "isDescribedBy",
+  "isRealizedBy",
   "isSatisfiedBy",
   "isSettingFor",
   "isSpecializedBy",

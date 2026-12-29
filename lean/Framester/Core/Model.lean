@@ -2383,6 +2383,7 @@ instance model : Framester.Core.TheoryWithKeysFs E where
   Concept_sub_sem_Meaning := ax_Concept_sub_sem_Meaning
   Description_sub_sem_Meaning := ax_Description_sub_sem_Meaning
   Event_sub_sem_Reference := ax_Event_sub_sem_Reference
+  InformationObject_sub_some_isRealizedBy_InformationRealization := ax_InformationObject_sub_some_isRealizedBy_InformationRealization
   Object_sub_sem_Reference := ax_Object_sub_sem_Reference
   Situation_sub_sem_Reference := ax_Situation_sub_sem_Reference
   bn_Sense_sub_fs_Sense := ax_bn_Sense_sub_fs_Sense

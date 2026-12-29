@@ -144,15 +144,14 @@ theorem informationObject_iff_expression {x : E} :
     InformationObject (L := Lit) x ↔ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
   (T.InformationObject_def x).trans (T.sem_Expression_def x)
 
-/-- **Mutual dependence.** Every information object has a manifestation, which is a realization of some information
-object, and every realization realizes an information object. The manifestation of the first need not realize it
-(`Independence.object_without_realization`). -/
+/-- **Mutual dependence.** Every information object has a realization, and every realization realizes an information
+object. DUL states only the second; the first is an axiom of Framester since 1.9.5. -/
 theorem object_realization_dependence {x : E} :
-    (InformationObject (L := Lit) x → ∃ y, sem_isManifestationOf y x ∧ InformationRealization (L := Lit) y) ∧
-    (InformationRealization (L := Lit) x → ∃ y, realizes (L := Lit) x y ∧ InformationObject (L := Lit) y) := by
-  refine ⟨fun h => ?_, T.InformationRealization_sub_some_realizes_InformationObject x⟩
-  obtain ⟨y, hy, hm⟩ := T.sem_Expression_sub_some_sem_hasManifestation_sem_Manifestation x ((T.InformationObject_def x).1 h)
-  exact ⟨y, (T.sem_hasManifestation_inv_sem_isManifestationOf x y).1 hy, (T.InformationRealization_def y).2 hm⟩
+    (InformationObject (L := Lit) x → ∃ y, realizes (L := Lit) y x ∧ InformationRealization (L := Lit) y) ∧
+    (InformationRealization (L := Lit) x → ∃ y, realizes (L := Lit) x y ∧ InformationObject (L := Lit) y) :=
+  ⟨fun h => let ⟨y, hy, hr⟩ := T.InformationObject_sub_some_isRealizedBy_InformationRealization x h
+    ⟨y, (T.isRealizedBy_inv_realizes x y).1 hy, hr⟩,
+   T.InformationRealization_sub_some_realizes_InformationObject x⟩
 
 /-- DUL's information entities are exactly the information objects and the realizations, as in `semiotics.owl`. DUL alone
 states only one inclusion. -/

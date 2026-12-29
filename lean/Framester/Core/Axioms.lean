@@ -10,7 +10,7 @@ namespace Framester.Core
 
 universe u v
 
-/-- SubClassOf axioms (named and anonymous superclasses). (117 axioms) -/
+/-- SubClassOf axioms (named and anonymous superclasses). (118 axioms) -/
 class TaxonomyFs (E : Type u) extends Framester.Core.SignatureFs E where
   /-- `(fn:FrameElement ⊓ ∃fn:hasSemType.fn:SemType) ⊑ ∃fs:unarySelection.fn:SemType` -/
   fn_FrameElement_and_some_fn_hasSemType_fn_SemType_sub_some_fs_unarySelection_fn_SemType : ∀ x, (fn_FrameElement x ∧ (∃ y1, fn_hasSemType x y1 ∧ fn_SemType y1)) → (∃ y2, fs_unarySelection x y2 ∧ fn_SemType y2)
@@ -22,6 +22,8 @@ class TaxonomyFs (E : Type u) extends Framester.Core.SignatureFs E where
   Description_sub_sem_Meaning : ∀ x, Description x → sem_Meaning x
   /-- `Event ⊑ sem:Reference` -/
   Event_sub_sem_Reference : ∀ x, Event x → sem_Reference x
+  /-- `InformationObject ⊑ ∃isRealizedBy.InformationRealization` -/
+  InformationObject_sub_some_isRealizedBy_InformationRealization : ∀ x, InformationObject x → (∃ y1, isRealizedBy x y1 ∧ InformationRealization y1)
   /-- `Object ⊑ sem:Reference` -/
   Object_sub_sem_Reference : ∀ x, Object x → sem_Reference x
   /-- `Situation ⊑ sem:Reference` -/
