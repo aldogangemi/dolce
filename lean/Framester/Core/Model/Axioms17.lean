@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:isUsedBy ⊑ fs:intensionalComponentOf` -/
+theorem ax_fn_isUsedBy_sub_fs_intensionalComponentOf : ∀ x y, fn_isUsedBy x y → fs_intensionalComponentOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isUsedBy) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
+/-- `fn:labelLayer ⊑ sem:denotes` -/
+theorem ax_fn_labelLayer_sub_sem_denotes : ∀ x y, fn_labelLayer x y → sem_denotes x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_fn_labelLayer) (S := rl_sem_denotes) (by decide +kernel)
 /-- `fn:label_FE ⊑ sem:denotes` -/
 theorem ax_fn_label_FE_sub_sem_denotes : ∀ x y, fn_label_FE x y → sem_denotes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_label_FE) (S := rl_sem_denotes) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_wn_derivationallyRelated_sub_sem_relatedMeaning : ∀ x y, wn_derivat
 /-- `wn:entails ⊑ sem:relatedMeaning` -/
 theorem ax_wn_entails_sub_sem_relatedMeaning : ∀ x y, wn_entails x y → sem_relatedMeaning x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_wn_entails) (S := rl_sem_relatedMeaning) (by decide +kernel)
-/-- `wn:holonymOf ⊑ fs:intensionalComponent` -/
-theorem ax_wn_holonymOf_sub_fs_intensionalComponent : ∀ x y, wn_holonymOf x y → fs_intensionalComponent x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_holonymOf) (S := rl_fs_intensionalComponent) (by decide +kernel)
-/-- `wn:holonymOf ⊑ sem:relatedMeaning` -/
-theorem ax_wn_holonymOf_sub_sem_relatedMeaning : ∀ x y, wn_holonymOf x y → sem_relatedMeaning x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_wn_holonymOf) (S := rl_sem_relatedMeaning) (by decide +kernel)
 
 end Framester.Core.Model

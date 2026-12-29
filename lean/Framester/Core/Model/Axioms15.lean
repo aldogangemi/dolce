@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `bn:Synset ⊑ ontolex:LexicalConcept` -/
+theorem ax_bn_Synset_sub_ontolex_LexicalConcept : ∀ x, bn_Synset x → ontolex_LexicalConcept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
+/-- `bn:Synset ⊑ skos:Concept` -/
+theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
 /-- `fn:AnnotationSet ⊑ sem:Meaning` -/
 theorem ax_fn_AnnotationSet_sub_sem_Meaning : ∀ x, fn_AnnotationSet x → sem_Meaning x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_fn_AnnotationSet) (B := m_sem_Meaning) (by decide +kernel) x h
@@ -361,11 +367,5 @@ theorem ax_poOld_TopPrepType_def : ∀ x, poOld_TopPrepType x ↔ po_TopPrepType
 /-- `sem:InformationEntity ≡ InformationEntity` -/
 theorem ax_sem_InformationEntity_def_3 : ∀ x, sem_InformationEntity x ↔ InformationEntity x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_sem_InformationEntity) (U := m_InformationEntity) (by decide +kernel)
-/-- `sit:Situation ≡ Situation` -/
-theorem ax_sit_Situation_def : ∀ x, sit_Situation x ↔ Situation x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_sit_Situation) (U := m_Situation) (by decide +kernel)
-/-- `vnOld:VerbClass ≡ vn:VerbClass` -/
-theorem ax_vnOld_VerbClass_def : ∀ x, vnOld_VerbClass x ↔ vn_VerbClass x :=
-  DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbClass) (U := m_vn_VerbClass) (by decide +kernel)
 
 end Framester.Core.Model

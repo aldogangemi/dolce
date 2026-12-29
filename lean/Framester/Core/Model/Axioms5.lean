@@ -40,9 +40,9 @@ theorem ax_isCharacterizedBy_sub_associatedWith : ∀ x y, isCharacterizedBy x y
 /-- `SubObjectPropertyOf(isClassifiedBy associatedWith)` -/
 theorem ax_isClassifiedBy_sub_associatedWith : ∀ x y, isClassifiedBy x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isClassifiedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isComponentOf isPropertPartOf)` -/
-theorem ax_isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → isPropertPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isComponentOf) (S := rl_isPropertPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isComponentOf isProperPartOf)` -/
+theorem ax_isComponentOf_sub_isProperPartOf : ∀ x y, isComponentOf x y → isProperPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isComponentOf) (S := rl_isProperPartOf) (by decide +kernel)
 /-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
 theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isConceptExpressedBy) (S := rl_isExpressedBy) (by decide +kernel)
@@ -130,9 +130,15 @@ theorem ax_isPostconditionOf_sub_directlyFollows : ∀ x y, isPostconditionOf x 
 /-- `SubObjectPropertyOf(isPreconditionOf directlyPrecedes)` -/
 theorem ax_isPreconditionOf_sub_directlyPrecedes : ∀ x y, isPreconditionOf x y → directlyPrecedes x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isPreconditionOf) (S := rl_directlyPrecedes) (by decide +kernel)
-/-- `SubObjectPropertyOf(isPropertPartOf isPartOf)` -/
-theorem ax_isPropertPartOf_sub_isPartOf : ∀ x y, isPropertPartOf x y → isPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_isPropertPartOf) (S := rl_isPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isProperPartOf isPartOf)` -/
+theorem ax_isProperPartOf_sub_isPartOf : ∀ x y, isProperPartOf x y → isPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isProperPartOf) (S := rl_isPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isProperPartOf isPropertPartOf)` -/
+theorem ax_isProperPartOf_sub_isPropertPartOf : ∀ x y, isProperPartOf x y → isPropertPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isProperPartOf) (S := rl_isPropertPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isPropertPartOf isProperPartOf)` -/
+theorem ax_isPropertPartOf_sub_isProperPartOf : ∀ x y, isPropertPartOf x y → isProperPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_isPropertPartOf) (S := rl_isProperPartOf) (by decide +kernel)
 /-- `SubObjectPropertyOf(isQualityOf associatedWith)` -/
 theorem ax_isQualityOf_sub_associatedWith : ∀ x y, isQualityOf x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_isQualityOf) (S := rl_associatedWith) (by decide +kernel)
@@ -331,9 +337,9 @@ theorem ax_hasPostcondition_inv_isPostconditionOf : ∀ x y, hasPostcondition x 
 /-- `InverseObjectProperties(hasPrecondition isPreconditionOf)` -/
 theorem ax_hasPrecondition_inv_isPreconditionOf : ∀ x y, hasPrecondition x y ↔ isPreconditionOf y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_hasPrecondition) (S := rl_isPreconditionOf) (ER := el_rl_hasPrecondition) (ES := el_rl_isPreconditionOf) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(hasProperPart isPropertPartOf)` -/
-theorem ax_hasProperPart_inv_isPropertPartOf : ∀ x y, hasProperPart x y ↔ isPropertPartOf y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_hasProperPart) (S := rl_isPropertPartOf) (ER := el_rl_hasProperPart) (ES := el_rl_isPropertPartOf) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(hasProperPart isProperPartOf)` -/
+theorem ax_hasProperPart_inv_isProperPartOf : ∀ x y, hasProperPart x y ↔ isProperPartOf y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_hasProperPart) (S := rl_isProperPartOf) (ER := el_rl_hasProperPart) (ES := el_rl_isProperPartOf) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(hasQuality isQualityOf)` -/
 theorem ax_hasQuality_inv_isQualityOf : ∀ x y, hasQuality x y ↔ isQualityOf y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_hasQuality) (S := rl_isQualityOf) (ER := el_rl_hasQuality) (ES := el_rl_isQualityOf) (by decide +kernel) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_includesAgent_inv_isAgentIncludedIn : ∀ x y, includesAgent x y ↔ 
 /-- `InverseObjectProperties(includesAttribute isAttributeIncludedIn)` -/
 theorem ax_includesAttribute_inv_isAttributeIncludedIn : ∀ x y, includesAttribute x y ↔ isAttributeIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesAttribute) (S := rl_isAttributeIncludedIn) (ER := el_rl_includesAttribute) (ES := el_rl_isAttributeIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
-theorem ax_includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesConcept) (S := rl_isConceptIncludedIn) (ER := el_rl_includesConcept) (ES := el_rl_isConceptIncludedIn) (by decide +kernel) (by decide +kernel)
-/-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
-theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_includesEntity) (S := rl_isEntityIncludedIn) (ER := el_rl_includesEntity) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
 
 end Framester.Core.Model

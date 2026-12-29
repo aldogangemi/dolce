@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Functional(de:ccnSupporting)` -/
+theorem ax_de_ccnSupporting_func : ∀ x y z, de_ccnSupporting x y → de_ccnSupporting x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_de_ccnSupporting) (by decide +kernel)
+/-- `Functional(de:obsContent)` -/
+theorem ax_de_obsContent_func : ∀ x y z, de_obsContent x y → de_obsContent x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_de_obsContent) (by decide +kernel)
 /-- `Functional(de:obsSource)` -/
 theorem ax_de_obsSource_func : ∀ x y z, de_obsSource x y → de_obsSource x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_de_obsSource) (by decide +kernel)
@@ -106,9 +112,9 @@ theorem ax_db_partOf_sub_isPartOf : ∀ x y, db_partOf x y → isPartOf x y :=
 /-- `db:presentAt ⊑ isObservableAt` -/
 theorem ax_db_presentAt_sub_isObservableAt : ∀ x y, db_presentAt x y → isObservableAt x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_db_presentAt) (S := rl_isObservableAt) (by decide +kernel)
-/-- `db:properPartOf ⊑ isPropertPartOf` -/
-theorem ax_db_properPartOf_sub_isPropertPartOf : ∀ x y, db_properPartOf x y → isPropertPartOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_db_properPartOf) (S := rl_isPropertPartOf) (by decide +kernel)
+/-- `db:properPartOf ⊑ isProperPartOf` -/
+theorem ax_db_properPartOf_sub_isProperPartOf : ∀ x y, db_properPartOf x y → isProperPartOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_db_properPartOf) (S := rl_isProperPartOf) (by decide +kernel)
 /-- `db:qualeOf ⊑ isRegionFor` -/
 theorem ax_db_qualeOf_sub_isRegionFor : ∀ x y, db_qualeOf x y → isRegionFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_db_qualeOf) (S := rl_isRegionFor) (by decide +kernel)

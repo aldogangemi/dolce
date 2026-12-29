@@ -205,6 +205,7 @@ def r_isParticipantIn : Nat := 0x40000000018000000000000000000000000000000000000
 def r_isPlaceIncludedIn : Nat := 0x20
 def r_isPostconditionOf : Nat := 0x0
 def r_isPreconditionOf : Nat := 0x0
+def r_isProperPartOf : Nat := 0x4000000000000000000000000080000000000000000000000000080000000000000000000000001000000000000000000000000020000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 def r_isPropertPartOf : Nat := 0x4000000000000000000000000080000000000000000000000000080000000000000000000000001000000000000000000000000020000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000048000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 def r_isQualityOf : Nat := 0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 def r_isRealizedBy : Nat := 0x200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
@@ -426,6 +427,7 @@ def r_usesConcept : Nat := 0x200400000000000000000000000000000000000000000000000
 @[reducible] def isPlaceIncludedIn (x y : E) : Prop := r_isPlaceIncludedIn.testBit (x.val * N + y.val) = true
 @[reducible] def isPostconditionOf (x y : E) : Prop := r_isPostconditionOf.testBit (x.val * N + y.val) = true
 @[reducible] def isPreconditionOf (x y : E) : Prop := r_isPreconditionOf.testBit (x.val * N + y.val) = true
+@[reducible] def isProperPartOf (x y : E) : Prop := r_isProperPartOf.testBit (x.val * N + y.val) = true
 @[reducible] def isPropertPartOf (x y : E) : Prop := r_isPropertPartOf.testBit (x.val * N + y.val) = true
 @[reducible] def isQualityOf (x y : E) : Prop := r_isQualityOf.testBit (x.val * N + y.val) = true
 @[reducible] def isRealizedBy (x y : E) : Prop := r_isRealizedBy.testBit (x.val * N + y.val) = true
@@ -741,8 +743,8 @@ theorem ax_PhysicalArtifact_sub_PhysicalObject : ∀ x, PhysicalArtifact x → P
 /-- `SubClassOf(PhysicalArtifact ∃isDescribedBy.Plan)` -/
 theorem ax_PhysicalArtifact_sub_some_isDescribedBy_Plan : ∀ x, PhysicalArtifact x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
   by decide +kernel
-/-- `SubClassOf(PhysicalAttribute ∀isRegionFor.PhysicalObject)` -/
-theorem ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject : ∀ x, PhysicalAttribute x → (∀ y1, isRegionFor x y1 → PhysicalObject y1) :=
+/-- `SubClassOf(PhysicalAttribute ∀isRegionFor.(PhysicalObject ⊔ ∃isQualityOf.PhysicalObject))` -/
+theorem ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject : ∀ x, PhysicalAttribute x → (∀ y1, isRegionFor x y1 → (PhysicalObject y1 ∨ (∃ y2, isQualityOf y1 y2 ∧ PhysicalObject y2))) :=
   by decide +kernel
 /-- `SubClassOf(PhysicalAttribute Region)` -/
 theorem ax_PhysicalAttribute_sub_Region : ∀ x, PhysicalAttribute x → Region x :=
@@ -858,8 +860,8 @@ theorem ax_SocialObject_sub_Object : ∀ x, SocialObject x → Object x :=
 /-- `SubClassOf(SocialObject ∃isExpressedBy.InformationObject)` -/
 theorem ax_SocialObject_sub_some_isExpressedBy_InformationObject : ∀ x, SocialObject x → (∃ y1, isExpressedBy x y1 ∧ InformationObject y1) :=
   by decide +kernel
-/-- `SubClassOf(SocialObjectAttribute ∀isRegionFor.SocialObject)` -/
-theorem ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject : ∀ x, SocialObjectAttribute x → (∀ y1, isRegionFor x y1 → SocialObject y1) :=
+/-- `SubClassOf(SocialObjectAttribute ∀isRegionFor.(SocialObject ⊔ ∃isQualityOf.SocialObject))` -/
+theorem ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject : ∀ x, SocialObjectAttribute x → (∀ y1, isRegionFor x y1 → (SocialObject y1 ∨ (∃ y2, isQualityOf y1 y2 ∧ SocialObject y2))) :=
   by decide +kernel
 /-- `SubClassOf(SocialObjectAttribute Region)` -/
 theorem ax_SocialObjectAttribute_sub_Region : ∀ x, SocialObjectAttribute x → Region x :=
@@ -1941,9 +1943,9 @@ theorem ax_isCharacterizedBy_sub_associatedWith : ∀ x y, isCharacterizedBy x y
 /-- `SubObjectPropertyOf(isClassifiedBy associatedWith)` -/
 theorem ax_isClassifiedBy_sub_associatedWith : ∀ x y, isClassifiedBy x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isClassifiedBy) (S := r_associatedWith) (by decide +kernel)
-/-- `SubObjectPropertyOf(isComponentOf isPropertPartOf)` -/
-theorem ax_isComponentOf_sub_isPropertPartOf : ∀ x y, isComponentOf x y → isPropertPartOf x y :=
-  Kit.subprop (n := N) (R := r_isComponentOf) (S := r_isPropertPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isComponentOf isProperPartOf)` -/
+theorem ax_isComponentOf_sub_isProperPartOf : ∀ x y, isComponentOf x y → isProperPartOf x y :=
+  Kit.subprop (n := N) (R := r_isComponentOf) (S := r_isProperPartOf) (by decide +kernel)
 /-- `SubObjectPropertyOf(isConceptExpressedBy isExpressedBy)` -/
 theorem ax_isConceptExpressedBy_sub_isExpressedBy : ∀ x y, isConceptExpressedBy x y → isExpressedBy x y :=
   Kit.subprop (n := N) (R := r_isConceptExpressedBy) (S := r_isExpressedBy) (by decide +kernel)
@@ -2031,9 +2033,15 @@ theorem ax_isPostconditionOf_sub_directlyFollows : ∀ x y, isPostconditionOf x 
 /-- `SubObjectPropertyOf(isPreconditionOf directlyPrecedes)` -/
 theorem ax_isPreconditionOf_sub_directlyPrecedes : ∀ x y, isPreconditionOf x y → directlyPrecedes x y :=
   Kit.subprop (n := N) (R := r_isPreconditionOf) (S := r_directlyPrecedes) (by decide +kernel)
-/-- `SubObjectPropertyOf(isPropertPartOf isPartOf)` -/
-theorem ax_isPropertPartOf_sub_isPartOf : ∀ x y, isPropertPartOf x y → isPartOf x y :=
-  Kit.subprop (n := N) (R := r_isPropertPartOf) (S := r_isPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isProperPartOf isPartOf)` -/
+theorem ax_isProperPartOf_sub_isPartOf : ∀ x y, isProperPartOf x y → isPartOf x y :=
+  Kit.subprop (n := N) (R := r_isProperPartOf) (S := r_isPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isProperPartOf isPropertPartOf)` -/
+theorem ax_isProperPartOf_sub_isPropertPartOf : ∀ x y, isProperPartOf x y → isPropertPartOf x y :=
+  Kit.subprop (n := N) (R := r_isProperPartOf) (S := r_isPropertPartOf) (by decide +kernel)
+/-- `SubObjectPropertyOf(isPropertPartOf isProperPartOf)` -/
+theorem ax_isPropertPartOf_sub_isProperPartOf : ∀ x y, isPropertPartOf x y → isProperPartOf x y :=
+  Kit.subprop (n := N) (R := r_isPropertPartOf) (S := r_isProperPartOf) (by decide +kernel)
 /-- `SubObjectPropertyOf(isQualityOf associatedWith)` -/
 theorem ax_isQualityOf_sub_associatedWith : ∀ x y, isQualityOf x y → associatedWith x y :=
   Kit.subprop (n := N) (R := r_isQualityOf) (S := r_associatedWith) (by decide +kernel)
@@ -2232,9 +2240,9 @@ theorem ax_hasPostcondition_inv_isPostconditionOf : ∀ x y, hasPostcondition x 
 /-- `InverseObjectProperties(hasPrecondition isPreconditionOf)` -/
 theorem ax_hasPrecondition_inv_isPreconditionOf : ∀ x y, hasPrecondition x y ↔ isPreconditionOf y x :=
   Kit.inverse (n := N) (R := r_hasPrecondition) (S := r_isPreconditionOf) (by decide +kernel)
-/-- `InverseObjectProperties(hasProperPart isPropertPartOf)` -/
-theorem ax_hasProperPart_inv_isPropertPartOf : ∀ x y, hasProperPart x y ↔ isPropertPartOf y x :=
-  Kit.inverse (n := N) (R := r_hasProperPart) (S := r_isPropertPartOf) (by decide +kernel)
+/-- `InverseObjectProperties(hasProperPart isProperPartOf)` -/
+theorem ax_hasProperPart_inv_isProperPartOf : ∀ x y, hasProperPart x y ↔ isProperPartOf y x :=
+  Kit.inverse (n := N) (R := r_hasProperPart) (S := r_isProperPartOf) (by decide +kernel)
 /-- `InverseObjectProperties(hasQuality isQualityOf)` -/
 theorem ax_hasQuality_inv_isQualityOf : ∀ x y, hasQuality x y ↔ isQualityOf y x :=
   Kit.inverse (n := N) (R := r_hasQuality) (S := r_isQualityOf) (by decide +kernel)
@@ -2388,9 +2396,9 @@ theorem ax_hasProperPart_trans : ∀ x y z, hasProperPart x y → hasProperPart 
 /-- `TransitiveObjectProperty(isPartOf)` -/
 theorem ax_isPartOf_trans : ∀ x y z, isPartOf x y → isPartOf y z → isPartOf x z :=
   Kit.trans (n := N) (R := r_isPartOf) (by decide +kernel)
-/-- `TransitiveObjectProperty(isPropertPartOf)` -/
-theorem ax_isPropertPartOf_trans : ∀ x y z, isPropertPartOf x y → isPropertPartOf y z → isPropertPartOf x z :=
-  Kit.trans (n := N) (R := r_isPropertPartOf) (by decide +kernel)
+/-- `TransitiveObjectProperty(isProperPartOf)` -/
+theorem ax_isProperPartOf_trans : ∀ x y z, isProperPartOf x y → isProperPartOf y z → isProperPartOf x z :=
+  Kit.trans (n := N) (R := r_isProperPartOf) (by decide +kernel)
 /-- `TransitiveObjectProperty(isSpecializedBy)` -/
 theorem ax_isSpecializedBy_trans : ∀ x y z, isSpecializedBy x y → isSpecializedBy y z → isSpecializedBy x z :=
   Kit.trans (n := N) (R := r_isSpecializedBy) (by decide +kernel)
@@ -2738,6 +2746,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   isPlaceIncludedIn := DUL.D0Model.isPlaceIncludedIn
   isPostconditionOf := DUL.D0Model.isPostconditionOf
   isPreconditionOf := DUL.D0Model.isPreconditionOf
+  isProperPartOf := DUL.D0Model.isProperPartOf
   isPropertPartOf := DUL.D0Model.isPropertPartOf
   isQualityOf := DUL.D0Model.isQualityOf
   isRealizedBy := DUL.D0Model.isRealizedBy
@@ -2869,7 +2878,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   PhysicalAgent_sub_PhysicalObject := ax_PhysicalAgent_sub_PhysicalObject
   PhysicalArtifact_sub_PhysicalObject := ax_PhysicalArtifact_sub_PhysicalObject
   PhysicalArtifact_sub_some_isDescribedBy_Plan := ax_PhysicalArtifact_sub_some_isDescribedBy_Plan
-  PhysicalAttribute_sub_only_isRegionFor_PhysicalObject := ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject
+  PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject := ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject
   PhysicalAttribute_sub_Region := ax_PhysicalAttribute_sub_Region
   PhysicalBody_sub_PhysicalObject := ax_PhysicalBody_sub_PhysicalObject
   PhysicalObject_sub_only_hasPart_PhysicalObject := ax_PhysicalObject_sub_only_hasPart_PhysicalObject
@@ -2908,7 +2917,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   SocialObject_sub_only_hasPart_SocialObject := ax_SocialObject_sub_only_hasPart_SocialObject
   SocialObject_sub_Object := ax_SocialObject_sub_Object
   SocialObject_sub_some_isExpressedBy_InformationObject := ax_SocialObject_sub_some_isExpressedBy_InformationObject
-  SocialObjectAttribute_sub_only_isRegionFor_SocialObject := ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject
+  SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject := ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject
   SocialObjectAttribute_sub_Region := ax_SocialObjectAttribute_sub_Region
   SocialPerson_sub_Person := ax_SocialPerson_sub_Person
   SocialPerson_sub_SocialAgent := ax_SocialPerson_sub_SocialAgent
@@ -3269,7 +3278,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   isAttributeIncludedIn_sub_hasSetting := ax_isAttributeIncludedIn_sub_hasSetting
   isCharacterizedBy_sub_associatedWith := ax_isCharacterizedBy_sub_associatedWith
   isClassifiedBy_sub_associatedWith := ax_isClassifiedBy_sub_associatedWith
-  isComponentOf_sub_isPropertPartOf := ax_isComponentOf_sub_isPropertPartOf
+  isComponentOf_sub_isProperPartOf := ax_isComponentOf_sub_isProperPartOf
   isConceptExpressedBy_sub_isExpressedBy := ax_isConceptExpressedBy_sub_isExpressedBy
   isConceptIncludedIn_sub_hasSetting := ax_isConceptIncludedIn_sub_hasSetting
   isConceptUsedIn_sub_associatedWith := ax_isConceptUsedIn_sub_associatedWith
@@ -3299,7 +3308,9 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   isPlaceIncludedIn_sub_hasSetting := ax_isPlaceIncludedIn_sub_hasSetting
   isPostconditionOf_sub_directlyFollows := ax_isPostconditionOf_sub_directlyFollows
   isPreconditionOf_sub_directlyPrecedes := ax_isPreconditionOf_sub_directlyPrecedes
-  isPropertPartOf_sub_isPartOf := ax_isPropertPartOf_sub_isPartOf
+  isProperPartOf_sub_isPartOf := ax_isProperPartOf_sub_isPartOf
+  isProperPartOf_sub_isPropertPartOf := ax_isProperPartOf_sub_isPropertPartOf
+  isPropertPartOf_sub_isProperPartOf := ax_isPropertPartOf_sub_isProperPartOf
   isQualityOf_sub_associatedWith := ax_isQualityOf_sub_associatedWith
   isRealizedBy_sub_associatedWith := ax_isRealizedBy_sub_associatedWith
   isReferenceOf_sub_associatedWith := ax_isReferenceOf_sub_associatedWith
@@ -3366,7 +3377,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   hasParticipant_inv_isParticipantIn := ax_hasParticipant_inv_isParticipantIn
   hasPostcondition_inv_isPostconditionOf := ax_hasPostcondition_inv_isPostconditionOf
   hasPrecondition_inv_isPreconditionOf := ax_hasPrecondition_inv_isPreconditionOf
-  hasProperPart_inv_isPropertPartOf := ax_hasProperPart_inv_isPropertPartOf
+  hasProperPart_inv_isProperPartOf := ax_hasProperPart_inv_isProperPartOf
   hasQuality_inv_isQualityOf := ax_hasQuality_inv_isQualityOf
   hasRegion_inv_isRegionFor := ax_hasRegion_inv_isRegionFor
   hasRole_inv_isRoleOf := ax_hasRole_inv_isRoleOf
@@ -3418,7 +3429,7 @@ instance model : DUL.D0.TheoryWithKeysD0 E L where
   hasPart_trans := ax_hasPart_trans
   hasProperPart_trans := ax_hasProperPart_trans
   isPartOf_trans := ax_isPartOf_trans
-  isPropertPartOf_trans := ax_isPropertPartOf_trans
+  isProperPartOf_trans := ax_isProperPartOf_trans
   isSpecializedBy_trans := ax_isSpecializedBy_trans
   precedes_trans := ax_precedes_trans
   specializes_trans := ax_specializes_trans

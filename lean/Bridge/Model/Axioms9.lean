@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `dn:RRelTempQualePRPQ ⊑ ∃dn:tempQualeRegion.db:PhysicalRegion` -/
+theorem ax_dn_RRelTempQualePRPQ_sub_some_dn_tempQualeRegion_db_PhysicalRegion : ∀ x, dn_RRelTempQualePRPQ x → (∃ y1, dn_tempQualeRegion x y1 ∧ db_PhysicalRegion y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempQualePRPQ) (R := rl_dn_tempQualeRegion) (D := m_db_PhysicalRegion) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `dn:RRelTempSum ⊑ (≤ 4 dn:hasArgument.db:Particular)` -/
+theorem ax_dn_RRelTempSum_sub_atMost4_dn_hasArgument_db_Particular : ∀ x, dn_RRelTempSum x → (∀ y1 y2 y3 y4 y5, (dn_hasArgument x y1 ∧ db_Particular y1) → (dn_hasArgument x y2 ∧ db_Particular y2) → (dn_hasArgument x y3 ∧ db_Particular y3) → (dn_hasArgument x y4 ∧ db_Particular y4) → (dn_hasArgument x y5 ∧ db_Particular y5) → (y1 = y2 ∨ y1 = y3 ∨ y1 = y4 ∨ y1 = y5 ∨ y2 = y3 ∨ y2 = y4 ∨ y2 = y5 ∨ y3 = y4 ∨ y3 = y5 ∨ y4 = y5)) :=
+  fun x hx => DOLCE.Kit.fol4 (DOLCE.Kit.maxqL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_hasArgument) (D := m_db_Particular) (k := 4) (by decide +kernel) x hx)
 /-- `dn:RRelTempSum ⊑ dn:ReifiedTemporalisedRelationship` -/
 theorem ax_dn_RRelTempSum_sub_dn_ReifiedTemporalisedRelationship : ∀ x, dn_RRelTempSum x → dn_ReifiedTemporalisedRelationship x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_dn_RRelTempSum) (B := m_dn_ReifiedTemporalisedRelationship) (by decide +kernel) x h
@@ -361,11 +367,5 @@ theorem ax_dn_tempSumAddend2_sub_dn_hasArgument : ∀ x y, dn_tempSumAddend2 x y
 /-- `dn:tempSumResult ⊑ dn:hasArgument` -/
 theorem ax_dn_tempSumResult_sub_dn_hasArgument : ∀ x y, dn_tempSumResult x y → dn_hasArgument x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempSumResult) (S := rl_dn_hasArgument) (by decide +kernel)
-/-- `dn:tempWhole ⊑ dn:hasArgument` -/
-theorem ax_dn_tempWhole_sub_dn_hasArgument : ∀ x y, dn_tempWhole x y → dn_hasArgument x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempWhole) (S := rl_dn_hasArgument) (by decide +kernel)
-/-- `Functional(dn:constantSumAddend1)` -/
-theorem ax_dn_constantSumAddend1_func : ∀ x y z, dn_constantSumAddend1 x y → dn_constantSumAddend1 x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend1) (by decide +kernel)
 
 end Bridge.Model

@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(vn:hasNegativeSelectionalRestriction) = vn:Argument` -/
+theorem ax_vn_hasNegativeSelectionalRestriction_domain : ∀ x y, vn_hasNegativeSelectionalRestriction x y → vn_Argument x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasNegativeSelectionalRestriction) (D := m_vn_Argument) (by decide +kernel) x y h
+/-- `domain(vn:hasPredicate) = vn:VerbClass` -/
+theorem ax_vn_hasPredicate_domain : ∀ x y, vn_hasPredicate x y → vn_VerbClass x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasPredicate) (D := m_vn_VerbClass) (by decide +kernel) x y h
 /-- `domain(vn:hasSelectionalRestriction) = vn:Argument` -/
 theorem ax_vn_hasSelectionalRestriction_domain : ∀ x y, vn_hasSelectionalRestriction x y → vn_Argument x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasSelectionalRestriction) (D := m_vn_Argument) (by decide +kernel) x y h
@@ -362,11 +368,5 @@ theorem ax_bn_Sense_sub_ontolex_LexicalSense : ∀ x, bn_Sense x → ontolex_Lex
 /-- `bn:Synset ⊑ fs:Synset` -/
 theorem ax_bn_Synset_sub_fs_Synset : ∀ x, bn_Synset x → fs_Synset x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_fs_Synset) (by decide +kernel) x h
-/-- `bn:Synset ⊑ ontolex:LexicalConcept` -/
-theorem ax_bn_Synset_sub_ontolex_LexicalConcept : ∀ x, bn_Synset x → ontolex_LexicalConcept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_ontolex_LexicalConcept) (by decide +kernel) x h
-/-- `bn:Synset ⊑ skos:Concept` -/
-theorem ax_bn_Synset_sub_skos_Concept : ∀ x, bn_Synset x → skos_Concept x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_bn_Synset) (B := m_skos_Concept) (by decide +kernel) x h
 
 end Framester.Core.Model

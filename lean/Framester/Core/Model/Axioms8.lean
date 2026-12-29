@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(wn:Synset, wn:Word)` -/
+theorem ax_wn_Synset_disj_wn_Word : ∀ x, wn_Synset x → wn_Word x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_wn_Synset) (B := m_wn_Word) (by decide +kernel)
+/-- `Disjoint(wn:Synset, wn:WordSense)` -/
+theorem ax_wn_Synset_disj_wn_WordSense : ∀ x, wn_Synset x → wn_WordSense x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_wn_Synset) (B := m_wn_WordSense) (by decide +kernel)
 /-- `Disjoint(wn:Word, wn:WordSense)` -/
 theorem ax_wn_Word_disj_wn_WordSense : ∀ x, wn_Word x → wn_WordSense x → False :=
   DUL.Kit.disj_named (n := N) (A := m_wn_Word) (B := m_wn_WordSense) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_wn_derivationallyRelated_symm : ∀ x y, wn_derivationallyRelated x y
 /-- `Symmetric(wn:sameVerbGroupAs)` -/
 theorem ax_wn_sameVerbGroupAs_symm : ∀ x y, wn_sameVerbGroupAs x y → wn_sameVerbGroupAs y x :=
   DOLCE.Kit.flipE (n := N) (R := rl_wn_sameVerbGroupAs) (S := rl_wn_sameVerbGroupAs) (ER := el_rl_wn_sameVerbGroupAs) (by decide +kernel)
-/-- `Transitive(wn:entailedBy)` -/
-theorem ax_wn_entailedBy_trans : ∀ x y z, wn_entailedBy x y → wn_entailedBy y z → wn_entailedBy x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_entailedBy) (S := rl_wn_entailedBy) (T := rl_wn_entailedBy) (ER := el_rl_wn_entailedBy) (by decide +kernel)
-/-- `Transitive(wn:entails)` -/
-theorem ax_wn_entails_trans : ∀ x y z, wn_entails x y → wn_entails y z → wn_entails x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_wn_entails) (S := rl_wn_entails) (T := rl_wn_entails) (ER := el_rl_wn_entails) (by decide +kernel)
 
 end Framester.Core.Model

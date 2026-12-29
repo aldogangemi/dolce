@@ -240,10 +240,16 @@ def fulfil(m, x, ce):
         raise Clash(('card', x, ce))
 
 
-def build(order):
+def build(order, scenario=None):
     m = Model()
     for c in order:
         attempt(m, lambda c=c: m.addlab(m.new(f"seed {c}"), c))
+    # optional named elements and edges ({"elements": {name: [classes]}, "edges": [[prop, a, b]]})
+    m.scenario = {}
+    for name, cs in (scenario or {}).get('elements', {}).items():
+        m.scenario[name] = m.new(f"scenario {name}")
+        for c in cs: m.addlab(m.scenario[name], c)
+    for p, x, y in (scenario or {}).get('edges', []): m.addedge(p, m.scenario[x], m.scenario[y])
     m.fix()
     steps = 0
     while True:
@@ -272,7 +278,7 @@ def to_naive(m):
 if __name__ == '__main__':
     import time
     t0 = time.time()
-    m = build(CLASSES)
+    m = build(CLASSES, json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None)
     print('built in %.1fs' % (time.time() - t0), 'elements', m.n)
     nm = to_naive(m)
     bad = naive.check(nm)
@@ -282,5 +288,6 @@ if __name__ == '__main__':
     print('inhabited', len(inh), '/', len(CLASSES), [c for c in CLASSES if c not in inh])
     print('edges', sum(len(r) for r in nm.R.values()))
     json.dump({'n': nm.n, 'classes': {c: sorted(x for x in range(nm.n) if c in nm.lab[x]) for c in CLASSES},
-               'rels': {p: sorted(map(list, nm.R[p])) for p in OP}, 'origin': nm.origin},
+               'rels': {p: sorted(map(list, nm.R[p])) for p in OP}, 'origin': nm.origin,
+               **({'scenario': m.scenario} if m.scenario else {})},
               open(sys.argv[2], 'w'))

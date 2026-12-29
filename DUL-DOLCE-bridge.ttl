@@ -7,7 +7,7 @@
 @prefix dn:   <https://w3id.org/DOLCE/OWL/DOLCEnaryRel#> .
 @prefix de:   <https://w3id.org/DOLCE/OWL/DOLCEepistemic#> .
 
-# Draft alignment between DUL 4.4 + DOLCE-Zero 1.7 and the DOLCE branches of appliedontolab
+# Draft alignment between DUL 4.7 + DOLCE-Zero 1.8 and the DOLCE branches of appliedontolab
 # (DOLCE-basic 3.5, DOLCE n-ary relations 4.5, DOLCE epistemic). It adds no vocabulary: every
 # axiom relates existing terms. It is translated to Lean (lean/Bridge/) and its consistency
 # together with all five ontologies is kernel-checked on a finite model (lean/Bridge/Model.lean).
@@ -38,7 +38,7 @@ db:Society               rdfs:subClassOf dul:CollectiveAgent .
 
 db:partOf                rdfs:subPropertyOf dul:isPartOf .
 db:constantPartOf        rdfs:subPropertyOf dul:isPartOf .
-db:properPartOf          rdfs:subPropertyOf dul:isPropertPartOf .   # sic: DUL's name for the inverse of hasProperPart
+db:properPartOf          rdfs:subPropertyOf dul:isProperPartOf .
 db:overlaps              rdfs:subPropertyOf dul:overlaps .
 db:constantlyOverlaps    rdfs:subPropertyOf dul:overlaps .
 db:constantConstituentOf rdfs:subPropertyOf dul:isConstituentOf .

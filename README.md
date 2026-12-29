@@ -10,13 +10,18 @@ The D&S pattern has been used as a formal semantics for Fillmore's Frame Semanti
 
 All modules (including LOA's DOLCE ones) have been translated to Lean and machine checked.
 
+## Releases
+
+The current versions are DUL 4.7 and d0 1.8. [RELEASE_NOTES.md](RELEASE_NOTES.md) lists the changes and the non-simple properties,
+which matter to ontologies that extend DUL and need to stay in OWL 2 DL. Run `python3 tools/release_check.py` before a release.
+
 ## Lean 4 translation and verification
 
 `lean/` contains a Lean 4 translation of DUL and d0 with machine-checked consistency, class
 satisfiability, derived theorems and Lean-only mereology axioms. See [lean/README.md](lean/README.md).
 
 `framester/` holds the Framester schema (1.9.5) with its imports. It is
-aligned directly to DUL 4.6 and d0. Its Lean translation is in lean/Framester/.
+aligned directly to DUL and d0. Its Lean translation is in lean/Framester/.
 
 `clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.
 Their Lean translation is in lean/CLO/.

@@ -280,9 +280,9 @@ theorem ax_PhysicalArtifact_sub_PhysicalObject : ∀ x, PhysicalArtifact x → P
 /-- `SubClassOf(PhysicalArtifact ∃isDescribedBy.Plan)` -/
 theorem ax_PhysicalArtifact_sub_some_isDescribedBy_Plan : ∀ x, PhysicalArtifact x → (∃ y1, isDescribedBy x y1 ∧ Plan y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_PhysicalArtifact) (R := rl_isDescribedBy) (D := m_Plan) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(PhysicalAttribute ∀isRegionFor.PhysicalObject)` -/
-theorem ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject : ∀ x, PhysicalAttribute x → (∀ y1, isRegionFor x y1 → PhysicalObject y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_PhysicalAttribute) (R := rl_isRegionFor) (D := m_PhysicalObject) (by decide +kernel) x hx y hy
+/-- `SubClassOf(PhysicalAttribute ∀isRegionFor.(PhysicalObject ⊔ ∃isQualityOf.PhysicalObject))` -/
+theorem ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject : ∀ x, PhysicalAttribute x → (∀ y1, isRegionFor x y1 → (PhysicalObject y1 ∨ (∃ y2, isQualityOf y1 y2 ∧ PhysicalObject y2))) :=
+  by decide +kernel
 /-- `SubClassOf(PhysicalAttribute Region)` -/
 theorem ax_PhysicalAttribute_sub_Region : ∀ x, PhysicalAttribute x → Region x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_PhysicalAttribute) (B := m_Region) (by decide +kernel) x h

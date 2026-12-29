@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(db:partOf) = (db:Abstract ⊔ db:Perdurant)` -/
+theorem ax_db_partOf_range : ∀ x y, db_partOf x y → (db_Abstract y ∨ db_Perdurant y) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_partOf) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
+/-- `range(db:presentAt) = db:TimeInterval` -/
+theorem ax_db_presentAt_range : ∀ x y, db_presentAt x y → db_TimeInterval y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_presentAt) (D := m_db_TimeInterval) (by decide +kernel) x y h
 /-- `range(db:properPartOf) = (db:Abstract ⊔ db:Perdurant)` -/
 theorem ax_db_properPartOf_range : ∀ x y, db_properPartOf x y → (db_Abstract y ∨ db_Perdurant y) :=
   fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_properPartOf) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
@@ -361,11 +367,5 @@ theorem ax_dn_RRelTempQualePRPQ_sub_dn_RRelTempQuale : ∀ x, dn_RRelTempQualePR
 /-- `dn:RRelTempQualePRPQ ⊑ ∃dn:tempQualeQuality.db:PhysicalQuality` -/
 theorem ax_dn_RRelTempQualePRPQ_sub_some_dn_tempQualeQuality_db_PhysicalQuality : ∀ x, dn_RRelTempQualePRPQ x → (∃ y1, dn_tempQualeQuality x y1 ∧ db_PhysicalQuality y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempQualePRPQ) (R := rl_dn_tempQualeQuality) (D := m_db_PhysicalQuality) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:RRelTempQualePRPQ ⊑ ∃dn:tempQualeRegion.db:PhysicalRegion` -/
-theorem ax_dn_RRelTempQualePRPQ_sub_some_dn_tempQualeRegion_db_PhysicalRegion : ∀ x, dn_RRelTempQualePRPQ x → (∃ y1, dn_tempQualeRegion x y1 ∧ db_PhysicalRegion y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_dn_RRelTempQualePRPQ) (R := rl_dn_tempQualeRegion) (D := m_db_PhysicalRegion) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `dn:RRelTempSum ⊑ (≤ 4 dn:hasArgument.db:Particular)` -/
-theorem ax_dn_RRelTempSum_sub_atMost4_dn_hasArgument_db_Particular : ∀ x, dn_RRelTempSum x → (∀ y1 y2 y3 y4 y5, (dn_hasArgument x y1 ∧ db_Particular y1) → (dn_hasArgument x y2 ∧ db_Particular y2) → (dn_hasArgument x y3 ∧ db_Particular y3) → (dn_hasArgument x y4 ∧ db_Particular y4) → (dn_hasArgument x y5 ∧ db_Particular y5) → (y1 = y2 ∨ y1 = y3 ∨ y1 = y4 ∨ y1 = y5 ∨ y2 = y3 ∨ y2 = y4 ∨ y2 = y5 ∨ y3 = y4 ∨ y3 = y5 ∨ y4 = y5)) :=
-  fun x hx => DOLCE.Kit.fol4 (DOLCE.Kit.maxqL (n := N) (A := m_dn_RRelTempSum) (R := rl_dn_hasArgument) (D := m_db_Particular) (k := 4) (by decide +kernel) x hx)
 
 end Bridge.Model

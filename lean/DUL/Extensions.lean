@@ -33,9 +33,9 @@ theorem hasProperPart_asymm (x y : E) (h : hasProperPart (L := L) x y) :
     ¬ hasProperPart (L := L) y x :=
   fun h' => hasProperPart_irrefl x (hasProperPart_trans x y x h h')
 
-/-- `isPropertPartOf` (sic, the DUL IRI) is irreflexive too. -/
-theorem isPropertPartOf_irrefl (x : E) : ¬ isPropertPartOf (L := L) x x :=
-  fun h => hasProperPart_irrefl x ((hasProperPart_inv_isPropertPartOf x x).2 h)
+/-- `isProperPartOf` is irreflexive too. -/
+theorem isProperPartOf_irrefl (x : E) : ¬ isProperPartOf (L := L) x x :=
+  fun h => hasProperPart_irrefl x ((hasProperPart_inv_isProperPartOf x x).2 h)
 
 /-- A proper part is a part and is distinct from the whole. -/
 theorem hasProperPart_ne (x y : E) (h : hasProperPart (L := L) x y) : x ≠ y := by
@@ -65,7 +65,7 @@ theorem ax_hasProperPart_irrefl : ∀ x, ¬ hasProperPart x x :=
 theorem ax_hasPart_antisymm : ∀ x y, hasPart x y → hasPart y x → x = y :=
   Kit.antisymm (n := N) (R := r_hasPart) (by decide +kernel)
 
-/-- The 86-element model also satisfies the extensions. -/
+/-- The finite model of `DUL.Model` also satisfies the extensions. -/
 instance modelExtended : TheoryExtended E L :=
   { model with
     hasProperPart_irrefl := ax_hasProperPart_irrefl

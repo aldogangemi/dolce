@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `db:ConstantAtom ⊑ ¬∃db:constantProperPartOf⁻.db:Particular` -/
+theorem ax_db_ConstantAtom_sub_not_some_inv_db_constantProperPartOf_db_Particular : ∀ x, db_ConstantAtom x → ¬ (∃ y1, db_constantProperPartOf y1 x ∧ db_Particular y1) :=
+  fun x hx hex => DOLCE.Kit.noneInvL (n := N) (A := m_db_ConstantAtom) (R := rl_db_constantProperPartOf) (D := m_db_Particular) (by decide +kernel) x hx (hex.imp fun y hy => ⟨hy.1, hy.2⟩)
+/-- `db:Endurant ⊑ db:Particular` -/
+theorem ax_db_Endurant_sub_db_Particular : ∀ x, db_Endurant x → db_Particular x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_db_Endurant) (B := m_db_Particular) (by decide +kernel) x h
 /-- `db:Endurant ⊑ ∃db:temporallyLocatedAt.db:TimeInterval` -/
 theorem ax_db_Endurant_sub_some_db_temporallyLocatedAt_db_TimeInterval : ∀ x, db_Endurant x → (∃ y1, db_temporallyLocatedAt x y1 ∧ db_TimeInterval y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_db_Endurant) (R := rl_db_temporallyLocatedAt) (D := m_db_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
@@ -361,11 +367,5 @@ theorem ax_db_directQualityOf_range : ∀ x y, db_directQualityOf x y → (db_En
 /-- `range(db:overlaps) = (db:Abstract ⊔ db:Perdurant)` -/
 theorem ax_db_overlaps_range : ∀ x y, db_overlaps x y → (db_Abstract y ∨ db_Perdurant y) :=
   fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_overlaps) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
-/-- `range(db:partOf) = (db:Abstract ⊔ db:Perdurant)` -/
-theorem ax_db_partOf_range : ∀ x y, db_partOf x y → (db_Abstract y ∨ db_Perdurant y) :=
-  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_db_partOf) (D := (m_db_Abstract ||| m_db_Perdurant)) (by decide +kernel) x y h))
-/-- `range(db:presentAt) = db:TimeInterval` -/
-theorem ax_db_presentAt_range : ∀ x y, db_presentAt x y → db_TimeInterval y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_db_presentAt) (D := m_db_TimeInterval) (by decide +kernel) x y h
 
 end Bridge.Model

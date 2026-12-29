@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(sem:isInterpretantFor) = sem:Meaning` -/
+theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y → sem_Meaning x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_Meaning) (by decide +kernel) x y h
+/-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
+theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
 /-- `domain(sem:relatedMeaning) = sem:Meaning` -/
 theorem ax_sem_relatedMeaning_domain : ∀ x y, sem_relatedMeaning x y → sem_Meaning x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_relatedMeaning) (D := m_sem_Meaning) (by decide +kernel) x y h
@@ -361,11 +367,5 @@ theorem ax_wn_SuperSense_disj_wn_Word : ∀ x, wn_SuperSense x → wn_Word x →
 /-- `Disjoint(wn:SuperSense, wn:WordSense)` -/
 theorem ax_wn_SuperSense_disj_wn_WordSense : ∀ x, wn_SuperSense x → wn_WordSense x → False :=
   DUL.Kit.disj_named (n := N) (A := m_wn_SuperSense) (B := m_wn_WordSense) (by decide +kernel)
-/-- `Disjoint(wn:Synset, wn:Word)` -/
-theorem ax_wn_Synset_disj_wn_Word : ∀ x, wn_Synset x → wn_Word x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_wn_Synset) (B := m_wn_Word) (by decide +kernel)
-/-- `Disjoint(wn:Synset, wn:WordSense)` -/
-theorem ax_wn_Synset_disj_wn_WordSense : ∀ x, wn_Synset x → wn_WordSense x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_wn_Synset) (B := m_wn_WordSense) (by decide +kernel)
 
 end Framester.Core.Model

@@ -107,6 +107,11 @@ class IR:
                 A.append(('rng', local(s), self.ce(o)))
         for s, o in sorted(g.subject_objects(RDFS.subPropertyOf), key=str):
             A.append(('dsubprop' if local(s) in dp else 'subprop', local(s), local(o)))
+        # EquivalentObjectProperties(p q) is read as two sub-property axioms
+        for s, o in sorted(g.subject_objects(OWL.equivalentProperty), key=str):
+            assert local(s) not in dp and local(s) != local(o)
+            A.append(('subprop', local(s), local(o)))
+            A.append(('subprop', local(o), local(s)))
         seen = set()
         for s, o in sorted(g.subject_objects(OWL.inverseOf), key=str):
             if isinstance(s, BNode):
@@ -130,8 +135,8 @@ class IR:
         A.sort(key=lambda a: (a[0], repr(a)))
         # sanity: every non-annotation triple pattern is covered
         handled = {RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith, RDFS.domain, RDFS.range,
-                   RDFS.subPropertyOf, OWL.inverseOf, OWL.propertyChainAxiom, OWL.hasKey}
-        logical = {OWL.equivalentProperty, OWL.propertyDisjointWith, OWL.disjointUnionOf,
+                   RDFS.subPropertyOf, OWL.equivalentProperty, OWL.inverseOf, OWL.propertyChainAxiom, OWL.hasKey}
+        logical = {OWL.propertyDisjointWith, OWL.disjointUnionOf,
                    OWL.complementOf, OWL.oneOf, OWL.hasValue, OWL.members, OWL.sameAs, OWL.differentFrom}
         bad = [p for p in set(g.predicates()) if p in logical]
         assert not bad, bad

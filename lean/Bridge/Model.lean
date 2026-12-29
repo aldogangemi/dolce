@@ -336,6 +336,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   isPlaceIncludedIn := Bridge.Model.isPlaceIncludedIn
   isPostconditionOf := Bridge.Model.isPostconditionOf
   isPreconditionOf := Bridge.Model.isPreconditionOf
+  isProperPartOf := Bridge.Model.isProperPartOf
   isPropertPartOf := Bridge.Model.isPropertPartOf
   isQualityOf := Bridge.Model.isQualityOf
   isRealizedBy := Bridge.Model.isRealizedBy
@@ -467,7 +468,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   PhysicalAgent_sub_PhysicalObject := ax_PhysicalAgent_sub_PhysicalObject
   PhysicalArtifact_sub_PhysicalObject := ax_PhysicalArtifact_sub_PhysicalObject
   PhysicalArtifact_sub_some_isDescribedBy_Plan := ax_PhysicalArtifact_sub_some_isDescribedBy_Plan
-  PhysicalAttribute_sub_only_isRegionFor_PhysicalObject := ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject
+  PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject := ax_PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject
   PhysicalAttribute_sub_Region := ax_PhysicalAttribute_sub_Region
   PhysicalBody_sub_PhysicalObject := ax_PhysicalBody_sub_PhysicalObject
   PhysicalObject_sub_only_hasPart_PhysicalObject := ax_PhysicalObject_sub_only_hasPart_PhysicalObject
@@ -506,7 +507,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   SocialObject_sub_only_hasPart_SocialObject := ax_SocialObject_sub_only_hasPart_SocialObject
   SocialObject_sub_Object := ax_SocialObject_sub_Object
   SocialObject_sub_some_isExpressedBy_InformationObject := ax_SocialObject_sub_some_isExpressedBy_InformationObject
-  SocialObjectAttribute_sub_only_isRegionFor_SocialObject := ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject
+  SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject := ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject
   SocialObjectAttribute_sub_Region := ax_SocialObjectAttribute_sub_Region
   SocialPerson_sub_Person := ax_SocialPerson_sub_Person
   SocialPerson_sub_SocialAgent := ax_SocialPerson_sub_SocialAgent
@@ -867,7 +868,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   isAttributeIncludedIn_sub_hasSetting := ax_isAttributeIncludedIn_sub_hasSetting
   isCharacterizedBy_sub_associatedWith := ax_isCharacterizedBy_sub_associatedWith
   isClassifiedBy_sub_associatedWith := ax_isClassifiedBy_sub_associatedWith
-  isComponentOf_sub_isPropertPartOf := ax_isComponentOf_sub_isPropertPartOf
+  isComponentOf_sub_isProperPartOf := ax_isComponentOf_sub_isProperPartOf
   isConceptExpressedBy_sub_isExpressedBy := ax_isConceptExpressedBy_sub_isExpressedBy
   isConceptIncludedIn_sub_hasSetting := ax_isConceptIncludedIn_sub_hasSetting
   isConceptUsedIn_sub_associatedWith := ax_isConceptUsedIn_sub_associatedWith
@@ -897,7 +898,9 @@ instance model : Bridge.TheoryWithKeysBr E L where
   isPlaceIncludedIn_sub_hasSetting := ax_isPlaceIncludedIn_sub_hasSetting
   isPostconditionOf_sub_directlyFollows := ax_isPostconditionOf_sub_directlyFollows
   isPreconditionOf_sub_directlyPrecedes := ax_isPreconditionOf_sub_directlyPrecedes
-  isPropertPartOf_sub_isPartOf := ax_isPropertPartOf_sub_isPartOf
+  isProperPartOf_sub_isPartOf := ax_isProperPartOf_sub_isPartOf
+  isProperPartOf_sub_isPropertPartOf := ax_isProperPartOf_sub_isPropertPartOf
+  isPropertPartOf_sub_isProperPartOf := ax_isPropertPartOf_sub_isProperPartOf
   isQualityOf_sub_associatedWith := ax_isQualityOf_sub_associatedWith
   isRealizedBy_sub_associatedWith := ax_isRealizedBy_sub_associatedWith
   isReferenceOf_sub_associatedWith := ax_isReferenceOf_sub_associatedWith
@@ -964,7 +967,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasParticipant_inv_isParticipantIn := ax_hasParticipant_inv_isParticipantIn
   hasPostcondition_inv_isPostconditionOf := ax_hasPostcondition_inv_isPostconditionOf
   hasPrecondition_inv_isPreconditionOf := ax_hasPrecondition_inv_isPreconditionOf
-  hasProperPart_inv_isPropertPartOf := ax_hasProperPart_inv_isPropertPartOf
+  hasProperPart_inv_isProperPartOf := ax_hasProperPart_inv_isProperPartOf
   hasQuality_inv_isQualityOf := ax_hasQuality_inv_isQualityOf
   hasRegion_inv_isRegionFor := ax_hasRegion_inv_isRegionFor
   hasRole_inv_isRoleOf := ax_hasRole_inv_isRoleOf
@@ -1016,7 +1019,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   hasPart_trans := ax_hasPart_trans
   hasProperPart_trans := ax_hasProperPart_trans
   isPartOf_trans := ax_isPartOf_trans
-  isPropertPartOf_trans := ax_isPropertPartOf_trans
+  isProperPartOf_trans := ax_isProperPartOf_trans
   isSpecializedBy_trans := ax_isSpecializedBy_trans
   precedes_trans := ax_precedes_trans
   specializes_trans := ax_specializes_trans
@@ -1609,7 +1612,7 @@ instance model : Bridge.TheoryWithKeysBr E L where
   db_overlaps_sub_overlaps := ax_db_overlaps_sub_overlaps
   db_partOf_sub_isPartOf := ax_db_partOf_sub_isPartOf
   db_presentAt_sub_isObservableAt := ax_db_presentAt_sub_isObservableAt
-  db_properPartOf_sub_isPropertPartOf := ax_db_properPartOf_sub_isPropertPartOf
+  db_properPartOf_sub_isProperPartOf := ax_db_properPartOf_sub_isProperPartOf
   db_qualeOf_sub_isRegionFor := ax_db_qualeOf_sub_isRegionFor
   db_specificallyDependsOn_sub_associatedWith := ax_db_specificallyDependsOn_sub_associatedWith
   de_cnRelata_sub_associatedWith := ax_de_cnRelata_sub_associatedWith

@@ -1,5 +1,5 @@
 /-
-  DOLCE-Zero over DUL 4.4: entailments (for every model) and the polysemy that d0 is built for
+  DOLCE-Zero over DUL: entailments (for every model) and the polysemy that d0 is built for
   (d0 classes that cut across DUL's disjoint top categories), shown in the kernel-checked model.
 -/
 import DUL.D0.Model
@@ -43,7 +43,7 @@ end DUL.D0
 namespace DUL.D0Model
 
 /-! Polysemy: d0 classes contain elements from DUL categories that DUL declares disjoint.
-Each statement is checked in the finite model of DUL 4.4 + d0, so it is consistent with both. -/
+Each statement is checked in the finite model of DUL + d0, so it is consistent with both. -/
 
 theorem eventuality_object : ∃ x, d0_Eventuality x ∧ Object x := by decide +kernel
 theorem eventuality_event : ∃ x, d0_Eventuality x ∧ Event x := by decide +kernel

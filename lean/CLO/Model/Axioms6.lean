@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
+theorem ax_includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesConcept) (S := rl_isConceptIncludedIn) (ER := el_rl_includesConcept) (ES := el_rl_isConceptIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
+theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesEntity) (S := rl_isEntityIncludedIn) (ER := el_rl_includesEntity) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
 theorem ax_includesEvent_inv_isEventIncludedIn : ∀ x y, includesEvent x y ↔ isEventIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesEvent) (S := rl_isEventIncludedIn) (ER := el_rl_includesEvent) (ES := el_rl_isEventIncludedIn) (by decide +kernel) (by decide +kernel)
@@ -127,9 +133,9 @@ theorem ax_hasProperPart_trans : ∀ x y z, hasProperPart x y → hasProperPart 
 /-- `TransitiveObjectProperty(isPartOf)` -/
 theorem ax_isPartOf_trans : ∀ x y z, isPartOf x y → isPartOf y z → isPartOf x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isPartOf) (S := rl_isPartOf) (T := rl_isPartOf) (ER := el_rl_isPartOf) (by decide +kernel)
-/-- `TransitiveObjectProperty(isPropertPartOf)` -/
-theorem ax_isPropertPartOf_trans : ∀ x y z, isPropertPartOf x y → isPropertPartOf y z → isPropertPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_isPropertPartOf) (S := rl_isPropertPartOf) (T := rl_isPropertPartOf) (ER := el_rl_isPropertPartOf) (by decide +kernel)
+/-- `TransitiveObjectProperty(isProperPartOf)` -/
+theorem ax_isProperPartOf_trans : ∀ x y z, isProperPartOf x y → isProperPartOf y z → isProperPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isProperPartOf) (S := rl_isProperPartOf) (T := rl_isProperPartOf) (ER := el_rl_isProperPartOf) (by decide +kernel)
 /-- `TransitiveObjectProperty(isSpecializedBy)` -/
 theorem ax_isSpecializedBy_trans : ∀ x y z, isSpecializedBy x y → isSpecializedBy y z → isSpecializedBy x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isSpecializedBy) (S := rl_isSpecializedBy) (T := rl_isSpecializedBy) (ER := el_rl_isSpecializedBy) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_clo_IntentionalityEvidence_sub_clo_LegalCognitiveFact : ∀ x, clo_In
 /-- `clo:IntentionalityEvidence ⊑ ∃isSettingFor.clo:WillEvidence` -/
 theorem ax_clo_IntentionalityEvidence_sub_some_isSettingFor_clo_WillEvidence : ∀ x, clo_IntentionalityEvidence x → (∃ y1, isSettingFor x y1 ∧ clo_WillEvidence y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_IntentionalityEvidence) (R := rl_isSettingFor) (D := m_clo_WillEvidence) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `clo:JudgmentProcedure ⊑ clo:LegalDescription` -/
-theorem ax_clo_JudgmentProcedure_sub_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → clo_LegalDescription x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudgmentProcedure) (B := m_clo_LegalDescription) (by decide +kernel) x h
-/-- `clo:JudgmentProcedure ⊑ ∃describes.clo:LegalDescription` -/
-theorem ax_clo_JudgmentProcedure_sub_some_describes_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ clo_LegalDescription y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_JudgmentProcedure) (R := rl_describes) (D := m_clo_LegalDescription) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end CLO.Model

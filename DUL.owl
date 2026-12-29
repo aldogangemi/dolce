@@ -9,6 +9,7 @@
 	 xmlns:dcterms="http://purl.org/dc/terms/"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
     <owl:Ontology rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl">
+        <owl:versionIRI rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/4.7/DUL.owl"/>
         <rdfs:comment>The DOLCE+DnS Ultralite ontology.
 It is a simplification of some parts of the DOLCE Lite-Plus library (cf. http://www.ontologydesignpatterns.org/ont/dul/DLP397.owl). 
 Main aspects in which DOLCE+DnS Ultralite departs from DOLCE Lite-Plus are the following:
@@ -30,7 +31,7 @@ Several extensions of DOLCE+DnS Ultralite have been designed:
 - DOLCE-Zero: http://www.ontologydesignpatterns.org/ont/d0.owl is a commonsense-oriented generalisation of some top-level classes, which allows to use DOLCE with tolerance against ambiguities like abstract vs. concrete information, locations vs. physical artifacts, event occurrences vs. event types, events vs. situations, qualities vs. regions, etc.; etc.</rdfs:comment>
         <rdfs:label>DOLCE+DnS Ultralite</rdfs:label>
         <dcterms:license>https://creativecommons.org/licenses/by/4.0/</dcterms:license>
-        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.6</owl:versionInfo>
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.7</owl:versionInfo>
         <owl:versionInfo>Created by Aldo Gangemi as both a simplification and extension of DOLCE and Descriptions and Situations ontologies.</owl:versionInfo>
         <owl:versionInfo>In 3.2, the links between instances of Region or Parameter, and datatypes have been revised and made more powerful, in order to support efficient design patterns for data value modelling in OWL1.0.
 Also, the names of the related properties have been changed in order to make them more intuitive.
@@ -65,9 +66,9 @@ In 3.30, completed some domains and ranges (formerly owl:Thing, now dul:Entity),
 In 3.31, added a restriction to Quality and one to Region in order to ensure the original DOLCE constraint of qualities being always associated with a region, and vice versa. These axioms do not however exclude a direct applicability of qualities or regions to any other entity.
 In 3.32, removed redundant union axioms and some restrictions, which spot a negative trade-off between expressivity and complexity.
 In 3.33, added the ObjectAggregate class, added two property chains for coparticipation and same situation setting, updated some comments, added an axiom to Transition.
-In 3.34, extended mereological support for parthood, introducing hasPropertPart (transitive) as a middle property between hasPart (transitive and reflexive) and hasComponent (asymmetric). This solution uses then &quot;reflexive reduction&quot; and &quot;transitive reduction&quot; design patterns (they allow to grant property characteristics through the superproperties, but not in the subproperties). Technically, mereology axioms would require that also hasProperPart be asymmetric, however a direct subproperty of an OWL non-simple property (hasPart) cannot be also asymmetric, hence the approximation. 
+In 3.34, extended mereological support for parthood, introducing hasProperPart (transitive) as a middle property between hasPart (transitive and reflexive) and hasComponent (asymmetric). This solution uses then &quot;reflexive reduction&quot; and &quot;transitive reduction&quot; design patterns (they allow to grant property characteristics through the superproperties, but not in the subproperties). Technically, mereology axioms would require that also hasProperPart be asymmetric, however a direct subproperty of an OWL non-simple property (hasPart) cannot be also asymmetric, hence the approximation. 
 Added a n-ary parthood class in order to suggest an alternative pattern for time- (and space-)indexed part relations. In order to ensure that property characteristics hold also with parthood n-ary, a property chain is introduced which infers a direct dul:partOf property for each parthood individual.
-Added a dul:realizesSelfInformation propery in order to enable local reflexivity (&apos;Self&apos;) axioms for all information realizations.
+Added a dul:realizesSelfInformation property in order to enable local reflexivity (&apos;Self&apos;) axioms for all information realizations.
 
 In 4.0, some foundational changes are introduced. 
 - Firstly, the temporally indexed versions of some properties are introduced as subclasses of Situation (following the n-ary relation pattern), so covering relations from DOLCE that were skipped because of their larger arity. - 
@@ -99,6 +100,12 @@ In 4.6, revision of some universal restrictions.
 - Deleted Object subClassOf [isClassifiedBy only Role], because it might generate inconsistencies in ontologies that use classification in a more tolerant way (as in Framester semantics for semantic roles).
 - Deleted Region subClassOf [overlaps only Region], because it may produce inconsistencies when overlap is used polymorphically for individuals from disjoint classes (e.g. when a space region overlaps an object). In this way, DUL adopts intuitive overlapping, which may happen across physical, abstract, social, eventive, qualitative spaces, without restricting the generic universe of the overlaps property. A similar permissive move is not available for hasPart, because mereology is better kept categorically monomorphic (see an alternative with mDnS: http://www.ontologydesignpatterns.org/ont/mdns/mdns.owl).
 - Added includesConcept and isConceptIncludedIn, so that Classification has its own properties and a key (as Attribution, BeingAt and Parthood do), and isClassifiedBy follows from a Classification by a property chain.
+
+In 4.7, revisions suggested by the developers of the SOMA ontology (cf. RELEASE_NOTES.md at https://github.com/aldogangemi/dolce).
+- PhysicalAttribute and SocialObjectAttribute can also be regions for the qualities of physical and social objects, respectively. Until now, a quality having e.g. a PhysicalAttribute as region was inferred to be a PhysicalObject, which is inconsistent, because Quality and Object are disjoint.
+- Renamed isPropertPartOf to isProperPartOf. The old name is kept as a deprecated equivalent property.
+- Added a version IRI, the missing English labels, and the missing comments; clarified hasInScope, includesPart, includesWhole and SpatioTemporalRegion.
+- Compatibility: the non-simple properties are the same as in 4.6, plus isProperPartOf. OWL 2 DL does not allow non-simple properties in cardinality restrictions, in Self restrictions, or as functional, inverse functional, asymmetric, irreflexive, or disjoint properties. The property chains on describes make isDescribedBy non-simple too, and since 4.6 the same holds for isClassifiedBy and classifies. RELEASE_NOTES.md has the complete list.
 </owl:versionInfo>
     </owl:Ontology>
     
@@ -210,7 +217,7 @@ In 4.6, revision of some universal restrictions.
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:comment>A catch-all object property, useful for alignment and querying purposes. In principle, it is a symmetric and transitive relation, but implementing this semantics in OWL would create a quadratic explosion of inferences, because all DUL object properties are direct or indirect subproperties of associatedWith. Those inferences are ideally obtained with a SPARQL path: (dul:associatedWith|^dul:associatedWith)+ .</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
-        <rdfs:label>associatedWith</rdfs:label>
+        <rdfs:label xml:lang="en">associated with</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -644,7 +651,10 @@ The intended semantics (not expressible in OWL) is that a Parameter isParameterF
             <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor"/>
             <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSatisfiedBy"/>
         </owl:propertyChainAxiom>
-        <rdfs:comment>A relation between situations that are linked by a hub description. For example, a legal case, which involves a norm that is satisfied by another legal situation.</rdfs:comment>
+        <rdfs:comment>A relation between two situations that are linked by a description: s1 hasInScope s2 when s1 is a setting for (i.e. it involves) a description d, and d is satisfied by s2. It is inferred by means of a property chain (isSettingFor o isSatisfiedBy).
+For example, a legal case (s1) involves a norm (d), which is satisfied by the facts under judgment (s2): the case has those facts in its scope. In the same way, the interpretation of a conflict between two norms has in its scope the situations that satisfy either norm.
+Notice that s1 does not need to satisfy d: s1 is &apos;about&apos; d, while s2 is an application of d.
+Differently from isSettingFor, hasInScope does not imply that s2, or the entities in its setting, are included in the setting of s1.</rdfs:comment>
         <dc:creator>Aldo Gangemi</dc:creator>
         <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-04T11:18:50Z</dc:date>
         <rdfs:label xml:lang="en">has in scope</rdfs:label>
@@ -733,11 +743,11 @@ For &apos;absolute&apos; locations, see SpaceRegion.</rdfs:comment>
         </owl:propertyChainAxiom>
         <rdfs:comment>A schematic relation between any entities, e.g. &apos;the human body has a brain as part&apos;, &apos;20th century contains year 1923&apos;, &apos;World War II includes the Pearl Harbour event&apos;.
 
-Parthood should assume the basic properties of mereology: transitivity, antisymmetry, and reflexivity (propert Parthood of course misses reflexivity). 
+Parthood should assume the basic properties of mereology: transitivity, antisymmetry, and reflexivity (proper parthood of course misses reflexivity). 
 However, antisymmetry is not supported in OWL2 explicitly, therefore DUL has to adopt one of two patterns:
 1) dropping asymmetry axioms, while granting reflexivity: this means that symmetry is not enforced, but permitted for the case of reflexivity. Of course, in this way we cannot prevent symmetric usages of hasPart;
 2) dropping the reflexivity axiom, and enforce asymmetry: in this case, we would prevent all symmetric usages, but we loose the possibility of enforcing reflexivity, which is commonsensical in parthood.
-In DUL, we adopt pattern #1 for partOf, and pattern #2 for properPartOf, which seems a good approximation: due to the lack of inheritance of property characteristics, each asymmetric hasPropertPart assertion would also be a reflexive hasPart assertion (reflexive reduction design pattern).
+In DUL, we adopt pattern #1 for partOf, and pattern #2 for properPartOf, which seems a good approximation: due to the lack of inheritance of property characteristics, each asymmetric hasProperPart assertion would also be a reflexive hasPart assertion (reflexive reduction design pattern).
 
 Subproperties and restrictions can be used to specialize hasPart for objects, events, etc.
 
@@ -829,7 +839,7 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasProperPart">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPart"/>
-        <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf"/>
+        <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isProperPartOf"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
         <rdfs:comment>Asymmetric (so including irreflexive) parthood.</rdfs:comment>
         <rdfs:label xml:lang="en">has proper part</rdfs:label>
@@ -859,7 +869,8 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
         <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Region"/>
-        <rdfs:comment>A relation between entities and regions, e.g. &apos;the number of wheels of that truck is 12&apos;, &apos;the time of the experiment is August 9th, 2004&apos;, &apos;the whale has been localized at 34 degrees E, 20 degrees S&apos;.</rdfs:comment>
+        <rdfs:comment>A relation between entities and regions, e.g. &apos;the number of wheels of that truck is 12&apos;, &apos;the time of the experiment is August 9th, 2004&apos;, &apos;the whale has been localized at 34 degrees E, 20 degrees S&apos;.
+The first entity can be either the bearer of the value (&apos;my car hasRegion red&apos;), or one of its qualities (&apos;the color of my car hasRegion red&apos;). See Quality and PhysicalAttribute.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">ha attributo</rdfs:label>
         <rdfs:label xml:lang="en">has region</rdfs:label>
@@ -1061,7 +1072,7 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
         <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPartIncludedIn"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
-        <rdfs:comment>A relation between situations and parts of a whole at a time.</rdfs:comment>
+        <rdfs:comment>A relation between a situation, typically a Parthood, and the entity that is considered as the part in it, e.g. the luggage rack in &apos;since March 2021, my bike has a luggage rack&apos;. The whole (my bike) is linked by includesWhole, and the time by includesTime.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">include la parte</rdfs:label>
         <rdfs:label xml:lang="en">includes part</rdfs:label>
@@ -1093,7 +1104,7 @@ E.g., &apos;A precondition to declare war against a foreign country is claiming 
         <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isWholeIncludedIn"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
-        <rdfs:comment>A relation between situations and the whole considered at a time.</rdfs:comment>
+        <rdfs:comment>A relation between a situation, typically a Parthood, and the entity that is considered as the whole in it, e.g. my bike in &apos;since March 2021, my bike has a luggage rack&apos;. The part (the luggage rack) is linked by includesPart, and the time by includesTime.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">include l'intero</rdfs:label>
         <rdfs:label xml:lang="en">includes whole</rdfs:label>
@@ -1158,6 +1169,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between actions and the situations that include them. Inverse of includesAction.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is action included in</rdfs:label>
         <rdfs:label xml:lang="it">è un&apos;azione nel contesto di</rdfs:label>
@@ -1178,6 +1190,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between either qualities or regions, and the situations that include them. Inverse of includesAttribute.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is attribute included in</rdfs:label>
         <rdfs:label xml:lang="it">è un attributo nel contesto di</rdfs:label>
@@ -1191,6 +1204,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between an entity and a situation, typically a Parthood, in which it is considered as the part. Inverse of includesPart.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is part included in</rdfs:label>
         <rdfs:label xml:lang="it">è una parte nel contesto di</rdfs:label>
@@ -1204,6 +1218,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between an entity and a situation, typically a Parthood, in which it is considered as the whole. Inverse of includesWhole.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is whole included in</rdfs:label>
         <rdfs:label xml:lang="it">è un intero nel contesto di</rdfs:label>
@@ -1217,6 +1232,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between agents and the situations that include them. Inverse of includesAgent.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is agent included in</rdfs:label>
         <rdfs:label xml:lang="it">è un agente nel contesto di</rdfs:label>
@@ -1273,6 +1289,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
+        <rdfs:comment>A relation between a Collection and a Concept that holds for its members, without necessarily covering the entire extension of the concept. Inverse of characterizes; see also isCoveredBy.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is characterized by</rdfs:label>
         <rdfs:label xml:lang="it">è caratterizzato da</rdfs:label>
@@ -1301,7 +1318,7 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
     <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isComponentOf -->
 
     <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isComponentOf">
-        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isProperPartOf"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
@@ -1467,6 +1484,7 @@ A same Entity can be given different descriptions, for example, an old cradle ca
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between events and the situations that include them. Inverse of includesEvent.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is event included in</rdfs:label>
         <rdfs:label xml:lang="it">è un evento nel contesto di</rdfs:label>
@@ -1569,6 +1587,7 @@ For &apos;absolute&apos; locations, see SpaceRegion</rdfs:comment>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between objects and the situations that include them. Inverse of includesObject.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is object included in</rdfs:label>
         <rdfs:label xml:lang="it">è un oggetto nel contesto di</rdfs:label>
@@ -1710,13 +1729,24 @@ E.g., &apos;claiming to find nuclear weapons in a foreign country is a precondit
     
 
 
-    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf -->
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isProperPartOf -->
 
-    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf">
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isProperPartOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPartOf"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
         <rdfs:comment xml:lang="en">See dul:hasProperPart for additional documentation.</rdfs:comment>
-        <rdfs:label xml:lang="en">is propert part of</rdfs:label>
+        <rdfs:label xml:lang="en">is proper part of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isPropertPartOf">
+        <owl:equivalentProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isProperPartOf"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <rdfs:comment xml:lang="en">Deprecated since 4.7, because of a typo in its name: use dul:isProperPartOf.</rdfs:comment>
+        <rdfs:label xml:lang="en">is proper part of (deprecated)</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1965,6 +1995,7 @@ E.g. PhDStudent Role specializes Student Role</rdfs:comment>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>A relation between time intervals and the situations that include them. Inverse of includesTime.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is time included in</rdfs:label>
         <rdfs:label xml:lang="it">è un tempo nel contesto di</rdfs:label>
@@ -2120,7 +2151,8 @@ Subproperties can be defined in order to distinguish the different uses.</rdfs:c
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#realizesInformationAbout"/>
         <dc:creator>Aldo Gangemi</dc:creator>
         <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-04-05T22:31:22Z</dc:date>
-        <rdfs:comment>This relation is a workaround to enable local reflexivity axioms (Self) working with non-simple properties; in this case, dul:realizesInformation About.</rdfs:comment>
+        <rdfs:comment>This relation is a workaround to enable local reflexivity axioms (Self), which OWL 2 DL does not allow on non-simple properties such as dul:realizesInformationAbout. It is a simple subproperty of the latter.</rdfs:comment>
+        <rdfs:label xml:lang="en">realizes self information</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2512,6 +2544,7 @@ A key is also added to ensure identification constraints of being at.</rdfs:comm
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#BiologicalObject">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalBody"/>
+        <rdfs:comment>Any PhysicalBody considered at the biological granularity, e.g. an organism, an organ, a cell.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Biological object</rdfs:label>
     </owl:Class>
@@ -2522,6 +2555,7 @@ A key is also added to ensure identification constraints of being at.</rdfs:comm
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#ChemicalObject">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalBody"/>
+        <rdfs:comment>Any PhysicalBody considered at the chemical granularity, e.g. a molecule, a crystal, a sample of a compound.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Chemical object</rdfs:label>
     </owl:Class>
@@ -2636,6 +2670,7 @@ The difference between a CollectiveAgent and an Organization is that a Descripti
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Community">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#CollectiveAgent"/>
+        <rdfs:comment>A CollectiveAgent whose members share some interest, practice, location, or tradition, e.g. a scientific community, the inhabitants of a village, the users of a forum. Differently from an Organization, it does not need an explicit internal structure of roles.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Community</rdfs:label>
         <rdfs:label xml:lang="it">Comunità</rdfs:label>
@@ -2893,6 +2928,7 @@ The second notion is social, localized in space-time (&apos;social semantics&apo
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#FunctionalSubstance">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Substance"/>
+        <rdfs:comment>A Substance considered for the function it can have, e.g. water as a solvent, wood as a fuel, a dose of medicine. If the substance has been designed for that function, use DesignedSubstance.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Functional substance</rdfs:label>
     </owl:Class>
@@ -3020,6 +3056,7 @@ It is different from a Plan, because plans could be carried out in order to foll
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Narrative">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description"/>
+        <rdfs:comment>A Description that connects some situations or events into a story, e.g. the plot of a novel, the account of an accident by a witness, a historical reconstruction. The text that expresses it is an InformationObject.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Narrative</rdfs:label>
     </owl:Class>
@@ -3285,12 +3322,26 @@ Immaterial (non-physical) artifacts (e.g. texts, ideas, cultural movements, corp
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-                <owl:allValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isQualityOf"/>
+                                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject"/>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
         <owl:disjointWith rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SpaceRegion"/>
         <owl:disjointWith rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval"/>
-        <rdfs:comment>Physical value of a physical object, e.g. density, color, etc.</rdfs:comment>
+        <rdfs:comment>Physical value of a physical object, e.g. density, color, etc.
+It can be used in two ways, which are compatible with each other:
+1) directly, when the individual aspect of the object is not relevant: myCup hasRegion red;
+2) through a Quality of the object, when that aspect is itself in the domain of discourse: myCup hasQuality colorOfMyCup, and colorOfMyCup hasRegion red.
+In both cases, red is an instance of PhysicalAttribute (or of a subclass of it, e.g. ColorRegion). The entity that has a physical attribute is then either a PhysicalObject, or a Quality of some PhysicalObject.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">Caratteristica fisica</rdfs:label>
         <rdfs:label xml:lang="en">Physical attribute</rdfs:label>
@@ -3461,7 +3512,7 @@ See Event class for some thoughts on classifying events. See also &apos;Transiti
                 <owl:allValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment>Any aspect of an Entity (but not a part of it), which cannot exist without that Entity. For example, the way the surface of a specific PhysicalObject looks like, or the specific light of a place at a certain time, are examples of Quality, while the encoding of a Quality into e.g. a PhysicalAttribute should be modeled as a Region. 
+        <rdfs:comment>Any aspect of an Entity (but not a part of it), which cannot exist without that Entity. For example, the way the surface of a specific PhysicalObject looks like, or the specific light of a place at a certain time, are examples of Quality, while the encoding of a Quality into e.g. a PhysicalAttribute should be modeled as a Region. For example: myCup hasQuality colorOfMyCup, and colorOfMyCup hasRegion red, where myCup is a PhysicalObject, colorOfMyCup is a Quality, and red is a PhysicalAttribute. 
 From the design viewpoint, the Quality-Region distinction is useful only when individual aspects of an Entity are considered in a domain of discourse. 
 For example, in an automotive context, it would be irrelevant to consider the aspects of car windows for a specific car, unless the factory wants to check a specific window against design parameters (anomaly detection). 
 On the other hand, in an antiques context, the individual aspects for a specific piece of furniture are a major focus of attention, and may constitute the actual added value, because the design parameters for old furniture are often not fixed, and may not be viewed as &apos;anomalies&apos;.</rdfs:comment>
@@ -3569,6 +3620,7 @@ Since social objects are not formal entities, Relation includes here any &apos;r
 
     <owl:Class rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Set">
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#FormalEntity"/>
+        <rdfs:comment>A set in the mathematical sense, i.e. a FormalEntity that is identified by its elements only. For social or cognitive groupings of entities, which are unified by some concept or description, use Collection.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">Set</rdfs:label>
         <rdfs:label xml:lang="it">Insieme</rdfs:label>
@@ -3650,10 +3702,21 @@ Being dependent on communication, all social objects need to be expressed by som
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRegionFor"/>
-                <owl:allValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SocialObject"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SocialObject"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isQualityOf"/>
+                                <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#SocialObject"/>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment>Any Region in a dimensional space that is used to represent some characteristic of a SocialObject, e.g. judgment values, social scalars, statistical attributes over a collection of entities, etc.</rdfs:comment>
+        <rdfs:comment>Any Region in a dimensional space that is used to represent some characteristic of a SocialObject, e.g. judgment values, social scalars, statistical attributes over a collection of entities, etc.
+As with PhysicalAttribute, it can be used either directly (thisProposal hasRegion highlyPreferred), or through a Quality of the social object (thisProposal hasQuality preferenceForThisProposal, and preferenceForThisProposal hasRegion highlyPreferred).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">Caratteristica sociale</rdfs:label>
         <rdfs:label xml:lang="en">Social attribute</rdfs:label>
@@ -3722,7 +3785,11 @@ Being dependent on communication, all social objects need to be expressed by som
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:comment>A Region that localizes entities jointly in space and time, e.g. the area covered by a storm between 8am and 10am of a certain day, or the trajectory of a vehicle during a trip. It has at least one SpaceRegion and one TimeInterval as constituents.
+They are constituents, and not parts, because space and time are different dimensional spaces.
+When only the spatial or the temporal localization is relevant, use respectively SpaceRegion or TimeInterval. In order to state that an entity is in a certain place at a certain time, without introducing a region for the pair, use the situation class BeingAt.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
+        <rdfs:label xml:lang="en">Spatio-temporal region</rdfs:label>
     </owl:Class>
     
 
@@ -3816,6 +3883,7 @@ This class can also be used to act as &apos;naturalized reifications&apos; of lo
         <dc:creator>Aldo Gangemi</dc:creator>
         <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-02-24T14:24:23Z</dc:date>
         <rdfs:comment>A Situation that includes a time indexing in its setting, so allowing to order any binary relation (property) with time.</rdfs:comment>
+        <rdfs:label xml:lang="en">Time-indexed relation</rdfs:label>
     </owl:Class>
     
 
@@ -3961,6 +4029,7 @@ This class is very useful to apply a variety of the so-called &quot;ClassesAsVal
             </owl:Restriction>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:comment>Any Situation that satisfies a Workflow, e.g. the processing of a specific purchase order according to the procedure of a company. It is a kind of PlanExecution.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">Esecuzione di workflow</rdfs:label>
         <rdfs:label xml:lang="en">Workflow execution</rdfs:label>

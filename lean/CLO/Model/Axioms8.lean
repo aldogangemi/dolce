@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `np:Obligation ⊑ np:Position` -/
+theorem ax_np_Obligation_sub_np_Position : ∀ x, np_Obligation x → np_Position x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Obligation) (B := m_np_Position) (by decide +kernel) x h
+/-- `np:Obligation ⊑ ∃np:isObligationSelf.Self` -/
+theorem ax_np_Obligation_sub_self_np_isObligationSelf : ∀ x, np_Obligation x → np_isObligationSelf x x :=
+  by decide +kernel
 /-- `np:Obligation ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isObligationTargetOf.clo:LegalFunction)` -/
 theorem ax_np_Obligation_sub_some_defines_clo_LegalTask_and_some_np_isObligationTargetOf_clo_LegalFunction : ∀ x, np_Obligation x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isObligationTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
   by decide +kernel
@@ -377,11 +383,5 @@ theorem ax_np_hasRightTowards_inv_np_isRightTargetOf : ∀ x y, np_hasRightTowar
 /-- `np:holdsPosition ≡ np:isPositionHeldBy⁻` -/
 theorem ax_np_holdsPosition_inv_np_isPositionHeldBy : ∀ x y, np_holdsPosition x y ↔ np_isPositionHeldBy y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_np_holdsPosition) (S := rl_np_isPositionHeldBy) (ER := el_rl_np_holdsPosition) (ES := el_rl_np_isPositionHeldBy) (by decide +kernel) (by decide +kernel)
-/-- `np:isAssignedPosition ≡ np:isPositionAssignedTo⁻` -/
-theorem ax_np_isAssignedPosition_inv_np_isPositionAssignedTo : ∀ x y, np_isAssignedPosition x y ↔ np_isPositionAssignedTo y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_np_isAssignedPosition) (S := rl_np_isPositionAssignedTo) (ER := el_rl_np_isAssignedPosition) (ES := el_rl_np_isPositionAssignedTo) (by decide +kernel) (by decide +kernel)
-/-- `isClassifiedBy ∘ np:isAssignedPosition ⊑ np:holdsPosition` -/
-theorem ax_np_holdsPosition_chain1 : ∀ x y z, isClassifiedBy x y → np_isAssignedPosition y z → np_holdsPosition x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_isClassifiedBy) (S := rl_np_isAssignedPosition) (T := rl_np_holdsPosition) (ER := el_rl_isClassifiedBy) (by decide +kernel)
 
 end CLO.Model
