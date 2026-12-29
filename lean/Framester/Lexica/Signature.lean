@@ -60,8 +60,6 @@ class SignatureLx (E : Type u) where
 
   A most general synset that has a direct mapping to a DUL class (currently such synsets are 859). -/
   o2d_TopMappingSynset : E → Prop
-  /-- **dolceclass** -/
-  ontos_dolceclass : E → Prop
   /-- **owl_Class** -/
   owl_Class : E → Prop
   /-- **AMR_RoleType**

@@ -65,8 +65,9 @@ def lower(axioms):
         if t == 'pequiv':
             out += [('subprop', a[1], a[2]), ('subprop', a[2], a[1])]
         elif t == 'chain' and len(a[1]) == 3:
-            x = f"aux_{a[2]}"
-            assert x not in aux
+            x, k = f"aux_{a[2]}", 2
+            while x in aux:                  # several chains of three into the same property
+                x, k = f"aux_{a[2]}_{k}", k + 1
             aux[x] = [a[1][0], a[1][1]]
             out += [('chain', a[1][:2], x), ('chain', [x, a[1][2]], a[2])]
         elif t == 'sub' and a[1][0] != 'name':
@@ -81,6 +82,10 @@ def lower(axioms):
     return out, aux
 
 
+def has_all(ce):
+    return ce[0] == 'all' or (ce[0] in ('and', 'or') and any(has_all(c) for c in ce[1]))
+
+
 class Theory:
     def __init__(self, classes, oprops, axioms, universal=()):
         self.source = axioms               # as written, for the independent re-check
@@ -89,6 +94,7 @@ class Theory:
         self.universal = list(universal)
         self.sup = defaultdict(list)       # C -> [ce]
         self.equivs = []                   # (C, ce): ce -> C
+        self.lazy = []                     # the same, when ce has a ∀ (true of anything without successors): settled last
         self.disj = defaultdict(set)
         self.dom, self.rng = defaultdict(list), defaultdict(list)
         self.psup = defaultdict(list)      # p -> [P] (P may be inverse)
@@ -106,6 +112,8 @@ class Theory:
                 if t == 'equiv':
                     if a[2][0] == 'name':
                         self.sup[a[2][1]].append(('name', C))
+                    elif has_all(a[2]):
+                        self.lazy.append((C, frz(a[2])))
                     else:
                         self.equivs.append((C, frz(a[2])))
             elif t == 'disj':
@@ -361,6 +369,9 @@ def fulfil(m, x, ce):
             if not m.ok(c, y) and attempt(m, lambda y=y: m.impose(c, y)): return
     if missing == 1:
         cands = [y for y in range(m.n) if m.ok(c, y) and y not in m.succ(P, x) and y not in m.reserved]
+        if k == 'some' and c == THING and not isinstance(P, tuple):
+            # any successor will do, so take one that is already in the range: others would be relabelled
+            cands = [y for y in cands if all(m.sat(r, y) for r in m.th.rng[P])]
         if SPREAD:      # share witnesses evenly, which keeps cliques (e.g. co-participation) small
             cands.sort(key=lambda y: (len(m.succ(flip(P), y)), len(m.lab[y]), y))
         else:
@@ -389,6 +400,22 @@ def seed_scenario(m, sc):
     return ids
 
 
+def settle_lazy(m):
+    """Definitions C ≡ A ⊓ ∀P.D: an element that satisfies the right-hand side joins C or, if C clashes,
+    gets a P-successor outside D. Returns True if the model changed."""
+    for C, ce in m.th.lazy:
+        for x in range(m.n):
+            if C in m.lab[x] or not m.sat(ce, x): continue
+            if attempt(m, lambda: m.addlab(x, C)): return True
+            al = ce if ce[0] == 'all' else next(c for c in ce[1] if c[0] == 'all')
+            def escape():
+                y = m.new(f"outside {al[2]} for element {x}")
+                m.addedge(al[1], x, y); m.impose(('not', al[2]), y)
+            if not attempt(m, escape): raise Clash(('lazy', x, C))
+            return True
+    return False
+
+
 def build(th, order, scenario=None):
     m = Model(th)
     m.reserved = set()
@@ -402,7 +429,9 @@ def build(th, order, scenario=None):
     steps = 0
     while True:
         nd = m.needs()
-        if not nd: break
+        if not nd:
+            if settle_lazy(m): continue
+            break
         nd.sort(key=lambda t: ({'some': 0, 'or': 1, 'min': 2}[t[1][0]], t[0], repr(t[1])))
         x, ce = nd[0]
         fulfil(m, x, ce)

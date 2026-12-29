@@ -206,6 +206,26 @@
     ]
    },
    {
+    "name": "InformationObject_sub_some_isRealizedBy_InformationRealization",
+    "owl": "InformationObject \u2291 \u2203isRealizedBy.InformationRealization",
+    "stmt": "\u2200 x, InformationObject x \u2192 (\u2203 y1, isRealizedBy x y1 \u2227 InformationRealization y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "InformationObject"
+     ],
+     [
+      "some",
+      "isRealizedBy",
+      [
+       "name",
+       "InformationRealization"
+      ]
+     ]
+    ]
+   },
+   {
     "name": "Object_sub_sem_Reference",
     "owl": "Object \u2291 sem:Reference",
     "stmt": "\u2200 x, Object x \u2192 sem_Reference x",
@@ -2041,6 +2061,38 @@
   ],
   "Definitions": [
    {
+    "name": "InformationObject_def",
+    "owl": "InformationObject \u2261 sem:Expression",
+    "stmt": "\u2200 x, InformationObject x \u2194 sem_Expression x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "InformationObject"
+     ],
+     [
+      "name",
+      "sem_Expression"
+     ]
+    ]
+   },
+   {
+    "name": "InformationRealization_def",
+    "owl": "InformationRealization \u2261 sem:Manifestation",
+    "stmt": "\u2200 x, InformationRealization x \u2194 sem_Manifestation x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "InformationRealization"
+     ],
+     [
+      "name",
+      "sem_Manifestation"
+     ]
+    ]
+   },
+   {
     "name": "agr_Agent_def",
     "owl": "agr:Agent \u2261 Agent",
     "stmt": "\u2200 x, agr_Agent x \u2194 Agent x",
@@ -2221,6 +2273,22 @@
      [
       "name",
       "po_TopPrepType"
+     ]
+    ]
+   },
+   {
+    "name": "sem_InformationEntity_def_3",
+    "owl": "sem:InformationEntity \u2261 InformationEntity",
+    "stmt": "\u2200 x, sem_InformationEntity x \u2194 InformationEntity x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "sem_InformationEntity"
+     ],
+     [
+      "name",
+      "InformationEntity"
      ]
     ]
    },
@@ -4533,6 +4601,16 @@
     ]
    },
    {
+    "name": "realizes_sub_sem_isManifestationOf",
+    "owl": "realizes \u2291 sem:isManifestationOf",
+    "stmt": "\u2200 x y, realizes x y \u2192 sem_isManifestationOf x y",
+    "ax": [
+     "subprop",
+     "realizes",
+     "sem_isManifestationOf"
+    ]
+   },
+   {
     "name": "skos_closeMatch_sub_sem_relatedMeaning",
     "owl": "skos:closeMatch \u2291 sem:relatedMeaning",
     "stmt": "\u2200 x y, skos_closeMatch x y \u2192 sem_relatedMeaning x y",
@@ -5273,6 +5351,9 @@
  "untyped": [
   "Agent",
   "Event",
+  "InformationEntity",
+  "InformationObject",
+  "InformationRealization",
   "Object",
   "coparticipatesWith",
   "fnOld_FrameElement",
@@ -5320,6 +5401,7 @@
   "isClassifiedBy",
   "isConceptUsedIn",
   "isDescribedBy",
+  "isRealizedBy",
   "isSatisfiedBy",
   "isSettingFor",
   "isSpecializedBy",
@@ -5339,13 +5421,16 @@
   "poOld_srtype",
   "poOld_ss",
   "poOld_sup",
+  "realizes",
   "sameSettingAs",
   "satisfies",
   "sem_Expression",
+  "sem_Manifestation",
   "sem_hasInterpretant",
   "sem_isDenotedBy",
   "sem_isExpressedBy",
   "sem_isInterpretantFor",
+  "sem_isManifestationOf",
   "skos_semanticRelation",
   "vnOld_VerbClass",
   "vnOld_VerbSense",

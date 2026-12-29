@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4, proposed) entails, joined to DUL 4.6 and d0. Hand-written. Every
+  What the Framester schema (1.9.5) entails, joined to DUL 4.6 and d0. Hand-written. Every
   theorem holds in all models of `Framester.Core.TheoryFs`. The labels F1-F9 are the findings about
   version 1.9.3; `Independence.lean` shows which of the old consequences are gone.
 -/
@@ -115,5 +115,79 @@ theorem F4_synset_is_sense {s c : E} (h : o2d_dul s c) : ontolex_LexicalSense s 
 
 theorem F9_parent_subsumed {a b : E} (h : poOld_parent a b) : fs_subsumedUnder a b :=
   T.po_parent_sub_fs_subsumedUnder a b ((T.poOld_parent_equiv_po_parent a b).1 h)
+
+/-! ### The two notions of information entity (`sem:InformationEntity ≡ dul:InformationEntity`, final 1.9.4) -/
+
+/-- Every DUL information entity (so every information object and realization) is a semiotic expression or a
+manifestation. -/
+theorem informationEntity_expression_or_manifestation {x : E} (h : InformationEntity (L := Lit) x) :
+    sem_Expression x ∨ sem_Manifestation x :=
+  (T.sem_InformationEntity_def x).1 ((T.sem_InformationEntity_def_3 x).2 h)
+
+/-- Every DUL information entity denotes a reference or has a meaning as interpretant: there is no meaningless
+information object. -/
+theorem informationEntity_meaningful {x : E} (h : InformationEntity (L := Lit) x) :
+    (∃ r, sem_denotes x r ∧ sem_Reference r) ∨ ∃ m, sem_hasInterpretant x m ∧ sem_Meaning m :=
+  (T.sem_InformationEntity_def_2 x).1 ((T.sem_InformationEntity_def_3 x).2 h)
+
+/-- In the other direction, expressions, and what evokes a frame, are DUL information entities. -/
+theorem expression_informationEntity {x : E} (h : sem_Expression x) : InformationEntity (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).1 (T.sem_Expression_sub_sem_InformationEntity x h)
+
+theorem evoker_informationEntity {x f : E} (h : fs_evokes x f) : InformationEntity (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).1 (T.fs_evokes_domain x f h)
+
+/-! ### The notions below it, aligned in 1.9.5 -/
+
+/-- The information objects of DUL are the semiotic expressions, and each expresses a meaning. -/
+theorem informationObject_iff_expression {x : E} :
+    InformationObject (L := Lit) x ↔ ∃ m, sem_expresses x m ∧ sem_Meaning m :=
+  (T.InformationObject_def x).trans (T.sem_Expression_def x)
+
+/-- **Mutual dependence.** Every information object has a realization, and every realization realizes an information
+object. DUL states only the second; the first is an axiom of Framester since 1.9.5. -/
+theorem object_realization_dependence {x : E} :
+    (InformationObject (L := Lit) x → ∃ y, realizes (L := Lit) y x ∧ InformationRealization (L := Lit) y) ∧
+    (InformationRealization (L := Lit) x → ∃ y, realizes (L := Lit) x y ∧ InformationObject (L := Lit) y) :=
+  ⟨fun h => let ⟨y, hy, hr⟩ := T.InformationObject_sub_some_isRealizedBy_InformationRealization x h
+    ⟨y, (T.isRealizedBy_inv_realizes x y).1 hy, hr⟩,
+   T.InformationRealization_sub_some_realizes_InformationObject x⟩
+
+/-- DUL's information entities are exactly the information objects and the realizations, as in `semiotics.owl`. DUL alone
+states only one inclusion. -/
+theorem informationEntity_iff {x : E} :
+    InformationEntity (L := Lit) x ↔ InformationObject (L := Lit) x ∨ InformationRealization (L := Lit) x :=
+  (T.sem_InformationEntity_def_3 x).symm.trans ((T.sem_InformationEntity_def x).trans
+    (or_congr (T.InformationObject_def x).symm (T.InformationRealization_def x).symm))
+
+/-- `realizes` data can be queried with `sem:isManifestationOf`, the more general relation. -/
+theorem realizes_manifestation {x y : E} (h : realizes (L := Lit) x y) : sem_isManifestationOf x y :=
+  T.realizes_sub_sem_isManifestationOf x y h
+
+/-- **Transposition.** A manifestation of a manifestation, such as a photocopy of a page, denotes what the page denotes,
+and realizes some information object, not necessarily the same (`Independence.photocopy`). -/
+theorem transposition {x y : E} (h : sem_isManifestationOf x y) :
+    (∀ r, sem_denotes y r → sem_denotes x r) ∧ ∃ t, realizes (L := Lit) x t ∧ InformationObject (L := Lit) t :=
+  ⟨fun r => T.sem_denotes_chain1 x y r h, T.InformationRealization_sub_some_realizes_InformationObject x
+    ((T.InformationRealization_def x).2 (T.sem_isManifestationOf_domain x y h))⟩
+
+/-- **The sign function.** A linguistic act is a DUL situation, the setting for an information object, a realization, a
+meaning, a reference and an agent. -/
+theorem linguisticAct_corners {a : E} (h : sem_LinguisticAct a) :
+    Situation (L := Lit) a ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ InformationObject (L := Lit) x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ InformationRealization (L := Lit) x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ sem_Meaning x) ∧
+    (∃ x, isSettingFor (L := Lit) a x ∧ sem_Reference x) ∧
+    ∃ x, isSettingFor (L := Lit) a x ∧ Agent (L := Lit) x := by
+  have s : ∀ x, sit_isSettingFor a x → isSettingFor (L := Lit) a x := fun x => (T.sit_isSettingFor_equiv_isSettingFor a x).1
+  obtain ⟨e, he, he'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Expression a h
+  obtain ⟨m, hm, hm'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Manifestation a h
+  obtain ⟨n, hn, hn'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Meaning a h
+  obtain ⟨r, hr, hr'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_sem_Reference a h
+  obtain ⟨g, hg, hg'⟩ := T.sem_LinguisticAct_sub_some_sit_isSettingFor_agr_Agent a h
+  exact ⟨(T.sit_Situation_def a).1 (T.sem_LinguisticAct_sub_sit_Situation a h),
+    ⟨e, s e he, (T.InformationObject_def e).2 he'⟩, ⟨m, s m hm, (T.InformationRealization_def m).2 hm'⟩,
+    ⟨n, s n hn, hn'⟩, ⟨r, s r hr, hr'⟩, ⟨g, s g hg, (T.agr_Agent_def g).1 hg'⟩⟩
 
 end Framester.Theorems

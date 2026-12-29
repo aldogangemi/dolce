@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.4, proposed) does not entail, and what it allows, shown on the finite
+  What the Framester schema (1.9.5) does not entail, and what it allows, shown on the finite
   model `Framester/Core/Model.lean`. Hand-written. The named elements come from
   `models/scenario_framester.json`. The labels F1-F9 are the findings about version 1.9.3.
 -/
@@ -147,5 +147,36 @@ theorem object_overlaps_region :
     (by decide +kernel : Core.Model.Object solo_walker),
     (by decide +kernel : Core.Model.Region some_region),
     (by decide +kernel : Core.Model.overlaps solo_walker some_region)⟩
+
+/-- **The two `expresses` are not aligned.** Neither `dul:expresses ⊑ sem:expresses` nor its converse is
+entailed. The schema only links the two with `skos:closeMatch`. -/
+theorem expresses_not_aligned :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E),
+      (∃ x y : E, expresses (L := Framester.Literal) x y ∧ ¬ sem_expresses x y) ∧
+      ∃ x y : E, sem_expresses x y ∧ ¬ expresses (L := Framester.Literal) x y :=
+  ⟨Core.Model.E, Core.Model.model,
+    (by decide +kernel : ∃ x y, Core.Model.expresses x y ∧ ¬ Core.Model.sem_expresses x y),
+    (by decide +kernel : ∃ x y, Core.Model.sem_expresses x y ∧ ¬ Core.Model.expresses x y)⟩
+
+/-- **Photocopy.** A manifestation can manifest another concrete one, which `realizes` excludes, without realizing the
+same information object. -/
+theorem photocopy :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (c p t : E),
+      sem_isManifestationOf c p ∧ PhysicalObject (L := Framester.Literal) p ∧ ¬ realizes (L := Framester.Literal) c p ∧
+      realizes (L := Framester.Literal) p t ∧ ¬ realizes (L := Framester.Literal) c t :=
+  ⟨Core.Model.E, Core.Model.model, photocopy_of_page, page, page_text,
+    (by decide +kernel : Core.Model.sem_isManifestationOf photocopy_of_page page),
+    (by decide +kernel : Core.Model.PhysicalObject page), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page),
+    (by decide +kernel : Core.Model.realizes page page_text), (by decide +kernel : ¬ Core.Model.realizes photocopy_of_page page_text)⟩
+
+/-- A manifestation of an information object need not be a realization of it. The rule that it is cannot be stated in
+OWL 2 DL together with `realizes ⊑ sem:isManifestationOf`, because the property hierarchy would be cyclic. -/
+theorem manifestation_of_object_not_realization :
+    ∃ (E : Type) (_ : Framester.Core.TheoryWithKeysFs E) (m t : E),
+      InformationObject (L := Framester.Literal) t ∧ sem_isManifestationOf m t ∧ ¬ realizes (L := Framester.Literal) m t :=
+  ⟨Core.Model.E, Core.Model.model, odd_manifestation, page_text,
+    (by decide +kernel : Core.Model.InformationObject page_text),
+    (by decide +kernel : Core.Model.sem_isManifestationOf odd_manifestation page_text),
+    (by decide +kernel : ¬ Core.Model.realizes odd_manifestation page_text)⟩
 
 end Framester.Independence
