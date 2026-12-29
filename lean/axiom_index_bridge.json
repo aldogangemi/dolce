@@ -405,13 +405,13 @@
     ]
    },
    {
-    "name": "db_properPartOf_sub_isPropertPartOf",
-    "owl": "db:properPartOf \u2291 isPropertPartOf",
-    "stmt": "\u2200 x y, db_properPartOf x y \u2192 isPropertPartOf x y",
+    "name": "db_properPartOf_sub_isProperPartOf",
+    "owl": "db:properPartOf \u2291 isProperPartOf",
+    "stmt": "\u2200 x y, db_properPartOf x y \u2192 isProperPartOf x y",
     "ax": [
      "subprop",
      "db_properPartOf",
-     "isPropertPartOf"
+     "isProperPartOf"
     ]
    },
    {

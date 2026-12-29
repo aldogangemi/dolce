@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `dn:tempWhole ⊑ dn:hasArgument` -/
+theorem ax_dn_tempWhole_sub_dn_hasArgument : ∀ x y, dn_tempWhole x y → dn_hasArgument x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_dn_tempWhole) (S := rl_dn_hasArgument) (by decide +kernel)
+/-- `Functional(dn:constantSumAddend1)` -/
+theorem ax_dn_constantSumAddend1_func : ∀ x y z, dn_constantSumAddend1 x y → dn_constantSumAddend1 x z → y = z :=
+  DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend1) (by decide +kernel)
 /-- `Functional(dn:constantSumAddend2)` -/
 theorem ax_dn_constantSumAddend2_func : ∀ x y z, dn_constantSumAddend2 x y → dn_constantSumAddend2 x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_dn_constantSumAddend2) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_de_bcnTime_func : ∀ x y z, de_bcnTime x y → de_bcnTime x z → y 
 /-- `Functional(de:ccnSupported)` -/
 theorem ax_de_ccnSupported_func : ∀ x y z, de_ccnSupported x y → de_ccnSupported x z → y = z :=
   DOLCE.Kit.funcL (n := N) (R := rl_de_ccnSupported) (by decide +kernel)
-/-- `Functional(de:ccnSupporting)` -/
-theorem ax_de_ccnSupporting_func : ∀ x y z, de_ccnSupporting x y → de_ccnSupporting x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_de_ccnSupporting) (by decide +kernel)
-/-- `Functional(de:obsContent)` -/
-theorem ax_de_obsContent_func : ∀ x y z, de_obsContent x y → de_obsContent x z → y = z :=
-  DOLCE.Kit.funcL (n := N) (R := rl_de_obsContent) (by decide +kernel)
 
 end Bridge.Model

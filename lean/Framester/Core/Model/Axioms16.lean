@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `sit:Situation ≡ Situation` -/
+theorem ax_sit_Situation_def : ∀ x, sit_Situation x ↔ Situation x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_sit_Situation) (U := m_Situation) (by decide +kernel)
+/-- `vnOld:VerbClass ≡ vn:VerbClass` -/
+theorem ax_vnOld_VerbClass_def : ∀ x, vnOld_VerbClass x ↔ vn_VerbClass x :=
+  DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbClass) (U := m_vn_VerbClass) (by decide +kernel)
 /-- `vnOld:VerbSense ≡ vn:VerbSense` -/
 theorem ax_vnOld_VerbSense_def : ∀ x, vnOld_VerbSense x ↔ vn_VerbSense x :=
   DOLCE.Kit.eq_mask (n := N) (C := m_vnOld_VerbSense) (U := m_vn_VerbSense) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_fn_isPerspectivizedIn_sub_fs_hasPerspective : ∀ x y, fn_isPerspecti
 /-- `fn:isRequiredBy ⊑ fs:intensionalComponentOf` -/
 theorem ax_fn_isRequiredBy_sub_fs_intensionalComponentOf : ∀ x y, fn_isRequiredBy x y → fs_intensionalComponentOf x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_fn_isRequiredBy) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
-/-- `fn:isUsedBy ⊑ fs:intensionalComponentOf` -/
-theorem ax_fn_isUsedBy_sub_fs_intensionalComponentOf : ∀ x y, fn_isUsedBy x y → fs_intensionalComponentOf x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_isUsedBy) (S := rl_fs_intensionalComponentOf) (by decide +kernel)
-/-- `fn:labelLayer ⊑ sem:denotes` -/
-theorem ax_fn_labelLayer_sub_sem_denotes : ∀ x y, fn_labelLayer x y → sem_denotes x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_fn_labelLayer) (S := rl_sem_denotes) (by decide +kernel)
 
 end Framester.Core.Model

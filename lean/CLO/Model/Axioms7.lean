@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `clo:JudgmentProcedure ⊑ clo:LegalDescription` -/
+theorem ax_clo_JudgmentProcedure_sub_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → clo_LegalDescription x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudgmentProcedure) (B := m_clo_LegalDescription) (by decide +kernel) x h
+/-- `clo:JudgmentProcedure ⊑ ∃describes.clo:LegalDescription` -/
+theorem ax_clo_JudgmentProcedure_sub_some_describes_clo_LegalDescription : ∀ x, clo_JudgmentProcedure x → (∃ y1, describes x y1 ∧ clo_LegalDescription y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_clo_JudgmentProcedure) (R := rl_describes) (D := m_clo_LegalDescription) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `clo:JudicialDecision ⊑ clo:LegalDescription` -/
 theorem ax_clo_JudicialDecision_sub_clo_LegalDescription : ∀ x, clo_JudicialDecision x → clo_LegalDescription x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_clo_JudicialDecision) (B := m_clo_LegalDescription) (by decide +kernel) x h
@@ -360,12 +366,6 @@ theorem ax_np_NonRight_sub_self_np_isNonRightSelf : ∀ x, np_NonRight x → np_
   by decide +kernel
 /-- `np:NonRight ⊑ ∃defines.(clo:LegalTask ⊓ ∃np:isNonRightTargetOf.clo:LegalFunction)` -/
 theorem ax_np_NonRight_sub_some_defines_clo_LegalTask_and_some_np_isNonRightTargetOf_clo_LegalFunction : ∀ x, np_NonRight x → (∃ y1, defines x y1 ∧ (clo_LegalTask y1 ∧ (∃ y2, np_isNonRightTargetOf y1 y2 ∧ clo_LegalFunction y2))) :=
-  by decide +kernel
-/-- `np:Obligation ⊑ np:Position` -/
-theorem ax_np_Obligation_sub_np_Position : ∀ x, np_Obligation x → np_Position x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_np_Obligation) (B := m_np_Position) (by decide +kernel) x h
-/-- `np:Obligation ⊑ ∃np:isObligationSelf.Self` -/
-theorem ax_np_Obligation_sub_self_np_isObligationSelf : ∀ x, np_Obligation x → np_isObligationSelf x x :=
   by decide +kernel
 
 end CLO.Model

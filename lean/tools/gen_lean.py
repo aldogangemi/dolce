@@ -33,7 +33,7 @@ MODULES = {
     'bridge': dict(sfx='Br', ns='Bridge', dir='Bridge', srcs=['../DUL-DOLCE-bridge.ttl'],
                    prev=['../DUL.owl', '../d0.owl', f'{DL}/DOLCEbasic.owl', f'{DL}/DOLCEnaryRel.owl',
                          f'{DL}/DOLCEepistemic.owl'],
-                   title='Bridge axioms between DUL 4.4 + d0 1.7 and the DOLCE branches (../DUL-DOLCE-bridge.ttl)',
+                   title='Bridge axioms between DUL 4.7 + d0 1.8 and the DOLCE branches (../DUL-DOLCE-bridge.ttl)',
                    src='../DUL-DOLCE-bridge.ttl',
                    sig_parent='DUL.D0.SignatureD0 E L, DOLCE.Epistemic.SignatureDe E',
                    th_parent='DUL.D0.TheoryD0 E L, DOLCE.Epistemic.TheoryDe E',
@@ -67,7 +67,7 @@ for _m, (_sfx, _d, _t, _src) in _mods.items():
 MODULES['fscore'] = dict(
     sfx='Fs', ns='Framester.Core', dir='Framester/Core', srcs=FS_SRC['fscore'],
     prev=['../DUL.owl', '../d0.owl'] + sum((FS_SRC[m] for m in _parts), []),
-    title='Framester schema 1.9.5, with DUL 4.6 and d0 1.7', src='https://w3id.org/framester/schema/',
+    title='Framester schema 1.9.5, with DUL 4.7 and d0 1.8', src='https://w3id.org/framester/schema/',
     sig_parent=', '.join(f"Framester.{_mods[m][1]}.Signature{_mods[m][0]} E" for m in _parts)
     + ', DUL.D0.SignatureD0 E Framester.Literal',
     th_parent=', '.join(f"Framester.{_mods[m][1]}.Theory{_mods[m][0]} E" for m in _parts)
@@ -76,12 +76,12 @@ MODULES['fscore'] = dict(
     keys_parent='DUL.D0.TheoryWithKeysD0 E Framester.Literal',
     prior=['axiom_index.json', 'axiom_index_d0.json'] + [f'axiom_index_{m}.json' for m in _parts])
 
-# The Core Legal Ontology and its two extensions (../clo), over DUL 4.6. CLO imports DUL only; d0 is
+# The Core Legal Ontology and its two extensions (../clo), over DUL 4.7. CLO imports DUL only; d0 is
 # added in the joint theory (CLO/Joint.lean, hand-written).
 CL = '../clo'
 MODULES['clocore'] = dict(
     sfx='Cl', ns='CLO.Core', dir='CLO/Core', srcs=[f'{CL}/corelegal.owl'], prev=['../DUL.owl'],
-    title='Core Legal Ontology 8.7 (aldogangemi/corelegalontology, corelegal.owl), over DUL 4.6',
+    title='Core Legal Ontology 8.7 (aldogangemi/corelegalontology, corelegal.owl), over DUL 4.7',
     src='http://www.ontologydesignpatterns.org/ont/clo/corelegal.owl',
     sig_parent='DUL.Signature E L', th_parent='DUL.Theory E L', imports=['DUL.Axioms'], data=True,
     prior=['axiom_index.json', 'axiom_index_d0.json'])

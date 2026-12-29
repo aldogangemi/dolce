@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Disjoint(fn:Document, fn:Header)` -/
+theorem ax_fn_Document_disj_fn_Header : ∀ x, fn_Document x → fn_Header x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Header) (by decide +kernel)
+/-- `Disjoint(fn:Document, fn:Label)` -/
+theorem ax_fn_Document_disj_fn_Label : ∀ x, fn_Document x → fn_Label x → False :=
+  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Label) (by decide +kernel)
 /-- `Disjoint(fn:Document, fn:Layer)` -/
 theorem ax_fn_Document_disj_fn_Layer : ∀ x, fn_Document x → fn_Layer x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Layer) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_fn_isCausativeOf_domain : ∀ x y, fn_isCausativeOf x y → fn_Frame 
 /-- `domain(fn:isExcludedBy) = fn:FrameElement` -/
 theorem ax_fn_isExcludedBy_domain : ∀ x y, fn_isExcludedBy x y → fn_FrameElement x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isExcludedBy) (D := m_fn_FrameElement) (by decide +kernel) x y h
-/-- `domain(fn:isFECoreSetOf) = fn:FECoreSet` -/
-theorem ax_fn_isFECoreSetOf_domain : ∀ x y, fn_isFECoreSetOf x y → fn_FECoreSet x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isFECoreSetOf) (D := m_fn_FECoreSet) (by decide +kernel) x y h
-/-- `domain(fn:isInchoativeOf) = fn:Frame` -/
-theorem ax_fn_isInchoativeOf_domain : ∀ x y, fn_isInchoativeOf x y → fn_Frame x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
 
 end Framester.Core.Model

@@ -37,9 +37,9 @@ theorem ax_SocialObject_sub_Object : ∀ x, SocialObject x → Object x :=
 /-- `SubClassOf(SocialObject ∃isExpressedBy.InformationObject)` -/
 theorem ax_SocialObject_sub_some_isExpressedBy_InformationObject : ∀ x, SocialObject x → (∃ y1, isExpressedBy x y1 ∧ InformationObject y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_SocialObject) (R := rl_isExpressedBy) (D := m_InformationObject) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `SubClassOf(SocialObjectAttribute ∀isRegionFor.SocialObject)` -/
-theorem ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject : ∀ x, SocialObjectAttribute x → (∀ y1, isRegionFor x y1 → SocialObject y1) :=
-  fun x hx y hy => DOLCE.Kit.allL (n := N) (A := m_SocialObjectAttribute) (R := rl_isRegionFor) (D := m_SocialObject) (by decide +kernel) x hx y hy
+/-- `SubClassOf(SocialObjectAttribute ∀isRegionFor.(SocialObject ⊔ ∃isQualityOf.SocialObject))` -/
+theorem ax_SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject : ∀ x, SocialObjectAttribute x → (∀ y1, isRegionFor x y1 → (SocialObject y1 ∨ (∃ y2, isQualityOf y1 y2 ∧ SocialObject y2))) :=
+  by decide +kernel
 /-- `SubClassOf(SocialObjectAttribute Region)` -/
 theorem ax_SocialObjectAttribute_sub_Region : ∀ x, SocialObjectAttribute x → Region x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_SocialObjectAttribute) (B := m_Region) (by decide +kernel) x h

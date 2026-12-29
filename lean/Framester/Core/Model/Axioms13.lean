@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(fn:LU_lemmaID) = xsd:int` -/
+theorem ax_fn_LU_lemmaID_range : ∀ x v, fn_LU_lemmaID x v → xsd_int v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
+/-- `range(fn:LU_name) = xsd:string` -/
+theorem ax_fn_LU_name_range : ∀ x v, fn_LU_name x v → xsd_string v :=
+  fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:LU_status) = xsd:string` -/
 theorem ax_fn_LU_status_range : ∀ x v, fn_LU_status x v → xsd_string v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
@@ -361,11 +367,5 @@ theorem ax_vn_containsVerbSense_domain : ∀ x y, vn_containsVerbSense x y → v
 /-- `domain(vn:hasArgument) = vn:Predicate` -/
 theorem ax_vn_hasArgument_domain : ∀ x y, vn_hasArgument x y → vn_Predicate x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasArgument) (D := m_vn_Predicate) (by decide +kernel) x y h
-/-- `domain(vn:hasNegativeSelectionalRestriction) = vn:Argument` -/
-theorem ax_vn_hasNegativeSelectionalRestriction_domain : ∀ x y, vn_hasNegativeSelectionalRestriction x y → vn_Argument x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasNegativeSelectionalRestriction) (D := m_vn_Argument) (by decide +kernel) x y h
-/-- `domain(vn:hasPredicate) = vn:VerbClass` -/
-theorem ax_vn_hasPredicate_domain : ∀ x y, vn_hasPredicate x y → vn_VerbClass x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_vn_hasPredicate) (D := m_vn_VerbClass) (by decide +kernel) x y h
 
 end Framester.Core.Model

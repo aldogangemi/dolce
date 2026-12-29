@@ -1,0 +1,10 @@
+{"elements": {
+  "cup": ["PhysicalObject"],
+  "colorOfCup": ["Quality"],
+  "red": ["PhysicalAttribute"],
+  "proposal": ["SocialObject"],
+  "preference": ["Quality"],
+  "highlyPreferred": ["SocialObjectAttribute"]},
+ "edges": [
+  ["hasQuality", "cup", "colorOfCup"], ["hasRegion", "colorOfCup", "red"], ["hasRegion", "cup", "red"],
+  ["hasQuality", "proposal", "preference"], ["hasRegion", "preference", "highlyPreferred"]]}

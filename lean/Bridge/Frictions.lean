@@ -1,5 +1,5 @@
 /-
-  Friction points between DUL 4.4 + d0 1.7 and the DOLCE branches (basic 3.5, n-ary 4.5,
+  Friction points between DUL 4.7 + d0 1.8 and the DOLCE branches (basic 3.5, n-ary 4.5,
   epistemic), proved in Lean.
 
   Each theorem takes a *candidate* mapping axiom, one that the bridge ontology

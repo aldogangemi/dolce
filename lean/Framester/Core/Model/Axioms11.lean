@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `domain(fn:isFECoreSetOf) = fn:FECoreSet` -/
+theorem ax_fn_isFECoreSetOf_domain : ∀ x y, fn_isFECoreSetOf x y → fn_FECoreSet x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isFECoreSetOf) (D := m_fn_FECoreSet) (by decide +kernel) x y h
+/-- `domain(fn:isInchoativeOf) = fn:Frame` -/
+theorem ax_fn_isInchoativeOf_domain : ∀ x y, fn_isInchoativeOf x y → fn_Frame x :=
+  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInchoativeOf) (D := m_fn_Frame) (by decide +kernel) x y h
 /-- `domain(fn:isInheritedBy) = fn:Frame` -/
 theorem ax_fn_isInheritedBy_domain : ∀ x y, fn_isInheritedBy x y → fn_Frame x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_fn_isInheritedBy) (D := m_fn_Frame) (by decide +kernel) x y h
@@ -361,11 +367,5 @@ theorem ax_fn_corpDocHeader_inv_fn_hasCorpDoc : ∀ x y, fn_corpDocHeader x y �
 /-- `fn:corpDocOfSentence ≡ fn:sentenceInCorpDoc⁻` -/
 theorem ax_fn_corpDocOfSentence_inv_fn_sentenceInCorpDoc : ∀ x y, fn_corpDocOfSentence x y ↔ fn_sentenceInCorpDoc y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_corpDocOfSentence) (S := rl_fn_sentenceInCorpDoc) (ER := el_rl_fn_corpDocOfSentence) (ES := el_rl_fn_sentenceInCorpDoc) (by decide +kernel) (by decide +kernel)
-/-- `fn:excludes ≡ fn:isExcludedBy⁻` -/
-theorem ax_fn_excludes_inv_fn_isExcludedBy : ∀ x y, fn_excludes x y ↔ fn_isExcludedBy y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_excludes) (S := rl_fn_isExcludedBy) (ER := el_rl_fn_excludes) (ES := el_rl_fn_isExcludedBy) (by decide +kernel) (by decide +kernel)
-/-- `fn:frameElementOf ≡ fn:hasFrameElement⁻` -/
-theorem ax_fn_frameElementOf_inv_fn_hasFrameElement : ∀ x y, fn_frameElementOf x y ↔ fn_hasFrameElement y x :=
-  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameElementOf) (S := rl_fn_hasFrameElement) (ER := el_rl_fn_frameElementOf) (ES := el_rl_fn_hasFrameElement) (by decide +kernel) (by decide +kernel)
 
 end Framester.Core.Model

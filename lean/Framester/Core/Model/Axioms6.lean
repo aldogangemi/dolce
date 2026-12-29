@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `InverseObjectProperties(includesConcept isConceptIncludedIn)` -/
+theorem ax_includesConcept_inv_isConceptIncludedIn : ∀ x y, includesConcept x y ↔ isConceptIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesConcept) (S := rl_isConceptIncludedIn) (ER := el_rl_includesConcept) (ES := el_rl_isConceptIncludedIn) (by decide +kernel) (by decide +kernel)
+/-- `InverseObjectProperties(includesEntity isEntityIncludedIn)` -/
+theorem ax_includesEntity_inv_isEntityIncludedIn : ∀ x y, includesEntity x y ↔ isEntityIncludedIn y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_includesEntity) (S := rl_isEntityIncludedIn) (ER := el_rl_includesEntity) (ES := el_rl_isEntityIncludedIn) (by decide +kernel) (by decide +kernel)
 /-- `InverseObjectProperties(includesEvent isEventIncludedIn)` -/
 theorem ax_includesEvent_inv_isEventIncludedIn : ∀ x y, includesEvent x y ↔ isEventIncludedIn y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_includesEvent) (S := rl_isEventIncludedIn) (ER := el_rl_includesEvent) (ES := el_rl_isEventIncludedIn) (by decide +kernel) (by decide +kernel)
@@ -127,9 +133,9 @@ theorem ax_hasProperPart_trans : ∀ x y z, hasProperPart x y → hasProperPart 
 /-- `TransitiveObjectProperty(isPartOf)` -/
 theorem ax_isPartOf_trans : ∀ x y z, isPartOf x y → isPartOf y z → isPartOf x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isPartOf) (S := rl_isPartOf) (T := rl_isPartOf) (ER := el_rl_isPartOf) (by decide +kernel)
-/-- `TransitiveObjectProperty(isPropertPartOf)` -/
-theorem ax_isPropertPartOf_trans : ∀ x y z, isPropertPartOf x y → isPropertPartOf y z → isPropertPartOf x z :=
-  DOLCE.Kit.chainE (n := N) (R := rl_isPropertPartOf) (S := rl_isPropertPartOf) (T := rl_isPropertPartOf) (ER := el_rl_isPropertPartOf) (by decide +kernel)
+/-- `TransitiveObjectProperty(isProperPartOf)` -/
+theorem ax_isProperPartOf_trans : ∀ x y z, isProperPartOf x y → isProperPartOf y z → isProperPartOf x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_isProperPartOf) (S := rl_isProperPartOf) (T := rl_isProperPartOf) (ER := el_rl_isProperPartOf) (by decide +kernel)
 /-- `TransitiveObjectProperty(isSpecializedBy)` -/
 theorem ax_isSpecializedBy_trans : ∀ x y z, isSpecializedBy x y → isSpecializedBy y z → isSpecializedBy x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_isSpecializedBy) (S := rl_isSpecializedBy) (T := rl_isSpecializedBy) (ER := el_rl_isSpecializedBy) (by decide +kernel)
@@ -376,11 +382,5 @@ theorem ax_sem_isDenotedBy_domain : ∀ x y, sem_isDenotedBy x y → sem_Referen
 /-- `domain(sem:isExpressedBy) = sem:Meaning` -/
 theorem ax_sem_isExpressedBy_domain : ∀ x y, sem_isExpressedBy x y → sem_Meaning x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isExpressedBy) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sem:isInterpretantFor) = sem:Meaning` -/
-theorem ax_sem_isInterpretantFor_domain : ∀ x y, sem_isInterpretantFor x y → sem_Meaning x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isInterpretantFor) (D := m_sem_Meaning) (by decide +kernel) x y h
-/-- `domain(sem:isManifestationOf) = sem:Manifestation` -/
-theorem ax_sem_isManifestationOf_domain : ∀ x y, sem_isManifestationOf x y → sem_Manifestation x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_sem_isManifestationOf) (D := m_sem_Manifestation) (by decide +kernel) x y h
 
 end Framester.Core.Model

@@ -1,6 +1,6 @@
-# DUL 4.6, DOLCE-Zero 1.7, Framester 1.9.5 and CLO 8.7 in Lean 4
+# DUL 4.7, DOLCE-Zero 1.8, Framester 1.9.5 and CLO 8.7 in Lean 4
 
-A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.6) and `../d0.owl` (DOLCE-Zero 1.7,
+A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.7) and `../d0.owl` (DOLCE-Zero 1.8,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
 non-entailments, and two Lean-only mereology axioms.
 
@@ -17,12 +17,12 @@ It also translates the [Framester schema](#framester-schema-194) with its lexica
 
 ## What is translated
 
-| | DUL 4.6 | d0 1.7 |
+| | DUL 4.7 | d0 1.8 |
 |---|---|---|
 | Classes | 82 | 10 (prefixed `d0_`) |
-| Object properties | 125 | 2 |
+| Object properties | 126 | 2 |
 | Data properties | 5 | 0 |
-| Logical axioms | 662 | 23 |
+| Logical axioms (6 keys included) | 673 | 23 |
 
 The translation uses the standard first-order reading of OWL 2 Direct Semantics. Each axiom is
 one named field, and its docstring gives the axiom in OWL functional syntax. Labels and comments
@@ -40,6 +40,11 @@ So every theorem is proved for an arbitrary model, and Lean's own logic gains no
 reading applies to all elements and is strictly stronger. These keys are therefore kept apart, in
 `TheoryWithKeys` and `TheoryWithKeysD0`. All models below satisfy the keyed theories, so every
 positive result also holds for the weaker OWL reading.
+
+**DUL 4.7 (29 Dec 2026).** A physical or social attribute can be the region of a quality, not only of an object. With the
+axiom of 4.6 no quality could have a `PhysicalAttribute` as its region; now such a quality is a quality of some physical
+object (`DUL/QualityRegion.lean`). `isPropertPartOf` is renamed `isProperPartOf`, and the old name is kept as an
+equivalent property, read here as two sub-property axioms. See `../RELEASE_NOTES.md`.
 
 **DUL 4.6 (27 Dec 2026).** Two universal restrictions are gone. Without `Object ⊑ ∀isClassifiedBy.Role`, one
 concept can classify entities of any kind (`Framester.Independence.role_of_object_and_event`). Without
@@ -60,9 +65,10 @@ found in the earlier draft (see `Bridge.Independence.F6_resolved`). `includesPar
 
 | Result | Where |
 |---|---|
-| DUL 4.6 is consistent, and all 82 classes are satisfiable together in one 85-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
-| DUL 4.6 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
+| DUL 4.7 is consistent, and all 82 classes are satisfiable together in one 91-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
+| DUL 4.7 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
 | HermiT-inferred subsumptions not asserted in DUL: `Entity ≡ Thing`, `Transition ⊑ TimeIndexedRelation` (now via `includesTime ⊑ includesEntity ⊑ isSettingFor`), `WorkflowExecution ⊑ PlanExecution`, `ObjectAggregate ⊑ Object` | `DUL/Theorems.lean` |
+| Quality-Region pattern: a cup, its individual colour and the region red, with red both the cup's and the colour's region, is possible in 4.7; the 4.6 axiom excluded it | `DUL/QualityRegion.lean` |
 | Other DUL entailments: every agent participates in an event, and more | `DUL/Theorems.lean` |
 | d0 entailments: `Task ⊑ d0:Event`, `Situation ⊑ d0:Eventuality`, `d0:System ⊑ d0:CollectiveEntity`, `d0:CollectiveEntity ⊑ Object` | `DUL/D0/Theorems.lean` |
 | d0 polysemy: d0 classes contain members from DUL categories that DUL declares disjoint. Examples: `d0:Eventuality` ∩ `Object` and ∩ `Event`, `d0:Location` ∩ `Abstract` and ∩ `Object`, `d0:Characteristic` ∩ `Abstract` and ∩ `Quality`, `d0:Activity` ∩ `Event` and ∩ `Object`. Each is shown consistent in the DUL + d0 model. | `DUL.D0Model.*` in `DUL/D0/Theorems.lean` |
@@ -96,7 +102,7 @@ and `DOLCE.Epistemic.TheoryDe`), `Bridge.TheoryWithKeysBr` (with DUL's keys).
 | DOLCE-basic is consistent, all 39 classes satisfiable together (59 elements) | `DOLCE.Basic.consistent`, `DOLCE.Basic.satisfiable_*` |
 | + n-ary relations: 58 classes, 95 elements | `DOLCE.NaryRel.consistent`, `satisfiable_*` |
 | + epistemic: 72 classes, 120 elements | `DOLCE.Epistemic.consistent`, `satisfiable_*` |
-| DUL + d0 + the three DOLCE modules + the bridge (1241 axioms) is consistent, all 164 classes satisfiable together (325 elements, including a two-roses scenario: two qualities with the same region at the same time) | `Bridge.consistent`, `Bridge.satisfiable_*` |
+| DUL + d0 + the three DOLCE modules + the bridge (1250 axioms) is consistent, all 164 classes satisfiable together (325 elements, including a two-roses scenario: two qualities with the same region at the same time) | `Bridge.consistent`, `Bridge.satisfiable_*` |
 | Bridge entailments: DOLCE reified participation gives DUL participation; every concept that `de:constantClassification`-classifies something is a DUL `Role`; reified relationships satisfy a DUL `Description` and are never `Object`s; `dn:ReifiedTemporalisedRelationship ⊑ TimeIndexedRelation` | `Bridge/Theorems.lean` |
 | Frictions: each of five tempting mappings (`isPartOf ⊑ db:partOf`, `db:temporallyLocatedAt ⊑ hasTimeInterval`, `de:Content ⊑ Description`, `SocialAgent ⊑ db:SocialAgent`, `Situation ⊑ dn:ReifiedRelationship`) empties a class or excludes situations from DOLCE particulars; none of the five is entailed by the bridge | `Bridge/Frictions.lean`, `Bridge/Independence.lean` |
 | Attribution (DUL Dec 2026): `DimensionalAttribution` hosts DOLCE's time-indexed qualia (`dn:RRelTempQuale`); `de:Content ⊑ Abstract` and `db:temporallyLocatedAt ⊑ isObservableAt` are entailed | `Bridge/Theorems.lean` (T6–T8) |
@@ -124,7 +130,7 @@ chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
 `../framester/` holds the schema with the changes agreed with its author (see its README) and all its
 imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
-import closure, over DUL 4.6 and d0:
+import closure, over DUL 4.7 and d0:
 
 | Module | Suffix, prefixes | Axioms |
 |---|---|---|
@@ -146,7 +152,7 @@ individuals are not translated.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports, DUL 4.6 (with keys) and d0 is consistent, all 222 classes satisfiable together (272 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| The schema with its imports, DUL 4.7 (with keys) and d0 is consistent, all 222 classes satisfiable together (272 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
 | A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
 | A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
@@ -170,14 +176,14 @@ individuals are not translated.
 | Satisfying a role's selection does not imply playing the role | `selection_need_not_play` |
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
-HermiT 1.4.5 also finds the closure with DUL 4.6 and d0 consistent, with no unsatisfiable class, and
+HermiT 1.4.5 also finds the closure with DUL 4.7 and d0 consistent, with no unsatisfiable class, and
 `tools/check_intended.py` checks 41 intended readings with it.
 
 ## Core Legal Ontology 8.7
 
 `../clo/` holds copies of the three files of [corelegalontology](https://github.com/aldogangemi/corelegalontology),
 with the changes decided by its author on 28 December 2026 after the first verification (of 8.6). CLO asks for DUL 4.3; here it
-is checked against DUL 4.6.
+is checked against DUL 4.7.
 
 | Module | Suffix, prefix | Classes | Object properties | Axioms |
 |---|---|---|---|---|
@@ -189,7 +195,7 @@ is checked against DUL 4.6.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| All three modules with DUL 4.6 (with keys) and d0 are consistent, all 164 classes satisfiable together (244 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| All three modules with DUL 4.7 (with keys) and d0 are consistent, all 164 classes satisfiable together (244 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
 | The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
 | A human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
 | A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
@@ -235,7 +241,7 @@ The ontology's binary properties drop the counterparty. Correlativity survives t
 (`has_right_duty` and the others), opposition does not (`has_power_and_disability`), so the binary
 properties are not declared disjoint (`Independence.power_and_disability`).
 
-HermiT 1.4.5 also finds the three modules with DUL 4.6 and d0 consistent, with no unsatisfiable class.
+HermiT 1.4.5 also finds the three modules with DUL 4.7 and d0 consistent, with no unsatisfiable class.
 
 ## How the models are checked
 
@@ -253,11 +259,11 @@ single edge from a model makes the build fail on exactly the axioms that edge su
 
 ## Cross-checks
 
-HermiT, run through owlready2 (`tools/hermit_*.py`), finds both DUL 4.4 and the merged DUL 4.4 +
+HermiT 1.4.5 (`tools/reasoners/`) finds both DUL 4.7 and the merged DUL 4.7 +
 d0 consistent, with no unsatisfiable classes. Lean proves every subsumption it infers that DUL
 does not assert.
 
-HermiT 1.4.5 (OWL API) finds the merge of DUL 4.6, d0, the three DOLCE modules and the bridge
+HermiT 1.4.5 (OWL API) finds the merge of DUL 4.7, d0, the three DOLCE modules and the bridge
 consistent.
 
 ## Layout
@@ -271,6 +277,7 @@ DUL/ExtensionsSat.lean                     generated: satisfiability under the e
 DUL/Kit.lean                               hand-written: bit-vector model-checking lemmas
 DUL/Theorems.lean, DUL/D0/Theorems.lean    hand-written: entailments, d0 polysemy
 DUL/Independence.lean, DUL/Extensions.lean hand-written: non-entailments, Lean-only axioms
+DUL/QualityRegion.lean                     hand-written: the Quality-Region pattern
 models/*.json                              the models found by the chase
 axiom_index*.json                          every axiom: Lean name, OWL syntax, Lean statement
 DOLCE/{Basic,NaryRel,Epistemic}/          generated: DOLCE vocabulary, axioms, models (Model/ is split in chunks)

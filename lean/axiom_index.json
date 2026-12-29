@@ -1376,9 +1376,9 @@
    ]
   },
   {
-   "name": "PhysicalAttribute_sub_only_isRegionFor_PhysicalObject",
-   "owl": "SubClassOf(PhysicalAttribute \u2200isRegionFor.PhysicalObject)",
-   "stmt": "\u2200 x, PhysicalAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 PhysicalObject y1)",
+   "name": "PhysicalAttribute_sub_only_isRegionFor_PhysicalObject_or_some_isQualityOf_PhysicalObject",
+   "owl": "SubClassOf(PhysicalAttribute \u2200isRegionFor.(PhysicalObject \u2294 \u2203isQualityOf.PhysicalObject))",
+   "stmt": "\u2200 x, PhysicalAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 (PhysicalObject y1 \u2228 (\u2203 y2, isQualityOf y1 y2 \u2227 PhysicalObject y2)))",
    "ax": [
     "sub",
     "PhysicalAttribute",
@@ -1386,8 +1386,21 @@
      "all",
      "isRegionFor",
      [
-      "name",
-      "PhysicalObject"
+      "or",
+      [
+       [
+        "name",
+        "PhysicalObject"
+       ],
+       [
+        "some",
+        "isQualityOf",
+        [
+         "name",
+         "PhysicalObject"
+        ]
+       ]
+      ]
      ]
     ]
    ]
@@ -1959,9 +1972,9 @@
    ]
   },
   {
-   "name": "SocialObjectAttribute_sub_only_isRegionFor_SocialObject",
-   "owl": "SubClassOf(SocialObjectAttribute \u2200isRegionFor.SocialObject)",
-   "stmt": "\u2200 x, SocialObjectAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 SocialObject y1)",
+   "name": "SocialObjectAttribute_sub_only_isRegionFor_SocialObject_or_some_isQualityOf_SocialObject",
+   "owl": "SubClassOf(SocialObjectAttribute \u2200isRegionFor.(SocialObject \u2294 \u2203isQualityOf.SocialObject))",
+   "stmt": "\u2200 x, SocialObjectAttribute x \u2192 (\u2200 y1, isRegionFor x y1 \u2192 (SocialObject y1 \u2228 (\u2203 y2, isQualityOf y1 y2 \u2227 SocialObject y2)))",
    "ax": [
     "sub",
     "SocialObjectAttribute",
@@ -1969,8 +1982,21 @@
      "all",
      "isRegionFor",
      [
-      "name",
-      "SocialObject"
+      "or",
+      [
+       [
+        "name",
+        "SocialObject"
+       ],
+       [
+        "some",
+        "isQualityOf",
+        [
+         "name",
+         "SocialObject"
+        ]
+       ]
+      ]
      ]
     ]
    ]
@@ -6636,13 +6662,13 @@
    ]
   },
   {
-   "name": "isComponentOf_sub_isPropertPartOf",
-   "owl": "SubObjectPropertyOf(isComponentOf isPropertPartOf)",
-   "stmt": "\u2200 x y, isComponentOf x y \u2192 isPropertPartOf x y",
+   "name": "isComponentOf_sub_isProperPartOf",
+   "owl": "SubObjectPropertyOf(isComponentOf isProperPartOf)",
+   "stmt": "\u2200 x y, isComponentOf x y \u2192 isProperPartOf x y",
    "ax": [
     "subprop",
     "isComponentOf",
-    "isPropertPartOf"
+    "isProperPartOf"
    ]
   },
   {
@@ -6936,13 +6962,33 @@
    ]
   },
   {
-   "name": "isPropertPartOf_sub_isPartOf",
-   "owl": "SubObjectPropertyOf(isPropertPartOf isPartOf)",
-   "stmt": "\u2200 x y, isPropertPartOf x y \u2192 isPartOf x y",
+   "name": "isProperPartOf_sub_isPartOf",
+   "owl": "SubObjectPropertyOf(isProperPartOf isPartOf)",
+   "stmt": "\u2200 x y, isProperPartOf x y \u2192 isPartOf x y",
+   "ax": [
+    "subprop",
+    "isProperPartOf",
+    "isPartOf"
+   ]
+  },
+  {
+   "name": "isProperPartOf_sub_isPropertPartOf",
+   "owl": "SubObjectPropertyOf(isProperPartOf isPropertPartOf)",
+   "stmt": "\u2200 x y, isProperPartOf x y \u2192 isPropertPartOf x y",
+   "ax": [
+    "subprop",
+    "isProperPartOf",
+    "isPropertPartOf"
+   ]
+  },
+  {
+   "name": "isPropertPartOf_sub_isProperPartOf",
+   "owl": "SubObjectPropertyOf(isPropertPartOf isProperPartOf)",
+   "stmt": "\u2200 x y, isPropertPartOf x y \u2192 isProperPartOf x y",
    "ax": [
     "subprop",
     "isPropertPartOf",
-    "isPartOf"
+    "isProperPartOf"
    ]
   },
   {
@@ -7608,13 +7654,13 @@
    ]
   },
   {
-   "name": "hasProperPart_inv_isPropertPartOf",
-   "owl": "InverseObjectProperties(hasProperPart isPropertPartOf)",
-   "stmt": "\u2200 x y, hasProperPart x y \u2194 isPropertPartOf y x",
+   "name": "hasProperPart_inv_isProperPartOf",
+   "owl": "InverseObjectProperties(hasProperPart isProperPartOf)",
+   "stmt": "\u2200 x y, hasProperPart x y \u2194 isProperPartOf y x",
    "ax": [
     "inv",
     "hasProperPart",
-    "isPropertPartOf"
+    "isProperPartOf"
    ]
   },
   {
@@ -8113,12 +8159,12 @@
    ]
   },
   {
-   "name": "isPropertPartOf_trans",
-   "owl": "TransitiveObjectProperty(isPropertPartOf)",
-   "stmt": "\u2200 x y z, isPropertPartOf x y \u2192 isPropertPartOf y z \u2192 isPropertPartOf x z",
+   "name": "isProperPartOf_trans",
+   "owl": "TransitiveObjectProperty(isProperPartOf)",
+   "stmt": "\u2200 x y z, isProperPartOf x y \u2192 isProperPartOf y z \u2192 isProperPartOf x z",
    "ax": [
     "trans",
-    "isPropertPartOf"
+    "isProperPartOf"
    ]
   },
   {

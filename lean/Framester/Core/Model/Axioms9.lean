@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `Transitive(wn:entailedBy)` -/
+theorem ax_wn_entailedBy_trans : ∀ x y z, wn_entailedBy x y → wn_entailedBy y z → wn_entailedBy x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_entailedBy) (S := rl_wn_entailedBy) (T := rl_wn_entailedBy) (ER := el_rl_wn_entailedBy) (by decide +kernel)
+/-- `Transitive(wn:entails)` -/
+theorem ax_wn_entails_trans : ∀ x y z, wn_entails x y → wn_entails y z → wn_entails x z :=
+  DOLCE.Kit.chainE (n := N) (R := rl_wn_entails) (S := rl_wn_entails) (T := rl_wn_entails) (ER := el_rl_wn_entails) (by decide +kernel)
 /-- `Transitive(wn:hasInstance)` -/
 theorem ax_wn_hasInstance_trans : ∀ x y z, wn_hasInstance x y → wn_hasInstance y z → wn_hasInstance x z :=
   DOLCE.Kit.chainE (n := N) (R := rl_wn_hasInstance) (S := rl_wn_hasInstance) (T := rl_wn_hasInstance) (ER := el_rl_wn_hasInstance) (by decide +kernel)
@@ -361,11 +367,5 @@ theorem ax_fn_Document_disj_fn_FrameElement : ∀ x, fn_Document x → fn_FrameE
 /-- `Disjoint(fn:Document, fn:FullTextAnnotation)` -/
 theorem ax_fn_Document_disj_fn_FullTextAnnotation : ∀ x, fn_Document x → fn_FullTextAnnotation x → False :=
   DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_FullTextAnnotation) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:Header)` -/
-theorem ax_fn_Document_disj_fn_Header : ∀ x, fn_Document x → fn_Header x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Header) (by decide +kernel)
-/-- `Disjoint(fn:Document, fn:Label)` -/
-theorem ax_fn_Document_disj_fn_Label : ∀ x, fn_Document x → fn_Label x → False :=
-  DUL.Kit.disj_named (n := N) (A := m_fn_Document) (B := m_fn_Label) (by decide +kernel)
 
 end Framester.Core.Model

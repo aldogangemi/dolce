@@ -7,6 +7,12 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `fn:excludes ≡ fn:isExcludedBy⁻` -/
+theorem ax_fn_excludes_inv_fn_isExcludedBy : ∀ x y, fn_excludes x y ↔ fn_isExcludedBy y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_excludes) (S := rl_fn_isExcludedBy) (ER := el_rl_fn_excludes) (ES := el_rl_fn_isExcludedBy) (by decide +kernel) (by decide +kernel)
+/-- `fn:frameElementOf ≡ fn:hasFrameElement⁻` -/
+theorem ax_fn_frameElementOf_inv_fn_hasFrameElement : ∀ x y, fn_frameElementOf x y ↔ fn_hasFrameElement y x :=
+  DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameElementOf) (S := rl_fn_hasFrameElement) (ER := el_rl_fn_frameElementOf) (ES := el_rl_fn_hasFrameElement) (by decide +kernel) (by decide +kernel)
 /-- `fn:frameHeader ≡ fn:hasFrame⁻` -/
 theorem ax_fn_frameHeader_inv_fn_hasFrame : ∀ x y, fn_frameHeader x y ↔ fn_hasFrame y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_fn_frameHeader) (S := rl_fn_hasFrame) (ER := el_rl_fn_frameHeader) (ES := el_rl_fn_hasFrame) (by decide +kernel) (by decide +kernel)
@@ -360,12 +366,6 @@ theorem ax_fn_LU_cBy_range : ∀ x v, fn_LU_cBy x v → xsd_string v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
 /-- `range(fn:LU_cDate) = xsd:string` -/
 theorem ax_fn_LU_cDate_range : ∀ x v, fn_LU_cDate x v → xsd_string v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:LU_lemmaID) = xsd:int` -/
-theorem ax_fn_LU_lemmaID_range : ∀ x v, fn_LU_lemmaID x v → xsd_int v :=
-  fun _ _ h => by rw [h.2]; first | trivial | decide
-/-- `range(fn:LU_name) = xsd:string` -/
-theorem ax_fn_LU_name_range : ∀ x v, fn_LU_name x v → xsd_string v :=
   fun _ _ h => by rw [h.2]; first | trivial | decide
 
 end Framester.Core.Model
