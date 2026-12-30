@@ -23,5 +23,8 @@ satisfiability, derived theorems and Lean-only mereology axioms. See [lean/READM
 `framester/` holds the Framester schema (1.9.5) with its imports. It is
 aligned directly to DUL and d0. Its Lean translation is in lean/Framester/.
 
+`epistemic-causal/` holds a draft extension module of DUL for epistemic stances and sensing, causation, and causality with Pearl's
+causal models. See [epistemic-causal/README.md](epistemic-causal/README.md). Its Lean translation is in lean/EpistemicCausal/.
+
 `clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.
 Their Lean translation is in lean/CLO/.

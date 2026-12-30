@@ -1,0 +1,19 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-sosa.ttl> a owl:Ontology ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> , <http://www.w3.org/ns/sosa/> ;
+    rdfs:label "Alignment of SOSA with EpistemicCausal"@en ;
+    rdfs:comment """A SOSA observation is an act: here, the sensing event that an epistemic sensing takes as evidence. The sensing then takes its sensor, sensed entity and method from the observation.
+Two SOSA properties are left out on purpose. sosa:observedProperty often points to a generic property (temperature), while includesSensedQuality needs an individual quality (the temperature of this cup). sosa:hasResult can point to an object or to a region, while includesSensedRegion needs a region."""@en .
+
+sosa:Observation a owl:Class ; rdfs:subClassOf :SensingEvent .
+sosa:Actuation a owl:Class ; rdfs:subClassOf dul:Event .
+sosa:Sensor a owl:Class ; rdfs:subClassOf dul:Object .
+sosa:madeBySensor a owl:ObjectProperty . sosa:hasFeatureOfInterest a owl:ObjectProperty . sosa:usedProcedure a owl:ObjectProperty .
+:includesSensor owl:propertyChainAxiom ( :includesSensingEvent sosa:madeBySensor ) .
+:includesSensedEntity owl:propertyChainAxiom ( :includesSensingEvent sosa:hasFeatureOfInterest ) .
+:includesSensingMethod owl:propertyChainAxiom ( :includesSensingEvent sosa:usedProcedure ) .

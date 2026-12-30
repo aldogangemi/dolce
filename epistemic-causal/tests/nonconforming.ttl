@@ -1,0 +1,23 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Consistent data that breaks shapes.ttl. Each ex:bad... is reported by the shape named in rdfs:comment.
+ex:noon a dul:TimeInterval . ex:believing a :EpistemicMode . ex:ada a dul:Person .
+ex:x a :CausalVariable . ex:y a :CausalVariable . ex:z a :CausalVariable .
+ex:m a :CausalModel ; :hasMechanism ex:fy , ex:fz .
+ex:fy a :CausalMechanism ; :hasInputVariable ex:x ; :hasOutputVariable ex:y .
+ex:fz a :CausalMechanism ; :hasInputVariable ex:y ; :hasOutputVariable ex:z .
+ex:xy a :Association ; :includesAssociatedVariable ex:x , ex:y .
+ex:claim a :InterventionalClaim .
+ex:badLeap a :EpistemicStance ; rdfs:comment "HierarchyShape" ; :includesStanceHolder ex:ada ; :includesContent ex:claim ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesEvidence ex:xy .
+ex:badSurgeryKeepsParent a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:fy , ex:fz .
+ex:badSurgeryLosesOther a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:sy .
+ex:sy a :CausalMechanism ; :hasOutputVariable ex:y .
+ex:badSurgeryAdds a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:sy , ex:fz , ex:gz .
+ex:gz a :CausalMechanism ; :hasInputVariable ex:x ; :hasOutputVariable ex:z .
+ex:badReversed a :Causality ; rdfs:comment "BackedCausalityShape" ; :includesCauseType ex:z ; :includesEffectType ex:x ; :satisfiesCausalModel ex:m .
+ex:a a dul:Event . ex:b a dul:Event . ex:e a dul:Event .
+ex:badTwoCauses a :Causation ; rdfs:comment "OneCauseShape" ; :includesCause ex:a , ex:b ; :includesEffect ex:e ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:m .

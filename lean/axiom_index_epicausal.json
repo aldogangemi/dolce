@@ -1,0 +1,2730 @@
+{
+ "module": "epicausal",
+ "ns": "EpistemicCausal",
+ "sfx": "Ec",
+ "classes": [
+  "ec_AscertainedStance",
+  "ec_Association",
+  "ec_AssociationalClaim",
+  "ec_CausalClaim",
+  "ec_CausalMechanism",
+  "ec_CausalModel",
+  "ec_CausalVariable",
+  "ec_Causality",
+  "ec_Causation",
+  "ec_CounterfactualClaim",
+  "ec_CounterfactualSituation",
+  "ec_Enablement",
+  "ec_EpistemicMode",
+  "ec_EpistemicSensing",
+  "ec_EpistemicStance",
+  "ec_Intervention",
+  "ec_InterventionalClaim",
+  "ec_InterventionalModel",
+  "ec_MediatedCausation",
+  "ec_Prevention",
+  "ec_SensingEvent",
+  "ec_StructuralDependence"
+ ],
+ "oprops": [
+  "ec_causes",
+  "ec_hasInputVariable",
+  "ec_hasMechanism",
+  "ec_hasOutputVariable",
+  "ec_hasStanceTowards",
+  "ec_includesAssociatedVariable",
+  "ec_includesAssumption",
+  "ec_includesCause",
+  "ec_includesCauseType",
+  "ec_includesContent",
+  "ec_includesEffect",
+  "ec_includesEffectType",
+  "ec_includesEnabled",
+  "ec_includesEnabler",
+  "ec_includesEpistemicMode",
+  "ec_includesEvidence",
+  "ec_includesIntermediary",
+  "ec_includesPopulation",
+  "ec_includesPreventedType",
+  "ec_includesSensedEntity",
+  "ec_includesSensedQuality",
+  "ec_includesSensedRegion",
+  "ec_includesSensingEvent",
+  "ec_includesSensingMethod",
+  "ec_includesSensor",
+  "ec_includesSetVariable",
+  "ec_includesStanceHolder",
+  "ec_instantiatesCausality",
+  "ec_isCausallyUpstreamOf",
+  "ec_isCausedBy",
+  "ec_isCounterfactualTo",
+  "ec_isInterventionalVariantOf",
+  "ec_requiresCircumstance",
+  "ec_satisfiesCausalModel",
+  "ec_setsVariable"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "ec_Association_sub_atLeast2_ec_includesAssociatedVariable",
+    "owl": "ec:Association \u2291 (\u2265 2 ec:includesAssociatedVariable)",
+    "stmt": "\u2200 x, ec_Association x \u2192 (\u2203 y1, ec_includesAssociatedVariable x y1 \u2227 \u2203 y2, ec_includesAssociatedVariable x y2 \u2227 y2 \u2260 y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Association"
+     ],
+     [
+      "min",
+      2,
+      "ec_includesAssociatedVariable",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Association_sub_Situation",
+    "owl": "ec:Association \u2291 Situation",
+    "stmt": "\u2200 x, ec_Association x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Association"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_AssociationalClaim_sub_only_isSatisfiedBy_ec_Association",
+    "owl": "ec:AssociationalClaim \u2291 \u2200isSatisfiedBy.ec:Association",
+    "stmt": "\u2200 x, ec_AssociationalClaim x \u2192 (\u2200 y1, isSatisfiedBy x y1 \u2192 ec_Association y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_AssociationalClaim"
+     ],
+     [
+      "all",
+      "isSatisfiedBy",
+      [
+       "name",
+       "ec_Association"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalClaim_sub_Description",
+    "owl": "ec:CausalClaim \u2291 Description",
+    "stmt": "\u2200 x, ec_CausalClaim x \u2192 Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalClaim"
+     ],
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalMechanism_sub_Relation",
+    "owl": "ec:CausalMechanism \u2291 Relation",
+    "stmt": "\u2200 x, ec_CausalMechanism x \u2192 Relation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ],
+     [
+      "name",
+      "Relation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalMechanism_sub_some_ec_hasOutputVariable_ec_CausalVariable",
+    "owl": "ec:CausalMechanism \u2291 \u2203ec:hasOutputVariable.ec:CausalVariable",
+    "stmt": "\u2200 x, ec_CausalMechanism x \u2192 (\u2203 y1, ec_hasOutputVariable x y1 \u2227 ec_CausalVariable y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ],
+     [
+      "some",
+      "ec_hasOutputVariable",
+      [
+       "name",
+       "ec_CausalVariable"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalModel_sub_Theory",
+    "owl": "ec:CausalModel \u2291 Theory",
+    "stmt": "\u2200 x, ec_CausalModel x \u2192 Theory x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalModel"
+     ],
+     [
+      "name",
+      "Theory"
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalModel_sub_some_ec_hasMechanism_ec_CausalMechanism",
+    "owl": "ec:CausalModel \u2291 \u2203ec:hasMechanism.ec:CausalMechanism",
+    "stmt": "\u2200 x, ec_CausalModel x \u2192 (\u2203 y1, ec_hasMechanism x y1 \u2227 ec_CausalMechanism y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalModel"
+     ],
+     [
+      "some",
+      "ec_hasMechanism",
+      [
+       "name",
+       "ec_CausalMechanism"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalVariable_sub_Concept",
+    "owl": "ec:CausalVariable \u2291 Concept",
+    "stmt": "\u2200 x, ec_CausalVariable x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CausalVariable"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causality_sub_Situation",
+    "owl": "ec:Causality \u2291 Situation",
+    "stmt": "\u2200 x, ec_Causality x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causality"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causality_sub_some_ec_includesCauseType_ec_CausalVariable",
+    "owl": "ec:Causality \u2291 \u2203ec:includesCauseType.ec:CausalVariable",
+    "stmt": "\u2200 x, ec_Causality x \u2192 (\u2203 y1, ec_includesCauseType x y1 \u2227 ec_CausalVariable y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causality"
+     ],
+     [
+      "some",
+      "ec_includesCauseType",
+      [
+       "name",
+       "ec_CausalVariable"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causality_sub_some_ec_includesEffectType_ec_CausalVariable",
+    "owl": "ec:Causality \u2291 \u2203ec:includesEffectType.ec:CausalVariable",
+    "stmt": "\u2200 x, ec_Causality x \u2192 (\u2203 y1, ec_includesEffectType x y1 \u2227 ec_CausalVariable y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causality"
+     ],
+     [
+      "some",
+      "ec_includesEffectType",
+      [
+       "name",
+       "ec_CausalVariable"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causality_sub_some_ec_satisfiesCausalModel_ec_CausalModel",
+    "owl": "ec:Causality \u2291 \u2203ec:satisfiesCausalModel.ec:CausalModel",
+    "stmt": "\u2200 x, ec_Causality x \u2192 (\u2203 y1, ec_satisfiesCausalModel x y1 \u2227 ec_CausalModel y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causality"
+     ],
+     [
+      "some",
+      "ec_satisfiesCausalModel",
+      [
+       "name",
+       "ec_CausalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_sub_TimeIndexedRelation",
+    "owl": "ec:Causation \u2291 TimeIndexedRelation",
+    "stmt": "\u2200 x, ec_Causation x \u2192 TimeIndexedRelation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causation"
+     ],
+     [
+      "name",
+      "TimeIndexedRelation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_sub_some_ec_includesCause_Entity",
+    "owl": "ec:Causation \u2291 \u2203ec:includesCause.Entity",
+    "stmt": "\u2200 x, ec_Causation x \u2192 (\u2203 y1, ec_includesCause x y1 \u2227 Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causation"
+     ],
+     [
+      "some",
+      "ec_includesCause",
+      [
+       "name",
+       "Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_sub_some_ec_includesEffect_Entity",
+    "owl": "ec:Causation \u2291 \u2203ec:includesEffect.Entity",
+    "stmt": "\u2200 x, ec_Causation x \u2192 (\u2203 y1, ec_includesEffect x y1 \u2227 Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causation"
+     ],
+     [
+      "some",
+      "ec_includesEffect",
+      [
+       "name",
+       "Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_sub_some_ec_satisfiesCausalModel_ec_CausalModel",
+    "owl": "ec:Causation \u2291 \u2203ec:satisfiesCausalModel.ec:CausalModel",
+    "stmt": "\u2200 x, ec_Causation x \u2192 (\u2203 y1, ec_satisfiesCausalModel x y1 \u2227 ec_CausalModel y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causation"
+     ],
+     [
+      "some",
+      "ec_satisfiesCausalModel",
+      [
+       "name",
+       "ec_CausalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_sub_some_includesTime_TimeInterval",
+    "owl": "ec:Causation \u2291 \u2203includesTime.TimeInterval",
+    "stmt": "\u2200 x, ec_Causation x \u2192 (\u2203 y1, includesTime x y1 \u2227 TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Causation"
+     ],
+     [
+      "some",
+      "includesTime",
+      [
+       "name",
+       "TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation",
+    "owl": "ec:CounterfactualClaim \u2291 \u2200isSatisfiedBy.(ec:Causation \u2294 ec:CounterfactualSituation)",
+    "stmt": "\u2200 x, ec_CounterfactualClaim x \u2192 (\u2200 y1, isSatisfiedBy x y1 \u2192 (ec_Causation y1 \u2228 ec_CounterfactualSituation y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CounterfactualClaim"
+     ],
+     [
+      "all",
+      "isSatisfiedBy",
+      [
+       "or",
+       [
+        [
+         "name",
+         "ec_Causation"
+        ],
+        [
+         "name",
+         "ec_CounterfactualSituation"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CounterfactualSituation_sub_Situation",
+    "owl": "ec:CounterfactualSituation \u2291 Situation",
+    "stmt": "\u2200 x, ec_CounterfactualSituation x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CounterfactualSituation"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_CounterfactualSituation_sub_some_ec_isCounterfactualTo_Situation",
+    "owl": "ec:CounterfactualSituation \u2291 \u2203ec:isCounterfactualTo.Situation",
+    "stmt": "\u2200 x, ec_CounterfactualSituation x \u2192 (\u2203 y1, ec_isCounterfactualTo x y1 \u2227 Situation y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CounterfactualSituation"
+     ],
+     [
+      "some",
+      "ec_isCounterfactualTo",
+      [
+       "name",
+       "Situation"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CounterfactualSituation_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel",
+    "owl": "ec:CounterfactualSituation \u2291 \u2203ec:satisfiesCausalModel.ec:InterventionalModel",
+    "stmt": "\u2200 x, ec_CounterfactualSituation x \u2192 (\u2203 y1, ec_satisfiesCausalModel x y1 \u2227 ec_InterventionalModel y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_CounterfactualSituation"
+     ],
+     [
+      "some",
+      "ec_satisfiesCausalModel",
+      [
+       "name",
+       "ec_InterventionalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Enablement_sub_TimeIndexedRelation",
+    "owl": "ec:Enablement \u2291 TimeIndexedRelation",
+    "stmt": "\u2200 x, ec_Enablement x \u2192 TimeIndexedRelation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Enablement"
+     ],
+     [
+      "name",
+      "TimeIndexedRelation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Enablement_sub_some_ec_includesEnabled_Entity",
+    "owl": "ec:Enablement \u2291 \u2203ec:includesEnabled.Entity",
+    "stmt": "\u2200 x, ec_Enablement x \u2192 (\u2203 y1, ec_includesEnabled x y1 \u2227 Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Enablement"
+     ],
+     [
+      "some",
+      "ec_includesEnabled",
+      [
+       "name",
+       "Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Enablement_sub_some_ec_includesEnabler_Entity",
+    "owl": "ec:Enablement \u2291 \u2203ec:includesEnabler.Entity",
+    "stmt": "\u2200 x, ec_Enablement x \u2192 (\u2203 y1, ec_includesEnabler x y1 \u2227 Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Enablement"
+     ],
+     [
+      "some",
+      "ec_includesEnabler",
+      [
+       "name",
+       "Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Enablement_sub_some_includesTime_TimeInterval",
+    "owl": "ec:Enablement \u2291 \u2203includesTime.TimeInterval",
+    "stmt": "\u2200 x, ec_Enablement x \u2192 (\u2203 y1, includesTime x y1 \u2227 TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Enablement"
+     ],
+     [
+      "some",
+      "includesTime",
+      [
+       "name",
+       "TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicMode_sub_Concept",
+    "owl": "ec:EpistemicMode \u2291 Concept",
+    "stmt": "\u2200 x, ec_EpistemicMode x \u2192 Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicMode"
+     ],
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_ec_EpistemicStance",
+    "owl": "ec:EpistemicSensing \u2291 ec:EpistemicStance",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 ec_EpistemicStance x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensedEntity_Entity",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensedEntity.Entity",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensedEntity x y1 \u2227 Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "some",
+      "ec_includesSensedEntity",
+      [
+       "name",
+       "Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensedRegion_Region",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensedRegion.Region",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensedRegion x y1 \u2227 Region y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "some",
+      "ec_includesSensedRegion",
+      [
+       "name",
+       "Region"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensingEvent_ec_SensingEvent",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensingEvent.ec:SensingEvent",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensingEvent x y1 \u2227 ec_SensingEvent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "some",
+      "ec_includesSensingEvent",
+      [
+       "name",
+       "ec_SensingEvent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensor_Object",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensor.Object",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensor x y1 \u2227 Object y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "some",
+      "ec_includesSensor",
+      [
+       "name",
+       "Object"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_sub_TimeIndexedRelation",
+    "owl": "ec:EpistemicStance \u2291 TimeIndexedRelation",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 TimeIndexedRelation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ],
+     [
+      "name",
+      "TimeIndexedRelation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_sub_some_ec_includesContent_Description",
+    "owl": "ec:EpistemicStance \u2291 \u2203ec:includesContent.Description",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, ec_includesContent x y1 \u2227 Description y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ],
+     [
+      "some",
+      "ec_includesContent",
+      [
+       "name",
+       "Description"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_sub_some_ec_includesEpistemicMode_ec_EpistemicMode",
+    "owl": "ec:EpistemicStance \u2291 \u2203ec:includesEpistemicMode.ec:EpistemicMode",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, ec_includesEpistemicMode x y1 \u2227 ec_EpistemicMode y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ],
+     [
+      "some",
+      "ec_includesEpistemicMode",
+      [
+       "name",
+       "ec_EpistemicMode"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent",
+    "owl": "ec:EpistemicStance \u2291 \u2203ec:includesStanceHolder.Agent",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, ec_includesStanceHolder x y1 \u2227 Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ],
+     [
+      "some",
+      "ec_includesStanceHolder",
+      [
+       "name",
+       "Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_sub_some_includesTime_TimeInterval",
+    "owl": "ec:EpistemicStance \u2291 \u2203includesTime.TimeInterval",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, includesTime x y1 \u2227 TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ],
+     [
+      "some",
+      "includesTime",
+      [
+       "name",
+       "TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Intervention_sub_Situation",
+    "owl": "ec:Intervention \u2291 Situation",
+    "stmt": "\u2200 x, ec_Intervention x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Intervention"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Intervention_sub_some_ec_includesSetVariable_ec_CausalVariable",
+    "owl": "ec:Intervention \u2291 \u2203ec:includesSetVariable.ec:CausalVariable",
+    "stmt": "\u2200 x, ec_Intervention x \u2192 (\u2203 y1, ec_includesSetVariable x y1 \u2227 ec_CausalVariable y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Intervention"
+     ],
+     [
+      "some",
+      "ec_includesSetVariable",
+      [
+       "name",
+       "ec_CausalVariable"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Intervention_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel",
+    "owl": "ec:Intervention \u2291 \u2203ec:satisfiesCausalModel.ec:InterventionalModel",
+    "stmt": "\u2200 x, ec_Intervention x \u2192 (\u2203 y1, ec_satisfiesCausalModel x y1 \u2227 ec_InterventionalModel y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Intervention"
+     ],
+     [
+      "some",
+      "ec_satisfiesCausalModel",
+      [
+       "name",
+       "ec_InterventionalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Intervention_sub_some_includesEvent_Event",
+    "owl": "ec:Intervention \u2291 \u2203includesEvent.Event",
+    "stmt": "\u2200 x, ec_Intervention x \u2192 (\u2203 y1, includesEvent x y1 \u2227 Event y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Intervention"
+     ],
+     [
+      "some",
+      "includesEvent",
+      [
+       "name",
+       "Event"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_InterventionalClaim_sub_only_isSatisfiedBy_ec_Causality_or_ec_Intervention",
+    "owl": "ec:InterventionalClaim \u2291 \u2200isSatisfiedBy.(ec:Causality \u2294 ec:Intervention)",
+    "stmt": "\u2200 x, ec_InterventionalClaim x \u2192 (\u2200 y1, isSatisfiedBy x y1 \u2192 (ec_Causality y1 \u2228 ec_Intervention y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_InterventionalClaim"
+     ],
+     [
+      "all",
+      "isSatisfiedBy",
+      [
+       "or",
+       [
+        [
+         "name",
+         "ec_Causality"
+        ],
+        [
+         "name",
+         "ec_Intervention"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_InterventionalModel_sub_ec_CausalModel",
+    "owl": "ec:InterventionalModel \u2291 ec:CausalModel",
+    "stmt": "\u2200 x, ec_InterventionalModel x \u2192 ec_CausalModel x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_InterventionalModel"
+     ],
+     [
+      "name",
+      "ec_CausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_InterventionalModel_sub_some_ec_isInterventionalVariantOf_ec_CausalModel",
+    "owl": "ec:InterventionalModel \u2291 \u2203ec:isInterventionalVariantOf.ec:CausalModel",
+    "stmt": "\u2200 x, ec_InterventionalModel x \u2192 (\u2203 y1, ec_isInterventionalVariantOf x y1 \u2227 ec_CausalModel y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_InterventionalModel"
+     ],
+     [
+      "some",
+      "ec_isInterventionalVariantOf",
+      [
+       "name",
+       "ec_CausalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_InterventionalModel_sub_some_ec_setsVariable_ec_CausalVariable",
+    "owl": "ec:InterventionalModel \u2291 \u2203ec:setsVariable.ec:CausalVariable",
+    "stmt": "\u2200 x, ec_InterventionalModel x \u2192 (\u2203 y1, ec_setsVariable x y1 \u2227 ec_CausalVariable y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_InterventionalModel"
+     ],
+     [
+      "some",
+      "ec_setsVariable",
+      [
+       "name",
+       "ec_CausalVariable"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Prevention_sub_ec_Causation",
+    "owl": "ec:Prevention \u2291 ec:Causation",
+    "stmt": "\u2200 x, ec_Prevention x \u2192 ec_Causation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Prevention"
+     ],
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Prevention_sub_some_ec_includesPreventedType_Concept",
+    "owl": "ec:Prevention \u2291 \u2203ec:includesPreventedType.Concept",
+    "stmt": "\u2200 x, ec_Prevention x \u2192 (\u2203 y1, ec_includesPreventedType x y1 \u2227 Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Prevention"
+     ],
+     [
+      "some",
+      "ec_includesPreventedType",
+      [
+       "name",
+       "Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_SensingEvent_sub_Event",
+    "owl": "ec:SensingEvent \u2291 Event",
+    "stmt": "\u2200 x, ec_SensingEvent x \u2192 Event x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_SensingEvent"
+     ],
+     [
+      "name",
+      "Event"
+     ]
+    ]
+   },
+   {
+    "name": "ec_StructuralDependence_sub_Relation",
+    "owl": "ec:StructuralDependence \u2291 Relation",
+    "stmt": "\u2200 x, ec_StructuralDependence x \u2192 Relation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_StructuralDependence"
+     ],
+     [
+      "name",
+      "Relation"
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "ec_AscertainedStance_def",
+    "owl": "ec:AscertainedStance \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesEvidence.Entity \u2293 \u2203ec:includesContent.\u2203isSatisfiedBy.Situation)",
+    "stmt": "\u2200 x, ec_AscertainedStance x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesEvidence x y1 \u2227 Entity y1) \u2227 (\u2203 y2, ec_includesContent x y2 \u2227 (\u2203 y3, isSatisfiedBy y2 y3 \u2227 Situation y3)))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_AscertainedStance"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_EpistemicStance"
+       ],
+       [
+        "some",
+        "ec_includesEvidence",
+        [
+         "name",
+         "Entity"
+        ]
+       ],
+       [
+        "some",
+        "ec_includesContent",
+        [
+         "some",
+         "isSatisfiedBy",
+         [
+          "name",
+          "Situation"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalClaim_def",
+    "owl": "ec:CausalClaim \u2261 (ec:AssociationalClaim \u2294 ec:InterventionalClaim \u2294 ec:CounterfactualClaim)",
+    "stmt": "\u2200 x, ec_CausalClaim x \u2194 (ec_AssociationalClaim x \u2228 ec_InterventionalClaim x \u2228 ec_CounterfactualClaim x)",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_CausalClaim"
+     ],
+     [
+      "or",
+      [
+       [
+        "name",
+        "ec_AssociationalClaim"
+       ],
+       [
+        "name",
+        "ec_InterventionalClaim"
+       ],
+       [
+        "name",
+        "ec_CounterfactualClaim"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_MediatedCausation_def",
+    "owl": "ec:MediatedCausation \u2261 (ec:Causation \u2293 \u2203ec:includesIntermediary.Entity)",
+    "stmt": "\u2200 x, ec_MediatedCausation x \u2194 (ec_Causation x \u2227 (\u2203 y1, ec_includesIntermediary x y1 \u2227 Entity y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_MediatedCausation"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_Causation"
+       ],
+       [
+        "some",
+        "ec_includesIntermediary",
+        [
+         "name",
+         "Entity"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "ec_Association_disj_ec_Intervention",
+    "owl": "Disjoint(ec:Association, ec:Intervention)",
+    "stmt": "\u2200 x, ec_Association x \u2192 ec_Intervention x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "ec_Association",
+      "ec_Intervention"
+     ]
+    ]
+   },
+   {
+    "name": "ec_CausalMechanism_disj_ec_StructuralDependence",
+    "owl": "Disjoint(ec:CausalMechanism, ec:StructuralDependence)",
+    "stmt": "\u2200 x, ec_CausalMechanism x \u2192 ec_StructuralDependence x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "ec_CausalMechanism",
+      "ec_StructuralDependence"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_disj_ec_CounterfactualSituation",
+    "owl": "Disjoint(ec:Causation, ec:CounterfactualSituation)",
+    "stmt": "\u2200 x, ec_Causation x \u2192 ec_CounterfactualSituation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "ec_Causation",
+      "ec_CounterfactualSituation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_disj_ec_Enablement",
+    "owl": "Disjoint(ec:Causation, ec:Enablement)",
+    "stmt": "\u2200 x, ec_Causation x \u2192 ec_Enablement x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "ec_Causation",
+      "ec_Enablement"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasInputVariable_pdisj_ec_hasOutputVariable",
+    "owl": "DisjointObjectProperties(ec:hasInputVariable, ec:hasOutputVariable)",
+    "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 \u00ac ec_hasOutputVariable x y",
+    "ax": [
+     "pdisj",
+     "ec_hasInputVariable",
+     "ec_hasOutputVariable"
+    ]
+   },
+   {
+    "name": "ec_includesCause_pdisj_ec_includesEffect",
+    "owl": "DisjointObjectProperties(ec:includesCause, ec:includesEffect)",
+    "stmt": "\u2200 x y, ec_includesCause x y \u2192 \u00ac ec_includesEffect x y",
+    "ax": [
+     "pdisj",
+     "ec_includesCause",
+     "ec_includesEffect"
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "ec_causes_domain",
+    "owl": "domain(ec:causes) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_causes x y \u2192 (Event x \u2228 Situation x)",
+    "ax": [
+     "dom",
+     "ec_causes",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasInputVariable_domain",
+    "owl": "domain(ec:hasInputVariable) = ec:CausalMechanism",
+    "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 ec_CausalMechanism x",
+    "ax": [
+     "dom",
+     "ec_hasInputVariable",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasMechanism_domain",
+    "owl": "domain(ec:hasMechanism) = ec:CausalModel",
+    "stmt": "\u2200 x y, ec_hasMechanism x y \u2192 ec_CausalModel x",
+    "ax": [
+     "dom",
+     "ec_hasMechanism",
+     [
+      "name",
+      "ec_CausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasOutputVariable_domain",
+    "owl": "domain(ec:hasOutputVariable) = ec:CausalMechanism",
+    "stmt": "\u2200 x y, ec_hasOutputVariable x y \u2192 ec_CausalMechanism x",
+    "ax": [
+     "dom",
+     "ec_hasOutputVariable",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasStanceTowards_domain",
+    "owl": "domain(ec:hasStanceTowards) = Agent",
+    "stmt": "\u2200 x y, ec_hasStanceTowards x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "ec_hasStanceTowards",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesAssociatedVariable_domain",
+    "owl": "domain(ec:includesAssociatedVariable) = ec:Association",
+    "stmt": "\u2200 x y, ec_includesAssociatedVariable x y \u2192 ec_Association x",
+    "ax": [
+     "dom",
+     "ec_includesAssociatedVariable",
+     [
+      "name",
+      "ec_Association"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesAssumption_domain",
+    "owl": "domain(ec:includesAssumption) = ec:EpistemicStance",
+    "stmt": "\u2200 x y, ec_includesAssumption x y \u2192 ec_EpistemicStance x",
+    "ax": [
+     "dom",
+     "ec_includesAssumption",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCause_domain",
+    "owl": "domain(ec:includesCause) = ec:Causation",
+    "stmt": "\u2200 x y, ec_includesCause x y \u2192 ec_Causation x",
+    "ax": [
+     "dom",
+     "ec_includesCause",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCauseType_domain",
+    "owl": "domain(ec:includesCauseType) = ec:Causality",
+    "stmt": "\u2200 x y, ec_includesCauseType x y \u2192 ec_Causality x",
+    "ax": [
+     "dom",
+     "ec_includesCauseType",
+     [
+      "name",
+      "ec_Causality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesContent_domain",
+    "owl": "domain(ec:includesContent) = ec:EpistemicStance",
+    "stmt": "\u2200 x y, ec_includesContent x y \u2192 ec_EpistemicStance x",
+    "ax": [
+     "dom",
+     "ec_includesContent",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEffect_domain",
+    "owl": "domain(ec:includesEffect) = ec:Causation",
+    "stmt": "\u2200 x y, ec_includesEffect x y \u2192 ec_Causation x",
+    "ax": [
+     "dom",
+     "ec_includesEffect",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEffectType_domain",
+    "owl": "domain(ec:includesEffectType) = ec:Causality",
+    "stmt": "\u2200 x y, ec_includesEffectType x y \u2192 ec_Causality x",
+    "ax": [
+     "dom",
+     "ec_includesEffectType",
+     [
+      "name",
+      "ec_Causality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEnabled_domain",
+    "owl": "domain(ec:includesEnabled) = ec:Enablement",
+    "stmt": "\u2200 x y, ec_includesEnabled x y \u2192 ec_Enablement x",
+    "ax": [
+     "dom",
+     "ec_includesEnabled",
+     [
+      "name",
+      "ec_Enablement"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEnabler_domain",
+    "owl": "domain(ec:includesEnabler) = ec:Enablement",
+    "stmt": "\u2200 x y, ec_includesEnabler x y \u2192 ec_Enablement x",
+    "ax": [
+     "dom",
+     "ec_includesEnabler",
+     [
+      "name",
+      "ec_Enablement"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEpistemicMode_domain",
+    "owl": "domain(ec:includesEpistemicMode) = ec:EpistemicStance",
+    "stmt": "\u2200 x y, ec_includesEpistemicMode x y \u2192 ec_EpistemicStance x",
+    "ax": [
+     "dom",
+     "ec_includesEpistemicMode",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEvidence_domain",
+    "owl": "domain(ec:includesEvidence) = ec:EpistemicStance",
+    "stmt": "\u2200 x y, ec_includesEvidence x y \u2192 ec_EpistemicStance x",
+    "ax": [
+     "dom",
+     "ec_includesEvidence",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesIntermediary_domain",
+    "owl": "domain(ec:includesIntermediary) = ec:Causation",
+    "stmt": "\u2200 x y, ec_includesIntermediary x y \u2192 ec_Causation x",
+    "ax": [
+     "dom",
+     "ec_includesIntermediary",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesPopulation_domain",
+    "owl": "domain(ec:includesPopulation) = (ec:Association \u2294 ec:Causality)",
+    "stmt": "\u2200 x y, ec_includesPopulation x y \u2192 (ec_Association x \u2228 ec_Causality x)",
+    "ax": [
+     "dom",
+     "ec_includesPopulation",
+     [
+      "or",
+      [
+       [
+        "name",
+        "ec_Association"
+       ],
+       [
+        "name",
+        "ec_Causality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesPreventedType_domain",
+    "owl": "domain(ec:includesPreventedType) = ec:Prevention",
+    "stmt": "\u2200 x y, ec_includesPreventedType x y \u2192 ec_Prevention x",
+    "ax": [
+     "dom",
+     "ec_includesPreventedType",
+     [
+      "name",
+      "ec_Prevention"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedEntity_domain",
+    "owl": "domain(ec:includesSensedEntity) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensedEntity x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensedEntity",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedQuality_domain",
+    "owl": "domain(ec:includesSensedQuality) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensedQuality x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensedQuality",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedRegion_domain",
+    "owl": "domain(ec:includesSensedRegion) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensedRegion x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensedRegion",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensingEvent_domain",
+    "owl": "domain(ec:includesSensingEvent) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensingEvent x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensingEvent",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensingMethod_domain",
+    "owl": "domain(ec:includesSensingMethod) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensingMethod x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensingMethod",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensor_domain",
+    "owl": "domain(ec:includesSensor) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensor x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensor",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSetVariable_domain",
+    "owl": "domain(ec:includesSetVariable) = ec:Intervention",
+    "stmt": "\u2200 x y, ec_includesSetVariable x y \u2192 ec_Intervention x",
+    "ax": [
+     "dom",
+     "ec_includesSetVariable",
+     [
+      "name",
+      "ec_Intervention"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesStanceHolder_domain",
+    "owl": "domain(ec:includesStanceHolder) = ec:EpistemicStance",
+    "stmt": "\u2200 x y, ec_includesStanceHolder x y \u2192 ec_EpistemicStance x",
+    "ax": [
+     "dom",
+     "ec_includesStanceHolder",
+     [
+      "name",
+      "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_instantiatesCausality_domain",
+    "owl": "domain(ec:instantiatesCausality) = ec:Causation",
+    "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 ec_Causation x",
+    "ax": [
+     "dom",
+     "ec_instantiatesCausality",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_domain",
+    "owl": "domain(ec:isCausallyUpstreamOf) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_isCausallyUpstreamOf x y \u2192 (Event x \u2228 Situation x)",
+    "ax": [
+     "dom",
+     "ec_isCausallyUpstreamOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCausedBy_domain",
+    "owl": "domain(ec:isCausedBy) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_isCausedBy x y \u2192 (Event x \u2228 Situation x)",
+    "ax": [
+     "dom",
+     "ec_isCausedBy",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCounterfactualTo_domain",
+    "owl": "domain(ec:isCounterfactualTo) = ec:CounterfactualSituation",
+    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 ec_CounterfactualSituation x",
+    "ax": [
+     "dom",
+     "ec_isCounterfactualTo",
+     [
+      "name",
+      "ec_CounterfactualSituation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_isInterventionalVariantOf_domain",
+    "owl": "domain(ec:isInterventionalVariantOf) = ec:InterventionalModel",
+    "stmt": "\u2200 x y, ec_isInterventionalVariantOf x y \u2192 ec_InterventionalModel x",
+    "ax": [
+     "dom",
+     "ec_isInterventionalVariantOf",
+     [
+      "name",
+      "ec_InterventionalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_requiresCircumstance_domain",
+    "owl": "domain(ec:requiresCircumstance) = ec:CausalMechanism",
+    "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 ec_CausalMechanism x",
+    "ax": [
+     "dom",
+     "ec_requiresCircumstance",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ]
+    ]
+   },
+   {
+    "name": "ec_satisfiesCausalModel_domain",
+    "owl": "domain(ec:satisfiesCausalModel) = Situation",
+    "stmt": "\u2200 x y, ec_satisfiesCausalModel x y \u2192 Situation x",
+    "ax": [
+     "dom",
+     "ec_satisfiesCausalModel",
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_setsVariable_domain",
+    "owl": "domain(ec:setsVariable) = ec:InterventionalModel",
+    "stmt": "\u2200 x y, ec_setsVariable x y \u2192 ec_InterventionalModel x",
+    "ax": [
+     "dom",
+     "ec_setsVariable",
+     [
+      "name",
+      "ec_InterventionalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_causes_range",
+    "owl": "range(ec:causes) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_causes x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_causes",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasInputVariable_range",
+    "owl": "range(ec:hasInputVariable) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_hasInputVariable",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasMechanism_range",
+    "owl": "range(ec:hasMechanism) = ec:CausalMechanism",
+    "stmt": "\u2200 x y, ec_hasMechanism x y \u2192 ec_CausalMechanism y",
+    "ax": [
+     "rng",
+     "ec_hasMechanism",
+     [
+      "name",
+      "ec_CausalMechanism"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasOutputVariable_range",
+    "owl": "range(ec:hasOutputVariable) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_hasOutputVariable x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_hasOutputVariable",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_hasStanceTowards_range",
+    "owl": "range(ec:hasStanceTowards) = Description",
+    "stmt": "\u2200 x y, ec_hasStanceTowards x y \u2192 Description y",
+    "ax": [
+     "rng",
+     "ec_hasStanceTowards",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesAssociatedVariable_range",
+    "owl": "range(ec:includesAssociatedVariable) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_includesAssociatedVariable x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_includesAssociatedVariable",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesAssumption_range",
+    "owl": "range(ec:includesAssumption) = Description",
+    "stmt": "\u2200 x y, ec_includesAssumption x y \u2192 Description y",
+    "ax": [
+     "rng",
+     "ec_includesAssumption",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCause_range",
+    "owl": "range(ec:includesCause) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesCause x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesCause",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCauseType_range",
+    "owl": "range(ec:includesCauseType) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_includesCauseType x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_includesCauseType",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesContent_range",
+    "owl": "range(ec:includesContent) = Description",
+    "stmt": "\u2200 x y, ec_includesContent x y \u2192 Description y",
+    "ax": [
+     "rng",
+     "ec_includesContent",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEffect_range",
+    "owl": "range(ec:includesEffect) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesEffect x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesEffect",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEffectType_range",
+    "owl": "range(ec:includesEffectType) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_includesEffectType x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_includesEffectType",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEnabled_range",
+    "owl": "range(ec:includesEnabled) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesEnabled x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesEnabled",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEnabler_range",
+    "owl": "range(ec:includesEnabler) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesEnabler x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesEnabler",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEpistemicMode_range",
+    "owl": "range(ec:includesEpistemicMode) = ec:EpistemicMode",
+    "stmt": "\u2200 x y, ec_includesEpistemicMode x y \u2192 ec_EpistemicMode y",
+    "ax": [
+     "rng",
+     "ec_includesEpistemicMode",
+     [
+      "name",
+      "ec_EpistemicMode"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesEvidence_range",
+    "owl": "range(ec:includesEvidence) = Entity",
+    "stmt": "\u2200 x y, ec_includesEvidence x y \u2192 Entity y",
+    "ax": [
+     "rng",
+     "ec_includesEvidence",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesIntermediary_range",
+    "owl": "range(ec:includesIntermediary) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesIntermediary x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesIntermediary",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesPopulation_range",
+    "owl": "range(ec:includesPopulation) = Collection",
+    "stmt": "\u2200 x y, ec_includesPopulation x y \u2192 Collection y",
+    "ax": [
+     "rng",
+     "ec_includesPopulation",
+     [
+      "name",
+      "Collection"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesPreventedType_range",
+    "owl": "range(ec:includesPreventedType) = Concept",
+    "stmt": "\u2200 x y, ec_includesPreventedType x y \u2192 Concept y",
+    "ax": [
+     "rng",
+     "ec_includesPreventedType",
+     [
+      "name",
+      "Concept"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedEntity_range",
+    "owl": "range(ec:includesSensedEntity) = Entity",
+    "stmt": "\u2200 x y, ec_includesSensedEntity x y \u2192 Entity y",
+    "ax": [
+     "rng",
+     "ec_includesSensedEntity",
+     [
+      "name",
+      "Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedQuality_range",
+    "owl": "range(ec:includesSensedQuality) = Quality",
+    "stmt": "\u2200 x y, ec_includesSensedQuality x y \u2192 Quality y",
+    "ax": [
+     "rng",
+     "ec_includesSensedQuality",
+     [
+      "name",
+      "Quality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensedRegion_range",
+    "owl": "range(ec:includesSensedRegion) = Region",
+    "stmt": "\u2200 x y, ec_includesSensedRegion x y \u2192 Region y",
+    "ax": [
+     "rng",
+     "ec_includesSensedRegion",
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensingEvent_range",
+    "owl": "range(ec:includesSensingEvent) = ec:SensingEvent",
+    "stmt": "\u2200 x y, ec_includesSensingEvent x y \u2192 ec_SensingEvent y",
+    "ax": [
+     "rng",
+     "ec_includesSensingEvent",
+     [
+      "name",
+      "ec_SensingEvent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensingMethod_range",
+    "owl": "range(ec:includesSensingMethod) = Method",
+    "stmt": "\u2200 x y, ec_includesSensingMethod x y \u2192 Method y",
+    "ax": [
+     "rng",
+     "ec_includesSensingMethod",
+     [
+      "name",
+      "Method"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensor_range",
+    "owl": "range(ec:includesSensor) = Object",
+    "stmt": "\u2200 x y, ec_includesSensor x y \u2192 Object y",
+    "ax": [
+     "rng",
+     "ec_includesSensor",
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSetVariable_range",
+    "owl": "range(ec:includesSetVariable) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_includesSetVariable x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_includesSetVariable",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesStanceHolder_range",
+    "owl": "range(ec:includesStanceHolder) = Agent",
+    "stmt": "\u2200 x y, ec_includesStanceHolder x y \u2192 Agent y",
+    "ax": [
+     "rng",
+     "ec_includesStanceHolder",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_instantiatesCausality_range",
+    "owl": "range(ec:instantiatesCausality) = ec:Causality",
+    "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 ec_Causality y",
+    "ax": [
+     "rng",
+     "ec_instantiatesCausality",
+     [
+      "name",
+      "ec_Causality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_range",
+    "owl": "range(ec:isCausallyUpstreamOf) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_isCausallyUpstreamOf x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_isCausallyUpstreamOf",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCausedBy_range",
+    "owl": "range(ec:isCausedBy) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_isCausedBy x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_isCausedBy",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_isCounterfactualTo_range",
+    "owl": "range(ec:isCounterfactualTo) = Situation",
+    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 Situation y",
+    "ax": [
+     "rng",
+     "ec_isCounterfactualTo",
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_isInterventionalVariantOf_range",
+    "owl": "range(ec:isInterventionalVariantOf) = ec:CausalModel",
+    "stmt": "\u2200 x y, ec_isInterventionalVariantOf x y \u2192 ec_CausalModel y",
+    "ax": [
+     "rng",
+     "ec_isInterventionalVariantOf",
+     [
+      "name",
+      "ec_CausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_requiresCircumstance_range",
+    "owl": "range(ec:requiresCircumstance) = Description",
+    "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 Description y",
+    "ax": [
+     "rng",
+     "ec_requiresCircumstance",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_satisfiesCausalModel_range",
+    "owl": "range(ec:satisfiesCausalModel) = ec:CausalModel",
+    "stmt": "\u2200 x y, ec_satisfiesCausalModel x y \u2192 ec_CausalModel y",
+    "ax": [
+     "rng",
+     "ec_satisfiesCausalModel",
+     [
+      "name",
+      "ec_CausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_setsVariable_range",
+    "owl": "range(ec:setsVariable) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_setsVariable x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_setsVariable",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "ec_causes_sub_ec_isCausallyUpstreamOf",
+    "owl": "ec:causes \u2291 ec:isCausallyUpstreamOf",
+    "stmt": "\u2200 x y, ec_causes x y \u2192 ec_isCausallyUpstreamOf x y",
+    "ax": [
+     "subprop",
+     "ec_causes",
+     "ec_isCausallyUpstreamOf"
+    ]
+   },
+   {
+    "name": "ec_hasInputVariable_sub_usesConcept",
+    "owl": "ec:hasInputVariable \u2291 usesConcept",
+    "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 usesConcept x y",
+    "ax": [
+     "subprop",
+     "ec_hasInputVariable",
+     "usesConcept"
+    ]
+   },
+   {
+    "name": "ec_hasMechanism_sub_hasComponent",
+    "owl": "ec:hasMechanism \u2291 hasComponent",
+    "stmt": "\u2200 x y, ec_hasMechanism x y \u2192 hasComponent x y",
+    "ax": [
+     "subprop",
+     "ec_hasMechanism",
+     "hasComponent"
+    ]
+   },
+   {
+    "name": "ec_hasOutputVariable_sub_usesConcept",
+    "owl": "ec:hasOutputVariable \u2291 usesConcept",
+    "stmt": "\u2200 x y, ec_hasOutputVariable x y \u2192 usesConcept x y",
+    "ax": [
+     "subprop",
+     "ec_hasOutputVariable",
+     "usesConcept"
+    ]
+   },
+   {
+    "name": "ec_hasStanceTowards_sub_conceptualizes",
+    "owl": "ec:hasStanceTowards \u2291 conceptualizes",
+    "stmt": "\u2200 x y, ec_hasStanceTowards x y \u2192 conceptualizes x y",
+    "ax": [
+     "subprop",
+     "ec_hasStanceTowards",
+     "conceptualizes"
+    ]
+   },
+   {
+    "name": "ec_includesAssociatedVariable_sub_isSettingFor",
+    "owl": "ec:includesAssociatedVariable \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesAssociatedVariable x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesAssociatedVariable",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesAssumption_sub_isSettingFor",
+    "owl": "ec:includesAssumption \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesAssumption x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesAssumption",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesCause_sub_isSettingFor",
+    "owl": "ec:includesCause \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesCause x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesCause",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesCauseType_sub_isSettingFor",
+    "owl": "ec:includesCauseType \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesCauseType x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesCauseType",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesContent_sub_isSettingFor",
+    "owl": "ec:includesContent \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesContent x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesContent",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEffect_sub_isSettingFor",
+    "owl": "ec:includesEffect \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEffect x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEffect",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEffectType_sub_isSettingFor",
+    "owl": "ec:includesEffectType \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEffectType x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEffectType",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEnabled_sub_isSettingFor",
+    "owl": "ec:includesEnabled \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEnabled x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEnabled",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEnabler_sub_isSettingFor",
+    "owl": "ec:includesEnabler \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEnabler x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEnabler",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEpistemicMode_sub_isSettingFor",
+    "owl": "ec:includesEpistemicMode \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEpistemicMode x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEpistemicMode",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesEvidence_sub_isSettingFor",
+    "owl": "ec:includesEvidence \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesEvidence x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesEvidence",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesIntermediary_sub_isSettingFor",
+    "owl": "ec:includesIntermediary \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesIntermediary x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesIntermediary",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesPopulation_sub_isSettingFor",
+    "owl": "ec:includesPopulation \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesPopulation x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesPopulation",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesPreventedType_sub_isSettingFor",
+    "owl": "ec:includesPreventedType \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesPreventedType x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesPreventedType",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesSensedEntity_sub_isSettingFor",
+    "owl": "ec:includesSensedEntity \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesSensedEntity x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensedEntity",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesSensedQuality_sub_isSettingFor",
+    "owl": "ec:includesSensedQuality \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesSensedQuality x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensedQuality",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesSensedRegion_sub_isSettingFor",
+    "owl": "ec:includesSensedRegion \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesSensedRegion x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensedRegion",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesSensingEvent_sub_ec_includesEvidence",
+    "owl": "ec:includesSensingEvent \u2291 ec:includesEvidence",
+    "stmt": "\u2200 x y, ec_includesSensingEvent x y \u2192 ec_includesEvidence x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensingEvent",
+     "ec_includesEvidence"
+    ]
+   },
+   {
+    "name": "ec_includesSensingMethod_sub_isSettingFor",
+    "owl": "ec:includesSensingMethod \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesSensingMethod x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensingMethod",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesSensor_sub_includesObject",
+    "owl": "ec:includesSensor \u2291 includesObject",
+    "stmt": "\u2200 x y, ec_includesSensor x y \u2192 includesObject x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensor",
+     "includesObject"
+    ]
+   },
+   {
+    "name": "ec_includesSetVariable_sub_isSettingFor",
+    "owl": "ec:includesSetVariable \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesSetVariable x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesSetVariable",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesStanceHolder_sub_includesAgent",
+    "owl": "ec:includesStanceHolder \u2291 includesAgent",
+    "stmt": "\u2200 x y, ec_includesStanceHolder x y \u2192 includesAgent x y",
+    "ax": [
+     "subprop",
+     "ec_includesStanceHolder",
+     "includesAgent"
+    ]
+   },
+   {
+    "name": "ec_instantiatesCausality_sub_associatedWith",
+    "owl": "ec:instantiatesCausality \u2291 associatedWith",
+    "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "ec_instantiatesCausality",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_sub_precedes",
+    "owl": "ec:isCausallyUpstreamOf \u2291 precedes",
+    "stmt": "\u2200 x y, ec_isCausallyUpstreamOf x y \u2192 precedes x y",
+    "ax": [
+     "subprop",
+     "ec_isCausallyUpstreamOf",
+     "precedes"
+    ]
+   },
+   {
+    "name": "ec_isCausedBy_sub_associatedWith",
+    "owl": "ec:isCausedBy \u2291 associatedWith",
+    "stmt": "\u2200 x y, ec_isCausedBy x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "ec_isCausedBy",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "ec_isCounterfactualTo_sub_associatedWith",
+    "owl": "ec:isCounterfactualTo \u2291 associatedWith",
+    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "ec_isCounterfactualTo",
+     "associatedWith"
+    ]
+   },
+   {
+    "name": "ec_isInterventionalVariantOf_sub_isRelatedToDescription",
+    "owl": "ec:isInterventionalVariantOf \u2291 isRelatedToDescription",
+    "stmt": "\u2200 x y, ec_isInterventionalVariantOf x y \u2192 isRelatedToDescription x y",
+    "ax": [
+     "subprop",
+     "ec_isInterventionalVariantOf",
+     "isRelatedToDescription"
+    ]
+   },
+   {
+    "name": "ec_requiresCircumstance_sub_isRelatedToDescription",
+    "owl": "ec:requiresCircumstance \u2291 isRelatedToDescription",
+    "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 isRelatedToDescription x y",
+    "ax": [
+     "subprop",
+     "ec_requiresCircumstance",
+     "isRelatedToDescription"
+    ]
+   },
+   {
+    "name": "ec_satisfiesCausalModel_sub_satisfies",
+    "owl": "ec:satisfiesCausalModel \u2291 satisfies",
+    "stmt": "\u2200 x y, ec_satisfiesCausalModel x y \u2192 satisfies x y",
+    "ax": [
+     "subprop",
+     "ec_satisfiesCausalModel",
+     "satisfies"
+    ]
+   },
+   {
+    "name": "ec_setsVariable_sub_usesConcept",
+    "owl": "ec:setsVariable \u2291 usesConcept",
+    "stmt": "\u2200 x y, ec_setsVariable x y \u2192 usesConcept x y",
+    "ax": [
+     "subprop",
+     "ec_setsVariable",
+     "usesConcept"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "ec_causes_inv_ec_isCausedBy",
+    "owl": "ec:causes \u2261 ec:isCausedBy\u207b",
+    "stmt": "\u2200 x y, ec_causes x y \u2194 ec_isCausedBy y x",
+    "ax": [
+     "inv",
+     "ec_causes",
+     "ec_isCausedBy"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "ec_isCounterfactualTo_irrefl",
+    "owl": "Irreflexive(ec:isCounterfactualTo)",
+    "stmt": "\u2200 x, \u00ac ec_isCounterfactualTo x x",
+    "ax": [
+     "irrefl",
+     "ec_isCounterfactualTo"
+    ]
+   },
+   {
+    "name": "ec_isInterventionalVariantOf_irrefl",
+    "owl": "Irreflexive(ec:isInterventionalVariantOf)",
+    "stmt": "\u2200 x, \u00ac ec_isInterventionalVariantOf x x",
+    "ax": [
+     "irrefl",
+     "ec_isInterventionalVariantOf"
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_trans",
+    "owl": "Transitive(ec:isCausallyUpstreamOf)",
+    "stmt": "\u2200 x y z, ec_isCausallyUpstreamOf x y \u2192 ec_isCausallyUpstreamOf y z \u2192 ec_isCausallyUpstreamOf x z",
+    "ax": [
+     "trans",
+     "ec_isCausallyUpstreamOf"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "ec_causes_chain1",
+    "owl": "ec:includesCause\u207b \u2218 ec:includesEffect \u2291 ec:causes",
+    "stmt": "\u2200 x y z, ec_includesCause y x \u2192 ec_includesEffect y z \u2192 ec_causes x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesCause"
+      ],
+      "ec_includesEffect"
+     ],
+     "ec_causes"
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_chain1",
+    "owl": "ec:includesCause\u207b \u2218 ec:includesIntermediary \u2291 ec:isCausallyUpstreamOf",
+    "stmt": "\u2200 x y z, ec_includesCause y x \u2192 ec_includesIntermediary y z \u2192 ec_isCausallyUpstreamOf x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesCause"
+      ],
+      "ec_includesIntermediary"
+     ],
+     "ec_isCausallyUpstreamOf"
+    ]
+   },
+   {
+    "name": "isClassifiedBy_chain2",
+    "owl": "ec:includesCause\u207b \u2218 ec:instantiatesCausality \u2218 ec:includesCauseType \u2291 isClassifiedBy",
+    "stmt": "\u2200 x y z w, ec_includesCause y x \u2192 ec_instantiatesCausality y z \u2192 ec_includesCauseType z w \u2192 isClassifiedBy x w",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesCause"
+      ],
+      "ec_instantiatesCausality",
+      "ec_includesCauseType"
+     ],
+     "isClassifiedBy"
+    ]
+   },
+   {
+    "name": "isClassifiedBy_chain3",
+    "owl": "ec:includesEffect\u207b \u2218 ec:instantiatesCausality \u2218 ec:includesEffectType \u2291 isClassifiedBy",
+    "stmt": "\u2200 x y z w, ec_includesEffect y x \u2192 ec_instantiatesCausality y z \u2192 ec_includesEffectType z w \u2192 isClassifiedBy x w",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesEffect"
+      ],
+      "ec_instantiatesCausality",
+      "ec_includesEffectType"
+     ],
+     "isClassifiedBy"
+    ]
+   },
+   {
+    "name": "ec_isCausallyUpstreamOf_chain2",
+    "owl": "ec:includesIntermediary\u207b \u2218 ec:includesEffect \u2291 ec:isCausallyUpstreamOf",
+    "stmt": "\u2200 x y z, ec_includesIntermediary y x \u2192 ec_includesEffect y z \u2192 ec_isCausallyUpstreamOf x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesIntermediary"
+      ],
+      "ec_includesEffect"
+     ],
+     "ec_isCausallyUpstreamOf"
+    ]
+   },
+   {
+    "name": "ec_hasStanceTowards_chain1",
+    "owl": "ec:includesStanceHolder\u207b \u2218 ec:includesContent \u2291 ec:hasStanceTowards",
+    "stmt": "\u2200 x y z, ec_includesStanceHolder y x \u2192 ec_includesContent y z \u2192 ec_hasStanceTowards x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesStanceHolder"
+      ],
+      "ec_includesContent"
+     ],
+     "ec_hasStanceTowards"
+    ]
+   }
+  ],
+  "Keys": [
+   {
+    "name": "ec_Causality_key",
+    "owl": "HasKey(ec:Causality, ec:includesCauseType, ec:includesEffectType, ec:satisfiesCausalModel)",
+    "stmt": "\u2200 a b v0 v1 v2, ec_Causality a \u2192 ec_Causality b \u2192 ec_includesCauseType a v0 \u2192 ec_includesCauseType b v0 \u2192 ec_includesEffectType a v1 \u2192 ec_includesEffectType b v1 \u2192 ec_satisfiesCausalModel a v2 \u2192 ec_satisfiesCausalModel b v2 \u2192 a = b",
+    "ax": [
+     "key",
+     "ec_Causality",
+     [
+      "ec_includesCauseType",
+      "ec_includesEffectType",
+      "ec_satisfiesCausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_Causation_key",
+    "owl": "HasKey(ec:Causation, ec:includesCause, ec:includesEffect, ec:satisfiesCausalModel)",
+    "stmt": "\u2200 a b v0 v1 v2, ec_Causation a \u2192 ec_Causation b \u2192 ec_includesCause a v0 \u2192 ec_includesCause b v0 \u2192 ec_includesEffect a v1 \u2192 ec_includesEffect b v1 \u2192 ec_satisfiesCausalModel a v2 \u2192 ec_satisfiesCausalModel b v2 \u2192 a = b",
+    "ax": [
+     "key",
+     "ec_Causation",
+     [
+      "ec_includesCause",
+      "ec_includesEffect",
+      "ec_satisfiesCausalModel"
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicStance_key",
+    "owl": "HasKey(ec:EpistemicStance, ec:includesStanceHolder, ec:includesContent, ec:includesEpistemicMode, includesTime)",
+    "stmt": "\u2200 a b v0 v1 v2 v3, ec_EpistemicStance a \u2192 ec_EpistemicStance b \u2192 ec_includesStanceHolder a v0 \u2192 ec_includesStanceHolder b v0 \u2192 ec_includesContent a v1 \u2192 ec_includesContent b v1 \u2192 ec_includesEpistemicMode a v2 \u2192 ec_includesEpistemicMode b v2 \u2192 includesTime a v3 \u2192 includesTime b v3 \u2192 a = b",
+    "ax": [
+     "key",
+     "ec_EpistemicStance",
+     [
+      "ec_includesStanceHolder",
+      "ec_includesContent",
+      "ec_includesEpistemicMode",
+      "includesTime"
+     ]
+    ]
+   }
+  ]
+ }
+}

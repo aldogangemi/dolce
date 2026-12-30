@@ -1,0 +1,75 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Test data: every example below must be consistent and conform to shapes.ttl.
+
+### 1. A thermometer reads 60 degrees; the cup is at 40. A second thermometer is right.
+ex:cup a dul:PhysicalObject ; dul:hasQuality ex:cupTemperature .
+ex:cupTemperature a dul:Quality ; dul:hasRegion ex:deg40 .
+ex:deg40 a dul:PhysicalAttribute . ex:deg60 a dul:PhysicalAttribute .
+ex:deg40 owl:differentFrom ex:deg60 .
+ex:lab a dul:Organization . ex:noon a dul:TimeInterval . ex:trusting a :EpistemicMode .
+ex:reading1 a :SensingEvent . ex:reading2 a :SensingEvent .
+ex:cupAt60 a dul:Description ; rdfs:label "the cup is at 60 degrees at noon"@en .
+ex:cupAt40 a dul:Description ; rdfs:label "the cup is at 40 degrees at noon"@en ; dul:isSatisfiedBy ex:cupIsAt40 .
+ex:cupIsAt40 a dul:DimensionalAttribution ; dul:includesEntity ex:cup ; dul:includesAttribute ex:deg40 ; dul:includesTime ex:noon .
+ex:sensing1 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupAt60 ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading1 ; :includesSensor ex:thermometer1 ; :includesSensedEntity ex:cup ;
+    :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg60 .
+ex:sensing2 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupAt40 ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading2 ; :includesSensor ex:thermometer2 ; :includesSensedEntity ex:cup ;
+    :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg40 .
+
+### 2. The broken window (Lehmann et al. 2004): the brick breaks it, while a canary sings.
+ex:mechanics a :CausalModel ; :hasMechanism ex:breakingByImpact .
+ex:impact a :CausalVariable . ex:breaking a :CausalVariable .
+ex:breakingByImpact a :CausalMechanism ; :hasInputVariable ex:impact ; :hasOutputVariable ex:breaking ; :requiresCircumstance ex:contact .
+ex:contact a dul:Description ; rdfs:label "the moving object ends up where the other object is"@en .
+ex:shapeWithLocation a :StructuralDependence .
+ex:impactBreaks a :Causality ; :includesCauseType ex:impact ; :includesEffectType ex:breaking ; :satisfiesCausalModel ex:mechanics .
+ex:canarySings a dul:Event ; dul:hasTimeInterval ex:t1 .
+ex:brickFlies a dul:Event ; dul:hasTimeInterval ex:t1 .
+ex:windowBreaks a dul:Event ; dul:hasTimeInterval ex:t2 .
+ex:glassFalls a dul:Event .
+ex:t1 a dul:TimeInterval . ex:t2 a dul:TimeInterval .
+ex:brickBreaksWindow a :Causation ; :includesCause ex:brickFlies ; :includesEffect ex:windowBreaks ; dul:includesTime ex:t2 ;
+    :satisfiesCausalModel ex:mechanics ; :instantiatesCausality ex:impactBreaks .
+ex:brickMakesGlassFall a :Causation ; :includesCause ex:brickFlies ; :includesIntermediary ex:windowBreaks ; :includesEffect ex:glassFalls ;
+    dul:includesTime ex:t2 ; :satisfiesCausalModel ex:mechanics .
+ex:noBrick a :InterventionalModel ; :isInterventionalVariantOf ex:mechanics ; :setsVariable ex:impact ; :hasMechanism ex:breakingByImpact , ex:setImpact .
+ex:setImpact a :CausalMechanism ; :hasOutputVariable ex:impact .
+ex:windowIntact a :CounterfactualSituation ; :isCounterfactualTo ex:brickBreaksWindow ; :satisfiesCausalModel ex:noBrick .
+
+### 3. The barometer: pressure is a common cause of the reading and of the storm.
+ex:pressure a :CausalVariable . ex:barometer a :CausalVariable . ex:storm a :CausalVariable .
+ex:weather a :CausalModel ; :hasMechanism ex:fBarometer , ex:fStorm .
+ex:fBarometer a :CausalMechanism ; :hasInputVariable ex:pressure ; :hasOutputVariable ex:barometer .
+ex:fStorm a :CausalMechanism ; :hasInputVariable ex:pressure ; :hasOutputVariable ex:storm .
+ex:doBarometer a :InterventionalModel ; :isInterventionalVariantOf ex:weather ; :setsVariable ex:barometer ; :hasMechanism ex:setBarometer , ex:fStorm .
+ex:setBarometer a :CausalMechanism ; :hasOutputVariable ex:barometer .
+ex:barometerAndStorms a :Association ; :includesAssociatedVariable ex:barometer , ex:storm .
+ex:barometer owl:differentFrom ex:storm .
+ex:turnNeedle a dul:Action .
+ex:needleTest a :Intervention ; :includesSetVariable ex:barometer ; dul:includesEvent ex:turnNeedle ; :satisfiesCausalModel ex:doBarometer .
+ex:fallsBeforeStorms a :AssociationalClaim ; dul:isSatisfiedBy ex:barometerAndStorms .
+ex:pressureCausesStorm a :InterventionalClaim .
+ex:ada a dul:Person . ex:believing a :EpistemicMode .
+ex:adaOnAssociation a :EpistemicStance ; :includesStanceHolder ex:ada ; :includesContent ex:fallsBeforeStorms ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesEvidence ex:barometerAndStorms .
+# An interventional claim from observational evidence is fine when the assumption is stated.
+ex:adaOnPressure a :EpistemicStance ; :includesStanceHolder ex:ada ; :includesContent ex:pressureCausesStorm ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesEvidence ex:barometerAndStorms ; :includesAssumption ex:weather .
+
+### 4. The vaccination prevents the disease; the sale of the rifle enables the shooting.
+ex:vaccination a dul:Event . ex:staysHealthy a dul:Situation . ex:measles a dul:EventType . ex:immunology a :CausalModel . ex:year1 a dul:TimeInterval .
+ex:vaccinePrevents a :Prevention ; :includesCause ex:vaccination ; :includesEffect ex:staysHealthy ; :includesPreventedType ex:measles ;
+    dul:includesTime ex:year1 ; :satisfiesCausalModel ex:immunology .
+ex:sale a dul:Event . ex:shooting a dul:Event .
+ex:saleEnablesShooting a :Enablement ; :includesEnabler ex:sale ; :includesEnabled ex:shooting ; dul:includesTime ex:year1 .
+
+### 5. A framed event: an event that is also a situation can be a cause.
+ex:drought a dul:Event , dul:Situation . ex:famine a dul:Situation . ex:agronomy a :CausalModel .
+ex:droughtFamine a :Causation ; :includesCause ex:drought ; :includesEffect ex:famine ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:agronomy .

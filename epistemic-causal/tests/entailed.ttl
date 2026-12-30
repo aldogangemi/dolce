@@ -1,0 +1,17 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Assertions that must follow from EpistemicCausal + DUL + examples.ttl
+ex:reading1 a dul:Event .
+ex:lab :hasStanceTowards ex:cupAt60 ; dul:conceptualizes ex:cupAt60 .
+ex:sensing2 a :AscertainedStance ; dul:hasInScope ex:cupIsAt40 .
+ex:adaOnAssociation a :AscertainedStance .
+ex:brickFlies :causes ex:windowBreaks ; :isCausallyUpstreamOf ex:glassFalls ; dul:precedes ex:windowBreaks ; dul:isClassifiedBy ex:impact .
+ex:windowBreaks :isCausedBy ex:brickFlies ; :isCausallyUpstreamOf ex:glassFalls ; dul:isClassifiedBy ex:breaking .
+ex:brickMakesGlassFall a :MediatedCausation .
+ex:brickBreaksWindow a dul:TimeIndexedRelation .
+ex:fallsBeforeStorms a :CausalClaim .
+ex:vaccinePrevents a :Causation .

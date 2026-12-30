@@ -1,0 +1,33 @@
+# Competency questions. Each query starts with '#? name'; tests/run_tests.py checks the answers on tests/examples.ttl.
+PREFIX : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+
+#? common_cause : which variable is a direct common cause of two others, in which model?
+SELECT ?model ?common ?x ?y WHERE {
+  ?model :hasMechanism ?f , ?g . ?f :hasInputVariable ?common ; :hasOutputVariable ?x . ?g :hasInputVariable ?common ; :hasOutputVariable ?y .
+  FILTER (STR(?x) < STR(?y)) }
+
+#? unexplained_association : which associations between two variables does a common cause account for, with no mechanism from one to the other?
+SELECT ?association ?common WHERE {
+  ?association :includesAssociatedVariable ?x , ?y . FILTER (STR(?x) < STR(?y))
+  ?model :hasMechanism ?f , ?g . ?f :hasInputVariable ?common ; :hasOutputVariable ?x . ?g :hasInputVariable ?common ; :hasOutputVariable ?y .
+  FILTER NOT EXISTS { ?model :hasMechanism ?h . ?h :hasInputVariable ?x ; :hasOutputVariable ?y }
+  FILTER NOT EXISTS { ?model :hasMechanism ?h . ?h :hasInputVariable ?y ; :hasOutputVariable ?x }
+  FILTER NOT EXISTS { ?model a :InterventionalModel } }
+
+#? sensor_disagreement : which sensors report different regions for the same quality at the same time?
+SELECT ?s1 ?r1 ?s2 ?r2 ?quality WHERE {
+  ?e1 :includesSensor ?s1 ; :includesSensedRegion ?r1 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  ?e2 :includesSensor ?s2 ; :includesSensedRegion ?r2 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  FILTER (?r1 != ?r2 && STR(?s1) < STR(?s2)) }
+
+#? unascertained : which stances have a content that no known situation satisfies?
+SELECT ?stance ?content WHERE { ?stance :includesContent ?content . FILTER NOT EXISTS { ?content dul:isSatisfiedBy ?s } }
+
+#? but_for : which causations have a counterfactual alternative, and which variable is set in it?
+SELECT ?causation ?alternative ?variable WHERE {
+  ?alternative :isCounterfactualTo ?causation ; :satisfiesCausalModel/:setsVariable ?variable . ?causation a :Causation }
+
+#? why : what caused the effect, by which law-like relation and model?
+SELECT ?effect ?cause ?causality ?model WHERE {
+  ?c :includesEffect ?effect ; :includesCause ?cause ; :instantiatesCausality ?causality ; :satisfiesCausalModel ?model }

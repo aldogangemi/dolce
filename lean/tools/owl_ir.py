@@ -15,7 +15,7 @@ Property expressions P: a name, or ('inv', name).
 Axioms:
   ('sub', ce, ce)  ('equiv', ce, ce)  ('disj', [C...])  ('dom', P, ce)  ('rng', P, ce)
   ('subprop', P, P)  ('inv', p, q)  ('trans'|'sym'|'asym'|'refl'|'irrefl'|'func'|'ifunc', p)
-  ('chain', [P...], q)  ('key', C, [p...])
+  ('chain', [P...], q)  ('key', C, [p...])  ('pdisj', p, q)
   ('ddom', p, ce) ('drng', p, dt) ('dsubprop', p, q) ('dfunc', p)
 
 Names are made unique across sources by a prefix per namespace (PREFIX below); a Lean
@@ -57,6 +57,7 @@ NS.update(NS_FRAMESTER)
 # The Core Legal Ontology and its two extensions (github.com/aldogangemi/corelegalontology).
 CLO = ODPONT + "clo/"
 NS.update({CLO + "corelegal.owl#": "clo_", CLO + "normativepositions.owl#": "np_", CLO + "legalili.owl#": "lili_"})
+NS[ODPONT + "dul/EpistemicCausal.owl#"] = "ec_"
 # RDF/OWL built-ins that Framester uses as ordinary classes and properties (outside OWL DL).
 BUILTIN = {str(RDF.type): "rdf_type", str(OWL.Class): "owl_Class", str(RDF.List): "rdf_List"}
 TOP = str(OWL.topObjectProperty)
@@ -258,6 +259,8 @@ class OWLIR:
                     A.append(('dfunc', local(p)))
                 else:
                     A.append((tag, local(p)))
+        for s, o in g.subject_objects(OWL.propertyDisjointWith):
+            A.append(('pdisj', *sorted((local(s), local(o)))))
         for s, o in g.subject_objects(OWL.propertyChainAxiom):
             A.append(('chain', [self.pe(y) for y in self.lst(o)], local(s)))
         for s, o in g.subject_objects(OWL.hasKey):
@@ -267,8 +270,8 @@ class OWLIR:
         self.ax = A[:] = sorted(uniq.values(), key=lambda a: (a[0], repr(a)))
         handled = {RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith, RDFS.domain, RDFS.range,
                    RDFS.subPropertyOf, OWL.inverseOf, OWL.propertyChainAxiom, OWL.hasKey,
-                   OWL.disjointUnionOf, OWL.members, OWL.complementOf}
-        unhandled = {OWL.propertyDisjointWith, OWL.hasValue,
+                   OWL.disjointUnionOf, OWL.members, OWL.complementOf, OWL.propertyDisjointWith}
+        unhandled = {OWL.hasValue,
                      OWL.sameAs, OWL.differentFrom, OWL.sourceIndividual, OWL.onProperties}
         bad = [p for p in set(g.predicates()) if p in unhandled]
         # sameAs between individuals is data, left out like every other assertion about individuals
@@ -324,6 +327,7 @@ def owl_axiom(a):
     if t in ('subprop', 'dsubprop'): return f"{pn(a[1])} ⊑ {pn(a[2])}"
     if t == 'pequiv': return f"{pn(a[1])} ≡ {pn(a[2])}"
     if t == 'inv': return f"{disp(a[1])} ≡ {disp(a[2])}⁻"
+    if t == 'pdisj': return f"DisjointObjectProperties({disp(a[1])}, {disp(a[2])})"
     if t == 'chain': return ' ∘ '.join(pn(p) for p in a[1]) + f" ⊑ {disp(a[2])}"
     if t == 'key': return f"HasKey({disp(a[1])}, {', '.join(disp(p) for p in a[2])})"
     return {'trans': 'Transitive', 'sym': 'Symmetric', 'asym': 'Asymmetric', 'refl': 'Reflexive',

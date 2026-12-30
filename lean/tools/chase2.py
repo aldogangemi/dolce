@@ -100,6 +100,7 @@ class Theory:
         self.psup = defaultdict(list)      # p -> [P] (P may be inverse)
         self.sym, self.trans, self.refl, self.asym, self.irrefl = set(), set(), set(), set(), set()
         self.func, self.ifunc = set(), set()
+        self.pdisj = defaultdict(set)      # p -> properties disjoint with p
         self.chains = []
         self.keys = []
         for a in axioms:
@@ -135,6 +136,8 @@ class Theory:
             elif t == 'chain':
                 assert len(a[1]) == 2, a
                 self.chains.append((tuple(frz(p) for p in a[1]), a[2]))
+            elif t == 'pdisj':
+                self.pdisj[a[1]].add(a[2]); self.pdisj[a[2]].add(a[1])
             elif t == 'key':
                 self.keys.append((a[1], a[2]))
             elif t in ('ddom', 'drng', 'dsubprop', 'dfunc'):
@@ -185,6 +188,7 @@ class Model:
         if y in self.out[p][x]: return
         th = self.th
         if p in th.asym and (x in self.out[p][y] or x == y): raise Clash(('asym', p, x, y))
+        if any(y in self.out[q][x] for q in th.pdisj.get(p, ())): raise Clash(('pdisj', p, x, y))
         if p in th.irrefl and x == y: raise Clash(('irrefl', p, x))
         if p in th.func and self.out[p][x]: raise Clash(('func', p, x, y))
         if p in th.ifunc and self.inn[p][y]: raise Clash(('ifunc', p, x, y))
@@ -469,6 +473,7 @@ if __name__ == '__main__':
     order = [c for c in th.classes if c != 'Thing']
     import json as _json
     sc = _json.load(open(a.scenario)) if a.scenario else None
+    if sc: th.irrefl |= set(sc.get('irreflexive', []))   # Lean-only: properties to keep irreflexive in this model
     m, failed = build(th, order, sc)
     print('built in %.1fs' % (time.time() - t0), 'elements', m.n, 'seeds that clashed:', failed)
     rels = {p: sorted([x, y] for x in m.out[p] for y in m.out[p][x]) for p in th.oprops}

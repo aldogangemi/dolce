@@ -243,6 +243,24 @@ properties are not declared disjoint (`Independence.power_and_disability`).
 
 HermiT 1.4.5 also finds the three modules with DUL 4.7 and d0 consistent, with no unsatisfiable class.
 
+## Epistemic sensing, causation and causality
+
+`../epistemic-causal/EpistemicCausal.ttl` 0.1 over DUL 4.7: `EpistemicCausal.TheoryEc E L`, with 22 classes, 35 object properties
+(prefix `ec_`) and 176 axioms. `TheoryWithKeysEc` adds DUL's keys and the module's three. `lake build EpistemicCausal` takes about a minute.
+
+| Result | Where |
+|---|---|
+| Consistent, and every class of DUL and of the module is satisfiable, in one 145-element model | `EpistemicCausal.consistent`, `EpistemicCausal.satisfiable_*` |
+| A causation that instantiates a causality has its cause and effect classified by the types of the causality | `Theorems.case_of_causality` |
+| An ascertained stance has in its scope a situation that satisfies its content | `Theorems.ascertained_has_fact` |
+| An association that satisfies an interventional claim must itself be a causality | `Theorems.association_settles_only_as_causality` |
+| Two sensings of the same quality at the same time can disagree; the wrong one gives the quality no region | `Independence.sensors_can_disagree` |
+| `causes` is not transitive; enabling is not causing; a causality can hold without any case | `Independence.*` |
+| Lean-only axiom: no causal cycles between individual events. It is consistent, and excludes backward causation | `Acyclic.lean` |
+| Observations do not settle interventions, and interventions do not settle counterfactuals: two pairs of small causal models | `Hierarchy.lean` |
+
+`Hierarchy.lean` does not use DUL. It is the reason for keeping the three kinds of claim apart.
+
 ## How the models are checked
 
 `DUL/Kit.lean` represents a class as a bit mask over `Fin n` and a property as an `n × n` bit

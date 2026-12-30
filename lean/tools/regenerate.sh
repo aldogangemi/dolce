@@ -41,3 +41,8 @@ python3 $T/chase2.py ../DUL.owl,../d0.owl,$C/corelegal.owl,$C/normativepositions
 python3 $T/gen_model2.py models/model_clo.json CLO/Model.lean CLO.Model CLO.TheoryWithKeysClo axiom_index.json,axiom_index_d0.json,axiom_index_clocore.json,axiom_index_clopositions.json,axiom_index_cloili.json
 python3 $T/gen_scenario.py models/model_clo.json CLO.Model CLO/Scenario.lean
 python3 $T/gen_clo.py models/model_clo.json
+# Epistemic sensing, causation and causality (../epistemic-causal), with DUL 4.7
+python3 $T/gen_lean.py epicausal
+python3 $T/chase2.py ../DUL.owl,../epistemic-causal/EpistemicCausal.ttl models/model_epicausal.json --universal Entity --spread --scenario models/scenario_epicausal.json
+python3 $T/gen_model2.py models/model_epicausal.json EpistemicCausal/Model.lean EpistemicCausal.Model EpistemicCausal.TheoryWithKeysEc axiom_index.json,axiom_index_epicausal.json
+python3 $T/gen_scenario.py models/model_epicausal.json EpistemicCausal.Model EpistemicCausal/Scenario.lean

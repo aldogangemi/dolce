@@ -51,6 +51,7 @@ def holds(m, a):
     if t == 'chain' and len(a[1]) == 3:
         r1, r2, r3 = (m.rel(P) for P in a[1])
         return all((x, w) in m.rel(a[2]) for (x, y) in r1 for (y2, z) in r2 if y == y2 for (z2, w) in r3 if z == z2)
+    if t == 'pdisj': return not (m.rel(a[1]) & m.rel(a[2]))
     if t == 'inv': return m.rel(a[1]) == m.rel(('inv', a[2]))
     r = m.rel(a[1]) if t != 'chain' else None
     if t == 'trans': return all((x, z) in r for (x, y) in r for (y2, z) in r if y == y2)
