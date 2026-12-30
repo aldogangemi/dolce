@@ -1,5 +1,5 @@
 /-
-  What the Framester schema (1.9.5) entails, joined to DUL 4.7 and d0. Hand-written. Every
+  What the Framester schema (1.9.5) entails, joined to DUL 4.7.1 and d0. Hand-written. Every
   theorem holds in all models of `Framester.Core.TheoryFs`. The labels F1-F9 are the findings about
   version 1.9.3; `Independence.lean` shows which of the old consequences are gone.
 -/

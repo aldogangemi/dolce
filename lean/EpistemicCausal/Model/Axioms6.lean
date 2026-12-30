@@ -319,15 +319,18 @@ theorem ax_ec_EpistemicSensing_sub_some_ec_includesSensedRegion_Region : ∀ x, 
 /-- `ec:EpistemicSensing ⊑ ∃ec:includesSensingEvent.ec:SensingEvent` -/
 theorem ax_ec_EpistemicSensing_sub_some_ec_includesSensingEvent_ec_SensingEvent : ∀ x, ec_EpistemicSensing x → (∃ y1, ec_includesSensingEvent x y1 ∧ ec_SensingEvent y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicSensing) (R := rl_ec_includesSensingEvent) (D := m_ec_SensingEvent) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `ec:EpistemicSensing ⊑ ∃ec:includesSensor.Object` -/
-theorem ax_ec_EpistemicSensing_sub_some_ec_includesSensor_Object : ∀ x, ec_EpistemicSensing x → (∃ y1, ec_includesSensor x y1 ∧ Object y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicSensing) (R := rl_ec_includesSensor) (D := m_Object) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:EpistemicSensing ⊑ ∃ec:includesSensor.ec:Sensor` -/
+theorem ax_ec_EpistemicSensing_sub_some_ec_includesSensor_ec_Sensor : ∀ x, ec_EpistemicSensing x → (∃ y1, ec_includesSensor x y1 ∧ ec_Sensor y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicSensing) (R := rl_ec_includesSensor) (D := m_ec_Sensor) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:EpistemicSensing ⊑ ∃ec:includesSensorData.InformationEntity` -/
+theorem ax_ec_EpistemicSensing_sub_some_ec_includesSensorData_InformationEntity : ∀ x, ec_EpistemicSensing x → (∃ y1, ec_includesSensorData x y1 ∧ InformationEntity y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicSensing) (R := rl_ec_includesSensorData) (D := m_InformationEntity) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `ec:EpistemicStance ⊑ TimeIndexedRelation` -/
 theorem ax_ec_EpistemicStance_sub_TimeIndexedRelation : ∀ x, ec_EpistemicStance x → TimeIndexedRelation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_EpistemicStance) (B := m_TimeIndexedRelation) (by decide +kernel) x h
-/-- `ec:EpistemicStance ⊑ ∃ec:includesContent.Description` -/
-theorem ax_ec_EpistemicStance_sub_some_ec_includesContent_Description : ∀ x, ec_EpistemicStance x → (∃ y1, ec_includesContent x y1 ∧ Description y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicStance) (R := rl_ec_includesContent) (D := m_Description) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:EpistemicStance ⊑ ∃ec:includesContent.(Description ⊔ Concept ⊔ Situation)` -/
+theorem ax_ec_EpistemicStance_sub_some_ec_includesContent_Description_or_Concept_or_Situation : ∀ x, ec_EpistemicStance x → (∃ y1, ec_includesContent x y1 ∧ (Description y1 ∨ Concept y1 ∨ Situation y1)) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicStance) (R := rl_ec_includesContent) (D := (m_Description ||| (m_Concept ||| m_Situation))) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, (DOLCE.Kit.or3.1 (hy.2))⟩
 /-- `ec:EpistemicStance ⊑ ∃ec:includesEpistemicMode.ec:EpistemicMode` -/
 theorem ax_ec_EpistemicStance_sub_some_ec_includesEpistemicMode_ec_EpistemicMode : ∀ x, ec_EpistemicStance x → (∃ y1, ec_includesEpistemicMode x y1 ∧ ec_EpistemicMode y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicStance) (R := rl_ec_includesEpistemicMode) (D := m_ec_EpistemicMode) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
@@ -337,6 +340,9 @@ theorem ax_ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent : ∀ x, ec
 /-- `ec:EpistemicStance ⊑ ∃includesTime.TimeInterval` -/
 theorem ax_ec_EpistemicStance_sub_some_includesTime_TimeInterval : ∀ x, ec_EpistemicStance x → (∃ y1, includesTime x y1 ∧ TimeInterval y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicStance) (R := rl_includesTime) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:InternalRepresentation ⊑ InformationRealization` -/
+theorem ax_ec_InternalRepresentation_sub_InformationRealization : ∀ x, ec_InternalRepresentation x → InformationRealization x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_InternalRepresentation) (B := m_InformationRealization) (by decide +kernel) x h
 /-- `ec:Intervention ⊑ Situation` -/
 theorem ax_ec_Intervention_sub_Situation : ∀ x, ec_Intervention x → Situation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_Intervention) (B := m_Situation) (by decide +kernel) x h
@@ -361,11 +367,5 @@ theorem ax_ec_InterventionalModel_sub_some_ec_isInterventionalVariantOf_ec_Causa
 /-- `ec:InterventionalModel ⊑ ∃ec:setsVariable.ec:CausalVariable` -/
 theorem ax_ec_InterventionalModel_sub_some_ec_setsVariable_ec_CausalVariable : ∀ x, ec_InterventionalModel x → (∃ y1, ec_setsVariable x y1 ∧ ec_CausalVariable y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_InterventionalModel) (R := rl_ec_setsVariable) (D := m_ec_CausalVariable) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `ec:Prevention ⊑ ec:Causation` -/
-theorem ax_ec_Prevention_sub_ec_Causation : ∀ x, ec_Prevention x → ec_Causation x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_Prevention) (B := m_ec_Causation) (by decide +kernel) x h
-/-- `ec:Prevention ⊑ ∃ec:includesPreventedType.Concept` -/
-theorem ax_ec_Prevention_sub_some_ec_includesPreventedType_Concept : ∀ x, ec_Prevention x → (∃ y1, ec_includesPreventedType x y1 ∧ Concept y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_Prevention) (R := rl_ec_includesPreventedType) (D := m_Concept) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end EpistemicCausal.Model

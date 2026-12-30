@@ -6,22 +6,30 @@
 
 # Test data: every example below must be consistent and conform to shapes.ttl.
 
-### 1. A thermometer reads 60 degrees; the cup is at 40. A second thermometer is right.
+### 1. A thermometer gives a voltage that the lab reads as 60 degrees; the cup is at 40. A second thermometer is right. A technician who
+### knows that the first one is badly calibrated reads 40 degrees from the same data.
 ex:cup a dul:PhysicalObject ; dul:hasQuality ex:cupTemperature .
 ex:cupTemperature a dul:Quality ; dul:hasRegion ex:deg40 .
 ex:deg40 a dul:PhysicalAttribute . ex:deg60 a dul:PhysicalAttribute .
 ex:deg40 owl:differentFrom ex:deg60 .
-ex:lab a dul:Organization . ex:noon a dul:TimeInterval . ex:trusting a :EpistemicMode .
-ex:reading1 a :SensingEvent . ex:reading2 a :SensingEvent .
-ex:cupAt60 a dul:Description ; rdfs:label "the cup is at 60 degrees at noon"@en .
-ex:cupAt40 a dul:Description ; rdfs:label "the cup is at 40 degrees at noon"@en ; dul:isSatisfiedBy ex:cupIsAt40 .
+ex:lab a dul:Organization . ex:technician a dul:Person . ex:noon a dul:TimeInterval . ex:trusting a :EpistemicMode .
+ex:thermometer1 a :Sensor , dul:DesignedArtifact . ex:thermometer2 a :Sensor , dul:DesignedArtifact .
+ex:reading1 a :SensingEvent ; :involvesSensor ex:thermometer1 ; :yieldsData ex:voltage1 .
+ex:reading2 a :SensingEvent ; :involvesSensor ex:thermometer2 ; :yieldsData ex:voltage2 .
+ex:voltage1 a dul:InformationRealization . ex:voltage2 a dul:InformationRealization .
+ex:calibration a dul:Description ; rdfs:label "thermometer 1 reads 20 degrees too high"@en .
+# Both attributions are situations. The one with 60 degrees is false.
+ex:cupIsAt60 a dul:DimensionalAttribution ; dul:includesEntity ex:cup ; dul:includesAttribute ex:deg60 ; dul:includesTime ex:noon .
 ex:cupIsAt40 a dul:DimensionalAttribution ; dul:includesEntity ex:cup ; dul:includesAttribute ex:deg40 ; dul:includesTime ex:noon .
-ex:sensing1 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupAt60 ; :includesEpistemicMode ex:trusting ;
-    dul:includesTime ex:noon ; :includesSensingEvent ex:reading1 ; :includesSensor ex:thermometer1 ; :includesSensedEntity ex:cup ;
-    :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg60 .
-ex:sensing2 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupAt40 ; :includesEpistemicMode ex:trusting ;
-    dul:includesTime ex:noon ; :includesSensingEvent ex:reading2 ; :includesSensor ex:thermometer2 ; :includesSensedEntity ex:cup ;
-    :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg40 .
+ex:sensing1 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupIsAt60 ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading1 ; :includesSensor ex:thermometer1 ; :includesSensorData ex:voltage1 ;
+    :includesSensedEntity ex:cup ; :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg60 .
+ex:sensing2 a :EpistemicSensing ; :includesStanceHolder ex:lab ; :includesContent ex:cupIsAt40 ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading2 ; :includesSensor ex:thermometer2 ; :includesSensorData ex:voltage2 ;
+    :includesSensedEntity ex:cup ; :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg40 .
+ex:sensing3 a :EpistemicSensing ; :includesStanceHolder ex:technician ; :includesContent ex:cupIsAt40 ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading1 ; :includesSensor ex:thermometer1 ; :includesSensorData ex:voltage1 ;
+    :includesSensedEntity ex:cup ; :includesSensedQuality ex:cupTemperature ; :includesSensedRegion ex:deg40 ; :includesAssumption ex:calibration .
 
 ### 2. The broken window (Lehmann et al. 2004): the brick breaks it, while a canary sings.
 ex:mechanics a :CausalModel ; :hasMechanism ex:breakingByImpact .
@@ -73,3 +81,42 @@ ex:saleEnablesShooting a :Enablement ; :includesEnabler ex:sale ; :includesEnabl
 ### 5. A framed event: an event that is also a situation can be a cause.
 ex:drought a dul:Event , dul:Situation . ex:famine a dul:Situation . ex:agronomy a :CausalModel .
 ex:droughtFamine a :Causation ; :includesCause ex:drought ; :includesEffect ex:famine ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:agronomy .
+
+### 6. Disinformation: Eve makes up a plot, Bob believes it, a fact checker denies it. The plot is one situation, which satisfies the
+### theory of the plot; the theory itself is assumed by Carol, who takes no stance on the plot.
+ex:eve a dul:Person . ex:bob a dul:Person . ex:carol a dul:Person . ex:checker a dul:Organization .
+ex:denying a :EpistemicMode . ex:denying owl:differentFrom ex:believing . ex:day1 a dul:TimeInterval .
+ex:plotTheory a dul:Theory ; rdfs:label "the election was stolen by means of rigged machines"@en ; dul:isSatisfiedBy ex:plot .
+ex:plot a dul:Situation ; dul:includesEvent ex:rigging . ex:rigging a dul:Action .
+ex:evesPost a dul:Action ; dul:involvesAgent ex:eve .
+ex:eve :adopts ex:plotTheory .
+ex:eveOnPlot a :EpistemicStance ; :includesStanceHolder ex:eve ; :includesContent ex:plot ; :includesEpistemicMode ex:denying ; dul:includesTime ex:day1 .
+ex:bobOnPlot a :EpistemicStance ; :includesStanceHolder ex:bob ; :includesContent ex:plot ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:day1 ; :includesEvidence ex:evesPost .
+ex:checkerOnPlot a :EpistemicStance ; :includesStanceHolder ex:checker ; :includesContent ex:plot ; :includesEpistemicMode ex:denying ;
+    dul:includesTime ex:day1 ; :includesEvidence ex:recount .
+ex:recount a dul:Event .
+ex:usingAsModel a :EpistemicMode .
+ex:carolOnTheory a :EpistemicStance ; :includesStanceHolder ex:carol ; :includesContent ex:plotTheory ; :includesEpistemicMode ex:usingAsModel ;
+    dul:includesTime ex:day1 .
+
+### 7. Agents with sensors. Dana sees the cup with their own eyes; a software agent embeds a camera; a smart sensor is itself an agent.
+ex:dana a dul:NaturalPerson ; :embedsSensor ex:danasEyes . ex:danasEyes a :Sensor , dul:BiologicalObject .
+ex:seeing a :SensingEvent ; :involvesSensor ex:danasEyes ; :yieldsData ex:percept . ex:percept a :InternalRepresentation .
+ex:red a dul:PhysicalAttribute . ex:cupIsRed a dul:Situation . ex:perceiving a :EpistemicMode .
+ex:danaSees a :EpistemicSensing ; :includesStanceHolder ex:dana ; :includesContent ex:cupIsRed ; :includesEpistemicMode ex:perceiving ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:seeing ; :includesSensor ex:danasEyes ; :includesSensorData ex:percept ;
+    :includesSensedEntity ex:cup ; :includesSensedRegion ex:red .
+ex:monitor a dul:SocialAgent ; rdfs:label "a software agent"@en ; :embedsSensor ex:camera . ex:camera a :Sensor , dul:DesignedArtifact .
+ex:smartSensor a :Sensor , dul:PhysicalAgent . ex:selfReading a :SensingEvent ; :involvesSensor ex:smartSensor ; :yieldsData ex:signal .
+ex:signal a dul:InformationRealization . ex:warm a dul:PhysicalAttribute . ex:roomIsWarm a dul:Situation . ex:room a dul:PhysicalPlace .
+ex:smartSensing a :EpistemicSensing ; :includesStanceHolder ex:smartSensor ; :includesContent ex:roomIsWarm ; :includesEpistemicMode ex:trusting ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:selfReading ; :includesSensor ex:smartSensor ; :includesSensorData ex:signal ;
+    :includesSensedEntity ex:room ; :includesSensedRegion ex:warm .
+
+### 8. A counterfactual situation can be a causation: had the vaccination not taken place, the contact would have caused the disease.
+ex:contactEvent a dul:Event . ex:illness a dul:Event .
+ex:noVaccination a :InterventionalModel ; :isInterventionalVariantOf ex:immunology ; :setsVariable ex:vaccinated ; :hasMechanism ex:setVaccinated .
+ex:vaccinated a :CausalVariable . ex:setVaccinated a :CausalMechanism ; :hasOutputVariable ex:vaccinated .
+ex:wouldHaveFallenIll a :Causation , :CounterfactualSituation ; :isCounterfactualTo ex:vaccinePrevents ; :includesCause ex:contactEvent ;
+    :includesEffect ex:illness ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:noVaccination .

@@ -7,7 +7,16 @@
 # Assertions that must not follow
 ex:cup dul:hasRegion ex:deg60 .
 ex:cupTemperature dul:hasRegion ex:deg60 .
-ex:sensing1 a :AscertainedStance .
+ex:bob :believes ex:plot .
+ex:eve :believes ex:plot .
+ex:carol :hasStanceTowards ex:plot .
+ex:carolOnTheory a :Belief .
+ex:carolOnTheory a :EvidencedStance .
+ex:plot a dul:SocialObject .
+ex:thermometer1 a dul:Agent .
+ex:thermometer1 :hasStanceTowards ex:cupIsAt60 .
+ex:reading1 a :EpistemicStance .
+ex:camera a dul:Agent .
 ex:sensing1 a dul:Attribution .
 ex:sensing1 a dul:Classification .
 ex:canarySings :causes ex:windowBreaks .
@@ -18,5 +27,6 @@ ex:sale :causes ex:shooting .
 ex:sale :isCausallyUpstreamOf ex:shooting .
 ex:impactBreaks a dul:TimeIndexedRelation .
 ex:barometerAndStorms a :Causality .
-ex:adaOnPressure a :AscertainedStance .
+ex:adaOnPressure a :Belief .
+ex:brickBreaksWindow a :CounterfactualSituation .
 ex:brickBreaksWindow a :MediatedCausation .

@@ -6,9 +6,17 @@
 
 # Assertions that must follow from EpistemicCausal + DUL + examples.ttl
 ex:reading1 a dul:Event .
-ex:lab :hasStanceTowards ex:cupAt60 ; dul:conceptualizes ex:cupAt60 .
-ex:sensing2 a :AscertainedStance ; dul:hasInScope ex:cupIsAt40 .
-ex:adaOnAssociation a :AscertainedStance .
+ex:lab :hasStanceTowards ex:cupIsAt60 , ex:cupIsAt40 ; dul:conceptualizes ex:cupIsAt60 .
+ex:sensing1 a :Belief , :EvidencedStance .
+ex:technician :assumes ex:calibration ; :hasStanceTowards ex:calibration .
+ex:adaOnAssociation a :Assumption , :EvidencedStance .
+ex:bobOnPlot a :Belief , :EvidencedStance .
+ex:eveOnPlot a :Belief .
+ex:carolOnTheory a :Assumption ; dul:hasInScope ex:plot .
+ex:eve :assumes ex:plotTheory .
+ex:dana dul:hasConstituent ex:danasEyes .
+ex:danasEyes dul:isParticipantIn ex:seeing .
+ex:contactEvent :causes ex:illness .
 ex:brickFlies :causes ex:windowBreaks ; :isCausallyUpstreamOf ex:glassFalls ; dul:precedes ex:windowBreaks ; dul:isClassifiedBy ex:impact .
 ex:windowBreaks :isCausedBy ex:brickFlies ; :isCausallyUpstreamOf ex:glassFalls ; dul:isClassifiedBy ex:breaking .
 ex:brickMakesGlassFall a :MediatedCausation .

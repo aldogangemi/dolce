@@ -1,5 +1,5 @@
 /-
-  What the EpistemicCausal module entails, in every model (over DUL 4.7). Hand-written.
+  What the EpistemicCausal module entails, in every model (over DUL 4.7.1). Hand-written.
 -/
 import EpistemicCausal.Axioms
 
@@ -10,20 +10,38 @@ open DUL.Signature DUL.PropertyHierarchy DUL.Inverses DUL.Chains
 open EpistemicCausal.SignatureEc EpistemicCausal.TaxonomyEc EpistemicCausal.DefinitionsEc EpistemicCausal.DisjointnessEc
 open EpistemicCausal.DomainRangeEc EpistemicCausal.PropertyHierarchyEc EpistemicCausal.ChainsEc
 
-/-- An ascertained stance has in its scope a situation that satisfies its content: the fact that it is about. -/
-theorem ascertained_has_fact (s : E) (h : ec_AscertainedStance (L := L) s) :
-    ∃ d f : E, ec_includesContent (L := L) s d ∧ isSatisfiedBy (L := L) d f ∧ hasInScope (L := L) s f := by
-  obtain ⟨_, _, d, hd, f, hf, _⟩ := (ec_AscertainedStance_def s).1 h
-  exact ⟨d, f, hd, hf, hasInScope_chain1 s d f (ec_includesContent_sub_isSettingFor s d hd) hf⟩
+/-- Every stance is a belief, about a situation, or an assumption, about a description or a concept. -/
+theorem belief_or_assumption (s : E) (h : ec_EpistemicStance (L := L) s) :
+    ec_Belief (L := L) s ∨ ec_Assumption (L := L) s := by
+  obtain ⟨c, hc, h1⟩ := ec_EpistemicStance_sub_some_ec_includesContent_Description_or_Concept_or_Situation s h
+  rcases h1 with h1 | h1 | h1
+  · exact .inr ((ec_Assumption_def s).2 ⟨h, c, hc, .inl h1⟩)
+  · exact .inr ((ec_Assumption_def s).2 ⟨h, c, hc, .inr h1⟩)
+  · exact .inl ((ec_Belief_def s).2 ⟨h, c, hc, h1⟩)
 
-/-- Every sensing gives some agent a stance towards some description, which that agent conceptualizes. -/
+/-- If the content of a stance is a description, whatever situation satisfies it is in the scope of the stance. Nothing
+follows about the holder's belief in that situation: `Independence.assuming_is_not_believing`. -/
+theorem scope_of_assumption (s d f : E) (hd : ec_includesContent (L := L) s d) (hf : isSatisfiedBy (L := L) d f) :
+    hasInScope (L := L) s f :=
+  hasInScope_chain1 s d f (ec_includesContent_sub_isSettingFor s d hd) hf
+
+/-- Every sensing is an evidenced stance, whose holder conceptualizes its content. -/
 theorem sensing_gives_stance (s : E) (h : ec_EpistemicSensing (L := L) s) :
-    ∃ a d : E, Agent (L := L) a ∧ ec_hasStanceTowards (L := L) a d ∧ conceptualizes (L := L) a d := by
+    ec_EvidencedStance (L := L) s ∧
+    ∃ a c : E, Agent (L := L) a ∧ ec_hasStanceTowards (L := L) a c ∧ conceptualizes (L := L) a c := by
   have hs := ec_EpistemicSensing_sub_ec_EpistemicStance s h
+  obtain ⟨e, he, hE⟩ := ec_EpistemicSensing_sub_some_ec_includesSensingEvent_ec_SensingEvent s h
   obtain ⟨a, ha, hA⟩ := ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent s hs
-  obtain ⟨d, hd, _⟩ := ec_EpistemicStance_sub_some_ec_includesContent_Description s hs
-  have := ec_hasStanceTowards_chain1 a s d ha hd
-  exact ⟨a, d, hA, this, ec_hasStanceTowards_sub_conceptualizes a d this⟩
+  obtain ⟨c, hc, _⟩ := ec_EpistemicStance_sub_some_ec_includesContent_Description_or_Concept_or_Situation s hs
+  have := ec_hasStanceTowards_chain1 a s c ha hc
+  exact ⟨(ec_EvidencedStance_def s).2 ⟨hs, e, ec_includesSensingEvent_sub_ec_includesEvidence s e he, DUL.Taxonomy.Event_sub_Entity e (ec_SensingEvent_sub_Event e hE)⟩,
+    a, c, hA, this, ec_hasStanceTowards_sub_conceptualizes a c this⟩
+
+/-- Whoever relies on an assumption in a stance has a stance towards that assumption too. -/
+theorem relied_on_is_assumed (s a d : E) (ha : ec_includesStanceHolder (L := L) s a) (hd : ec_includesAssumption (L := L) s d) :
+    ec_assumes (L := L) a d ∧ ec_hasStanceTowards (L := L) a d :=
+  have h := ec_assumes_chain1 a s d ha hd
+  ⟨h, ec_assumes_sub_ec_hasStanceTowards a d h⟩
 
 /-- **From causality to its cases.** If a causation instantiates a causality, the cause is classified by the cause type
 and the effect by the effect type, and the cause causes and precedes the effect. -/
@@ -45,14 +63,6 @@ theorem association_settles_only_as_causality (c a : E) (hc : ec_InterventionalC
     (ha : ec_Association (L := L) a) (h : isSatisfiedBy (L := L) c a) : ec_Causality (L := L) a :=
   (ec_InterventionalClaim_sub_only_isSatisfiedBy_ec_Causality_or_ec_Intervention c hc a h).elim id
     fun hi => (ec_Association_disj_ec_Intervention a ha hi).elim
-
-/-- What satisfies a counterfactual claim is either a causation or a counterfactual situation, never both. -/
-theorem counterfactual_claim_cases (c a : E) (hc : ec_CounterfactualClaim (L := L) c) (h : isSatisfiedBy (L := L) c a) :
-    (ec_Causation (L := L) a ∧ ¬ ec_CounterfactualSituation (L := L) a) ∨
-    (ec_CounterfactualSituation (L := L) a ∧ ¬ ec_Causation (L := L) a) :=
-  (ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation c hc a h).elim
-    (fun p => .inl ⟨p, ec_Causation_disj_ec_CounterfactualSituation a p⟩)
-    (fun q => .inr ⟨q, fun p => ec_Causation_disj_ec_CounterfactualSituation a p q⟩)
 
 /-- **Relativity.** Two causations with the same cause and effect are the same if they share a causal model
 (first-order reading of the key). -/

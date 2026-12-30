@@ -12,7 +12,7 @@ All modules (including LOA's DOLCE ones) have been translated to Lean and machin
 
 ## Releases
 
-The current versions are DUL 4.7 and d0 1.8. [RELEASE_NOTES.md](RELEASE_NOTES.md) lists the changes and the non-simple properties,
+The current versions are DUL 4.7.1 and d0 1.8. [RELEASE_NOTES.md](RELEASE_NOTES.md) lists the changes and the non-simple properties,
 which matter to ontologies that extend DUL and need to stay in OWL 2 DL. Run `python3 tools/release_check.py` before a release.
 
 ## Lean 4 translation and verification

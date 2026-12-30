@@ -1199,9 +1199,9 @@ theorem ax_isConceptIncludedIn_domain : ∀ x y, isConceptIncludedIn x y → Con
 /-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
 theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
   Kit.domain (n := N) (R := r_isConceptUsedIn) (D := m_Concept) (by decide +kernel)
-/-- `ObjectPropertyDomain(isConceptualizedBy SocialObject)` -/
-theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → SocialObject x :=
-  Kit.domain (n := N) (R := r_isConceptualizedBy) (D := m_SocialObject) (by decide +kernel)
+/-- `ObjectPropertyDomain(isConceptualizedBy (SocialObject ⊔ Situation))` -/
+theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → (SocialObject x ∨ Situation x) :=
+  Kit.domain_or (n := N) (R := r_isConceptualizedBy) (A := m_SocialObject) (B := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyDomain(isConcretelyExpressedBy SocialObject)` -/
 theorem ax_isConcretelyExpressedBy_domain : ∀ x y, isConcretelyExpressedBy x y → SocialObject x :=
   Kit.domain (n := N) (R := r_isConcretelyExpressedBy) (D := m_SocialObject) (by decide +kernel)
@@ -1391,9 +1391,9 @@ theorem ax_classifies_range : ∀ x y, classifies x y → Entity y :=
 /-- `ObjectPropertyRange(closeTo Entity)` -/
 theorem ax_closeTo_range : ∀ x y, closeTo x y → Entity y :=
   Kit.range (n := N) (R := r_closeTo) (D := m_Entity) (by decide +kernel)
-/-- `ObjectPropertyRange(conceptualizes SocialObject)` -/
-theorem ax_conceptualizes_range : ∀ x y, conceptualizes x y → SocialObject y :=
-  Kit.range (n := N) (R := r_conceptualizes) (D := m_SocialObject) (by decide +kernel)
+/-- `ObjectPropertyRange(conceptualizes (SocialObject ⊔ Situation))` -/
+theorem ax_conceptualizes_range : ∀ x y, conceptualizes x y → (SocialObject y ∨ Situation y) :=
+  Kit.range_or (n := N) (R := r_conceptualizes) (A := m_SocialObject) (B := m_Situation) (by decide +kernel)
 /-- `ObjectPropertyRange(concretelyExpresses SocialObject)` -/
 theorem ax_concretelyExpresses_range : ∀ x y, concretelyExpresses x y → SocialObject y :=
   Kit.range (n := N) (R := r_concretelyExpresses) (D := m_SocialObject) (by decide +kernel)

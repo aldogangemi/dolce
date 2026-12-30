@@ -13,6 +13,14 @@ ex:xy a :Association ; :includesAssociatedVariable ex:x , ex:y .
 ex:claim a :InterventionalClaim .
 ex:badLeap a :EpistemicStance ; rdfs:comment "HierarchyShape" ; :includesStanceHolder ex:ada ; :includesContent ex:claim ; :includesEpistemicMode ex:believing ;
     dul:includesTime ex:noon ; :includesEvidence ex:xy .
+ex:lawHolds a :Causality ; :includesCauseType ex:x ; :includesEffectType ex:y ; :satisfiesCausalModel ex:m .
+ex:badLeapToSituation a :EpistemicStance ; rdfs:comment "HierarchyShape" ; :includesStanceHolder ex:ada ; :includesContent ex:lawHolds ;
+    :includesEpistemicMode ex:believing ; dul:includesTime ex:noon ; :includesEvidence ex:xy .
+ex:t1 a :Sensor . ex:t2 a :Sensor . ex:d a dul:InformationRealization . ex:cup a dul:PhysicalObject . ex:hot a dul:PhysicalAttribute .
+ex:hotCup a dul:Situation . ex:reading a :SensingEvent ; :involvesSensor ex:t1 ; :yieldsData ex:d .
+ex:badSensor a :EpistemicSensing ; rdfs:comment "SensingShape" ; :includesStanceHolder ex:ada ; :includesContent ex:hotCup ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading ; :includesSensor ex:t2 ; :includesSensorData ex:d ; :includesSensedEntity ex:cup ;
+    :includesSensedRegion ex:hot .
 ex:badSurgeryKeepsParent a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:fy , ex:fz .
 ex:badSurgeryLosesOther a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:sy .
 ex:sy a :CausalMechanism ; :hasOutputVariable ex:y .

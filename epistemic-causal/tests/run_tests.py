@@ -58,7 +58,10 @@ ANSWERS = {
     'common_cause': {('weather', 'pressure', 'barometer', 'storm')},
     'unexplained_association': {('barometerAndStorms', 'pressure')},
     'sensor_disagreement': {('thermometer1', 'deg60', 'thermometer2', 'deg40', 'cupTemperature')},
-    'unascertained': {('sensing1', 'cupAt60'), ('adaOnPressure', 'pressureCausesStorm')},
+    'interpretation_disagreement': {('voltage1', 'lab', 'deg60', 'technician', 'deg40')},
+    'first_hand': {('dana', 'danasEyes'), ('smartSensor', 'smartSensor')},
+    'disputed': {('plot', 'bob', 'believing', 'checker', 'denying'), ('plot', 'bob', 'believing', 'eve', 'denying')},
+    'no_evidence': {('eveOnPlot', 'plot'), ('carolOnTheory', 'plotTheory')},
     'but_for': {('brickBreaksWindow', 'windowIntact', 'impact')},
     'why': {('windowBreaks', 'brickFlies', 'impactBreaks', 'mechanics')},
 }

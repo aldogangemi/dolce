@@ -3,9 +3,10 @@
  "ns": "EpistemicCausal",
  "sfx": "Ec",
  "classes": [
-  "ec_AscertainedStance",
   "ec_Association",
   "ec_AssociationalClaim",
+  "ec_Assumption",
+  "ec_Belief",
   "ec_CausalClaim",
   "ec_CausalMechanism",
   "ec_CausalModel",
@@ -18,16 +19,23 @@
   "ec_EpistemicMode",
   "ec_EpistemicSensing",
   "ec_EpistemicStance",
+  "ec_EvidencedStance",
+  "ec_InternalRepresentation",
   "ec_Intervention",
   "ec_InterventionalClaim",
   "ec_InterventionalModel",
   "ec_MediatedCausation",
   "ec_Prevention",
   "ec_SensingEvent",
+  "ec_Sensor",
   "ec_StructuralDependence"
  ],
  "oprops": [
+  "ec_adopts",
+  "ec_assumes",
+  "ec_believes",
   "ec_causes",
+  "ec_embedsSensor",
   "ec_hasInputVariable",
   "ec_hasMechanism",
   "ec_hasOutputVariable",
@@ -52,16 +60,20 @@
   "ec_includesSensingEvent",
   "ec_includesSensingMethod",
   "ec_includesSensor",
+  "ec_includesSensorData",
   "ec_includesSetVariable",
   "ec_includesStanceHolder",
   "ec_instantiatesCausality",
+  "ec_involvesSensor",
   "ec_isCausallyUpstreamOf",
   "ec_isCausedBy",
   "ec_isCounterfactualTo",
   "ec_isInterventionalVariantOf",
+  "ec_knows",
   "ec_requiresCircumstance",
   "ec_satisfiesCausalModel",
-  "ec_setsVariable"
+  "ec_setsVariable",
+  "ec_yieldsData"
  ],
  "groups": {
   "Taxonomy": [
@@ -652,9 +664,9 @@
     ]
    },
    {
-    "name": "ec_EpistemicSensing_sub_some_ec_includesSensor_Object",
-    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensor.Object",
-    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensor x y1 \u2227 Object y1)",
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensor_ec_Sensor",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensor.ec:Sensor",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensor x y1 \u2227 ec_Sensor y1)",
     "ax": [
      "sub",
      [
@@ -666,7 +678,27 @@
       "ec_includesSensor",
       [
        "name",
-       "Object"
+       "ec_Sensor"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EpistemicSensing_sub_some_ec_includesSensorData_InformationEntity",
+    "owl": "ec:EpistemicSensing \u2291 \u2203ec:includesSensorData.InformationEntity",
+    "stmt": "\u2200 x, ec_EpistemicSensing x \u2192 (\u2203 y1, ec_includesSensorData x y1 \u2227 InformationEntity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ],
+     [
+      "some",
+      "ec_includesSensorData",
+      [
+       "name",
+       "InformationEntity"
       ]
      ]
     ]
@@ -688,9 +720,9 @@
     ]
    },
    {
-    "name": "ec_EpistemicStance_sub_some_ec_includesContent_Description",
-    "owl": "ec:EpistemicStance \u2291 \u2203ec:includesContent.Description",
-    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, ec_includesContent x y1 \u2227 Description y1)",
+    "name": "ec_EpistemicStance_sub_some_ec_includesContent_Description_or_Concept_or_Situation",
+    "owl": "ec:EpistemicStance \u2291 \u2203ec:includesContent.(Description \u2294 Concept \u2294 Situation)",
+    "stmt": "\u2200 x, ec_EpistemicStance x \u2192 (\u2203 y1, ec_includesContent x y1 \u2227 (Description y1 \u2228 Concept y1 \u2228 Situation y1))",
     "ax": [
      "sub",
      [
@@ -701,8 +733,21 @@
       "some",
       "ec_includesContent",
       [
-       "name",
-       "Description"
+       "or",
+       [
+        [
+         "name",
+         "Description"
+        ],
+        [
+         "name",
+         "Concept"
+        ],
+        [
+         "name",
+         "Situation"
+        ]
+       ]
       ]
      ]
     ]
@@ -764,6 +809,22 @@
        "name",
        "TimeInterval"
       ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_InternalRepresentation_sub_InformationRealization",
+    "owl": "ec:InternalRepresentation \u2291 InformationRealization",
+    "stmt": "\u2200 x, ec_InternalRepresentation x \u2192 InformationRealization x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_InternalRepresentation"
+     ],
+     [
+      "name",
+      "InformationRealization"
      ]
     ]
    },
@@ -981,6 +1042,62 @@
     ]
    },
    {
+    "name": "ec_SensingEvent_sub_some_ec_involvesSensor_ec_Sensor",
+    "owl": "ec:SensingEvent \u2291 \u2203ec:involvesSensor.ec:Sensor",
+    "stmt": "\u2200 x, ec_SensingEvent x \u2192 (\u2203 y1, ec_involvesSensor x y1 \u2227 ec_Sensor y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_SensingEvent"
+     ],
+     [
+      "some",
+      "ec_involvesSensor",
+      [
+       "name",
+       "ec_Sensor"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_SensingEvent_sub_some_ec_yieldsData_InformationEntity",
+    "owl": "ec:SensingEvent \u2291 \u2203ec:yieldsData.InformationEntity",
+    "stmt": "\u2200 x, ec_SensingEvent x \u2192 (\u2203 y1, ec_yieldsData x y1 \u2227 InformationEntity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_SensingEvent"
+     ],
+     [
+      "some",
+      "ec_yieldsData",
+      [
+       "name",
+       "InformationEntity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Sensor_sub_Object",
+    "owl": "ec:Sensor \u2291 Object",
+    "stmt": "\u2200 x, ec_Sensor x \u2192 Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Sensor"
+     ],
+     [
+      "name",
+      "Object"
+     ]
+    ]
+   },
+   {
     "name": "ec_StructuralDependence_sub_Relation",
     "owl": "ec:StructuralDependence \u2291 Relation",
     "stmt": "\u2200 x, ec_StructuralDependence x \u2192 Relation x",
@@ -999,14 +1116,14 @@
   ],
   "Definitions": [
    {
-    "name": "ec_AscertainedStance_def",
-    "owl": "ec:AscertainedStance \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesEvidence.Entity \u2293 \u2203ec:includesContent.\u2203isSatisfiedBy.Situation)",
-    "stmt": "\u2200 x, ec_AscertainedStance x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesEvidence x y1 \u2227 Entity y1) \u2227 (\u2203 y2, ec_includesContent x y2 \u2227 (\u2203 y3, isSatisfiedBy y2 y3 \u2227 Situation y3)))",
+    "name": "ec_Assumption_def",
+    "owl": "ec:Assumption \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesContent.(Description \u2294 Concept))",
+    "stmt": "\u2200 x, ec_Assumption x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesContent x y1 \u2227 (Description y1 \u2228 Concept y1)))",
     "ax": [
      "equiv",
      [
       "name",
-      "ec_AscertainedStance"
+      "ec_Assumption"
      ],
      [
       "and",
@@ -1017,22 +1134,48 @@
        ],
        [
         "some",
-        "ec_includesEvidence",
+        "ec_includesContent",
         [
-         "name",
-         "Entity"
+         "or",
+         [
+          [
+           "name",
+           "Description"
+          ],
+          [
+           "name",
+           "Concept"
+          ]
+         ]
         ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Belief_def",
+    "owl": "ec:Belief \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesContent.Situation)",
+    "stmt": "\u2200 x, ec_Belief x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesContent x y1 \u2227 Situation y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_Belief"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_EpistemicStance"
        ],
        [
         "some",
         "ec_includesContent",
         [
-         "some",
-         "isSatisfiedBy",
-         [
-          "name",
-          "Situation"
-         ]
+         "name",
+         "Situation"
         ]
        ]
       ]
@@ -1063,6 +1206,35 @@
        [
         "name",
         "ec_CounterfactualClaim"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EvidencedStance_def",
+    "owl": "ec:EvidencedStance \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesEvidence.Entity)",
+    "stmt": "\u2200 x, ec_EvidencedStance x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesEvidence x y1 \u2227 Entity y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_EvidencedStance"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_EpistemicStance"
+       ],
+       [
+        "some",
+        "ec_includesEvidence",
+        [
+         "name",
+         "Entity"
+        ]
        ]
       ]
      ]
@@ -1124,18 +1296,6 @@
     ]
    },
    {
-    "name": "ec_Causation_disj_ec_CounterfactualSituation",
-    "owl": "Disjoint(ec:Causation, ec:CounterfactualSituation)",
-    "stmt": "\u2200 x, ec_Causation x \u2192 ec_CounterfactualSituation x \u2192 False",
-    "ax": [
-     "disj",
-     [
-      "ec_Causation",
-      "ec_CounterfactualSituation"
-     ]
-    ]
-   },
-   {
     "name": "ec_Causation_disj_ec_Enablement",
     "owl": "Disjoint(ec:Causation, ec:Enablement)",
     "stmt": "\u2200 x, ec_Causation x \u2192 ec_Enablement x \u2192 False",
@@ -1170,6 +1330,45 @@
   ],
   "DomainRange": [
    {
+    "name": "ec_adopts_domain",
+    "owl": "domain(ec:adopts) = Agent",
+    "stmt": "\u2200 x y, ec_adopts x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "ec_adopts",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_assumes_domain",
+    "owl": "domain(ec:assumes) = Agent",
+    "stmt": "\u2200 x y, ec_assumes x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "ec_assumes",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_believes_domain",
+    "owl": "domain(ec:believes) = Agent",
+    "stmt": "\u2200 x y, ec_believes x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "ec_believes",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
     "name": "ec_causes_domain",
     "owl": "domain(ec:causes) = (Event \u2294 Situation)",
     "stmt": "\u2200 x y, ec_causes x y \u2192 (Event x \u2228 Situation x)",
@@ -1188,6 +1387,19 @@
         "Situation"
        ]
       ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_embedsSensor_domain",
+    "owl": "domain(ec:embedsSensor) = Object",
+    "stmt": "\u2200 x y, ec_embedsSensor x y \u2192 Object x",
+    "ax": [
+     "dom",
+     "ec_embedsSensor",
+     [
+      "name",
+      "Object"
      ]
     ]
    },
@@ -1513,6 +1725,19 @@
     ]
    },
    {
+    "name": "ec_includesSensorData_domain",
+    "owl": "domain(ec:includesSensorData) = ec:EpistemicSensing",
+    "stmt": "\u2200 x y, ec_includesSensorData x y \u2192 ec_EpistemicSensing x",
+    "ax": [
+     "dom",
+     "ec_includesSensorData",
+     [
+      "name",
+      "ec_EpistemicSensing"
+     ]
+    ]
+   },
+   {
     "name": "ec_includesSetVariable_domain",
     "owl": "domain(ec:includesSetVariable) = ec:Intervention",
     "stmt": "\u2200 x y, ec_includesSetVariable x y \u2192 ec_Intervention x",
@@ -1548,6 +1773,19 @@
      [
       "name",
       "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_involvesSensor_domain",
+    "owl": "domain(ec:involvesSensor) = ec:SensingEvent",
+    "stmt": "\u2200 x y, ec_involvesSensor x y \u2192 ec_SensingEvent x",
+    "ax": [
+     "dom",
+     "ec_involvesSensor",
+     [
+      "name",
+      "ec_SensingEvent"
      ]
     ]
    },
@@ -1622,6 +1860,19 @@
     ]
    },
    {
+    "name": "ec_knows_domain",
+    "owl": "domain(ec:knows) = Agent",
+    "stmt": "\u2200 x y, ec_knows x y \u2192 Agent x",
+    "ax": [
+     "dom",
+     "ec_knows",
+     [
+      "name",
+      "Agent"
+     ]
+    ]
+   },
+   {
     "name": "ec_requiresCircumstance_domain",
     "owl": "domain(ec:requiresCircumstance) = ec:CausalMechanism",
     "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 ec_CausalMechanism x",
@@ -1661,6 +1912,76 @@
     ]
    },
    {
+    "name": "ec_yieldsData_domain",
+    "owl": "domain(ec:yieldsData) = ec:SensingEvent",
+    "stmt": "\u2200 x y, ec_yieldsData x y \u2192 ec_SensingEvent x",
+    "ax": [
+     "dom",
+     "ec_yieldsData",
+     [
+      "name",
+      "ec_SensingEvent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_adopts_range",
+    "owl": "range(ec:adopts) = (Description \u2294 Concept)",
+    "stmt": "\u2200 x y, ec_adopts x y \u2192 (Description y \u2228 Concept y)",
+    "ax": [
+     "rng",
+     "ec_adopts",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_assumes_range",
+    "owl": "range(ec:assumes) = (Description \u2294 Concept)",
+    "stmt": "\u2200 x y, ec_assumes x y \u2192 (Description y \u2228 Concept y)",
+    "ax": [
+     "rng",
+     "ec_assumes",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_believes_range",
+    "owl": "range(ec:believes) = Situation",
+    "stmt": "\u2200 x y, ec_believes x y \u2192 Situation y",
+    "ax": [
+     "rng",
+     "ec_believes",
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
     "name": "ec_causes_range",
     "owl": "range(ec:causes) = (Event \u2294 Situation)",
     "stmt": "\u2200 x y, ec_causes x y \u2192 (Event y \u2228 Situation y)",
@@ -1679,6 +2000,19 @@
         "Situation"
        ]
       ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_embedsSensor_range",
+    "owl": "range(ec:embedsSensor) = ec:Sensor",
+    "stmt": "\u2200 x y, ec_embedsSensor x y \u2192 ec_Sensor y",
+    "ax": [
+     "rng",
+     "ec_embedsSensor",
+     [
+      "name",
+      "ec_Sensor"
      ]
     ]
    },
@@ -1723,14 +2057,27 @@
    },
    {
     "name": "ec_hasStanceTowards_range",
-    "owl": "range(ec:hasStanceTowards) = Description",
-    "stmt": "\u2200 x y, ec_hasStanceTowards x y \u2192 Description y",
+    "owl": "range(ec:hasStanceTowards) = (Description \u2294 Concept \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_hasStanceTowards x y \u2192 (Description y \u2228 Concept y \u2228 Situation y)",
     "ax": [
      "rng",
      "ec_hasStanceTowards",
      [
-      "name",
-      "Description"
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
      ]
     ]
    },
@@ -1797,14 +2144,27 @@
    },
    {
     "name": "ec_includesContent_range",
-    "owl": "range(ec:includesContent) = Description",
-    "stmt": "\u2200 x y, ec_includesContent x y \u2192 Description y",
+    "owl": "range(ec:includesContent) = (Description \u2294 Concept \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesContent x y \u2192 (Description y \u2228 Concept y \u2228 Situation y)",
     "ax": [
      "rng",
      "ec_includesContent",
      [
-      "name",
-      "Description"
+      "or",
+      [
+       [
+        "name",
+        "Description"
+       ],
+       [
+        "name",
+        "Concept"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
      ]
     ]
    },
@@ -2028,14 +2388,27 @@
    },
    {
     "name": "ec_includesSensor_range",
-    "owl": "range(ec:includesSensor) = Object",
-    "stmt": "\u2200 x y, ec_includesSensor x y \u2192 Object y",
+    "owl": "range(ec:includesSensor) = ec:Sensor",
+    "stmt": "\u2200 x y, ec_includesSensor x y \u2192 ec_Sensor y",
     "ax": [
      "rng",
      "ec_includesSensor",
      [
       "name",
-      "Object"
+      "ec_Sensor"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesSensorData_range",
+    "owl": "range(ec:includesSensorData) = InformationEntity",
+    "stmt": "\u2200 x y, ec_includesSensorData x y \u2192 InformationEntity y",
+    "ax": [
+     "rng",
+     "ec_includesSensorData",
+     [
+      "name",
+      "InformationEntity"
      ]
     ]
    },
@@ -2075,6 +2448,19 @@
      [
       "name",
       "ec_Causality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_involvesSensor_range",
+    "owl": "range(ec:involvesSensor) = ec:Sensor",
+    "stmt": "\u2200 x y, ec_involvesSensor x y \u2192 ec_Sensor y",
+    "ax": [
+     "rng",
+     "ec_involvesSensor",
+     [
+      "name",
+      "ec_Sensor"
      ]
     ]
    },
@@ -2149,6 +2535,19 @@
     ]
    },
    {
+    "name": "ec_knows_range",
+    "owl": "range(ec:knows) = Situation",
+    "stmt": "\u2200 x y, ec_knows x y \u2192 Situation y",
+    "ax": [
+     "rng",
+     "ec_knows",
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
     "name": "ec_requiresCircumstance_range",
     "owl": "range(ec:requiresCircumstance) = Description",
     "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 Description y",
@@ -2186,9 +2585,52 @@
       "ec_CausalVariable"
      ]
     ]
+   },
+   {
+    "name": "ec_yieldsData_range",
+    "owl": "range(ec:yieldsData) = InformationEntity",
+    "stmt": "\u2200 x y, ec_yieldsData x y \u2192 InformationEntity y",
+    "ax": [
+     "rng",
+     "ec_yieldsData",
+     [
+      "name",
+      "InformationEntity"
+     ]
+    ]
    }
   ],
   "PropertyHierarchy": [
+   {
+    "name": "ec_adopts_sub_ec_assumes",
+    "owl": "ec:adopts \u2291 ec:assumes",
+    "stmt": "\u2200 x y, ec_adopts x y \u2192 ec_assumes x y",
+    "ax": [
+     "subprop",
+     "ec_adopts",
+     "ec_assumes"
+    ]
+   },
+   {
+    "name": "ec_assumes_sub_ec_hasStanceTowards",
+    "owl": "ec:assumes \u2291 ec:hasStanceTowards",
+    "stmt": "\u2200 x y, ec_assumes x y \u2192 ec_hasStanceTowards x y",
+    "ax": [
+     "subprop",
+     "ec_assumes",
+     "ec_hasStanceTowards"
+    ]
+   },
+   {
+    "name": "ec_believes_sub_ec_hasStanceTowards",
+    "owl": "ec:believes \u2291 ec:hasStanceTowards",
+    "stmt": "\u2200 x y, ec_believes x y \u2192 ec_hasStanceTowards x y",
+    "ax": [
+     "subprop",
+     "ec_believes",
+     "ec_hasStanceTowards"
+    ]
+   },
    {
     "name": "ec_causes_sub_ec_isCausallyUpstreamOf",
     "owl": "ec:causes \u2291 ec:isCausallyUpstreamOf",
@@ -2197,6 +2639,16 @@
      "subprop",
      "ec_causes",
      "ec_isCausallyUpstreamOf"
+    ]
+   },
+   {
+    "name": "ec_embedsSensor_sub_hasConstituent",
+    "owl": "ec:embedsSensor \u2291 hasConstituent",
+    "stmt": "\u2200 x y, ec_embedsSensor x y \u2192 hasConstituent x y",
+    "ax": [
+     "subprop",
+     "ec_embedsSensor",
+     "hasConstituent"
     ]
    },
    {
@@ -2440,6 +2892,16 @@
     ]
    },
    {
+    "name": "ec_includesSensorData_sub_ec_includesEvidence",
+    "owl": "ec:includesSensorData \u2291 ec:includesEvidence",
+    "stmt": "\u2200 x y, ec_includesSensorData x y \u2192 ec_includesEvidence x y",
+    "ax": [
+     "subprop",
+     "ec_includesSensorData",
+     "ec_includesEvidence"
+    ]
+   },
+   {
     "name": "ec_includesSetVariable_sub_isSettingFor",
     "owl": "ec:includesSetVariable \u2291 isSettingFor",
     "stmt": "\u2200 x y, ec_includesSetVariable x y \u2192 isSettingFor x y",
@@ -2467,6 +2929,16 @@
      "subprop",
      "ec_instantiatesCausality",
      "associatedWith"
+    ]
+   },
+   {
+    "name": "ec_involvesSensor_sub_hasParticipant",
+    "owl": "ec:involvesSensor \u2291 hasParticipant",
+    "stmt": "\u2200 x y, ec_involvesSensor x y \u2192 hasParticipant x y",
+    "ax": [
+     "subprop",
+     "ec_involvesSensor",
+     "hasParticipant"
     ]
    },
    {
@@ -2510,6 +2982,16 @@
     ]
    },
    {
+    "name": "ec_knows_sub_ec_hasStanceTowards",
+    "owl": "ec:knows \u2291 ec:hasStanceTowards",
+    "stmt": "\u2200 x y, ec_knows x y \u2192 ec_hasStanceTowards x y",
+    "ax": [
+     "subprop",
+     "ec_knows",
+     "ec_hasStanceTowards"
+    ]
+   },
+   {
     "name": "ec_requiresCircumstance_sub_isRelatedToDescription",
     "owl": "ec:requiresCircumstance \u2291 isRelatedToDescription",
     "stmt": "\u2200 x y, ec_requiresCircumstance x y \u2192 isRelatedToDescription x y",
@@ -2537,6 +3019,16 @@
      "subprop",
      "ec_setsVariable",
      "usesConcept"
+    ]
+   },
+   {
+    "name": "ec_yieldsData_sub_associatedWith",
+    "owl": "ec:yieldsData \u2291 associatedWith",
+    "stmt": "\u2200 x y, ec_yieldsData x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "ec_yieldsData",
+     "associatedWith"
     ]
    }
   ],
@@ -2662,6 +3154,22 @@
       "ec_includesEffect"
      ],
      "ec_isCausallyUpstreamOf"
+    ]
+   },
+   {
+    "name": "ec_assumes_chain1",
+    "owl": "ec:includesStanceHolder\u207b \u2218 ec:includesAssumption \u2291 ec:assumes",
+    "stmt": "\u2200 x y z, ec_includesStanceHolder y x \u2192 ec_includesAssumption y z \u2192 ec_assumes x z",
+    "ax": [
+     "chain",
+     [
+      [
+       "inv",
+       "ec_includesStanceHolder"
+      ],
+      "ec_includesAssumption"
+     ],
+     "ec_assumes"
     ]
    },
    {

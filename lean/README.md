@@ -1,6 +1,6 @@
-# DUL 4.7, DOLCE-Zero 1.8, Framester 1.9.5 and CLO 8.7 in Lean 4
+# DUL 4.7.1, DOLCE-Zero 1.8, Framester 1.9.5 and CLO 8.7 in Lean 4
 
-A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.7) and `../d0.owl` (DOLCE-Zero 1.8,
+A Lean 4 translation of `../DUL.owl` (DOLCE+DnS Ultralite 4.7.1) and `../d0.owl` (DOLCE-Zero 1.8,
 as an extension of DUL). It includes kernel-checked finite models, derived theorems,
 non-entailments, and two Lean-only mereology axioms.
 
@@ -17,7 +17,7 @@ It also translates the [Framester schema](#framester-schema-194) with its lexica
 
 ## What is translated
 
-| | DUL 4.7 | d0 1.8 |
+| | DUL 4.7.1 | d0 1.8 |
 |---|---|---|
 | Classes | 82 | 10 (prefixed `d0_`) |
 | Object properties | 126 | 2 |
@@ -40,6 +40,9 @@ So every theorem is proved for an arbitrary model, and Lean's own logic gains no
 reading applies to all elements and is strictly stronger. These keys are therefore kept apart, in
 `TheoryWithKeys` and `TheoryWithKeysD0`. All models below satisfy the keyed theories, so every
 positive result also holds for the weaker OWL reading.
+
+**DUL 4.7.1 (30 Dec 2026).** An agent can conceptualize a situation as well as a social object
+(`EpistemicCausal.Independence.false_situation`).
 
 **DUL 4.7 (29 Dec 2026).** A physical or social attribute can be the region of a quality, not only of an object. With the
 axiom of 4.6 no quality could have a `PhysicalAttribute` as its region; now such a quality is a quality of some physical
@@ -65,8 +68,8 @@ found in the earlier draft (see `Bridge.Independence.F6_resolved`). `includesPar
 
 | Result | Where |
 |---|---|
-| DUL 4.7 is consistent, and all 82 classes are satisfiable together in one 91-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
-| DUL 4.7 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
+| DUL 4.7.1 is consistent, and all 82 classes are satisfiable together in one 91-element model | `DUL.consistent`, `DUL.satisfiable_*`, `DUL/Model.lean` |
+| DUL 4.7.1 + d0 is consistent, and all 92 classes are satisfiable together in one 103-element model | `DUL.D0.consistent`, `DUL.D0.satisfiable_*`, `DUL/D0/Model.lean` |
 | HermiT-inferred subsumptions not asserted in DUL: `Entity ≡ Thing`, `Transition ⊑ TimeIndexedRelation` (now via `includesTime ⊑ includesEntity ⊑ isSettingFor`), `WorkflowExecution ⊑ PlanExecution`, `ObjectAggregate ⊑ Object` | `DUL/Theorems.lean` |
 | Quality-Region pattern: a cup, its individual colour and the region red, with red both the cup's and the colour's region, is possible in 4.7; the 4.6 axiom excluded it | `DUL/QualityRegion.lean` |
 | Other DUL entailments: every agent participates in an event, and more | `DUL/Theorems.lean` |
@@ -130,7 +133,7 @@ chunks of 120 axioms, so a failing chunk can be rebuilt on its own.
 
 `../framester/` holds the schema with the changes agreed with its author (see its README) and all its
 imports except `babelnet.org/rdf/`, which cannot be downloaded. `Framester.Core.TheoryFs E` is the whole
-import closure, over DUL 4.7 and d0:
+import closure, over DUL 4.7.1 and d0:
 
 | Module | Suffix, prefixes | Axioms |
 |---|---|---|
@@ -152,7 +155,7 @@ individuals are not translated.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| The schema with its imports, DUL 4.7 (with keys) and d0 is consistent, all 222 classes satisfiable together (272 elements) | `Framester.Core.consistent`, `satisfiable_*` |
+| The schema with its imports, DUL 4.7.1 (with keys) and d0 is consistent, all 222 classes satisfiable together (272 elements) | `Framester.Core.consistent`, `satisfiable_*` |
 | It stays consistent with the 415 preposition individuals (names may co-denote, as in OWL) | `Framester.PrepData.consistent` |
 | A semantic role is both a concept and a description; a frame used as an `rdf:type` too | `role_concept_and_description`, `frame_as_type`, `Independence.dual_frame` |
 | A role's selections are projections of it, but satisfying one is not playing the role | `selection_projection`, `Independence.selection_does_not_play` |
@@ -176,14 +179,14 @@ individuals are not translated.
 | Satisfying a role's selection does not imply playing the role | `selection_need_not_play` |
 | A selection is a projection of the frame's *admissible* tuples; of its actual tuples only if all its instances play the role | `selection_projection_of_admissible`, `selection_eq_projection_iff` |
 
-HermiT 1.4.5 also finds the closure with DUL 4.7 and d0 consistent, with no unsatisfiable class, and
+HermiT 1.4.5 also finds the closure with DUL 4.7.1 and d0 consistent, with no unsatisfiable class, and
 `tools/check_intended.py` checks 41 intended readings with it.
 
 ## Core Legal Ontology 8.7
 
 `../clo/` holds copies of the three files of [corelegalontology](https://github.com/aldogangemi/corelegalontology),
 with the changes decided by its author on 28 December 2026 after the first verification (of 8.6). CLO asks for DUL 4.3; here it
-is checked against DUL 4.7.
+is checked against DUL 4.7.1.
 
 | Module | Suffix, prefix | Classes | Object properties | Axioms |
 |---|---|---|---|---|
@@ -195,7 +198,7 @@ is checked against DUL 4.7.
 
 | Result (kernel-checked, only `propext` and `Quot.sound`) | Where |
 |---|---|
-| All three modules with DUL 4.7 (with keys) and d0 are consistent, all 164 classes satisfiable together (244 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
+| All three modules with DUL 4.7.1 (with keys) and d0 are consistent, all 164 classes satisfiable together (244 elements) | `CLO.consistent`, `CLO.satisfiable_*` |
 | The 29 ILI individuals can be added, and are all distinct: the file says so within functions and within assets, and no function is an asset | `IliData.consistent`, `IliData.fn_ne_asset` |
 | A human being can be the single agent, the rational agent and the legal subject of a consciousness evidence | `Independence.single_human_subject` |
 | A regulative norm that defines a legal concept is constitutive; a regulative norm need not be | `Theorems.regulative_defining_is_constitutive`, `Independence.regulative_not_constitutive` |
@@ -241,20 +244,24 @@ The ontology's binary properties drop the counterparty. Correlativity survives t
 (`has_right_duty` and the others), opposition does not (`has_power_and_disability`), so the binary
 properties are not declared disjoint (`Independence.power_and_disability`).
 
-HermiT 1.4.5 also finds the three modules with DUL 4.7 and d0 consistent, with no unsatisfiable class.
+HermiT 1.4.5 also finds the three modules with DUL 4.7.1 and d0 consistent, with no unsatisfiable class.
 
 ## Epistemic sensing, causation and causality
 
-`../epistemic-causal/EpistemicCausal.ttl` 0.1 over DUL 4.7: `EpistemicCausal.TheoryEc E L`, with 22 classes, 35 object properties
-(prefix `ec_`) and 176 axioms. `TheoryWithKeysEc` adds DUL's keys and the module's three. `lake build EpistemicCausal` takes about a minute.
+`../epistemic-causal/EpistemicCausal.ttl` 0.2 over DUL 4.7.1: `EpistemicCausal.TheoryEc E L`, with 26 classes, 43 object properties
+(prefix `ec_`) and 207 axioms. `TheoryWithKeysEc` adds DUL's keys and the module's three. `lake build EpistemicCausal` takes about a minute.
 
 | Result | Where |
 |---|---|
-| Consistent, and every class of DUL and of the module is satisfiable, in one 145-element model | `EpistemicCausal.consistent`, `EpistemicCausal.satisfiable_*` |
+| Consistent, and every class of DUL and of the module is satisfiable, in one 165-element model | `EpistemicCausal.consistent`, `EpistemicCausal.satisfiable_*` |
 | A causation that instantiates a causality has its cause and effect classified by the types of the causality | `Theorems.case_of_causality` |
-| An ascertained stance has in its scope a situation that satisfies its content | `Theorems.ascertained_has_fact` |
+| Every stance is a belief (about a situation) or an assumption (about a description or concept) | `Theorems.belief_or_assumption` |
+| A sensing is an evidenced stance, and its holder conceptualizes its content; whoever relies on an assumption assumes it | `Theorems.sensing_gives_stance`, `relied_on_is_assumed` |
 | An association that satisfies an interventional claim must itself be a causality | `Theorems.association_settles_only_as_causality` |
-| Two sensings of the same quality at the same time can disagree; the wrong one gives the quality no region | `Independence.sensors_can_disagree` |
+| Truth is irrelevant to a stance: two sensings of the same quality at the same time can be about incompatible attributions; the wrong one is a situation too, and gives the quality no region | `Independence.false_situation` |
+| Two agents can interpret the same sensor data differently; a sensor need not be an agent, and can be one | `Independence.same_data_two_interpretations`, `sensor_and_agent` |
+| Opposite beliefs about one situation are possible, and assuming a theory implies no stance towards the situation that satisfies it | `Independence.assuming_is_not_believing` |
+| A causation can be counterfactual | `Independence.counterfactual_causation` |
 | `causes` is not transitive; enabling is not causing; a causality can hold without any case | `Independence.*` |
 | Lean-only axiom: no causal cycles between individual events. It is consistent, and excludes backward causation | `Acyclic.lean` |
 | Observations do not settle interventions, and interventions do not settle counterfactuals: two pairs of small causal models | `Hierarchy.lean` |
@@ -277,11 +284,11 @@ single edge from a model makes the build fail on exactly the axioms that edge su
 
 ## Cross-checks
 
-HermiT 1.4.5 (`tools/reasoners/`) finds both DUL 4.7 and the merged DUL 4.7 +
+HermiT 1.4.5 (`tools/reasoners/`) finds both DUL 4.7.1 and the merged DUL 4.7.1 +
 d0 consistent, with no unsatisfiable classes. Lean proves every subsumption it infers that DUL
 does not assert.
 
-HermiT 1.4.5 (OWL API) finds the merge of DUL 4.7, d0, the three DOLCE modules and the bridge
+HermiT 1.4.5 (OWL API) finds the merge of DUL 4.7.1, d0, the three DOLCE modules and the bridge
 consistent.
 
 ## Layout

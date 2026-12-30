@@ -21,19 +21,32 @@ shx:OneTypeShape a sh:NodeShape ; sh:targetClass :Causality ;
     sh:property [ sh:path :includesCauseType ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path :includesEffectType ; sh:minCount 1 ; sh:maxCount 1 ] ,
       [ sh:path :satisfiesCausalModel ; sh:minCount 1 ] .
 
-shx:OneContentShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing ;
+shx:OneContentShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing , :Belief , :Assumption , :EvidencedStance ;
     sh:property [ sh:path :includesStanceHolder ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path :includesContent ; sh:minCount 1 ; sh:maxCount 1 ] ,
       [ sh:path :includesEpistemicMode ; sh:minCount 1 ; sh:maxCount 1 ] .
 
 # Pearl's hierarchy: a claim needs evidence of its own level, or a stated assumption.
-shx:HierarchyShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing ; sh:severity sh:Violation ;
-    sh:sparql [ sh:message "An interventional or counterfactual claim is held on associational evidence alone, with no assumption stated."@en ;
+shx:HierarchyShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing , :Belief , :Assumption , :EvidencedStance ;
+    sh:sparql [ sh:message "The content belongs to the second or third level of the hierarchy, and is held on associational evidence alone, with no assumption stated."@en ;
         sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
         sh:select """SELECT $this WHERE {
-            $this ec:includesContent ?c . { ?c a ec:InterventionalClaim } UNION { ?c a ec:CounterfactualClaim }
+            $this ec:includesContent ?c . ?c a ?level .
+            FILTER (?level IN (ec:InterventionalClaim, ec:CounterfactualClaim, ec:Causality, ec:Intervention, ec:Causation, ec:CounterfactualSituation))
             $this ec:includesEvidence ?a . ?a a ec:Association .
             FILTER NOT EXISTS { $this ec:includesEvidence ?e . FILTER NOT EXISTS { ?e a ec:Association } }
             FILTER NOT EXISTS { $this ec:includesAssumption ?h } }""" ] .
+
+# The sensor and the data of an epistemic sensing are those of its sensing event. (A property chain in OWL would infer them, but it
+# would also make dul:isSettingFor and dul:includesObject non-simple for every ontology that uses this module.)
+shx:SensingShape a sh:NodeShape ; sh:targetClass :EpistemicSensing ;
+    sh:sparql [ sh:message "The sensor of an epistemic sensing must be the one involved in its sensing event."@en ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:select """SELECT $this ?value WHERE { $this ec:includesSensor ?value ; ec:includesSensingEvent ?e . ?e ec:involvesSensor ?x .
+            FILTER NOT EXISTS { $this ec:includesSensingEvent/ec:involvesSensor ?value } }""" ] ,
+      [ sh:message "The data of an epistemic sensing must be those yielded by its sensing event."@en ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:select """SELECT $this ?value WHERE { $this ec:includesSensorData ?value ; ec:includesSensingEvent ?e . ?e ec:yieldsData ?x .
+            FILTER NOT EXISTS { $this ec:includesSensingEvent/ec:yieldsData ?value } }""" ] .
 
 # do(X = x): X loses the mechanism that determined it, and nothing else changes.
 shx:SurgeryShape a sh:NodeShape ; sh:targetClass :InterventionalModel ;

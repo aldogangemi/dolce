@@ -1,5 +1,5 @@
 /-
-  What the Core Legal Ontology entails, in every model (over DUL 4.7). Hand-written.
+  What the Core Legal Ontology entails, in every model (over DUL 4.7.1). Hand-written.
 -/
 import CLO.Joint
 

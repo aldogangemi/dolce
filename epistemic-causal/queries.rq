@@ -15,14 +15,31 @@ SELECT ?association ?common WHERE {
   FILTER NOT EXISTS { ?model :hasMechanism ?h . ?h :hasInputVariable ?y ; :hasOutputVariable ?x }
   FILTER NOT EXISTS { ?model a :InterventionalModel } }
 
-#? sensor_disagreement : which sensors report different regions for the same quality at the same time?
+#? sensor_disagreement : which sensors led the same agent to different regions for the same quality at the same time?
 SELECT ?s1 ?r1 ?s2 ?r2 ?quality WHERE {
-  ?e1 :includesSensor ?s1 ; :includesSensedRegion ?r1 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
-  ?e2 :includesSensor ?s2 ; :includesSensedRegion ?r2 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  ?e1 :includesStanceHolder ?a ; :includesSensor ?s1 ; :includesSensedRegion ?r1 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  ?e2 :includesStanceHolder ?a ; :includesSensor ?s2 ; :includesSensedRegion ?r2 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
   FILTER (?r1 != ?r2 && STR(?s1) < STR(?s2)) }
 
-#? unascertained : which stances have a content that no known situation satisfies?
-SELECT ?stance ?content WHERE { ?stance :includesContent ?content . FILTER NOT EXISTS { ?content dul:isSatisfiedBy ?s } }
+#? interpretation_disagreement : which agents interpret the same data in different ways?
+SELECT ?data ?a1 ?r1 ?a2 ?r2 WHERE {
+  ?e1 :includesStanceHolder ?a1 ; :includesSensorData ?data ; :includesSensedRegion ?r1 .
+  ?e2 :includesStanceHolder ?a2 ; :includesSensorData ?data ; :includesSensedRegion ?r2 .
+  FILTER (?r1 != ?r2 && STR(?a1) < STR(?a2)) }
+
+#? first_hand : which agents have sensed something with a sensor of their own?
+SELECT ?agent ?sensor WHERE {
+  ?e :includesStanceHolder ?agent ; :includesSensor ?sensor . FILTER (?sensor = ?agent || EXISTS { ?agent :embedsSensor ?sensor }) }
+
+#? disputed : towards which situations do agents have stances in different modes, and who are they?
+SELECT ?situation ?a1 ?m1 ?a2 ?m2 WHERE {
+  ?s1 :includesStanceHolder ?a1 ; :includesContent ?situation ; :includesEpistemicMode ?m1 .
+  ?s2 :includesStanceHolder ?a2 ; :includesContent ?situation ; :includesEpistemicMode ?m2 .
+  FILTER (?m1 != ?m2 && STR(?a1) < STR(?a2)) }
+
+#? no_evidence : which stances state no evidence?
+SELECT ?stance ?content WHERE { ?stance :includesContent ?content .
+  FILTER NOT EXISTS { ?stance :includesEvidence|:includesSensingEvent|:includesSensorData ?e } }
 
 #? but_for : which causations have a counterfactual alternative, and which variable is set in it?
 SELECT ?causation ?alternative ?variable WHERE {
