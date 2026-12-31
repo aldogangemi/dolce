@@ -1,10 +1,10 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-sosa.ttl> a owl:Ontology ;
+<http://www.ontologydesignpatterns.org/ont/epistemiccausal/epicaus2sosa.ttl> a owl:Ontology ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> , <http://www.w3.org/ns/sosa/> ;
     rdfs:label "Alignment of SOSA with EpistemicCausal"@en ;
     rdfs:comment """A SOSA observation is an act: here, the sensing event whose data an agent interprets in an epistemic sensing. The sensing then takes its sensor, sensed entity and method from the observation.
