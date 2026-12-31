@@ -1,12 +1,12 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> a owl:Ontology ;
-    owl:versionIRI <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal/0.3/EpistemicCausal.owl> ;
+<http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl> a owl:Ontology ;
+    owl:versionIRI <http://www.ontologydesignpatterns.org/ont/epistemiccausal/0.3/EpistemicCausal.owl> ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
     owl:versionInfo "0.3 (December 2026): third draft, over DUL 4.7.1. Since 0.3, denying is a belief about a belief, a counterfactual is about a causation, the comments of the short forms say what they lose, and the module covers Event-Model-F (causality and correlation) and the causal pattern of Jaimini et al. Since 0.2: A stance can be about a situation (belief) or about a description (assumption), and never implies truth; sensors yield data, which agents interpret; useful parts of Conceptualization.owl." ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
