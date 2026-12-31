@@ -1,0 +1,41 @@
+# Translations from and to the two earlier patterns. Each query starts with '#? name'; tests/run_tests.py checks them.
+PREFIX : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+PREFIX fcau: <http://events.semantic-multimedia.org/ontology/2010/12/05/Causality.owl#>
+PREFIX fcor: <http://events.semantic-multimedia.org/ontology/2010/12/05/Correlation.owl#>
+PREFIX cp: <http://purl.org/net/causal/>
+PREFIX cpc: <http://purl.org/net/causal/#>
+
+#? from_f_causality : a causality situation of Event-Model-F as a causation. The role must be defined by the pattern that the situation satisfies.
+CONSTRUCT { ?s a :Causation ; :includesCause ?c ; :includesEffect ?e ; :includesJustification ?j . }
+WHERE { ?s a fcau:EventCausalitySituation ; dul:satisfies ?p ; dul:includesEvent ?c , ?e .
+  ?p dul:defines ?rc , ?re . ?rc a fcau:Cause . ?re a fcau:Effect . ?c dul:isClassifiedBy ?rc . ?e dul:isClassifiedBy ?re .
+  OPTIONAL { ?s dul:includesObject ?j . ?p dul:defines ?rj . ?rj a fcau:Justification . ?j dul:isClassifiedBy ?rj } }
+
+#? from_f_correlation : a correlation situation of Event-Model-F as a correlation.
+CONSTRUCT { ?s a :Correlation ; :includesCorrelate ?c ; :includesJustification ?j . }
+WHERE { ?s a fcor:EventCorrelationSituation ; dul:satisfies ?p ; dul:includesEvent ?c . ?p dul:defines ?rc . ?rc a fcor:Correlate . ?c dul:isClassifiedBy ?rc .
+  OPTIONAL { ?s dul:includesObject ?j . ?p dul:defines ?rj . ?rj a fcor:Justification . ?j dul:isClassifiedBy ?rj } }
+
+#? to_f_causality : a causation between events, with its justification or else its causal model, in Event-Model-F.
+CONSTRUCT { ?s a fcau:EventCausalitySituation ; dul:satisfies _:p ; dul:includesEvent ?c , ?e ; dul:includesObject ?j .
+  _:p a fcau:EventCausalityPattern ; dul:defines _:rc , _:re , _:rj . _:rc a fcau:Cause . _:re a fcau:Effect . _:rj a fcau:Justification .
+  ?c dul:isClassifiedBy _:rc . ?e dul:isClassifiedBy _:re . ?j dul:isClassifiedBy _:rj . }
+WHERE { ?s :includesCause ?c ; :includesEffect ?e . ?c a dul:Event . ?e a dul:Event .
+  OPTIONAL { ?s :includesJustification ?j1 } OPTIONAL { ?s :satisfiesCausalModel ?j2 } BIND (COALESCE(?j1, ?j2) AS ?j) FILTER (BOUND(?j)) }
+
+#? from_causal_pattern_concrete : a Causes between concrete events as a causation.
+CONSTRUCT { ?s a :Causation ; :includesCause ?c ; :includesEffect ?e ; :includesIntermediary ?m ; :hasEffectWeight ?w . }
+WHERE { ?s cp:hasTreatment ?c ; cp:hasOutcome ?e . ?c a cpc:ConcreteEvent . ?e a cpc:ConcreteEvent .
+  OPTIONAL { ?s cp:hasMediator ?m } OPTIONAL { ?s cp:hasEffectWeight ?w } }
+
+#? from_causal_pattern_abstract : a Causes between abstract events as a causality.
+CONSTRUCT { ?s a :Causality ; :includesCauseType ?c ; :includesEffectType ?e ; :includesMediatorType ?m ; :hasEffectWeight ?w . }
+WHERE { ?s cp:hasTreatment ?c ; cp:hasOutcome ?e . ?c a cpc:AbstractEvent . ?e a cpc:AbstractEvent .
+  OPTIONAL { ?s cp:hasMediator ?m } OPTIONAL { ?s cp:hasEffectWeight ?w } }
+
+#? to_causal_pattern : causations between events and causalities, in the pattern of Jaimini et al.
+CONSTRUCT { ?s a cpc:Causes ; cp:hasTreatment ?c ; cp:hasOutcome ?e ; cp:hasMediator ?m ; cp:hasEffectWeight ?w . ?c a ?k . ?e a ?k . ?m a ?k . }
+WHERE { { ?s :includesCause ?c ; :includesEffect ?e . ?c a dul:Event . ?e a dul:Event . BIND (cpc:ConcreteEvent AS ?k) OPTIONAL { ?s :includesIntermediary ?m } }
+  UNION { ?s :includesCauseType ?c ; :includesEffectType ?e . BIND (cpc:AbstractEvent AS ?k) OPTIONAL { ?s :includesMediatorType ?m } }
+  OPTIONAL { ?s :hasEffectWeight ?w } }

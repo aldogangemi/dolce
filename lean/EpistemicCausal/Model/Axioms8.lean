@@ -7,6 +7,93 @@ open DUL.Kit DOLCE.Kit
 -- the exact-cardinality proofs are large terms; elaboration needs more than the default budget
 set_option maxHeartbeats 1000000
 
+/-- `range(ec:isCausedBy) = (Event ⊔ Situation)` -/
+theorem ax_ec_isCausedBy_range : ∀ x y, ec_isCausedBy x y → (Event y ∨ Situation y) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_ec_isCausedBy) (D := (m_Event ||| m_Situation)) (by decide +kernel) x y h))
+/-- `range(ec:isInterventionalVariantOf) = ec:CausalModel` -/
+theorem ax_ec_isInterventionalVariantOf_range : ∀ x y, ec_isInterventionalVariantOf x y → ec_CausalModel y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_isInterventionalVariantOf) (D := m_ec_CausalModel) (by decide +kernel) x y h
+/-- `range(ec:knows) = Situation` -/
+theorem ax_ec_knows_range : ∀ x y, ec_knows x y → Situation y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_knows) (D := m_Situation) (by decide +kernel) x y h
+/-- `range(ec:requiresCircumstance) = Description` -/
+theorem ax_ec_requiresCircumstance_range : ∀ x y, ec_requiresCircumstance x y → Description y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_requiresCircumstance) (D := m_Description) (by decide +kernel) x y h
+/-- `range(ec:satisfiesCausalModel) = ec:CausalModel` -/
+theorem ax_ec_satisfiesCausalModel_range : ∀ x y, ec_satisfiesCausalModel x y → ec_CausalModel y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_satisfiesCausalModel) (D := m_ec_CausalModel) (by decide +kernel) x y h
+/-- `range(ec:setsVariable) = ec:CausalVariable` -/
+theorem ax_ec_setsVariable_range : ∀ x y, ec_setsVariable x y → ec_CausalVariable y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_setsVariable) (D := m_ec_CausalVariable) (by decide +kernel) x y h
+/-- `range(ec:yieldsData) = InformationEntity` -/
+theorem ax_ec_yieldsData_range : ∀ x y, ec_yieldsData x y → InformationEntity y :=
+  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_ec_yieldsData) (D := m_InformationEntity) (by decide +kernel) x y h
+/-- `ec:adopts ⊑ ec:assumes` -/
+theorem ax_ec_adopts_sub_ec_assumes : ∀ x y, ec_adopts x y → ec_assumes x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_adopts) (S := rl_ec_assumes) (by decide +kernel)
+/-- `ec:assumes ⊑ ec:hasStanceTowards` -/
+theorem ax_ec_assumes_sub_ec_hasStanceTowards : ∀ x y, ec_assumes x y → ec_hasStanceTowards x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_assumes) (S := rl_ec_hasStanceTowards) (by decide +kernel)
+/-- `ec:believes ⊑ ec:hasStanceTowards` -/
+theorem ax_ec_believes_sub_ec_hasStanceTowards : ∀ x y, ec_believes x y → ec_hasStanceTowards x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_believes) (S := rl_ec_hasStanceTowards) (by decide +kernel)
+/-- `ec:causes ⊑ ec:isCausallyUpstreamOf` -/
+theorem ax_ec_causes_sub_ec_isCausallyUpstreamOf : ∀ x y, ec_causes x y → ec_isCausallyUpstreamOf x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_causes) (S := rl_ec_isCausallyUpstreamOf) (by decide +kernel)
+/-- `ec:embedsSensor ⊑ hasConstituent` -/
+theorem ax_ec_embedsSensor_sub_hasConstituent : ∀ x y, ec_embedsSensor x y → hasConstituent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_embedsSensor) (S := rl_hasConstituent) (by decide +kernel)
+/-- `ec:hasEffectWeight ⊑ hasRegion` -/
+theorem ax_ec_hasEffectWeight_sub_hasRegion : ∀ x y, ec_hasEffectWeight x y → hasRegion x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_hasEffectWeight) (S := rl_hasRegion) (by decide +kernel)
+/-- `ec:hasInputVariable ⊑ usesConcept` -/
+theorem ax_ec_hasInputVariable_sub_usesConcept : ∀ x y, ec_hasInputVariable x y → usesConcept x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_hasInputVariable) (S := rl_usesConcept) (by decide +kernel)
+/-- `ec:hasMechanism ⊑ hasComponent` -/
+theorem ax_ec_hasMechanism_sub_hasComponent : ∀ x y, ec_hasMechanism x y → hasComponent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_hasMechanism) (S := rl_hasComponent) (by decide +kernel)
+/-- `ec:hasOutputVariable ⊑ usesConcept` -/
+theorem ax_ec_hasOutputVariable_sub_usesConcept : ∀ x y, ec_hasOutputVariable x y → usesConcept x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_hasOutputVariable) (S := rl_usesConcept) (by decide +kernel)
+/-- `ec:hasStanceTowards ⊑ conceptualizes` -/
+theorem ax_ec_hasStanceTowards_sub_conceptualizes : ∀ x y, ec_hasStanceTowards x y → conceptualizes x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_hasStanceTowards) (S := rl_conceptualizes) (by decide +kernel)
+/-- `ec:includesAlternativeCausation ⊑ isSettingFor` -/
+theorem ax_ec_includesAlternativeCausation_sub_isSettingFor : ∀ x y, ec_includesAlternativeCausation x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesAlternativeCausation) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesAssociatedVariable ⊑ isSettingFor` -/
+theorem ax_ec_includesAssociatedVariable_sub_isSettingFor : ∀ x y, ec_includesAssociatedVariable x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesAssociatedVariable) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesAssumption ⊑ isSettingFor` -/
+theorem ax_ec_includesAssumption_sub_isSettingFor : ∀ x y, ec_includesAssumption x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesAssumption) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesCause ⊑ isSettingFor` -/
+theorem ax_ec_includesCause_sub_isSettingFor : ∀ x y, ec_includesCause x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesCause) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesCauseType ⊑ isSettingFor` -/
+theorem ax_ec_includesCauseType_sub_isSettingFor : ∀ x y, ec_includesCauseType x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesCauseType) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesConsideredCausation ⊑ isSettingFor` -/
+theorem ax_ec_includesConsideredCausation_sub_isSettingFor : ∀ x y, ec_includesConsideredCausation x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesConsideredCausation) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesContent ⊑ isSettingFor` -/
+theorem ax_ec_includesContent_sub_isSettingFor : ∀ x y, ec_includesContent x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesContent) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesCorrelate ⊑ isSettingFor` -/
+theorem ax_ec_includesCorrelate_sub_isSettingFor : ∀ x y, ec_includesCorrelate x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesCorrelate) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesDeniedBelief ⊑ ec:includesContent` -/
+theorem ax_ec_includesDeniedBelief_sub_ec_includesContent : ∀ x y, ec_includesDeniedBelief x y → ec_includesContent x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesDeniedBelief) (S := rl_ec_includesContent) (by decide +kernel)
+/-- `ec:includesEffect ⊑ isSettingFor` -/
+theorem ax_ec_includesEffect_sub_isSettingFor : ∀ x y, ec_includesEffect x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesEffect) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesEffectType ⊑ isSettingFor` -/
+theorem ax_ec_includesEffectType_sub_isSettingFor : ∀ x y, ec_includesEffectType x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesEffectType) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesEnabled ⊑ isSettingFor` -/
+theorem ax_ec_includesEnabled_sub_isSettingFor : ∀ x y, ec_includesEnabled x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesEnabled) (S := rl_isSettingFor) (by decide +kernel)
 /-- `ec:includesEnabler ⊑ isSettingFor` -/
 theorem ax_ec_includesEnabler_sub_isSettingFor : ∀ x y, ec_includesEnabler x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesEnabler) (S := rl_isSettingFor) (by decide +kernel)
@@ -19,6 +106,15 @@ theorem ax_ec_includesEvidence_sub_isSettingFor : ∀ x y, ec_includesEvidence x
 /-- `ec:includesIntermediary ⊑ isSettingFor` -/
 theorem ax_ec_includesIntermediary_sub_isSettingFor : ∀ x y, ec_includesIntermediary x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesIntermediary) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesJustification ⊑ includesObject` -/
+theorem ax_ec_includesJustification_sub_includesObject : ∀ x y, ec_includesJustification x y → includesObject x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesJustification) (S := rl_includesObject) (by decide +kernel)
+/-- `ec:includesMediatorType ⊑ isSettingFor` -/
+theorem ax_ec_includesMediatorType_sub_isSettingFor : ∀ x y, ec_includesMediatorType x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesMediatorType) (S := rl_isSettingFor) (by decide +kernel)
+/-- `ec:includesMissedEffect ⊑ isSettingFor` -/
+theorem ax_ec_includesMissedEffect_sub_isSettingFor : ∀ x y, ec_includesMissedEffect x y → isSettingFor x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesMissedEffect) (S := rl_isSettingFor) (by decide +kernel)
 /-- `ec:includesPopulation ⊑ isSettingFor` -/
 theorem ax_ec_includesPopulation_sub_isSettingFor : ∀ x y, ec_includesPopulation x y → isSettingFor x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesPopulation) (S := rl_isSettingFor) (by decide +kernel)
@@ -52,6 +148,9 @@ theorem ax_ec_includesSetVariable_sub_isSettingFor : ∀ x y, ec_includesSetVari
 /-- `ec:includesStanceHolder ⊑ includesAgent` -/
 theorem ax_ec_includesStanceHolder_sub_includesAgent : ∀ x y, ec_includesStanceHolder x y → includesAgent x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_includesStanceHolder) (S := rl_includesAgent) (by decide +kernel)
+/-- `ec:instantiatesAssociation ⊑ associatedWith` -/
+theorem ax_ec_instantiatesAssociation_sub_associatedWith : ∀ x y, ec_instantiatesAssociation x y → associatedWith x y :=
+  DOLCE.Kit.subpropL (n := N) (R := rl_ec_instantiatesAssociation) (S := rl_associatedWith) (by decide +kernel)
 /-- `ec:instantiatesCausality ⊑ associatedWith` -/
 theorem ax_ec_instantiatesCausality_sub_associatedWith : ∀ x y, ec_instantiatesCausality x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_instantiatesCausality) (S := rl_associatedWith) (by decide +kernel)
@@ -64,9 +163,6 @@ theorem ax_ec_isCausallyUpstreamOf_sub_precedes : ∀ x y, ec_isCausallyUpstream
 /-- `ec:isCausedBy ⊑ associatedWith` -/
 theorem ax_ec_isCausedBy_sub_associatedWith : ∀ x y, ec_isCausedBy x y → associatedWith x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_isCausedBy) (S := rl_associatedWith) (by decide +kernel)
-/-- `ec:isCounterfactualTo ⊑ associatedWith` -/
-theorem ax_ec_isCounterfactualTo_sub_associatedWith : ∀ x y, ec_isCounterfactualTo x y → associatedWith x y :=
-  DOLCE.Kit.subpropL (n := N) (R := rl_ec_isCounterfactualTo) (S := rl_associatedWith) (by decide +kernel)
 /-- `ec:isInterventionalVariantOf ⊑ isRelatedToDescription` -/
 theorem ax_ec_isInterventionalVariantOf_sub_isRelatedToDescription : ∀ x y, ec_isInterventionalVariantOf x y → isRelatedToDescription x y :=
   DOLCE.Kit.subpropL (n := N) (R := rl_ec_isInterventionalVariantOf) (S := rl_isRelatedToDescription) (by decide +kernel)
@@ -88,9 +184,12 @@ theorem ax_ec_yieldsData_sub_associatedWith : ∀ x y, ec_yieldsData x y → ass
 /-- `ec:causes ≡ ec:isCausedBy⁻` -/
 theorem ax_ec_causes_inv_ec_isCausedBy : ∀ x y, ec_causes x y ↔ ec_isCausedBy y x :=
   DOLCE.Kit.inverseE (n := N) (R := rl_ec_causes) (S := rl_ec_isCausedBy) (ER := el_rl_ec_causes) (ES := el_rl_ec_isCausedBy) (by decide +kernel) (by decide +kernel)
-/-- `Irreflexive(ec:isCounterfactualTo)` -/
-theorem ax_ec_isCounterfactualTo_irrefl : ∀ x, ¬ ec_isCounterfactualTo x x :=
-  DOLCE.Kit.irreflL (n := N) (R := rl_ec_isCounterfactualTo) (by decide +kernel)
+/-- `Irreflexive(ec:includesConsideredCausation)` -/
+theorem ax_ec_includesConsideredCausation_irrefl : ∀ x, ¬ ec_includesConsideredCausation x x :=
+  DOLCE.Kit.irreflL (n := N) (R := rl_ec_includesConsideredCausation) (by decide +kernel)
+/-- `Irreflexive(ec:includesDeniedBelief)` -/
+theorem ax_ec_includesDeniedBelief_irrefl : ∀ x, ¬ ec_includesDeniedBelief x x :=
+  DOLCE.Kit.irreflL (n := N) (R := rl_ec_includesDeniedBelief) (by decide +kernel)
 /-- `Irreflexive(ec:isInterventionalVariantOf)` -/
 theorem ax_ec_isInterventionalVariantOf_irrefl : ∀ x, ¬ ec_isInterventionalVariantOf x x :=
   DOLCE.Kit.irreflL (n := N) (R := rl_ec_isInterventionalVariantOf) (by decide +kernel)

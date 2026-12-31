@@ -95,58 +95,80 @@ theorem sensor_and_agent :
     (by decide +kernel : Model.ec_Sensor smart_sensor),
     (by decide +kernel : Model.Agent smart_sensor)⟩
 
-/-- **Belief and assumption.** Bob and a fact checker have opposite beliefs about one situation. Carol assumes the theory that this situation
-satisfies, and has no stance towards the situation. -/
-theorem assuming_is_not_believing :
-    ∃ (E : Type) (_ : TheoryWithKeysEc E Lit) (s t u a b c p d m n : E),
+/-- **Belief, denial and assumption.** Bob believes in a plot. A fact checker denies Bob's belief: this is a belief too, but about the belief and
+not about the plot. Carol assumes the theory that the plot satisfies. Neither the checker nor Carol has a stance towards the plot. -/
+theorem denying_and_assuming_are_not_believing :
+    ∃ (E : Type) (_ : TheoryWithKeysEc E Lit) (s t u a b c p d : E),
       ec_includesStanceHolder (L := Lit) s a ∧
       ec_includesStanceHolder (L := Lit) t b ∧
       a ≠ b ∧
       ec_includesContent (L := Lit) s p ∧
-      ec_includesContent (L := Lit) t p ∧
-      ec_includesEpistemicMode (L := Lit) s m ∧
-      ec_includesEpistemicMode (L := Lit) t n ∧
-      m ≠ n ∧
       ec_Belief (L := Lit) s ∧
+      ¬ ec_MetaBelief (L := Lit) s ∧
+      ec_includesDeniedBelief (L := Lit) t s ∧
+      ec_Denial (L := Lit) t ∧
       ec_Belief (L := Lit) t ∧
+      ¬ ec_includesContent (L := Lit) t p ∧
+      ¬ ec_hasStanceTowards (L := Lit) b p ∧
       ec_includesStanceHolder (L := Lit) u c ∧
       ec_includesContent (L := Lit) u d ∧
       satisfies (L := Lit) p d ∧
       ec_Assumption (L := Lit) u ∧
       ¬ ec_Belief (L := Lit) u ∧
-      ¬ ec_hasStanceTowards (L := Lit) c p ∧
-      ¬ ec_believes (L := Lit) b p :=
-  ⟨Model.E, Model.model, bob_on_plot, checker_on_plot, carol_on_theory, bob, checker, carol, plot, plot_theory, believing, denying,
+      ¬ ec_hasStanceTowards (L := Lit) c p :=
+  ⟨Model.E, Model.model, bob_on_plot, checker_on_plot, carol_on_theory, bob, checker, carol, plot, plot_theory,
     (by decide +kernel : Model.ec_includesStanceHolder bob_on_plot bob),
     (by decide +kernel : Model.ec_includesStanceHolder checker_on_plot checker),
     (by decide +kernel : bob ≠ checker),
     (by decide +kernel : Model.ec_includesContent bob_on_plot plot),
-    (by decide +kernel : Model.ec_includesContent checker_on_plot plot),
-    (by decide +kernel : Model.ec_includesEpistemicMode bob_on_plot believing),
-    (by decide +kernel : Model.ec_includesEpistemicMode checker_on_plot denying),
-    (by decide +kernel : believing ≠ denying),
     (by decide +kernel : Model.ec_Belief bob_on_plot),
+    (by decide +kernel : ¬ Model.ec_MetaBelief bob_on_plot),
+    (by decide +kernel : Model.ec_includesDeniedBelief checker_on_plot bob_on_plot),
+    (by decide +kernel : Model.ec_Denial checker_on_plot),
     (by decide +kernel : Model.ec_Belief checker_on_plot),
+    (by decide +kernel : ¬ Model.ec_includesContent checker_on_plot plot),
+    (by decide +kernel : ¬ Model.ec_hasStanceTowards checker plot),
     (by decide +kernel : Model.ec_includesStanceHolder carol_on_theory carol),
     (by decide +kernel : Model.ec_includesContent carol_on_theory plot_theory),
     (by decide +kernel : Model.satisfies plot plot_theory),
     (by decide +kernel : Model.ec_Assumption carol_on_theory),
     (by decide +kernel : ¬ Model.ec_Belief carol_on_theory),
-    (by decide +kernel : ¬ Model.ec_hasStanceTowards carol plot),
-    (by decide +kernel : ¬ Model.ec_believes checker plot)⟩
+    (by decide +kernel : ¬ Model.ec_hasStanceTowards carol plot)⟩
 
-/-- A causation can be counterfactual, as it need not be the case. -/
-theorem counterfactual_causation :
-    ∃ (E : Type) (_ : TheoryWithKeysEc E Lit) (s b : E),
-      ec_Causation (L := Lit) s ∧
+/-- **Counterfactuals are on a meta-level.** A counterfactual situation is about a causation and has a missed effect. It is not a causation, and
+the cause does not cause the missed effect. -/
+theorem missed_effect :
+    ∃ (E : Type) (_ : TheoryWithKeysEc E Lit) (s k c m : E),
       ec_CounterfactualSituation (L := Lit) s ∧
-      ec_Causation (L := Lit) b ∧
-      ¬ ec_CounterfactualSituation (L := Lit) b :=
-  ⟨Model.E, Model.model, would_have_happened, brick_breaks_window,
-    (by decide +kernel : Model.ec_Causation would_have_happened),
-    (by decide +kernel : Model.ec_CounterfactualSituation would_have_happened),
-    (by decide +kernel : Model.ec_Causation brick_breaks_window),
-    (by decide +kernel : ¬ Model.ec_CounterfactualSituation brick_breaks_window)⟩
+      ec_includesConsideredCausation (L := Lit) s k ∧
+      ec_includesCause (L := Lit) k c ∧
+      ec_includesMissedEffect (L := Lit) s m ∧
+      ¬ ec_Causation (L := Lit) s ∧
+      ¬ ec_causes (L := Lit) c m :=
+  ⟨Model.E, Model.model, without_brick, brick_breaks_window, brick_flies, window_stays_intact,
+    (by decide +kernel : Model.ec_CounterfactualSituation without_brick),
+    (by decide +kernel : Model.ec_includesConsideredCausation without_brick brick_breaks_window),
+    (by decide +kernel : Model.ec_includesCause brick_breaks_window brick_flies),
+    (by decide +kernel : Model.ec_includesMissedEffect without_brick window_stays_intact),
+    (by decide +kernel : ¬ Model.ec_Causation without_brick),
+    (by decide +kernel : ¬ Model.ec_causes brick_flies window_stays_intact)⟩
+
+/-- Correlated events need not cause each other. -/
+theorem correlation_is_not_causation :
+    ∃ (E : Type) (_ : TheoryWithKeysEc E Lit) (s a b : E),
+      ec_Correlation (L := Lit) s ∧
+      ec_includesCorrelate (L := Lit) s a ∧
+      ec_includesCorrelate (L := Lit) s b ∧
+      a ≠ b ∧
+      ¬ ec_isCausallyUpstreamOf (L := Lit) a b ∧
+      ¬ ec_isCausallyUpstreamOf (L := Lit) b a :=
+  ⟨Model.E, Model.model, needle_and_storm, needle_falls, storm,
+    (by decide +kernel : Model.ec_Correlation needle_and_storm),
+    (by decide +kernel : Model.ec_includesCorrelate needle_and_storm needle_falls),
+    (by decide +kernel : Model.ec_includesCorrelate needle_and_storm storm),
+    (by decide +kernel : needle_falls ≠ storm),
+    (by decide +kernel : ¬ Model.ec_isCausallyUpstreamOf needle_falls storm),
+    (by decide +kernel : ¬ Model.ec_isCausallyUpstreamOf storm needle_falls)⟩
 
 /-- A stance need not be an attribution or a classification. -/
 theorem stance_not_attribution :

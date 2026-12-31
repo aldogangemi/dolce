@@ -28,4 +28,13 @@ ex:badSurgeryAdds a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInte
 ex:gz a :CausalMechanism ; :hasInputVariable ex:x ; :hasOutputVariable ex:z .
 ex:badReversed a :Causality ; rdfs:comment "BackedCausalityShape" ; :includesCauseType ex:z ; :includesEffectType ex:x ; :satisfiesCausalModel ex:m .
 ex:a a dul:Event . ex:b a dul:Event . ex:e a dul:Event .
+ex:doX a :InterventionalModel ; :isInterventionalVariantOf ex:m ; :setsVariable ex:x ; :hasMechanism ex:sx , ex:fy , ex:fz .
+ex:sx a :CausalMechanism ; :hasOutputVariable ex:x .
+ex:aCausesE a :Causation ; :includesCause ex:a ; :includesEffect ex:e ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:m .
+ex:badNothingMissed a :CounterfactualSituation ; rdfs:comment "CounterfactualShape" ; :includesConsideredCausation ex:aCausesE ; :includesMissedEffect ex:e ;
+    :satisfiesCausalModel ex:doX .
+ex:otherModel a :CausalModel ; :hasMechanism ex:fz . ex:doOther a :InterventionalModel ; :isInterventionalVariantOf ex:otherModel ; :setsVariable ex:x ;
+    :hasMechanism ex:sx , ex:fz .
+ex:badOtherModel a :CounterfactualSituation ; rdfs:comment "CounterfactualShape" ; :includesConsideredCausation ex:aCausesE ; :satisfiesCausalModel ex:doOther .
 ex:badTwoCauses a :Causation ; rdfs:comment "OneCauseShape" ; :includesCause ex:a , ex:b ; :includesEffect ex:e ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:m .
+ex:badWeight a :EffectWeight ; rdfs:comment "WeightShape" ; dul:hasRegionDataValue 0.95 .

@@ -21,8 +21,9 @@ shx:OneTypeShape a sh:NodeShape ; sh:targetClass :Causality ;
     sh:property [ sh:path :includesCauseType ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path :includesEffectType ; sh:minCount 1 ; sh:maxCount 1 ] ,
       [ sh:path :satisfiesCausalModel ; sh:minCount 1 ] .
 
-shx:OneContentShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing , :Belief , :Assumption , :EvidencedStance ;
-    sh:property [ sh:path :includesStanceHolder ; sh:minCount 1 ; sh:maxCount 1 ] , [ sh:path :includesContent ; sh:minCount 1 ; sh:maxCount 1 ] ,
+shx:OneContentShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing , :Belief , :MetaBelief , :Denial , :Assumption , :EvidencedStance ;
+    sh:property [ sh:path :includesStanceHolder ; sh:minCount 1 ; sh:maxCount 1 ] ,
+      [ sh:path [ sh:alternativePath ( :includesContent :includesDeniedBelief ) ] ; sh:minCount 1 ; sh:maxCount 1 ] ,
       [ sh:path :includesEpistemicMode ; sh:minCount 1 ; sh:maxCount 1 ] .
 
 # Pearl's hierarchy: a claim needs evidence of its own level, or a stated assumption.
@@ -62,6 +63,21 @@ shx:SurgeryShape a sh:NodeShape ; sh:targetClass :InterventionalModel ;
         sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:isInterventionalVariantOf ?m ; ec:hasMechanism ?value . ?value ec:hasOutputVariable ?y .
             FILTER NOT EXISTS { $this ec:setsVariable ?y } FILTER NOT EXISTS { ?m ec:hasMechanism ?value } }""" ] .
+
+# A counterfactual situation is about one causation, varies its model, and has missed effects that differ from its effect.
+shx:CounterfactualShape a sh:NodeShape ; sh:targetClass :CounterfactualSituation ;
+    sh:property [ sh:path :includesConsideredCausation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [ sh:message "A missed effect is not the effect of the considered causation."@en ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:select """SELECT $this ?value WHERE { $this ec:includesMissedEffect ?value ; ec:includesConsideredCausation/ec:includesEffect ?value }""" ] ,
+      [ sh:message "A counterfactual situation satisfies an interventional variant of the causal model of the considered causation."@en ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:select """SELECT $this WHERE { $this ec:includesConsideredCausation ?c .
+            FILTER NOT EXISTS { $this ec:satisfiesCausalModel/ec:isInterventionalVariantOf ?m . ?c ec:satisfiesCausalModel ?m } }""" ] .
+
+# A weight says what it measures.
+shx:WeightShape a sh:NodeShape ; sh:targetClass :EffectWeight ;
+    sh:property [ sh:path dul:isParametrizedBy ; sh:minCount 1 ; sh:message "An effect weight must state its estimand, e.g. the total causal effect."@en ] .
 
 # A causality is backed by mechanisms of its model. Approximate: SPARQL paths cannot be confined to one model, so for
 # chains of three or more mechanisms the middle ones may belong to another model.

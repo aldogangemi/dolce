@@ -8,7 +8,7 @@ universe u v
 variable {E : Type u} {L : Type v} [EpistemicCausal.TheoryEc E L]
 open DUL.Signature DUL.PropertyHierarchy DUL.Inverses DUL.Chains
 open EpistemicCausal.SignatureEc EpistemicCausal.TaxonomyEc EpistemicCausal.DefinitionsEc EpistemicCausal.DisjointnessEc
-open EpistemicCausal.DomainRangeEc EpistemicCausal.PropertyHierarchyEc EpistemicCausal.ChainsEc
+open EpistemicCausal.DomainRangeEc EpistemicCausal.PropertyCharacteristicsEc EpistemicCausal.PropertyHierarchyEc EpistemicCausal.ChainsEc
 
 /-- Every stance is a belief, about a situation, or an assumption, about a description or a concept. -/
 theorem belief_or_assumption (s : E) (h : ec_EpistemicStance (L := L) s) :
@@ -18,6 +18,26 @@ theorem belief_or_assumption (s : E) (h : ec_EpistemicStance (L := L) s) :
   · exact .inr ((ec_Assumption_def s).2 ⟨h, c, hc, .inl h1⟩)
   · exact .inr ((ec_Assumption_def s).2 ⟨h, c, hc, .inr h1⟩)
   · exact .inl ((ec_Belief_def s).2 ⟨h, c, hc, h1⟩)
+
+/-- A meta-belief is a belief, because a stance is a situation. -/
+theorem metabelief_is_belief (s : E) (h : ec_MetaBelief (L := L) s) : ec_Belief (L := L) s := by
+  obtain ⟨hs, b, hb, hB⟩ := (ec_MetaBelief_def s).1 h
+  exact (ec_Belief_def s).2 ⟨hs, b, hb, DUL.Taxonomy.TimeIndexedRelation_sub_Situation b (ec_EpistemicStance_sub_TimeIndexedRelation b hB)⟩
+
+/-- **A denial is a belief about a belief.** It is a meta-belief, a meta-belief is a belief, and what it is about is not itself. -/
+theorem denial_is_metabelief (s : E) (h : ec_Denial (L := L) s) :
+    ec_MetaBelief (L := L) s ∧ ec_Belief (L := L) s ∧ ∃ b, ec_Belief (L := L) b ∧ ec_includesContent (L := L) s b ∧ b ≠ s := by
+  obtain ⟨hs, b, hb, hB⟩ := (ec_Denial_def s).1 h
+  have hc := ec_includesDeniedBelief_sub_ec_includesContent s b hb
+  have hE := ((ec_Belief_def b).1 hB).1
+  have hm : ec_MetaBelief (L := L) s := (ec_MetaBelief_def s).2 ⟨hs, b, hc, hE⟩
+  exact ⟨hm, metabelief_is_belief s hm, b, hB, hc, fun e => ec_includesDeniedBelief_irrefl s (e ▸ hb)⟩
+
+/-- A counterfactual situation is about a causation, which is in its setting, and not about itself. -/
+theorem counterfactual_about_causation (s : E) (h : ec_CounterfactualSituation (L := L) s) :
+    ∃ c, ec_Causation (L := L) c ∧ isSettingFor (L := L) s c ∧ c ≠ s := by
+  obtain ⟨c, hc, hC⟩ := ec_CounterfactualSituation_sub_some_ec_includesConsideredCausation_ec_Causation s h
+  exact ⟨c, hC, ec_includesConsideredCausation_sub_isSettingFor s c hc, fun e => ec_includesConsideredCausation_irrefl s (e ▸ hc)⟩
 
 /-- If the content of a stance is a description, whatever situation satisfies it is in the scope of the stance. Nothing
 follows about the holder's belief in that situation: `Independence.assuming_is_not_believing`. -/

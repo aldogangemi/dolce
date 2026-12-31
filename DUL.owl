@@ -110,6 +110,7 @@ In 4.7, revisions suggested by the developers of the SOMA ontology (cf. RELEASE_
 In 4.7.1, the range of conceptualizes, and the domain of isConceptualizedBy, include Situation besides SocialObject.
 - Situation is not a subclass of SocialObject since 4.0, but the comment of conceptualizes kept situations among the examples. Until 4.7, a conceptualized situation was inferred to be a SocialObject, which is inconsistent if it is also e.g. an Event.
 - Removed the reference to Conceptualization.owl, which is not supported anymore.
+- The comments of isClassifiedBy, classifies and hasPart warn about what a short form loses, when it is inferred from a situation (Classification, Parthood).
 - The version number in owl:versionInfo is now a string, because 4.7.1 is not a decimal.
 </owl:versionInfo>
     </owl:Ontology>
@@ -250,7 +251,7 @@ E.g. the collection of vintage saxophones is characterized by the Concept &apos;
         <owl:inverseOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Entity"/>
-        <rdfs:comment>A relation between a Concept and an Entity, e.g. the Role &apos;student&apos; classifies a Person &apos;John&apos;.</rdfs:comment>
+        <rdfs:comment>A relation between a Concept and an Entity, e.g. the Role &apos;student&apos; classifies a Person &apos;John&apos;. See isClassifiedBy for what is lost with respect to a Classification.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">classifica</rdfs:label>
         <rdfs:label xml:lang="en">classifies</rdfs:label>
@@ -764,7 +765,7 @@ In DUL, we adopt pattern #1 for partOf, and pattern #2 for properPartOf, which s
 
 Subproperties and restrictions can be used to specialize hasPart for objects, events, etc.
 
-For time-indexed parthood, see Parthood.
+For time-indexed parthood, see Parthood. When hasPart is inferred from a Parthood, it is a short form that drops the time: it means &apos;in some Parthood&apos;. Transitivity can then join parts that were never parts at the same time, and nothing says that the situation is the case. When this matters, use Parthood.
 </rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="it">ha parte</rdfs:label>
@@ -1320,7 +1321,8 @@ If a reflexivity exists in general, it rather concerns its realisation, which is
             <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isEntityIncludedIn"/>
             <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesConcept"/>
         </owl:propertyChainAxiom>
-        <rdfs:comment>A relation between a Concept and an Entity, e.g. &apos;John is considered a typical rude man&apos;; your last concert constitutes the achievement of a lifetime; &apos;20-year-old means she&apos;s mature enough&apos;.</rdfs:comment>
+        <rdfs:comment>A relation between a Concept and an Entity, e.g. &apos;John is considered a typical rude man&apos;; your last concert constitutes the achievement of a lifetime; &apos;20-year-old means she&apos;s mature enough&apos;.
+It can be a short form of a Classification. A short form drops the other arguments of the situation, here the time: it means &apos;in some Classification&apos;, so that two such relations need not hold together, and it does not say that the situation is the case. When this matters, use Classification.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <rdfs:label xml:lang="en">is classified by</rdfs:label>
         <rdfs:label xml:lang="it">è classificato da</rdfs:label>

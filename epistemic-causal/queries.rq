@@ -31,20 +31,38 @@ SELECT ?data ?a1 ?r1 ?a2 ?r2 WHERE {
 SELECT ?agent ?sensor WHERE {
   ?e :includesStanceHolder ?agent ; :includesSensor ?sensor . FILTER (?sensor = ?agent || EXISTS { ?agent :embedsSensor ?sensor }) }
 
-#? disputed : towards which situations do agents have stances in different modes, and who are they?
-SELECT ?situation ?a1 ?m1 ?a2 ?m2 WHERE {
-  ?s1 :includesStanceHolder ?a1 ; :includesContent ?situation ; :includesEpistemicMode ?m1 .
-  ?s2 :includesStanceHolder ?a2 ; :includesContent ?situation ; :includesEpistemicMode ?m2 .
-  FILTER (?m1 != ?m2 && STR(?a1) < STR(?a2)) }
+#? disputed : who denies whose belief, and in which situation?
+SELECT ?denier ?believer ?situation WHERE {
+  ?d :includesStanceHolder ?denier ; :includesDeniedBelief ?b . ?b :includesStanceHolder ?believer ; :includesContent ?situation }
+
+#? insincere : who took part in the evidence for a belief that they themselves deny? (A sign of deceit, not a proof: they may have changed their mind.)
+SELECT ?agent ?believer ?situation WHERE {
+  ?d :includesStanceHolder ?agent ; :includesDeniedBelief ?b . ?b :includesStanceHolder ?believer ; :includesContent ?situation ; :includesEvidence ?e .
+  ?e dul:involvesAgent ?agent }
 
 #? no_evidence : which stances state no evidence?
-SELECT ?stance ?content WHERE { ?stance :includesContent ?content .
+SELECT ?stance ?content WHERE { ?stance :includesContent|:includesDeniedBelief ?content .
   FILTER NOT EXISTS { ?stance :includesEvidence|:includesSensingEvent|:includesSensorData ?e } }
 
-#? but_for : which causations have a counterfactual alternative, and which variable is set in it?
-SELECT ?causation ?alternative ?variable WHERE {
-  ?alternative :isCounterfactualTo ?causation ; :satisfiesCausalModel/:setsVariable ?variable . ?causation a :Causation }
+#? but_for : what would have taken place instead of the effect of a causation, and which variable is set to find out?
+SELECT ?causation ?missed ?variable WHERE {
+  ?s :includesConsideredCausation ?causation ; :includesMissedEffect ?missed ; :satisfiesCausalModel/:setsVariable ?variable }
+
+#? backup_cause : which causations have a backup, i.e. another cause that would have had the same effect?
+SELECT ?causation ?backup WHERE {
+  ?s :includesConsideredCausation ?causation ; :includesAlternativeCausation ?alternative .
+  ?causation :includesEffect ?effect . ?alternative :includesEffect ?effect ; :includesCause ?backup }
 
 #? why : what caused the effect, by which law-like relation and model?
 SELECT ?effect ?cause ?causality ?model WHERE {
   ?c :includesEffect ?effect ; :includesCause ?cause ; :instantiatesCausality ?causality ; :satisfiesCausalModel ?model }
+
+#? explained_correlation : which correlations have a common cause of their correlates?
+SELECT DISTINCT ?correlation ?cause WHERE {
+  ?correlation :includesCorrelate ?x , ?y . FILTER (STR(?x) < STR(?y))
+  ?c1 :includesCause ?cause ; :includesEffect ?x . ?c2 :includesCause ?cause ; :includesEffect ?y }
+
+#? mediators : through which variables does a cause type affect an effect type, according to the mechanisms of the model?
+SELECT ?causality ?mediator WHERE {
+  ?causality :includesCauseType ?x ; :includesEffectType ?y ; :satisfiesCausalModel ?m .
+  ?m :hasMechanism ?f , ?g . ?f :hasInputVariable ?x ; :hasOutputVariable ?mediator . ?g :hasInputVariable ?mediator ; :hasOutputVariable ?y }

@@ -9,6 +9,13 @@ ex:cup dul:hasRegion ex:deg60 .
 ex:cupTemperature dul:hasRegion ex:deg60 .
 ex:bob :believes ex:plot .
 ex:eve :believes ex:plot .
+ex:eve :hasStanceTowards ex:plot .
+ex:checker :hasStanceTowards ex:plot .
+ex:checker :believes ex:bobOnPlot .
+ex:adaOnBob a :Denial .
+ex:bobOnPlot a :MetaBelief .
+ex:brickFlies :causes ex:windowStaysIntact .
+ex:withoutBrick a :Causation .
 ex:carol :hasStanceTowards ex:plot .
 ex:carolOnTheory a :Belief .
 ex:carolOnTheory a :EvidencedStance .
@@ -30,3 +37,6 @@ ex:barometerAndStorms a :Causality .
 ex:adaOnPressure a :Belief .
 ex:brickBreaksWindow a :CounterfactualSituation .
 ex:brickBreaksWindow a :MediatedCausation .
+ex:needleAndStorm a :Causation .
+ex:needleFalls :causes ex:stormOfMonday .
+ex:needleAndStorm a :Association .

@@ -13,18 +13,23 @@
   "ec_CausalVariable",
   "ec_Causality",
   "ec_Causation",
+  "ec_Correlation",
   "ec_CounterfactualClaim",
   "ec_CounterfactualSituation",
+  "ec_Denial",
+  "ec_EffectWeight",
   "ec_Enablement",
   "ec_EpistemicMode",
   "ec_EpistemicSensing",
   "ec_EpistemicStance",
+  "ec_Estimand",
   "ec_EvidencedStance",
   "ec_InternalRepresentation",
   "ec_Intervention",
   "ec_InterventionalClaim",
   "ec_InterventionalModel",
   "ec_MediatedCausation",
+  "ec_MetaBelief",
   "ec_Prevention",
   "ec_SensingEvent",
   "ec_Sensor",
@@ -36,15 +41,20 @@
   "ec_believes",
   "ec_causes",
   "ec_embedsSensor",
+  "ec_hasEffectWeight",
   "ec_hasInputVariable",
   "ec_hasMechanism",
   "ec_hasOutputVariable",
   "ec_hasStanceTowards",
+  "ec_includesAlternativeCausation",
   "ec_includesAssociatedVariable",
   "ec_includesAssumption",
   "ec_includesCause",
   "ec_includesCauseType",
+  "ec_includesConsideredCausation",
   "ec_includesContent",
+  "ec_includesCorrelate",
+  "ec_includesDeniedBelief",
   "ec_includesEffect",
   "ec_includesEffectType",
   "ec_includesEnabled",
@@ -52,6 +62,9 @@
   "ec_includesEpistemicMode",
   "ec_includesEvidence",
   "ec_includesIntermediary",
+  "ec_includesJustification",
+  "ec_includesMediatorType",
+  "ec_includesMissedEffect",
   "ec_includesPopulation",
   "ec_includesPreventedType",
   "ec_includesSensedEntity",
@@ -63,11 +76,11 @@
   "ec_includesSensorData",
   "ec_includesSetVariable",
   "ec_includesStanceHolder",
+  "ec_instantiatesAssociation",
   "ec_instantiatesCausality",
   "ec_involvesSensor",
   "ec_isCausallyUpstreamOf",
   "ec_isCausedBy",
-  "ec_isCounterfactualTo",
   "ec_isInterventionalVariantOf",
   "ec_knows",
   "ec_requiresCircumstance",
@@ -411,6 +424,43 @@
     ]
    },
    {
+    "name": "ec_Correlation_sub_atLeast2_ec_includesCorrelate",
+    "owl": "ec:Correlation \u2291 (\u2265 2 ec:includesCorrelate)",
+    "stmt": "\u2200 x, ec_Correlation x \u2192 (\u2203 y1, ec_includesCorrelate x y1 \u2227 \u2203 y2, ec_includesCorrelate x y2 \u2227 y2 \u2260 y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Correlation"
+     ],
+     [
+      "min",
+      2,
+      "ec_includesCorrelate",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Correlation_sub_Situation",
+    "owl": "ec:Correlation \u2291 Situation",
+    "stmt": "\u2200 x, ec_Correlation x \u2192 Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Correlation"
+     ],
+     [
+      "name",
+      "Situation"
+     ]
+    ]
+   },
+   {
     "name": "ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation",
     "owl": "ec:CounterfactualClaim \u2291 \u2200isSatisfiedBy.(ec:Causation \u2294 ec:CounterfactualSituation)",
     "stmt": "\u2200 x, ec_CounterfactualClaim x \u2192 (\u2200 y1, isSatisfiedBy x y1 \u2192 (ec_Causation y1 \u2228 ec_CounterfactualSituation y1))",
@@ -456,9 +506,9 @@
     ]
    },
    {
-    "name": "ec_CounterfactualSituation_sub_some_ec_isCounterfactualTo_Situation",
-    "owl": "ec:CounterfactualSituation \u2291 \u2203ec:isCounterfactualTo.Situation",
-    "stmt": "\u2200 x, ec_CounterfactualSituation x \u2192 (\u2203 y1, ec_isCounterfactualTo x y1 \u2227 Situation y1)",
+    "name": "ec_CounterfactualSituation_sub_some_ec_includesConsideredCausation_ec_Causation",
+    "owl": "ec:CounterfactualSituation \u2291 \u2203ec:includesConsideredCausation.ec:Causation",
+    "stmt": "\u2200 x, ec_CounterfactualSituation x \u2192 (\u2203 y1, ec_includesConsideredCausation x y1 \u2227 ec_Causation y1)",
     "ax": [
      "sub",
      [
@@ -467,10 +517,10 @@
      ],
      [
       "some",
-      "ec_isCounterfactualTo",
+      "ec_includesConsideredCausation",
       [
        "name",
-       "Situation"
+       "ec_Causation"
       ]
      ]
     ]
@@ -491,6 +541,42 @@
       [
        "name",
        "ec_InterventionalModel"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_EffectWeight_sub_Region",
+    "owl": "ec:EffectWeight \u2291 Region",
+    "stmt": "\u2200 x, ec_EffectWeight x \u2192 Region x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EffectWeight"
+     ],
+     [
+      "name",
+      "Region"
+     ]
+    ]
+   },
+   {
+    "name": "ec_EffectWeight_sub_some_isParametrizedBy_ec_Estimand",
+    "owl": "ec:EffectWeight \u2291 \u2203isParametrizedBy.ec:Estimand",
+    "stmt": "\u2200 x, ec_EffectWeight x \u2192 (\u2203 y1, isParametrizedBy x y1 \u2227 ec_Estimand y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_EffectWeight"
+     ],
+     [
+      "some",
+      "isParametrizedBy",
+      [
+       "name",
+       "ec_Estimand"
       ]
      ]
     ]
@@ -809,6 +895,22 @@
        "name",
        "TimeInterval"
       ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_Estimand_sub_Parameter",
+    "owl": "ec:Estimand \u2291 Parameter",
+    "stmt": "\u2200 x, ec_Estimand x \u2192 Parameter x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ec_Estimand"
+     ],
+     [
+      "name",
+      "Parameter"
      ]
     ]
    },
@@ -1212,6 +1314,35 @@
     ]
    },
    {
+    "name": "ec_Denial_def",
+    "owl": "ec:Denial \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesDeniedBelief.ec:Belief)",
+    "stmt": "\u2200 x, ec_Denial x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesDeniedBelief x y1 \u2227 ec_Belief y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_Denial"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_EpistemicStance"
+       ],
+       [
+        "some",
+        "ec_includesDeniedBelief",
+        [
+         "name",
+         "ec_Belief"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
     "name": "ec_EvidencedStance_def",
     "owl": "ec:EvidencedStance \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesEvidence.Entity)",
     "stmt": "\u2200 x, ec_EvidencedStance x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesEvidence x y1 \u2227 Entity y1))",
@@ -1268,6 +1399,35 @@
       ]
      ]
     ]
+   },
+   {
+    "name": "ec_MetaBelief_def",
+    "owl": "ec:MetaBelief \u2261 (ec:EpistemicStance \u2293 \u2203ec:includesContent.ec:EpistemicStance)",
+    "stmt": "\u2200 x, ec_MetaBelief x \u2194 (ec_EpistemicStance x \u2227 (\u2203 y1, ec_includesContent x y1 \u2227 ec_EpistemicStance y1))",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "ec_MetaBelief"
+     ],
+     [
+      "and",
+      [
+       [
+        "name",
+        "ec_EpistemicStance"
+       ],
+       [
+        "some",
+        "ec_includesContent",
+        [
+         "name",
+         "ec_EpistemicStance"
+        ]
+       ]
+      ]
+     ]
+    ]
    }
   ],
   "Disjointness": [
@@ -1315,6 +1475,16 @@
      "pdisj",
      "ec_hasInputVariable",
      "ec_hasOutputVariable"
+    ]
+   },
+   {
+    "name": "ec_includesAlternativeCausation_pdisj_ec_includesConsideredCausation",
+    "owl": "DisjointObjectProperties(ec:includesAlternativeCausation, ec:includesConsideredCausation)",
+    "stmt": "\u2200 x y, ec_includesAlternativeCausation x y \u2192 \u00ac ec_includesConsideredCausation x y",
+    "ax": [
+     "pdisj",
+     "ec_includesAlternativeCausation",
+     "ec_includesConsideredCausation"
     ]
    },
    {
@@ -1404,6 +1574,28 @@
     ]
    },
    {
+    "name": "ec_hasEffectWeight_domain",
+    "owl": "domain(ec:hasEffectWeight) = (ec:Causation \u2294 ec:Causality)",
+    "stmt": "\u2200 x y, ec_hasEffectWeight x y \u2192 (ec_Causation x \u2228 ec_Causality x)",
+    "ax": [
+     "dom",
+     "ec_hasEffectWeight",
+     [
+      "or",
+      [
+       [
+        "name",
+        "ec_Causation"
+       ],
+       [
+        "name",
+        "ec_Causality"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
     "name": "ec_hasInputVariable_domain",
     "owl": "domain(ec:hasInputVariable) = ec:CausalMechanism",
     "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 ec_CausalMechanism x",
@@ -1452,6 +1644,19 @@
      [
       "name",
       "Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesAlternativeCausation_domain",
+    "owl": "domain(ec:includesAlternativeCausation) = ec:CounterfactualSituation",
+    "stmt": "\u2200 x y, ec_includesAlternativeCausation x y \u2192 ec_CounterfactualSituation x",
+    "ax": [
+     "dom",
+     "ec_includesAlternativeCausation",
+     [
+      "name",
+      "ec_CounterfactualSituation"
      ]
     ]
    },
@@ -1508,6 +1713,19 @@
     ]
    },
    {
+    "name": "ec_includesConsideredCausation_domain",
+    "owl": "domain(ec:includesConsideredCausation) = ec:CounterfactualSituation",
+    "stmt": "\u2200 x y, ec_includesConsideredCausation x y \u2192 ec_CounterfactualSituation x",
+    "ax": [
+     "dom",
+     "ec_includesConsideredCausation",
+     [
+      "name",
+      "ec_CounterfactualSituation"
+     ]
+    ]
+   },
+   {
     "name": "ec_includesContent_domain",
     "owl": "domain(ec:includesContent) = ec:EpistemicStance",
     "stmt": "\u2200 x y, ec_includesContent x y \u2192 ec_EpistemicStance x",
@@ -1517,6 +1735,32 @@
      [
       "name",
       "ec_EpistemicStance"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCorrelate_domain",
+    "owl": "domain(ec:includesCorrelate) = ec:Correlation",
+    "stmt": "\u2200 x y, ec_includesCorrelate x y \u2192 ec_Correlation x",
+    "ax": [
+     "dom",
+     "ec_includesCorrelate",
+     [
+      "name",
+      "ec_Correlation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesDeniedBelief_domain",
+    "owl": "domain(ec:includesDeniedBelief) = ec:Denial",
+    "stmt": "\u2200 x y, ec_includesDeniedBelief x y \u2192 ec_Denial x",
+    "ax": [
+     "dom",
+     "ec_includesDeniedBelief",
+     [
+      "name",
+      "ec_Denial"
      ]
     ]
    },
@@ -1608,6 +1852,54 @@
      [
       "name",
       "ec_Causation"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesJustification_domain",
+    "owl": "domain(ec:includesJustification) = (ec:Causation \u2294 ec:Correlation)",
+    "stmt": "\u2200 x y, ec_includesJustification x y \u2192 (ec_Causation x \u2228 ec_Correlation x)",
+    "ax": [
+     "dom",
+     "ec_includesJustification",
+     [
+      "or",
+      [
+       [
+        "name",
+        "ec_Causation"
+       ],
+       [
+        "name",
+        "ec_Correlation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesMediatorType_domain",
+    "owl": "domain(ec:includesMediatorType) = ec:Causality",
+    "stmt": "\u2200 x y, ec_includesMediatorType x y \u2192 ec_Causality x",
+    "ax": [
+     "dom",
+     "ec_includesMediatorType",
+     [
+      "name",
+      "ec_Causality"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesMissedEffect_domain",
+    "owl": "domain(ec:includesMissedEffect) = ec:CounterfactualSituation",
+    "stmt": "\u2200 x y, ec_includesMissedEffect x y \u2192 ec_CounterfactualSituation x",
+    "ax": [
+     "dom",
+     "ec_includesMissedEffect",
+     [
+      "name",
+      "ec_CounterfactualSituation"
      ]
     ]
    },
@@ -1764,6 +2056,19 @@
     ]
    },
    {
+    "name": "ec_instantiatesAssociation_domain",
+    "owl": "domain(ec:instantiatesAssociation) = ec:Correlation",
+    "stmt": "\u2200 x y, ec_instantiatesAssociation x y \u2192 ec_Correlation x",
+    "ax": [
+     "dom",
+     "ec_instantiatesAssociation",
+     [
+      "name",
+      "ec_Correlation"
+     ]
+    ]
+   },
+   {
     "name": "ec_instantiatesCausality_domain",
     "owl": "domain(ec:instantiatesCausality) = ec:Causation",
     "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 ec_Causation x",
@@ -1830,19 +2135,6 @@
         "Situation"
        ]
       ]
-     ]
-    ]
-   },
-   {
-    "name": "ec_isCounterfactualTo_domain",
-    "owl": "domain(ec:isCounterfactualTo) = ec:CounterfactualSituation",
-    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 ec_CounterfactualSituation x",
-    "ax": [
-     "dom",
-     "ec_isCounterfactualTo",
-     [
-      "name",
-      "ec_CounterfactualSituation"
      ]
     ]
    },
@@ -2017,6 +2309,19 @@
     ]
    },
    {
+    "name": "ec_hasEffectWeight_range",
+    "owl": "range(ec:hasEffectWeight) = ec:EffectWeight",
+    "stmt": "\u2200 x y, ec_hasEffectWeight x y \u2192 ec_EffectWeight y",
+    "ax": [
+     "rng",
+     "ec_hasEffectWeight",
+     [
+      "name",
+      "ec_EffectWeight"
+     ]
+    ]
+   },
+   {
     "name": "ec_hasInputVariable_range",
     "owl": "range(ec:hasInputVariable) = ec:CausalVariable",
     "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 ec_CausalVariable y",
@@ -2082,6 +2387,19 @@
     ]
    },
    {
+    "name": "ec_includesAlternativeCausation_range",
+    "owl": "range(ec:includesAlternativeCausation) = ec:Causation",
+    "stmt": "\u2200 x y, ec_includesAlternativeCausation x y \u2192 ec_Causation y",
+    "ax": [
+     "rng",
+     "ec_includesAlternativeCausation",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
     "name": "ec_includesAssociatedVariable_range",
     "owl": "range(ec:includesAssociatedVariable) = ec:CausalVariable",
     "stmt": "\u2200 x y, ec_includesAssociatedVariable x y \u2192 ec_CausalVariable y",
@@ -2143,6 +2461,19 @@
     ]
    },
    {
+    "name": "ec_includesConsideredCausation_range",
+    "owl": "range(ec:includesConsideredCausation) = ec:Causation",
+    "stmt": "\u2200 x y, ec_includesConsideredCausation x y \u2192 ec_Causation y",
+    "ax": [
+     "rng",
+     "ec_includesConsideredCausation",
+     [
+      "name",
+      "ec_Causation"
+     ]
+    ]
+   },
+   {
     "name": "ec_includesContent_range",
     "owl": "range(ec:includesContent) = (Description \u2294 Concept \u2294 Situation)",
     "stmt": "\u2200 x y, ec_includesContent x y \u2192 (Description y \u2228 Concept y \u2228 Situation y)",
@@ -2165,6 +2496,41 @@
         "Situation"
        ]
       ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesCorrelate_range",
+    "owl": "range(ec:includesCorrelate) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesCorrelate x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesCorrelate",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesDeniedBelief_range",
+    "owl": "range(ec:includesDeniedBelief) = ec:Belief",
+    "stmt": "\u2200 x y, ec_includesDeniedBelief x y \u2192 ec_Belief y",
+    "ax": [
+     "rng",
+     "ec_includesDeniedBelief",
+     [
+      "name",
+      "ec_Belief"
      ]
     ]
    },
@@ -2280,6 +2646,54 @@
     "ax": [
      "rng",
      "ec_includesIntermediary",
+     [
+      "or",
+      [
+       [
+        "name",
+        "Event"
+       ],
+       [
+        "name",
+        "Situation"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesJustification_range",
+    "owl": "range(ec:includesJustification) = Description",
+    "stmt": "\u2200 x y, ec_includesJustification x y \u2192 Description y",
+    "ax": [
+     "rng",
+     "ec_includesJustification",
+     [
+      "name",
+      "Description"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesMediatorType_range",
+    "owl": "range(ec:includesMediatorType) = ec:CausalVariable",
+    "stmt": "\u2200 x y, ec_includesMediatorType x y \u2192 ec_CausalVariable y",
+    "ax": [
+     "rng",
+     "ec_includesMediatorType",
+     [
+      "name",
+      "ec_CausalVariable"
+     ]
+    ]
+   },
+   {
+    "name": "ec_includesMissedEffect_range",
+    "owl": "range(ec:includesMissedEffect) = (Event \u2294 Situation)",
+    "stmt": "\u2200 x y, ec_includesMissedEffect x y \u2192 (Event y \u2228 Situation y)",
+    "ax": [
+     "rng",
+     "ec_includesMissedEffect",
      [
       "or",
       [
@@ -2439,6 +2853,19 @@
     ]
    },
    {
+    "name": "ec_instantiatesAssociation_range",
+    "owl": "range(ec:instantiatesAssociation) = ec:Association",
+    "stmt": "\u2200 x y, ec_instantiatesAssociation x y \u2192 ec_Association y",
+    "ax": [
+     "rng",
+     "ec_instantiatesAssociation",
+     [
+      "name",
+      "ec_Association"
+     ]
+    ]
+   },
+   {
     "name": "ec_instantiatesCausality_range",
     "owl": "range(ec:instantiatesCausality) = ec:Causality",
     "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 ec_Causality y",
@@ -2505,19 +2932,6 @@
         "Situation"
        ]
       ]
-     ]
-    ]
-   },
-   {
-    "name": "ec_isCounterfactualTo_range",
-    "owl": "range(ec:isCounterfactualTo) = Situation",
-    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 Situation y",
-    "ax": [
-     "rng",
-     "ec_isCounterfactualTo",
-     [
-      "name",
-      "Situation"
      ]
     ]
    },
@@ -2652,6 +3066,16 @@
     ]
    },
    {
+    "name": "ec_hasEffectWeight_sub_hasRegion",
+    "owl": "ec:hasEffectWeight \u2291 hasRegion",
+    "stmt": "\u2200 x y, ec_hasEffectWeight x y \u2192 hasRegion x y",
+    "ax": [
+     "subprop",
+     "ec_hasEffectWeight",
+     "hasRegion"
+    ]
+   },
+   {
     "name": "ec_hasInputVariable_sub_usesConcept",
     "owl": "ec:hasInputVariable \u2291 usesConcept",
     "stmt": "\u2200 x y, ec_hasInputVariable x y \u2192 usesConcept x y",
@@ -2689,6 +3113,16 @@
      "subprop",
      "ec_hasStanceTowards",
      "conceptualizes"
+    ]
+   },
+   {
+    "name": "ec_includesAlternativeCausation_sub_isSettingFor",
+    "owl": "ec:includesAlternativeCausation \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesAlternativeCausation x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesAlternativeCausation",
+     "isSettingFor"
     ]
    },
    {
@@ -2732,6 +3166,16 @@
     ]
    },
    {
+    "name": "ec_includesConsideredCausation_sub_isSettingFor",
+    "owl": "ec:includesConsideredCausation \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesConsideredCausation x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesConsideredCausation",
+     "isSettingFor"
+    ]
+   },
+   {
     "name": "ec_includesContent_sub_isSettingFor",
     "owl": "ec:includesContent \u2291 isSettingFor",
     "stmt": "\u2200 x y, ec_includesContent x y \u2192 isSettingFor x y",
@@ -2739,6 +3183,26 @@
      "subprop",
      "ec_includesContent",
      "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesCorrelate_sub_isSettingFor",
+    "owl": "ec:includesCorrelate \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesCorrelate x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesCorrelate",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesDeniedBelief_sub_ec_includesContent",
+    "owl": "ec:includesDeniedBelief \u2291 ec:includesContent",
+    "stmt": "\u2200 x y, ec_includesDeniedBelief x y \u2192 ec_includesContent x y",
+    "ax": [
+     "subprop",
+     "ec_includesDeniedBelief",
+     "ec_includesContent"
     ]
    },
    {
@@ -2808,6 +3272,36 @@
     "ax": [
      "subprop",
      "ec_includesIntermediary",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesJustification_sub_includesObject",
+    "owl": "ec:includesJustification \u2291 includesObject",
+    "stmt": "\u2200 x y, ec_includesJustification x y \u2192 includesObject x y",
+    "ax": [
+     "subprop",
+     "ec_includesJustification",
+     "includesObject"
+    ]
+   },
+   {
+    "name": "ec_includesMediatorType_sub_isSettingFor",
+    "owl": "ec:includesMediatorType \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesMediatorType x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesMediatorType",
+     "isSettingFor"
+    ]
+   },
+   {
+    "name": "ec_includesMissedEffect_sub_isSettingFor",
+    "owl": "ec:includesMissedEffect \u2291 isSettingFor",
+    "stmt": "\u2200 x y, ec_includesMissedEffect x y \u2192 isSettingFor x y",
+    "ax": [
+     "subprop",
+     "ec_includesMissedEffect",
      "isSettingFor"
     ]
    },
@@ -2922,6 +3416,16 @@
     ]
    },
    {
+    "name": "ec_instantiatesAssociation_sub_associatedWith",
+    "owl": "ec:instantiatesAssociation \u2291 associatedWith",
+    "stmt": "\u2200 x y, ec_instantiatesAssociation x y \u2192 associatedWith x y",
+    "ax": [
+     "subprop",
+     "ec_instantiatesAssociation",
+     "associatedWith"
+    ]
+   },
+   {
     "name": "ec_instantiatesCausality_sub_associatedWith",
     "owl": "ec:instantiatesCausality \u2291 associatedWith",
     "stmt": "\u2200 x y, ec_instantiatesCausality x y \u2192 associatedWith x y",
@@ -2958,16 +3462,6 @@
     "ax": [
      "subprop",
      "ec_isCausedBy",
-     "associatedWith"
-    ]
-   },
-   {
-    "name": "ec_isCounterfactualTo_sub_associatedWith",
-    "owl": "ec:isCounterfactualTo \u2291 associatedWith",
-    "stmt": "\u2200 x y, ec_isCounterfactualTo x y \u2192 associatedWith x y",
-    "ax": [
-     "subprop",
-     "ec_isCounterfactualTo",
      "associatedWith"
     ]
    },
@@ -3046,12 +3540,21 @@
   ],
   "PropertyCharacteristics": [
    {
-    "name": "ec_isCounterfactualTo_irrefl",
-    "owl": "Irreflexive(ec:isCounterfactualTo)",
-    "stmt": "\u2200 x, \u00ac ec_isCounterfactualTo x x",
+    "name": "ec_includesConsideredCausation_irrefl",
+    "owl": "Irreflexive(ec:includesConsideredCausation)",
+    "stmt": "\u2200 x, \u00ac ec_includesConsideredCausation x x",
     "ax": [
      "irrefl",
-     "ec_isCounterfactualTo"
+     "ec_includesConsideredCausation"
+    ]
+   },
+   {
+    "name": "ec_includesDeniedBelief_irrefl",
+    "owl": "Irreflexive(ec:includesDeniedBelief)",
+    "stmt": "\u2200 x, \u00ac ec_includesDeniedBelief x x",
+    "ax": [
+     "irrefl",
+     "ec_includesDeniedBelief"
     ]
    },
    {

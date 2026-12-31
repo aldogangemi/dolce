@@ -17,6 +17,8 @@ from `conceptualizes` now gets the union. d0 stays at 1.8, and the non-simple pr
 
 - The comments of the two properties say so, and that a conceptualized situation need not be the case. They no longer refer to
   `Conceptualization.owl`, which is not supported anymore.
+- `isClassifiedBy`, `classifies` and `hasPart` can be inferred from a situation (`Classification`, `Parthood`). Their comments now warn about
+  what such a short form loses: the time, and whether anybody takes the situation as the case.
 - The version number in `owl:versionInfo` is a string (it was an `xsd:decimal`), because 4.7.1 is not a decimal.
 
 ## DUL 4.7 and d0 1.8 (December 2026)

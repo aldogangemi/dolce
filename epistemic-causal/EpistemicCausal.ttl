@@ -6,9 +6,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> a owl:Ontology ;
-    owl:versionIRI <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal/0.2/EpistemicCausal.owl> ;
+    owl:versionIRI <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal/0.3/EpistemicCausal.owl> ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:versionInfo "0.2 (December 2026): second draft, over DUL 4.7.1. A stance can be about a situation (belief) or about a description (assumption), and never implies truth; sensors yield data, which agents interpret; useful parts of Conceptualization.owl." ;
+    owl:versionInfo "0.3 (December 2026): third draft, over DUL 4.7.1. Since 0.3, denying is a belief about a belief, a counterfactual is about a causation, the comments of the short forms say what they lose, and the module covers Event-Model-F (causality and correlation) and the causal pattern of Jaimini et al. Since 0.2: A stance can be about a situation (belief) or about a description (assumption), and never implies truth; sensors yield data, which agents interpret; useful parts of Conceptualization.owl." ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:label "Epistemic sensing, causation and causality for DOLCE+DnS Ultralite"@en ;
     rdfs:comment """An extension module of DUL with three connected parts.
@@ -16,7 +16,8 @@
 2. Causation: the causal relation between a particular cause and a particular effect, relative to a causal model.
 3. Causality: the law-like causal relation between types, with Pearl's causal models (variables, mechanisms, interventions, counterfactuals).
 
-The distinction between causality and causation comes from Lehmann, Borgo, Masolo and Gangemi, 'Causality and Causation in DOLCE' (FOIS 2004); the use of descriptions and situations from Lehmann and Gangemi, 'An Ontological Approach to Causation in Fact'; interventions, counterfactuals and the three-level hierarchy from J. Pearl, 'Causality' (Cambridge University Press).
+The distinction between causality and causation comes from Lehmann, Borgo, Masolo and Gangemi, 'Causality and Causation in DOLCE' (FOIS 2004); the use of descriptions and situations from Lehmann and Gangemi, 'An Ontological Approach to Causation in Fact'; correlations between particular events and justifications from Event-Model-F (Scherp et al., K-CAP 2009); mediators and effect weights from Jaimini, Henson and Sheth, 'An Ontology Design Pattern for Representing Causality' (WOP 2023); interventions, counterfactuals and the three-level hierarchy from J. Pearl, 'Causality' (Cambridge University Press).
+Beliefs and causations have a meta-level: a meta-belief, e.g. a denial, is a belief about an epistemic stance, and a counterfactual situation is about a causation.
 Situations are not facts. A situation is a view of some entities, usually according to a description, and the module never says that one is the case. A situation that somebody believes, or has invented, is represented like any other; who holds it, in which mode and on what evidence is stated by the stances about it.
 The module replaces the useful parts of http://www.ontologydesignpatterns.org/ont/dul/Conceptualization.owl, which is not supported anymore.
 The module represents causal models and claims. It does not compute effects: d-separation, identification and estimation are algorithms over a model, not OWL entailments."""@en .
@@ -40,9 +41,22 @@ The key identifies a stance by its holder, content, mode and time. Each stance s
 :Belief a owl:Class ;
     rdfs:label "Belief"@en ;
     rdfs:comment """An epistemic stance about a situation, e.g. 'Bob believes that the election was stolen', where the stolen election is a situation that may never have been the case.
-The mode says how the agent takes the situation: as certain, plausible, doubtful, false. So belief is meant here in the broad sense of an epistemic attitude towards a situation, and disbelief is one of its modes. Two agents can have opposite beliefs about the same situation."""@en ;
+The mode says how the agent takes the situation, e.g. as certain or plausible. Denying is not a mode, but a belief about another belief: see Denial."""@en ;
     owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :EpistemicStance
         [ a owl:Restriction ; owl:onProperty :includesContent ; owl:someValuesFrom dul:Situation ] ) ] .
+
+:MetaBelief a owl:Class ;
+    rdfs:label "Meta-belief"@en ;
+    rdfs:comment "A belief about an epistemic stance, of another agent or of the same one, e.g. 'Ada believes that Bob believes in the plot', 'Ada is certain that the diagnosis rests on a wrong assumption'. It is a belief because an epistemic stance is a situation. Like any situation, the stance that it is about need not be the case: Ada can be wrong about what Bob believes."@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :EpistemicStance
+        [ a owl:Restriction ; owl:onProperty :includesContent ; owl:someValuesFrom :EpistemicStance ] ) ] .
+
+:Denial a owl:Class ;
+    rdfs:label "Denial"@en ;
+    rdfs:comment """A meta-belief that denies another belief, e.g. a fact checker denies Bob's belief that the election was stolen. It is about the belief, and through it about the situation: the denier has no direct stance towards the stolen election.
+If nobody in particular holds the denied belief, it is still a situation that can be included, e.g. as the belief of a generic agent."""@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :EpistemicStance
+        [ a owl:Restriction ; owl:onProperty :includesDeniedBelief ; owl:someValuesFrom :Belief ] ) ] .
 
 :Assumption a owl:Class ;
     rdfs:label "Assumption"@en ;
@@ -53,7 +67,7 @@ Assumption and Belief are not declared disjoint, because DUL does not exclude th
 
 :EpistemicMode a owl:Class ;
     rdfs:label "Epistemic mode"@en ;
-    rdfs:comment "A concept for the way in which an agent takes a content, e.g. perceiving, being certain, finding plausible, hypothesizing, predicting, doubting, denying. The modes are left open, because different theories of knowledge define different ones."@en ;
+    rdfs:comment "A concept for the way in which an agent takes a content, e.g. perceiving, being certain, finding plausible, hypothesizing, predicting. Denying is not a mode: see Denial. The modes are left open, because different theories of knowledge define different ones."@en ;
     rdfs:subClassOf dul:Concept .
 
 :EvidencedStance a owl:Class ;
@@ -102,6 +116,11 @@ It is a belief when the content is a situation, e.g. a dul:DimensionalAttributio
     rdfs:comment "A relation between an epistemic stance and what it is about: a situation, e.g. the cup being at 60 degrees, or a description or concept, e.g. a diagnosis, a theory, a causal claim. The situation need not be the case."@en ;
     rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :EpistemicStance ; rdfs:range [ a owl:Class ; owl:unionOf ( dul:Description dul:Concept dul:Situation ) ] .
 
+:includesDeniedBelief a owl:ObjectProperty , owl:IrreflexiveProperty ;
+    rdfs:label "includes denied belief"@en ;
+    rdfs:comment "A relation between a denial and the belief that it denies. No denial denies itself."@en ;
+    rdfs:subPropertyOf :includesContent ; rdfs:domain :Denial ; rdfs:range :Belief .
+
 :includesEpistemicMode a owl:ObjectProperty ;
     rdfs:label "includes epistemic mode"@en ;
     rdfs:comment "A relation between an epistemic stance and its mode. It is not a sub-property of dul:includesConcept, which would turn each stance into a dul:Classification."@en ;
@@ -119,29 +138,29 @@ It is a belief when the content is a situation, e.g. a dul:DimensionalAttributio
 
 :hasStanceTowards a owl:ObjectProperty ;
     rdfs:label "has stance towards"@en ;
-    rdfs:comment "A relation between an agent and the content of some stance of that agent, in any mode (also doubting or denying) and at any time. It is inferred from EpistemicStance, as dul:isClassifiedBy is inferred from dul:Classification."@en ;
+    rdfs:comment "A relation between an agent and the content of some stance of that agent. It is inferred from EpistemicStance, as dul:isClassifiedBy is inferred from dul:Classification. Warning: this short form drops the mode, the time, the evidence and the assumptions. It means that there is some stance, not that the agent accepts the content; for a denial, the content is the denied belief. When this matters, use EpistemicStance."@en ;
     rdfs:subPropertyOf dul:conceptualizes ; rdfs:domain dul:Agent ; rdfs:range [ a owl:Class ; owl:unionOf ( dul:Description dul:Concept dul:Situation ) ] ;
     owl:propertyChainAxiom ( [ owl:inverseOf :includesStanceHolder ] :includesContent ) .
 
 :believes a owl:ObjectProperty ;
     rdfs:label "believes"@en ;
-    rdfs:comment "A relation between an agent and a situation that the agent takes as the case, e.g. because of what others say. The situation can be false. It is a short form for a Belief when time, mode and evidence do not matter. It is not inferred from Belief, whose mode can also be doubting or denying. From Conceptualization.owl."@en ;
+    rdfs:comment "A relation between an agent and a situation that the agent takes as the case, e.g. because of what others say. The situation can be false. It is not inferred from Belief, because a Denial is a belief too, and its content is not something that the agent accepts. Warning: this short form drops the mode, the time and the evidence, so an agent can believe incompatible situations, at different times. When this matters, use Belief. From Conceptualization.owl."@en ;
     rdfs:subPropertyOf :hasStanceTowards ; rdfs:domain dul:Agent ; rdfs:range dul:Situation .
 
 :knows a owl:ObjectProperty ;
     rdfs:label "knows"@en ;
-    rdfs:comment "A relation between an agent and a situation that the agent has perceived and processed with certainty. The certainty is that of the agent: this module does not infer that the situation is the case. From Conceptualization.owl."@en ;
+    rdfs:comment "A relation between an agent and a situation that the agent has perceived and processed with certainty. The certainty is that of the agent: this module does not infer that the situation is the case. From Conceptualization.owl. Warning: this short form drops the time and the evidence. When they matter, use Belief with a suitable mode."@en ;
     rdfs:subPropertyOf :hasStanceTowards ; rdfs:domain dul:Agent ; rdfs:range dul:Situation .
 
 :assumes a owl:ObjectProperty ;
     rdfs:label "assumes"@en ;
-    rdfs:comment "A relation between an agent and a description or concept that the agent uses to create a (mental) model or to draw inferences. It is inferred for each assumption included in a stance of the agent. From Conceptualization.owl."@en ;
+    rdfs:comment "A relation between an agent and a description or concept that the agent uses to create a (mental) model or to draw inferences. It is inferred for each assumption included in a stance of the agent. From Conceptualization.owl. Warning: this short form drops the time, and for what the assumption is used. When they matter, use Assumption, or includesAssumption in the stance that depends on it."@en ;
     rdfs:subPropertyOf :hasStanceTowards ; rdfs:domain dul:Agent ; rdfs:range [ a owl:Class ; owl:unionOf ( dul:Description dul:Concept ) ] ;
     owl:propertyChainAxiom ( [ owl:inverseOf :includesStanceHolder ] :includesAssumption ) .
 
 :adopts a owl:ObjectProperty ;
     rdfs:label "adopts"@en ;
-    rdfs:comment "A relation between an agent and a description or concept that the agent assumes in order to take action or to devise a plan. The Core Legal Ontology has its own property with the same meaning, taken from the same source. From Conceptualization.owl."@en ;
+    rdfs:comment "A relation between an agent and a description or concept that the agent assumes in order to take action or to devise a plan. The Core Legal Ontology has its own property with the same meaning, taken from the same source. From Conceptualization.owl. Warning: this short form drops the time and the action or plan. When they matter, use Assumption."@en ;
     rdfs:subPropertyOf :assumes ; rdfs:domain dul:Agent ; rdfs:range [ a owl:Class ; owl:unionOf ( dul:Description dul:Concept ) ] .
 
 :involvesSensor a owl:ObjectProperty ;
@@ -322,6 +341,42 @@ The key identifies a causation by its cause, its effect and its model. Each caus
         [ a owl:Restriction ; owl:onProperty dul:includesTime ; owl:someValuesFrom dul:TimeInterval ] ;
     owl:disjointWith :Causation .
 
+:Correlation a owl:Class ;
+    rdfs:label "Correlation"@en ;
+    rdfs:comment """A situation in which particular events or situations go together, without saying that one causes the other, e.g. this fall of the barometer and this storm. It corresponds to the correlation situation of Event-Model-F. A common cause can account for it.
+It is to Association what Causation is to Causality: the former is between particulars, the latter between types."""@en ;
+    rdfs:subClassOf dul:Situation ,
+        [ a owl:Restriction ; owl:onProperty :includesCorrelate ; owl:minCardinality "2"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> ] .
+
+:EffectWeight a owl:Class ;
+    rdfs:label "Effect weight"@en ;
+    rdfs:comment """How strong a causation or a causality is, as a number (with dul:hasRegionDataValue) or as a qualitative value, e.g. strong. It corresponds to the effect weight of the causal pattern of Jaimini et al.
+A weight has no meaning without the quantity that it measures: 0.3 can be a total effect or a direct effect. So each weight is parametrized by an estimand. For a causality it also depends on the population (includesPopulation)."""@en ;
+    rdfs:subClassOf dul:Region ,
+        [ a owl:Restriction ; owl:onProperty dul:isParametrizedBy ; owl:someValuesFrom :Estimand ] .
+
+:Estimand a owl:Class ;
+    rdfs:label "Estimand"@en ;
+    rdfs:comment "The quantity that an effect weight measures. For a causality, e.g. the total causal effect, the natural direct effect and the natural indirect effect (the TCE, NDE and NIE of Jaimini et al.); for a causation, e.g. the probability that the cause was necessary. The estimands are left open. The module does not compute them."@en ;
+    rdfs:subClassOf dul:Parameter .
+
+:includesCorrelate a owl:ObjectProperty ;
+    rdfs:label "includes correlate"@en ;
+    rdfs:comment "A relation between a correlation and one of the events or situations that go together."@en ;
+    rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :Correlation ; rdfs:range [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] .
+
+:includesJustification a owl:ObjectProperty ;
+    rdfs:label "includes justification"@en ;
+    rdfs:comment "A relation between a causation or a correlation and a description given to explain it, e.g. the laws of physics, a common cause, an opinion. It corresponds to the justification of Event-Model-F. If the justification of a causation is a causal model, use satisfiesCausalModel too."@en ;
+    rdfs:subPropertyOf dul:includesObject ; rdfs:range dul:Description ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Causation :Correlation ) ] .
+
+:hasEffectWeight a owl:ObjectProperty ;
+    rdfs:label "has effect weight"@en ;
+    rdfs:comment "A relation between a causation or a causality and its weight. There can be several, for different estimands."@en ;
+    rdfs:subPropertyOf dul:hasRegion ; rdfs:range :EffectWeight ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Causation :Causality ) ] .
+
 :includesCause a owl:ObjectProperty ;
     rdfs:label "includes cause"@en ;
     rdfs:comment "A relation between a causation and its cause."@en ;
@@ -365,7 +420,7 @@ The key identifies a causation by its cause, its effect and its model. Each caus
 
 :causes a owl:ObjectProperty ;
     rdfs:label "causes"@en ;
-    rdfs:comment "A relation between a cause and its effect in some causation, i.e. according to some causal model; it does not say that the causation is the case. It is inferred from Causation, and is not transitive: that a causes b and b causes c does not in general make a a cause of c."@en ;
+    rdfs:comment "A relation between a cause and its effect in some causation, i.e. according to some causal model; it is inferred from Causation. It is not transitive: that a causes b and b causes c does not in general make a a cause of c. Warning: this short form drops the causal model, the time and the intermediaries. The same two events can be related by one model and not by another, and nothing says that the causation is the case: somebody can have made it up, or it can be the alternative in a counterfactual. When this matters, use Causation."@en ;
     rdfs:subPropertyOf :isCausallyUpstreamOf ;
     owl:inverseOf :isCausedBy ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] ;
@@ -374,14 +429,14 @@ The key identifies a causation by its cause, its effect and its model. Each caus
 
 :isCausedBy a owl:ObjectProperty ;
     rdfs:label "is caused by"@en ;
-    rdfs:comment "The inverse of causes."@en ;
+    rdfs:comment "The inverse of causes, with the same warning: it drops the causal model, the time and the intermediaries of the Causation, and does not say that the causation is the case."@en ;
     rdfs:subPropertyOf dul:associatedWith ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] ;
     rdfs:range [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] .
 
 :isCausallyUpstreamOf a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:label "is causally upstream of"@en ;
-    rdfs:comment "The transitive relation between the members of a causal chain. It implies dul:precedes, an order that need not be temporal, so that a cause can overlap its effect in time."@en ;
+    rdfs:comment "The transitive relation between the members of a causal chain. It implies dul:precedes, an order that need not be temporal, so that a cause can overlap its effect in time. Warning: besides what causes drops, transitivity can join causations that belong to different causal models, or that are not held together by anybody."@en ;
     rdfs:subPropertyOf dul:precedes ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] ;
     rdfs:range [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] ;
@@ -420,9 +475,11 @@ The key identifies a causality by its cause type, its effect type and its model.
 
 :CounterfactualSituation a owl:Class ;
     rdfs:label "Counterfactual situation"@en ;
-    rdfs:comment "A situation considered as an alternative to another one: 'had the brick not been thrown, the window would be intact'. It satisfies an interventional model of the other situation. It can itself be a causation, e.g. 'had the brick been thrown, it would have broken the window'. The module does not mark it as unreal, or the other situation as real: this is a matter for the stances about them."@en ;
+    rdfs:comment """A situation in which a causation is considered against what it excluded, i.e. its missed effects: 'had the brick not been thrown, the window would have stayed intact'. It is an elaboration over a causation, on a meta-level: its setting includes the causation, and not only its cause and effect. It satisfies an interventional model of the model of that causation, in which e.g. the cause is absent.
+There can be no missed effect, in more complex cases: 'had Suzy not thrown her rock, Billy's rock would have broken the bottle'. What changes there is the causation, and the alternative one is included.
+The missed effects and the alternative causation are situations or events like any other. The module does not mark them as unreal: this is a matter for the stances about them."""@en ;
     rdfs:subClassOf dul:Situation ,
-        [ a owl:Restriction ; owl:onProperty :isCounterfactualTo ; owl:someValuesFrom dul:Situation ] ,
+        [ a owl:Restriction ; owl:onProperty :includesConsideredCausation ; owl:someValuesFrom :Causation ] ,
         [ a owl:Restriction ; owl:onProperty :satisfiesCausalModel ; owl:someValuesFrom :InterventionalModel ] .
 
 :includesCauseType a owl:ObjectProperty ;
@@ -434,6 +491,16 @@ The key identifies a causality by its cause type, its effect type and its model.
     rdfs:label "includes effect type"@en ;
     rdfs:comment "A relation between a causality and the variable that is affected."@en ;
     rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :Causality ; rdfs:range :CausalVariable .
+
+:includesMediatorType a owl:ObjectProperty ;
+    rdfs:label "includes mediator type"@en ;
+    rdfs:comment "A relation between a causality and a variable through which the cause type affects the effect type. If the causal model is given with its mechanisms, the mediators can be found by a query; this property is for stating them without the mechanisms."@en ;
+    rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :Causality ; rdfs:range :CausalVariable .
+
+:instantiatesAssociation a owl:ObjectProperty ;
+    rdfs:label "instantiates association"@en ;
+    rdfs:comment "A relation between a correlation and an association of which it is a case."@en ;
+    rdfs:subPropertyOf dul:associatedWith ; rdfs:domain :Correlation ; rdfs:range :Association .
 
 :includesPopulation a owl:ObjectProperty ;
     rdfs:label "includes population"@en ;
@@ -451,10 +518,22 @@ The key identifies a causality by its cause type, its effect type and its model.
     rdfs:comment "A relation between an intervention and the variable that it sets."@en ;
     rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :Intervention ; rdfs:range :CausalVariable .
 
-:isCounterfactualTo a owl:ObjectProperty , owl:IrreflexiveProperty ;
-    rdfs:label "is counterfactual to"@en ;
-    rdfs:comment "A relation between a counterfactual situation and the one to which it is an alternative."@en ;
-    rdfs:subPropertyOf dul:associatedWith ; rdfs:domain :CounterfactualSituation ; rdfs:range dul:Situation .
+:includesConsideredCausation a owl:ObjectProperty , owl:IrreflexiveProperty ;
+    rdfs:label "includes considered causation"@en ;
+    rdfs:comment "A relation between a counterfactual situation and the causation that it is about."@en ;
+    rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :CounterfactualSituation ; rdfs:range :Causation .
+
+:includesMissedEffect a owl:ObjectProperty ;
+    rdfs:label "includes missed effect"@en ;
+    rdfs:comment "A relation between a counterfactual situation and what would have taken place instead of the effect of the considered causation, e.g. the window staying intact."@en ;
+    rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :CounterfactualSituation ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] .
+
+:includesAlternativeCausation a owl:ObjectProperty ;
+    rdfs:label "includes alternative causation"@en ;
+    rdfs:comment "A relation between a counterfactual situation and a causation that would have taken place instead of the considered one, with the same effect (a backup cause) or with a missed effect."@en ;
+    owl:propertyDisjointWith :includesConsideredCausation ;
+    rdfs:subPropertyOf dul:isSettingFor ; rdfs:domain :CounterfactualSituation ; rdfs:range :Causation .
 
 :instantiatesCausality a owl:ObjectProperty ;
     rdfs:label "instantiates causality"@en ;

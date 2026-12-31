@@ -49,7 +49,9 @@ ex:brickMakesGlassFall a :Causation ; :includesCause ex:brickFlies ; :includesIn
     dul:includesTime ex:t2 ; :satisfiesCausalModel ex:mechanics .
 ex:noBrick a :InterventionalModel ; :isInterventionalVariantOf ex:mechanics ; :setsVariable ex:impact ; :hasMechanism ex:breakingByImpact , ex:setImpact .
 ex:setImpact a :CausalMechanism ; :hasOutputVariable ex:impact .
-ex:windowIntact a :CounterfactualSituation ; :isCounterfactualTo ex:brickBreaksWindow ; :satisfiesCausalModel ex:noBrick .
+ex:withoutBrick a :CounterfactualSituation ; :includesConsideredCausation ex:brickBreaksWindow ; :includesMissedEffect ex:windowStaysIntact ;
+    :satisfiesCausalModel ex:noBrick .
+ex:windowStaysIntact a dul:Situation .
 
 ### 3. The barometer: pressure is a common cause of the reading and of the storm.
 ex:pressure a :CausalVariable . ex:barometer a :CausalVariable . ex:storm a :CausalVariable .
@@ -82,20 +84,22 @@ ex:saleEnablesShooting a :Enablement ; :includesEnabler ex:sale ; :includesEnabl
 ex:drought a dul:Event , dul:Situation . ex:famine a dul:Situation . ex:agronomy a :CausalModel .
 ex:droughtFamine a :Causation ; :includesCause ex:drought ; :includesEffect ex:famine ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:agronomy .
 
-### 6. Disinformation: Eve makes up a plot, Bob believes it, a fact checker denies it. The plot is one situation, which satisfies the
+### 6. Disinformation: Eve makes up a plot, Bob believes it, a fact checker denies Bob's belief, and so does Eve. Ada only believes that Bob
+### believes it. The plot is one situation, which satisfies the
 ### theory of the plot; the theory itself is assumed by Carol, who takes no stance on the plot.
 ex:eve a dul:Person . ex:bob a dul:Person . ex:carol a dul:Person . ex:checker a dul:Organization .
-ex:denying a :EpistemicMode . ex:denying owl:differentFrom ex:believing . ex:day1 a dul:TimeInterval .
+ex:beingCertain a :EpistemicMode . ex:day1 a dul:TimeInterval .
 ex:plotTheory a dul:Theory ; rdfs:label "the election was stolen by means of rigged machines"@en ; dul:isSatisfiedBy ex:plot .
 ex:plot a dul:Situation ; dul:includesEvent ex:rigging . ex:rigging a dul:Action .
 ex:evesPost a dul:Action ; dul:involvesAgent ex:eve .
 ex:eve :adopts ex:plotTheory .
-ex:eveOnPlot a :EpistemicStance ; :includesStanceHolder ex:eve ; :includesContent ex:plot ; :includesEpistemicMode ex:denying ; dul:includesTime ex:day1 .
+ex:eveOnPlot a :EpistemicStance ; :includesStanceHolder ex:eve ; :includesDeniedBelief ex:bobOnPlot ; :includesEpistemicMode ex:beingCertain ; dul:includesTime ex:day1 .
 ex:bobOnPlot a :EpistemicStance ; :includesStanceHolder ex:bob ; :includesContent ex:plot ; :includesEpistemicMode ex:believing ;
     dul:includesTime ex:day1 ; :includesEvidence ex:evesPost .
-ex:checkerOnPlot a :EpistemicStance ; :includesStanceHolder ex:checker ; :includesContent ex:plot ; :includesEpistemicMode ex:denying ;
+ex:checkerOnPlot a :EpistemicStance ; :includesStanceHolder ex:checker ; :includesDeniedBelief ex:bobOnPlot ; :includesEpistemicMode ex:beingCertain ;
     dul:includesTime ex:day1 ; :includesEvidence ex:recount .
 ex:recount a dul:Event .
+ex:adaOnBob a :EpistemicStance ; :includesStanceHolder ex:ada ; :includesContent ex:bobOnPlot ; :includesEpistemicMode ex:believing ; dul:includesTime ex:day1 .
 ex:usingAsModel a :EpistemicMode .
 ex:carolOnTheory a :EpistemicStance ; :includesStanceHolder ex:carol ; :includesContent ex:plotTheory ; :includesEpistemicMode ex:usingAsModel ;
     dul:includesTime ex:day1 .
@@ -114,9 +118,36 @@ ex:smartSensing a :EpistemicSensing ; :includesStanceHolder ex:smartSensor ; :in
     dul:includesTime ex:noon ; :includesSensingEvent ex:selfReading ; :includesSensor ex:smartSensor ; :includesSensorData ex:signal ;
     :includesSensedEntity ex:room ; :includesSensedRegion ex:warm .
 
-### 8. A counterfactual situation can be a causation: had the vaccination not taken place, the contact would have caused the disease.
+### 8. Counterfactuals beyond but-for. Had the vaccination not taken place, the contact would have caused the disease: a missed effect, with the
+### causation that would have led to it. Had Suzy not thrown, Billy's rock would have broken the bottle: another causation, no missed effect.
 ex:contactEvent a dul:Event . ex:illness a dul:Event .
 ex:noVaccination a :InterventionalModel ; :isInterventionalVariantOf ex:immunology ; :setsVariable ex:vaccinated ; :hasMechanism ex:setVaccinated .
 ex:vaccinated a :CausalVariable . ex:setVaccinated a :CausalMechanism ; :hasOutputVariable ex:vaccinated .
-ex:wouldHaveFallenIll a :Causation , :CounterfactualSituation ; :isCounterfactualTo ex:vaccinePrevents ; :includesCause ex:contactEvent ;
-    :includesEffect ex:illness ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:noVaccination .
+ex:contactMakesIll a :Causation ; :includesCause ex:contactEvent ; :includesEffect ex:illness ; dul:includesTime ex:year1 ; :satisfiesCausalModel ex:noVaccination .
+ex:withoutVaccine a :CounterfactualSituation ; :includesConsideredCausation ex:vaccinePrevents ; :includesAlternativeCausation ex:contactMakesIll ;
+    :includesMissedEffect ex:illness ; :satisfiesCausalModel ex:noVaccination .
+ex:rockThrowing a :CausalModel ; :hasMechanism ex:shattering .
+ex:suzyThrows a :CausalVariable . ex:billyThrows a :CausalVariable . ex:shatters a :CausalVariable .
+ex:shattering a :CausalMechanism ; :hasInputVariable ex:suzyThrows , ex:billyThrows ; :hasOutputVariable ex:shatters .
+ex:noSuzy a :InterventionalModel ; :isInterventionalVariantOf ex:rockThrowing ; :setsVariable ex:suzyThrows ; :hasMechanism ex:shattering , ex:setSuzy .
+ex:setSuzy a :CausalMechanism ; :hasOutputVariable ex:suzyThrows .
+ex:suzysThrow a dul:Action . ex:billysThrow a dul:Action . ex:bottleShatters a dul:Event .
+ex:suzyDidIt a :Causation ; :includesCause ex:suzysThrow ; :includesEffect ex:bottleShatters ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:rockThrowing .
+ex:billyWouldHave a :Causation ; :includesCause ex:billysThrow ; :includesEffect ex:bottleShatters ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:noSuzy .
+ex:withoutSuzy a :CounterfactualSituation ; :includesConsideredCausation ex:suzyDidIt ; :includesAlternativeCausation ex:billyWouldHave ; :satisfiesCausalModel ex:noSuzy .
+
+### 9. Particular correlations, justifications and weights (Event-Model-F; Jaimini et al.).
+ex:needleFalls a dul:Event . ex:stormOfMonday a dul:Event .  ex:pressureFalls a dul:Event .
+ex:needleAndStorm a :Correlation ; :includesCorrelate ex:needleFalls , ex:stormOfMonday ; :instantiatesAssociation ex:barometerAndStorms ; :includesJustification ex:weather .
+ex:needleFalls owl:differentFrom ex:stormOfMonday .
+ex:pressureMovesNeedle a :Causation ; :includesCause ex:pressureFalls ; :includesEffect ex:needleFalls ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:weather .
+ex:pressureMakesStorm a :Causation ; :includesCause ex:pressureFalls ; :includesEffect ex:stormOfMonday ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:weather .
+ex:garden a :CausalModel ; :hasMechanism ex:wetting , ex:slipping .
+ex:sprinkler a :CausalVariable . ex:wet a :CausalVariable . ex:slippery a :CausalVariable .
+ex:wetting a :CausalMechanism ; :hasInputVariable ex:sprinkler ; :hasOutputVariable ex:wet .
+ex:slipping a :CausalMechanism ; :hasInputVariable ex:wet ; :hasOutputVariable ex:slippery .
+ex:sprinklerSlippery a :Causality ; :includesCauseType ex:sprinkler ; :includesMediatorType ex:wet ; :includesEffectType ex:slippery ; :satisfiesCausalModel ex:garden ;
+    :hasEffectWeight ex:totalWeight , ex:directWeight .
+ex:totalEffect a :Estimand ; rdfs:label "total causal effect"@en . ex:directEffect a :Estimand ; rdfs:label "natural direct effect"@en .
+ex:totalWeight a :EffectWeight ; dul:isParametrizedBy ex:totalEffect ; dul:hasRegionDataValue 0.8 .
+ex:directWeight a :EffectWeight ; dul:isParametrizedBy ex:directEffect ; dul:hasRegionDataValue 0.0 .

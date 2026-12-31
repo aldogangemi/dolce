@@ -60,9 +60,13 @@ ANSWERS = {
     'sensor_disagreement': {('thermometer1', 'deg60', 'thermometer2', 'deg40', 'cupTemperature')},
     'interpretation_disagreement': {('voltage1', 'lab', 'deg60', 'technician', 'deg40')},
     'first_hand': {('dana', 'danasEyes'), ('smartSensor', 'smartSensor')},
-    'disputed': {('plot', 'bob', 'believing', 'checker', 'denying'), ('plot', 'bob', 'believing', 'eve', 'denying')},
-    'no_evidence': {('eveOnPlot', 'plot'), ('carolOnTheory', 'plotTheory')},
-    'but_for': {('brickBreaksWindow', 'windowIntact', 'impact')},
+    'disputed': {('checker', 'bob', 'plot'), ('eve', 'bob', 'plot')},
+    'insincere': {('eve', 'bob', 'plot')},
+    'no_evidence': {('eveOnPlot', 'bobOnPlot'), ('adaOnBob', 'bobOnPlot'), ('carolOnTheory', 'plotTheory')},
+    'but_for': {('brickBreaksWindow', 'windowStaysIntact', 'impact'), ('vaccinePrevents', 'illness', 'vaccinated')},
+    'backup_cause': {('suzyDidIt', 'billysThrow')},
+    'explained_correlation': {('needleAndStorm', 'pressureFalls')},
+    'mediators': {('sprinklerSlippery', 'wet')},
     'why': {('windowBreaks', 'brickFlies', 'impactBreaks', 'mechanics')},
 }
 head, *qs = open(os.path.join(ROOT, 'queries.rq')).read().split('\n#? ')
@@ -72,6 +76,35 @@ for q in qs:
     name = q.split(' ')[0]
     rows = {tuple(map(short, r)) for r in data.query(head + '\n#' + q)}
     check(rows == ANSWERS[name], f'question {name}' + ('' if rows == ANSWERS[name] else f': {rows}'))
+
+# Translations from and to the earlier patterns
+P = 'http://example.org/epistemic-causal/'
+head, *qs = open(os.path.join(ROOT, 'mappings.rq')).read().split('\n#? ')
+maps = {q.split(' ')[0]: head + '\n#' + q for q in qs}
+old = load('tests/patterns.ttl')
+run = lambda name, g: g.query(maps[name]).graph
+edges = lambda g: {(short(s), short(p), short(o)) for s, p, o in g if isinstance(s, URIRef) and isinstance(o, URIRef)}
+new = Graph()
+for name in maps:
+    if name.startswith('from_'):
+        new += run(name, old)
+WANT = {('causSit', 'type', 'Causation'), ('causSit', 'includesCause', 'snappedPole'), ('causSit', 'includesEffect', 'outage'),
+        ('causSit', 'includesJustification', 'physics'), ('corrSit', 'type', 'Correlation'), ('corrSit', 'includesCorrelate', 'outageA'),
+        ('corrSit', 'includesCorrelate', 'outageB'), ('corrSit', 'includesJustification', 'samePole'),
+        ('sprinklerLaw', 'type', 'Causality'), ('sprinklerLaw', 'includesCauseType', 'sprinklerOn'), ('sprinklerLaw', 'includesMediatorType', 'pavementWet'),
+        ('sprinklerLaw', 'includesEffectType', 'pavementSlippery'), ('sprinklerLaw', 'hasEffectWeight', 'strong'),
+        ('todaysSlip', 'type', 'Causation'), ('todaysSlip', 'includesCause', 'sprinklerToday'), ('todaysSlip', 'includesIntermediary', 'wetToday'),
+        ('todaysSlip', 'includesEffect', 'slipperyToday')}
+check(edges(new) == WANT, 'translation from the earlier patterns' + ('' if edges(new) == WANT else f': {edges(new) ^ WANT}'))
+# Back again: the causations and causalities are recovered.
+typed = new + Graph().parse(data='@prefix ex: <%s> . @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .\n' % P + ' '.join(
+    f'ex:{x} a dul:Event .' for x in ('snappedPole', 'outage', 'sprinklerToday', 'wetToday', 'slipperyToday')))
+f = run('from_f_causality', run('to_f_causality', typed))
+check(edges(f) == {e for e in WANT if e[0] == 'causSit'}, f'Event-Model-F and back {edges(f)}')
+j = run('to_causal_pattern', typed)
+j = edges(run('from_causal_pattern_concrete', j) + run('from_causal_pattern_abstract', j))
+check(j == {e for e in WANT if e[0] in ('sprinklerLaw', 'todaysSlip')} | {e for e in WANT if e[0] == 'causSit' and e[1] != 'includesJustification'},
+      'causal pattern and back')
 
 # Reasoner
 if len(sys.argv) > 1:

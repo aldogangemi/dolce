@@ -1,0 +1,17 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix fcau: <http://events.semantic-multimedia.org/ontology/2010/12/05/Causality.owl#> .
+@prefix fcor: <http://events.semantic-multimedia.org/ontology/2010/12/05/Correlation.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# The class IRIs of the published files have a capital letter (Causality.owl#), the ontology IRIs do not.
+<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-event-model-f.ttl> a owl:Ontology ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> ,
+        <http://events.semantic-multimedia.org/ontology/2010/12/05/causality.owl> , <http://events.semantic-multimedia.org/ontology/2010/12/05/correlation.owl> ;
+    rdfs:label "Alignment of Event-Model-F with EpistemicCausal"@en ;
+    rdfs:comment """The causality and correlation situations of Event-Model-F are causations and correlations between events. The files are at https://github.com/ascherp/ontologies.
+Event-Model-F says which event is the cause by classifying it with a Cause, while this module has includesCause. An OWL property chain would connect the two, but it would make includesCause non-simple, and OWL 2 DL then forbids the axiom that nothing is both cause and effect. The translation is thus in mappings.rq."""@en .
+
+fcau:EventCausalitySituation a owl:Class ; rdfs:subClassOf :Causation .
+fcor:EventCorrelationSituation a owl:Class ; rdfs:subClassOf :Correlation .

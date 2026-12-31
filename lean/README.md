@@ -248,20 +248,22 @@ HermiT 1.4.5 also finds the three modules with DUL 4.7.1 and d0 consistent, with
 
 ## Epistemic sensing, causation and causality
 
-`../epistemic-causal/EpistemicCausal.ttl` 0.2 over DUL 4.7.1: `EpistemicCausal.TheoryEc E L`, with 26 classes, 43 object properties
-(prefix `ec_`) and 207 axioms. `TheoryWithKeysEc` adds DUL's keys and the module's three. `lake build EpistemicCausal` takes about a minute.
+`../epistemic-causal/EpistemicCausal.ttl` 0.3 over DUL 4.7.1: `EpistemicCausal.TheoryEc E L`, with 31 classes, 51 object properties
+(prefix `ec_`) and 240 axioms. `TheoryWithKeysEc` adds DUL's keys and the module's three. `lake build EpistemicCausal` takes about a minute.
 
 | Result | Where |
 |---|---|
-| Consistent, and every class of DUL and of the module is satisfiable, in one 165-element model | `EpistemicCausal.consistent`, `EpistemicCausal.satisfiable_*` |
+| Consistent, and every class of DUL and of the module is satisfiable, in one 176-element model | `EpistemicCausal.consistent`, `EpistemicCausal.satisfiable_*` |
 | A causation that instantiates a causality has its cause and effect classified by the types of the causality | `Theorems.case_of_causality` |
 | Every stance is a belief (about a situation) or an assumption (about a description or concept) | `Theorems.belief_or_assumption` |
 | A sensing is an evidenced stance, and its holder conceptualizes its content; whoever relies on an assumption assumes it | `Theorems.sensing_gives_stance`, `relied_on_is_assumed` |
 | An association that satisfies an interventional claim must itself be a causality | `Theorems.association_settles_only_as_causality` |
 | Truth is irrelevant to a stance: two sensings of the same quality at the same time can be about incompatible attributions; the wrong one is a situation too, and gives the quality no region | `Independence.false_situation` |
 | Two agents can interpret the same sensor data differently; a sensor need not be an agent, and can be one | `Independence.same_data_two_interpretations`, `sensor_and_agent` |
-| Opposite beliefs about one situation are possible, and assuming a theory implies no stance towards the situation that satisfies it | `Independence.assuming_is_not_believing` |
-| A causation can be counterfactual | `Independence.counterfactual_causation` |
+| A denial is a meta-belief, a meta-belief is a belief, and a denial is about a belief other than itself | `Theorems.denial_is_metabelief`, `metabelief_is_belief` |
+| Neither denying somebody's belief in a situation, nor assuming a theory that the situation satisfies, implies a stance towards the situation | `Independence.denying_and_assuming_are_not_believing` |
+| A counterfactual situation is about a causation other than itself; it can have a missed effect, which the cause does not cause | `Theorems.counterfactual_about_causation`, `Independence.missed_effect` |
+| Correlated events need not cause each other | `Independence.correlation_is_not_causation` |
 | `causes` is not transitive; enabling is not causing; a causality can hold without any case | `Independence.*` |
 | Lean-only axiom: no causal cycles between individual events. It is consistent, and excludes backward causation | `Acyclic.lean` |
 | Observations do not settle interventions, and interventions do not settle counterfactuals: two pairs of small causal models | `Hierarchy.lean` |

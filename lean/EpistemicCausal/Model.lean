@@ -113,18 +113,23 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_CausalVariable := EpistemicCausal.Model.ec_CausalVariable
   ec_Causality := EpistemicCausal.Model.ec_Causality
   ec_Causation := EpistemicCausal.Model.ec_Causation
+  ec_Correlation := EpistemicCausal.Model.ec_Correlation
   ec_CounterfactualClaim := EpistemicCausal.Model.ec_CounterfactualClaim
   ec_CounterfactualSituation := EpistemicCausal.Model.ec_CounterfactualSituation
+  ec_Denial := EpistemicCausal.Model.ec_Denial
+  ec_EffectWeight := EpistemicCausal.Model.ec_EffectWeight
   ec_Enablement := EpistemicCausal.Model.ec_Enablement
   ec_EpistemicMode := EpistemicCausal.Model.ec_EpistemicMode
   ec_EpistemicSensing := EpistemicCausal.Model.ec_EpistemicSensing
   ec_EpistemicStance := EpistemicCausal.Model.ec_EpistemicStance
+  ec_Estimand := EpistemicCausal.Model.ec_Estimand
   ec_EvidencedStance := EpistemicCausal.Model.ec_EvidencedStance
   ec_InternalRepresentation := EpistemicCausal.Model.ec_InternalRepresentation
   ec_Intervention := EpistemicCausal.Model.ec_Intervention
   ec_InterventionalClaim := EpistemicCausal.Model.ec_InterventionalClaim
   ec_InterventionalModel := EpistemicCausal.Model.ec_InterventionalModel
   ec_MediatedCausation := EpistemicCausal.Model.ec_MediatedCausation
+  ec_MetaBelief := EpistemicCausal.Model.ec_MetaBelief
   ec_Prevention := EpistemicCausal.Model.ec_Prevention
   ec_SensingEvent := EpistemicCausal.Model.ec_SensingEvent
   ec_Sensor := EpistemicCausal.Model.ec_Sensor
@@ -150,15 +155,20 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_believes := EpistemicCausal.Model.ec_believes
   ec_causes := EpistemicCausal.Model.ec_causes
   ec_embedsSensor := EpistemicCausal.Model.ec_embedsSensor
+  ec_hasEffectWeight := EpistemicCausal.Model.ec_hasEffectWeight
   ec_hasInputVariable := EpistemicCausal.Model.ec_hasInputVariable
   ec_hasMechanism := EpistemicCausal.Model.ec_hasMechanism
   ec_hasOutputVariable := EpistemicCausal.Model.ec_hasOutputVariable
   ec_hasStanceTowards := EpistemicCausal.Model.ec_hasStanceTowards
+  ec_includesAlternativeCausation := EpistemicCausal.Model.ec_includesAlternativeCausation
   ec_includesAssociatedVariable := EpistemicCausal.Model.ec_includesAssociatedVariable
   ec_includesAssumption := EpistemicCausal.Model.ec_includesAssumption
   ec_includesCause := EpistemicCausal.Model.ec_includesCause
   ec_includesCauseType := EpistemicCausal.Model.ec_includesCauseType
+  ec_includesConsideredCausation := EpistemicCausal.Model.ec_includesConsideredCausation
   ec_includesContent := EpistemicCausal.Model.ec_includesContent
+  ec_includesCorrelate := EpistemicCausal.Model.ec_includesCorrelate
+  ec_includesDeniedBelief := EpistemicCausal.Model.ec_includesDeniedBelief
   ec_includesEffect := EpistemicCausal.Model.ec_includesEffect
   ec_includesEffectType := EpistemicCausal.Model.ec_includesEffectType
   ec_includesEnabled := EpistemicCausal.Model.ec_includesEnabled
@@ -166,6 +176,9 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesEpistemicMode := EpistemicCausal.Model.ec_includesEpistemicMode
   ec_includesEvidence := EpistemicCausal.Model.ec_includesEvidence
   ec_includesIntermediary := EpistemicCausal.Model.ec_includesIntermediary
+  ec_includesJustification := EpistemicCausal.Model.ec_includesJustification
+  ec_includesMediatorType := EpistemicCausal.Model.ec_includesMediatorType
+  ec_includesMissedEffect := EpistemicCausal.Model.ec_includesMissedEffect
   ec_includesPopulation := EpistemicCausal.Model.ec_includesPopulation
   ec_includesPreventedType := EpistemicCausal.Model.ec_includesPreventedType
   ec_includesSensedEntity := EpistemicCausal.Model.ec_includesSensedEntity
@@ -177,11 +190,11 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesSensorData := EpistemicCausal.Model.ec_includesSensorData
   ec_includesSetVariable := EpistemicCausal.Model.ec_includesSetVariable
   ec_includesStanceHolder := EpistemicCausal.Model.ec_includesStanceHolder
+  ec_instantiatesAssociation := EpistemicCausal.Model.ec_instantiatesAssociation
   ec_instantiatesCausality := EpistemicCausal.Model.ec_instantiatesCausality
   ec_involvesSensor := EpistemicCausal.Model.ec_involvesSensor
   ec_isCausallyUpstreamOf := EpistemicCausal.Model.ec_isCausallyUpstreamOf
   ec_isCausedBy := EpistemicCausal.Model.ec_isCausedBy
-  ec_isCounterfactualTo := EpistemicCausal.Model.ec_isCounterfactualTo
   ec_isInterventionalVariantOf := EpistemicCausal.Model.ec_isInterventionalVariantOf
   ec_knows := EpistemicCausal.Model.ec_knows
   ec_requiresCircumstance := EpistemicCausal.Model.ec_requiresCircumstance
@@ -995,10 +1008,14 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_Causation_sub_some_ec_includesEffect_Entity := ax_ec_Causation_sub_some_ec_includesEffect_Entity
   ec_Causation_sub_some_ec_satisfiesCausalModel_ec_CausalModel := ax_ec_Causation_sub_some_ec_satisfiesCausalModel_ec_CausalModel
   ec_Causation_sub_some_includesTime_TimeInterval := ax_ec_Causation_sub_some_includesTime_TimeInterval
+  ec_Correlation_sub_atLeast2_ec_includesCorrelate := ax_ec_Correlation_sub_atLeast2_ec_includesCorrelate
+  ec_Correlation_sub_Situation := ax_ec_Correlation_sub_Situation
   ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation := ax_ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation
   ec_CounterfactualSituation_sub_Situation := ax_ec_CounterfactualSituation_sub_Situation
-  ec_CounterfactualSituation_sub_some_ec_isCounterfactualTo_Situation := ax_ec_CounterfactualSituation_sub_some_ec_isCounterfactualTo_Situation
+  ec_CounterfactualSituation_sub_some_ec_includesConsideredCausation_ec_Causation := ax_ec_CounterfactualSituation_sub_some_ec_includesConsideredCausation_ec_Causation
   ec_CounterfactualSituation_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel := ax_ec_CounterfactualSituation_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel
+  ec_EffectWeight_sub_Region := ax_ec_EffectWeight_sub_Region
+  ec_EffectWeight_sub_some_isParametrizedBy_ec_Estimand := ax_ec_EffectWeight_sub_some_isParametrizedBy_ec_Estimand
   ec_Enablement_sub_TimeIndexedRelation := ax_ec_Enablement_sub_TimeIndexedRelation
   ec_Enablement_sub_some_ec_includesEnabled_Entity := ax_ec_Enablement_sub_some_ec_includesEnabled_Entity
   ec_Enablement_sub_some_ec_includesEnabler_Entity := ax_ec_Enablement_sub_some_ec_includesEnabler_Entity
@@ -1015,6 +1032,7 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_EpistemicStance_sub_some_ec_includesEpistemicMode_ec_EpistemicMode := ax_ec_EpistemicStance_sub_some_ec_includesEpistemicMode_ec_EpistemicMode
   ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent := ax_ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent
   ec_EpistemicStance_sub_some_includesTime_TimeInterval := ax_ec_EpistemicStance_sub_some_includesTime_TimeInterval
+  ec_Estimand_sub_Parameter := ax_ec_Estimand_sub_Parameter
   ec_InternalRepresentation_sub_InformationRealization := ax_ec_InternalRepresentation_sub_InformationRealization
   ec_Intervention_sub_Situation := ax_ec_Intervention_sub_Situation
   ec_Intervention_sub_some_ec_includesSetVariable_ec_CausalVariable := ax_ec_Intervention_sub_some_ec_includesSetVariable_ec_CausalVariable
@@ -1034,27 +1052,35 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_Assumption_def := ax_ec_Assumption_def
   ec_Belief_def := ax_ec_Belief_def
   ec_CausalClaim_def := ax_ec_CausalClaim_def
+  ec_Denial_def := ax_ec_Denial_def
   ec_EvidencedStance_def := ax_ec_EvidencedStance_def
   ec_MediatedCausation_def := ax_ec_MediatedCausation_def
+  ec_MetaBelief_def := ax_ec_MetaBelief_def
   ec_Association_disj_ec_Intervention := ax_ec_Association_disj_ec_Intervention
   ec_CausalMechanism_disj_ec_StructuralDependence := ax_ec_CausalMechanism_disj_ec_StructuralDependence
   ec_Causation_disj_ec_Enablement := ax_ec_Causation_disj_ec_Enablement
   ec_hasInputVariable_pdisj_ec_hasOutputVariable := ax_ec_hasInputVariable_pdisj_ec_hasOutputVariable
+  ec_includesAlternativeCausation_pdisj_ec_includesConsideredCausation := ax_ec_includesAlternativeCausation_pdisj_ec_includesConsideredCausation
   ec_includesCause_pdisj_ec_includesEffect := ax_ec_includesCause_pdisj_ec_includesEffect
   ec_adopts_domain := ax_ec_adopts_domain
   ec_assumes_domain := ax_ec_assumes_domain
   ec_believes_domain := ax_ec_believes_domain
   ec_causes_domain := ax_ec_causes_domain
   ec_embedsSensor_domain := ax_ec_embedsSensor_domain
+  ec_hasEffectWeight_domain := ax_ec_hasEffectWeight_domain
   ec_hasInputVariable_domain := ax_ec_hasInputVariable_domain
   ec_hasMechanism_domain := ax_ec_hasMechanism_domain
   ec_hasOutputVariable_domain := ax_ec_hasOutputVariable_domain
   ec_hasStanceTowards_domain := ax_ec_hasStanceTowards_domain
+  ec_includesAlternativeCausation_domain := ax_ec_includesAlternativeCausation_domain
   ec_includesAssociatedVariable_domain := ax_ec_includesAssociatedVariable_domain
   ec_includesAssumption_domain := ax_ec_includesAssumption_domain
   ec_includesCause_domain := ax_ec_includesCause_domain
   ec_includesCauseType_domain := ax_ec_includesCauseType_domain
+  ec_includesConsideredCausation_domain := ax_ec_includesConsideredCausation_domain
   ec_includesContent_domain := ax_ec_includesContent_domain
+  ec_includesCorrelate_domain := ax_ec_includesCorrelate_domain
+  ec_includesDeniedBelief_domain := ax_ec_includesDeniedBelief_domain
   ec_includesEffect_domain := ax_ec_includesEffect_domain
   ec_includesEffectType_domain := ax_ec_includesEffectType_domain
   ec_includesEnabled_domain := ax_ec_includesEnabled_domain
@@ -1062,6 +1088,9 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesEpistemicMode_domain := ax_ec_includesEpistemicMode_domain
   ec_includesEvidence_domain := ax_ec_includesEvidence_domain
   ec_includesIntermediary_domain := ax_ec_includesIntermediary_domain
+  ec_includesJustification_domain := ax_ec_includesJustification_domain
+  ec_includesMediatorType_domain := ax_ec_includesMediatorType_domain
+  ec_includesMissedEffect_domain := ax_ec_includesMissedEffect_domain
   ec_includesPopulation_domain := ax_ec_includesPopulation_domain
   ec_includesPreventedType_domain := ax_ec_includesPreventedType_domain
   ec_includesSensedEntity_domain := ax_ec_includesSensedEntity_domain
@@ -1073,11 +1102,11 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesSensorData_domain := ax_ec_includesSensorData_domain
   ec_includesSetVariable_domain := ax_ec_includesSetVariable_domain
   ec_includesStanceHolder_domain := ax_ec_includesStanceHolder_domain
+  ec_instantiatesAssociation_domain := ax_ec_instantiatesAssociation_domain
   ec_instantiatesCausality_domain := ax_ec_instantiatesCausality_domain
   ec_involvesSensor_domain := ax_ec_involvesSensor_domain
   ec_isCausallyUpstreamOf_domain := ax_ec_isCausallyUpstreamOf_domain
   ec_isCausedBy_domain := ax_ec_isCausedBy_domain
-  ec_isCounterfactualTo_domain := ax_ec_isCounterfactualTo_domain
   ec_isInterventionalVariantOf_domain := ax_ec_isInterventionalVariantOf_domain
   ec_knows_domain := ax_ec_knows_domain
   ec_requiresCircumstance_domain := ax_ec_requiresCircumstance_domain
@@ -1089,15 +1118,20 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_believes_range := ax_ec_believes_range
   ec_causes_range := ax_ec_causes_range
   ec_embedsSensor_range := ax_ec_embedsSensor_range
+  ec_hasEffectWeight_range := ax_ec_hasEffectWeight_range
   ec_hasInputVariable_range := ax_ec_hasInputVariable_range
   ec_hasMechanism_range := ax_ec_hasMechanism_range
   ec_hasOutputVariable_range := ax_ec_hasOutputVariable_range
   ec_hasStanceTowards_range := ax_ec_hasStanceTowards_range
+  ec_includesAlternativeCausation_range := ax_ec_includesAlternativeCausation_range
   ec_includesAssociatedVariable_range := ax_ec_includesAssociatedVariable_range
   ec_includesAssumption_range := ax_ec_includesAssumption_range
   ec_includesCause_range := ax_ec_includesCause_range
   ec_includesCauseType_range := ax_ec_includesCauseType_range
+  ec_includesConsideredCausation_range := ax_ec_includesConsideredCausation_range
   ec_includesContent_range := ax_ec_includesContent_range
+  ec_includesCorrelate_range := ax_ec_includesCorrelate_range
+  ec_includesDeniedBelief_range := ax_ec_includesDeniedBelief_range
   ec_includesEffect_range := ax_ec_includesEffect_range
   ec_includesEffectType_range := ax_ec_includesEffectType_range
   ec_includesEnabled_range := ax_ec_includesEnabled_range
@@ -1105,6 +1139,9 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesEpistemicMode_range := ax_ec_includesEpistemicMode_range
   ec_includesEvidence_range := ax_ec_includesEvidence_range
   ec_includesIntermediary_range := ax_ec_includesIntermediary_range
+  ec_includesJustification_range := ax_ec_includesJustification_range
+  ec_includesMediatorType_range := ax_ec_includesMediatorType_range
+  ec_includesMissedEffect_range := ax_ec_includesMissedEffect_range
   ec_includesPopulation_range := ax_ec_includesPopulation_range
   ec_includesPreventedType_range := ax_ec_includesPreventedType_range
   ec_includesSensedEntity_range := ax_ec_includesSensedEntity_range
@@ -1116,11 +1153,11 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesSensorData_range := ax_ec_includesSensorData_range
   ec_includesSetVariable_range := ax_ec_includesSetVariable_range
   ec_includesStanceHolder_range := ax_ec_includesStanceHolder_range
+  ec_instantiatesAssociation_range := ax_ec_instantiatesAssociation_range
   ec_instantiatesCausality_range := ax_ec_instantiatesCausality_range
   ec_involvesSensor_range := ax_ec_involvesSensor_range
   ec_isCausallyUpstreamOf_range := ax_ec_isCausallyUpstreamOf_range
   ec_isCausedBy_range := ax_ec_isCausedBy_range
-  ec_isCounterfactualTo_range := ax_ec_isCounterfactualTo_range
   ec_isInterventionalVariantOf_range := ax_ec_isInterventionalVariantOf_range
   ec_knows_range := ax_ec_knows_range
   ec_requiresCircumstance_range := ax_ec_requiresCircumstance_range
@@ -1132,15 +1169,20 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_believes_sub_ec_hasStanceTowards := ax_ec_believes_sub_ec_hasStanceTowards
   ec_causes_sub_ec_isCausallyUpstreamOf := ax_ec_causes_sub_ec_isCausallyUpstreamOf
   ec_embedsSensor_sub_hasConstituent := ax_ec_embedsSensor_sub_hasConstituent
+  ec_hasEffectWeight_sub_hasRegion := ax_ec_hasEffectWeight_sub_hasRegion
   ec_hasInputVariable_sub_usesConcept := ax_ec_hasInputVariable_sub_usesConcept
   ec_hasMechanism_sub_hasComponent := ax_ec_hasMechanism_sub_hasComponent
   ec_hasOutputVariable_sub_usesConcept := ax_ec_hasOutputVariable_sub_usesConcept
   ec_hasStanceTowards_sub_conceptualizes := ax_ec_hasStanceTowards_sub_conceptualizes
+  ec_includesAlternativeCausation_sub_isSettingFor := ax_ec_includesAlternativeCausation_sub_isSettingFor
   ec_includesAssociatedVariable_sub_isSettingFor := ax_ec_includesAssociatedVariable_sub_isSettingFor
   ec_includesAssumption_sub_isSettingFor := ax_ec_includesAssumption_sub_isSettingFor
   ec_includesCause_sub_isSettingFor := ax_ec_includesCause_sub_isSettingFor
   ec_includesCauseType_sub_isSettingFor := ax_ec_includesCauseType_sub_isSettingFor
+  ec_includesConsideredCausation_sub_isSettingFor := ax_ec_includesConsideredCausation_sub_isSettingFor
   ec_includesContent_sub_isSettingFor := ax_ec_includesContent_sub_isSettingFor
+  ec_includesCorrelate_sub_isSettingFor := ax_ec_includesCorrelate_sub_isSettingFor
+  ec_includesDeniedBelief_sub_ec_includesContent := ax_ec_includesDeniedBelief_sub_ec_includesContent
   ec_includesEffect_sub_isSettingFor := ax_ec_includesEffect_sub_isSettingFor
   ec_includesEffectType_sub_isSettingFor := ax_ec_includesEffectType_sub_isSettingFor
   ec_includesEnabled_sub_isSettingFor := ax_ec_includesEnabled_sub_isSettingFor
@@ -1148,6 +1190,9 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesEpistemicMode_sub_isSettingFor := ax_ec_includesEpistemicMode_sub_isSettingFor
   ec_includesEvidence_sub_isSettingFor := ax_ec_includesEvidence_sub_isSettingFor
   ec_includesIntermediary_sub_isSettingFor := ax_ec_includesIntermediary_sub_isSettingFor
+  ec_includesJustification_sub_includesObject := ax_ec_includesJustification_sub_includesObject
+  ec_includesMediatorType_sub_isSettingFor := ax_ec_includesMediatorType_sub_isSettingFor
+  ec_includesMissedEffect_sub_isSettingFor := ax_ec_includesMissedEffect_sub_isSettingFor
   ec_includesPopulation_sub_isSettingFor := ax_ec_includesPopulation_sub_isSettingFor
   ec_includesPreventedType_sub_isSettingFor := ax_ec_includesPreventedType_sub_isSettingFor
   ec_includesSensedEntity_sub_isSettingFor := ax_ec_includesSensedEntity_sub_isSettingFor
@@ -1159,11 +1204,11 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_includesSensorData_sub_ec_includesEvidence := ax_ec_includesSensorData_sub_ec_includesEvidence
   ec_includesSetVariable_sub_isSettingFor := ax_ec_includesSetVariable_sub_isSettingFor
   ec_includesStanceHolder_sub_includesAgent := ax_ec_includesStanceHolder_sub_includesAgent
+  ec_instantiatesAssociation_sub_associatedWith := ax_ec_instantiatesAssociation_sub_associatedWith
   ec_instantiatesCausality_sub_associatedWith := ax_ec_instantiatesCausality_sub_associatedWith
   ec_involvesSensor_sub_hasParticipant := ax_ec_involvesSensor_sub_hasParticipant
   ec_isCausallyUpstreamOf_sub_precedes := ax_ec_isCausallyUpstreamOf_sub_precedes
   ec_isCausedBy_sub_associatedWith := ax_ec_isCausedBy_sub_associatedWith
-  ec_isCounterfactualTo_sub_associatedWith := ax_ec_isCounterfactualTo_sub_associatedWith
   ec_isInterventionalVariantOf_sub_isRelatedToDescription := ax_ec_isInterventionalVariantOf_sub_isRelatedToDescription
   ec_knows_sub_ec_hasStanceTowards := ax_ec_knows_sub_ec_hasStanceTowards
   ec_requiresCircumstance_sub_isRelatedToDescription := ax_ec_requiresCircumstance_sub_isRelatedToDescription
@@ -1171,7 +1216,8 @@ instance model : EpistemicCausal.TheoryWithKeysEc E L where
   ec_setsVariable_sub_usesConcept := ax_ec_setsVariable_sub_usesConcept
   ec_yieldsData_sub_associatedWith := ax_ec_yieldsData_sub_associatedWith
   ec_causes_inv_ec_isCausedBy := ax_ec_causes_inv_ec_isCausedBy
-  ec_isCounterfactualTo_irrefl := ax_ec_isCounterfactualTo_irrefl
+  ec_includesConsideredCausation_irrefl := ax_ec_includesConsideredCausation_irrefl
+  ec_includesDeniedBelief_irrefl := ax_ec_includesDeniedBelief_irrefl
   ec_isInterventionalVariantOf_irrefl := ax_ec_isInterventionalVariantOf_irrefl
   ec_isCausallyUpstreamOf_trans := ax_ec_isCausallyUpstreamOf_trans
   ec_causes_chain1 := ax_ec_causes_chain1
@@ -1278,18 +1324,23 @@ theorem inhabited_ec_CausalModel : ∃ x, ec_CausalModel x := by decide +kernel
 theorem inhabited_ec_CausalVariable : ∃ x, ec_CausalVariable x := by decide +kernel
 theorem inhabited_ec_Causality : ∃ x, ec_Causality x := by decide +kernel
 theorem inhabited_ec_Causation : ∃ x, ec_Causation x := by decide +kernel
+theorem inhabited_ec_Correlation : ∃ x, ec_Correlation x := by decide +kernel
 theorem inhabited_ec_CounterfactualClaim : ∃ x, ec_CounterfactualClaim x := by decide +kernel
 theorem inhabited_ec_CounterfactualSituation : ∃ x, ec_CounterfactualSituation x := by decide +kernel
+theorem inhabited_ec_Denial : ∃ x, ec_Denial x := by decide +kernel
+theorem inhabited_ec_EffectWeight : ∃ x, ec_EffectWeight x := by decide +kernel
 theorem inhabited_ec_Enablement : ∃ x, ec_Enablement x := by decide +kernel
 theorem inhabited_ec_EpistemicMode : ∃ x, ec_EpistemicMode x := by decide +kernel
 theorem inhabited_ec_EpistemicSensing : ∃ x, ec_EpistemicSensing x := by decide +kernel
 theorem inhabited_ec_EpistemicStance : ∃ x, ec_EpistemicStance x := by decide +kernel
+theorem inhabited_ec_Estimand : ∃ x, ec_Estimand x := by decide +kernel
 theorem inhabited_ec_EvidencedStance : ∃ x, ec_EvidencedStance x := by decide +kernel
 theorem inhabited_ec_InternalRepresentation : ∃ x, ec_InternalRepresentation x := by decide +kernel
 theorem inhabited_ec_Intervention : ∃ x, ec_Intervention x := by decide +kernel
 theorem inhabited_ec_InterventionalClaim : ∃ x, ec_InterventionalClaim x := by decide +kernel
 theorem inhabited_ec_InterventionalModel : ∃ x, ec_InterventionalModel x := by decide +kernel
 theorem inhabited_ec_MediatedCausation : ∃ x, ec_MediatedCausation x := by decide +kernel
+theorem inhabited_ec_MetaBelief : ∃ x, ec_MetaBelief x := by decide +kernel
 theorem inhabited_ec_Prevention : ∃ x, ec_Prevention x := by decide +kernel
 theorem inhabited_ec_SensingEvent : ∃ x, ec_SensingEvent x := by decide +kernel
 theorem inhabited_ec_Sensor : ∃ x, ec_Sensor x := by decide +kernel
@@ -1488,10 +1539,16 @@ theorem satisfiable_ec_Causality : ∃ (E : Type) (L : Type) (_ : EpistemicCausa
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Causality⟩
 theorem satisfiable_ec_Causation : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Causation (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Causation⟩
+theorem satisfiable_ec_Correlation : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Correlation (L := L) x :=
+  ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Correlation⟩
 theorem satisfiable_ec_CounterfactualClaim : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_CounterfactualClaim (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_CounterfactualClaim⟩
 theorem satisfiable_ec_CounterfactualSituation : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_CounterfactualSituation (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_CounterfactualSituation⟩
+theorem satisfiable_ec_Denial : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Denial (L := L) x :=
+  ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Denial⟩
+theorem satisfiable_ec_EffectWeight : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_EffectWeight (L := L) x :=
+  ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_EffectWeight⟩
 theorem satisfiable_ec_Enablement : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Enablement (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Enablement⟩
 theorem satisfiable_ec_EpistemicMode : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_EpistemicMode (L := L) x :=
@@ -1500,6 +1557,8 @@ theorem satisfiable_ec_EpistemicSensing : ∃ (E : Type) (L : Type) (_ : Epistem
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_EpistemicSensing⟩
 theorem satisfiable_ec_EpistemicStance : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_EpistemicStance (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_EpistemicStance⟩
+theorem satisfiable_ec_Estimand : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Estimand (L := L) x :=
+  ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Estimand⟩
 theorem satisfiable_ec_EvidencedStance : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_EvidencedStance (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_EvidencedStance⟩
 theorem satisfiable_ec_InternalRepresentation : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_InternalRepresentation (L := L) x :=
@@ -1512,6 +1571,8 @@ theorem satisfiable_ec_InterventionalModel : ∃ (E : Type) (L : Type) (_ : Epis
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_InterventionalModel⟩
 theorem satisfiable_ec_MediatedCausation : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_MediatedCausation (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_MediatedCausation⟩
+theorem satisfiable_ec_MetaBelief : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_MetaBelief (L := L) x :=
+  ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_MetaBelief⟩
 theorem satisfiable_ec_Prevention : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_Prevention (L := L) x :=
   ⟨EpistemicCausal.Model.E, EpistemicCausal.Model.L, EpistemicCausal.Model.model, EpistemicCausal.Model.inhabited_ec_Prevention⟩
 theorem satisfiable_ec_SensingEvent : ∃ (E : Type) (L : Type) (_ : EpistemicCausal.TheoryWithKeysEc E L) (x : E), EpistemicCausal.SignatureEc.ec_SensingEvent (L := L) x :=

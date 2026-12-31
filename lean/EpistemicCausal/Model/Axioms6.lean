@@ -280,18 +280,30 @@ theorem ax_ec_Causation_sub_some_ec_satisfiesCausalModel_ec_CausalModel : ∀ x,
 /-- `ec:Causation ⊑ ∃includesTime.TimeInterval` -/
 theorem ax_ec_Causation_sub_some_includesTime_TimeInterval : ∀ x, ec_Causation x → (∃ y1, includesTime x y1 ∧ TimeInterval y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_Causation) (R := rl_includesTime) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:Correlation ⊑ (≥ 2 ec:includesCorrelate)` -/
+theorem ax_ec_Correlation_sub_atLeast2_ec_includesCorrelate : ∀ x, ec_Correlation x → (∃ y1, ec_includesCorrelate x y1 ∧ ∃ y2, ec_includesCorrelate x y2 ∧ y2 ≠ y1) :=
+  by decide +kernel
+/-- `ec:Correlation ⊑ Situation` -/
+theorem ax_ec_Correlation_sub_Situation : ∀ x, ec_Correlation x → Situation x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_Correlation) (B := m_Situation) (by decide +kernel) x h
 /-- `ec:CounterfactualClaim ⊑ ∀isSatisfiedBy.(ec:Causation ⊔ ec:CounterfactualSituation)` -/
 theorem ax_ec_CounterfactualClaim_sub_only_isSatisfiedBy_ec_Causation_or_ec_CounterfactualSituation : ∀ x, ec_CounterfactualClaim x → (∀ y1, isSatisfiedBy x y1 → (ec_Causation y1 ∨ ec_CounterfactualSituation y1)) :=
   fun x hx y hy => (DOLCE.Kit.or2.1 (DOLCE.Kit.allL (n := N) (A := m_ec_CounterfactualClaim) (R := rl_isSatisfiedBy) (D := (m_ec_Causation ||| m_ec_CounterfactualSituation)) (by decide +kernel) x hx y hy))
 /-- `ec:CounterfactualSituation ⊑ Situation` -/
 theorem ax_ec_CounterfactualSituation_sub_Situation : ∀ x, ec_CounterfactualSituation x → Situation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_CounterfactualSituation) (B := m_Situation) (by decide +kernel) x h
-/-- `ec:CounterfactualSituation ⊑ ∃ec:isCounterfactualTo.Situation` -/
-theorem ax_ec_CounterfactualSituation_sub_some_ec_isCounterfactualTo_Situation : ∀ x, ec_CounterfactualSituation x → (∃ y1, ec_isCounterfactualTo x y1 ∧ Situation y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_CounterfactualSituation) (R := rl_ec_isCounterfactualTo) (D := m_Situation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:CounterfactualSituation ⊑ ∃ec:includesConsideredCausation.ec:Causation` -/
+theorem ax_ec_CounterfactualSituation_sub_some_ec_includesConsideredCausation_ec_Causation : ∀ x, ec_CounterfactualSituation x → (∃ y1, ec_includesConsideredCausation x y1 ∧ ec_Causation y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_CounterfactualSituation) (R := rl_ec_includesConsideredCausation) (D := m_ec_Causation) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `ec:CounterfactualSituation ⊑ ∃ec:satisfiesCausalModel.ec:InterventionalModel` -/
 theorem ax_ec_CounterfactualSituation_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel : ∀ x, ec_CounterfactualSituation x → (∃ y1, ec_satisfiesCausalModel x y1 ∧ ec_InterventionalModel y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_CounterfactualSituation) (R := rl_ec_satisfiesCausalModel) (D := m_ec_InterventionalModel) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:EffectWeight ⊑ Region` -/
+theorem ax_ec_EffectWeight_sub_Region : ∀ x, ec_EffectWeight x → Region x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_EffectWeight) (B := m_Region) (by decide +kernel) x h
+/-- `ec:EffectWeight ⊑ ∃isParametrizedBy.ec:Estimand` -/
+theorem ax_ec_EffectWeight_sub_some_isParametrizedBy_ec_Estimand : ∀ x, ec_EffectWeight x → (∃ y1, isParametrizedBy x y1 ∧ ec_Estimand y1) :=
+  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EffectWeight) (R := rl_isParametrizedBy) (D := m_ec_Estimand) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 /-- `ec:Enablement ⊑ TimeIndexedRelation` -/
 theorem ax_ec_Enablement_sub_TimeIndexedRelation : ∀ x, ec_Enablement x → TimeIndexedRelation x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_Enablement) (B := m_TimeIndexedRelation) (by decide +kernel) x h
@@ -340,6 +352,9 @@ theorem ax_ec_EpistemicStance_sub_some_ec_includesStanceHolder_Agent : ∀ x, ec
 /-- `ec:EpistemicStance ⊑ ∃includesTime.TimeInterval` -/
 theorem ax_ec_EpistemicStance_sub_some_includesTime_TimeInterval : ∀ x, ec_EpistemicStance x → (∃ y1, includesTime x y1 ∧ TimeInterval y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_EpistemicStance) (R := rl_includesTime) (D := m_TimeInterval) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
+/-- `ec:Estimand ⊑ Parameter` -/
+theorem ax_ec_Estimand_sub_Parameter : ∀ x, ec_Estimand x → Parameter x :=
+  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_Estimand) (B := m_Parameter) (by decide +kernel) x h
 /-- `ec:InternalRepresentation ⊑ InformationRealization` -/
 theorem ax_ec_InternalRepresentation_sub_InformationRealization : ∀ x, ec_InternalRepresentation x → InformationRealization x :=
   fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_InternalRepresentation) (B := m_InformationRealization) (by decide +kernel) x h
@@ -352,20 +367,5 @@ theorem ax_ec_Intervention_sub_some_ec_includesSetVariable_ec_CausalVariable : �
 /-- `ec:Intervention ⊑ ∃ec:satisfiesCausalModel.ec:InterventionalModel` -/
 theorem ax_ec_Intervention_sub_some_ec_satisfiesCausalModel_ec_InterventionalModel : ∀ x, ec_Intervention x → (∃ y1, ec_satisfiesCausalModel x y1 ∧ ec_InterventionalModel y1) :=
   fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_Intervention) (R := rl_ec_satisfiesCausalModel) (D := m_ec_InterventionalModel) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `ec:Intervention ⊑ ∃includesEvent.Event` -/
-theorem ax_ec_Intervention_sub_some_includesEvent_Event : ∀ x, ec_Intervention x → (∃ y1, includesEvent x y1 ∧ Event y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_Intervention) (R := rl_includesEvent) (D := m_Event) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `ec:InterventionalClaim ⊑ ∀isSatisfiedBy.(ec:Causality ⊔ ec:Intervention)` -/
-theorem ax_ec_InterventionalClaim_sub_only_isSatisfiedBy_ec_Causality_or_ec_Intervention : ∀ x, ec_InterventionalClaim x → (∀ y1, isSatisfiedBy x y1 → (ec_Causality y1 ∨ ec_Intervention y1)) :=
-  fun x hx y hy => (DOLCE.Kit.or2.1 (DOLCE.Kit.allL (n := N) (A := m_ec_InterventionalClaim) (R := rl_isSatisfiedBy) (D := (m_ec_Causality ||| m_ec_Intervention)) (by decide +kernel) x hx y hy))
-/-- `ec:InterventionalModel ⊑ ec:CausalModel` -/
-theorem ax_ec_InterventionalModel_sub_ec_CausalModel : ∀ x, ec_InterventionalModel x → ec_CausalModel x :=
-  fun x h => DUL.Kit.sub_named (n := N) (A := m_ec_InterventionalModel) (B := m_ec_CausalModel) (by decide +kernel) x h
-/-- `ec:InterventionalModel ⊑ ∃ec:isInterventionalVariantOf.ec:CausalModel` -/
-theorem ax_ec_InterventionalModel_sub_some_ec_isInterventionalVariantOf_ec_CausalModel : ∀ x, ec_InterventionalModel x → (∃ y1, ec_isInterventionalVariantOf x y1 ∧ ec_CausalModel y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_InterventionalModel) (R := rl_ec_isInterventionalVariantOf) (D := m_ec_CausalModel) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
-/-- `ec:InterventionalModel ⊑ ∃ec:setsVariable.ec:CausalVariable` -/
-theorem ax_ec_InterventionalModel_sub_some_ec_setsVariable_ec_CausalVariable : ∀ x, ec_InterventionalModel x → (∃ y1, ec_setsVariable x y1 ∧ ec_CausalVariable y1) :=
-  fun x hx => (DOLCE.Kit.someL (n := N) (A := m_ec_InterventionalModel) (R := rl_ec_setsVariable) (D := m_ec_CausalVariable) (by decide +kernel) (by decide +kernel) x hx).imp fun y hy => ⟨hy.1, hy.2⟩
 
 end EpistemicCausal.Model

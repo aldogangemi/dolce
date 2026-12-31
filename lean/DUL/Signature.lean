@@ -473,7 +473,7 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   characterizes : E → E → Prop
   /-- **classifies**
 
-  A relation between a Concept and an Entity, e.g. the Role 'student' classifies a Person 'John'. -/
+  A relation between a Concept and an Entity, e.g. the Role 'student' classifies a Person 'John'. See isClassifiedBy for what is lost with respect to a Classification. -/
   classifies : E → E → Prop
   /-- **close to**
 
@@ -605,7 +605,7 @@ class Signature (E : Type u) (L : outParam (Type v)) where
 
   Subproperties and restrictions can be used to specialize hasPart for objects, events, etc.
 
-  For time-indexed parthood, see Parthood. -/
+  For time-indexed parthood, see Parthood. When hasPart is inferred from a Parthood, it is a short form that drops the time: it means 'in some Parthood'. Transitivity can then join parts that were never parts at the same time, and nothing says that the situation is the case. When this matters, use Parthood. -/
   hasPart : E → E → Prop
   /-- **has participant**
 
@@ -732,7 +732,8 @@ class Signature (E : Type u) (L : outParam (Type v)) where
   isCharacterizedBy : E → E → Prop
   /-- **is classified by**
 
-  A relation between a Concept and an Entity, e.g. 'John is considered a typical rude man'; your last concert constitutes the achievement of a lifetime; '20-year-old means she's mature enough'. -/
+  A relation between a Concept and an Entity, e.g. 'John is considered a typical rude man'; your last concert constitutes the achievement of a lifetime; '20-year-old means she's mature enough'.
+  It can be a short form of a Classification. A short form drops the other arguments of the situation, here the time: it means 'in some Classification', so that two such relations need not hold together, and it does not say that the situation is the case. When this matters, use Classification. -/
   isClassifiedBy : E → E → Prop
   /-- **is component of**
 
