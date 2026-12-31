@@ -1,5 +1,5 @@
 # Competency questions. Each query starts with '#? name'; tests/run_tests.py checks the answers on tests/examples.ttl.
-PREFIX : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#>
+PREFIX : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#>
 PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 
 #? common_cause : which variable is a direct common cause of two others, in which model?

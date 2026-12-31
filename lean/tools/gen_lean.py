@@ -96,7 +96,7 @@ for _m, _sfx, _d, _f, _t in (('clopositions', 'Np', 'Positions', 'normativeposit
 MODULES['epicausal'] = dict(
     sfx='Ec', ns='EpistemicCausal', dir='EpistemicCausal', srcs=['../epistemic-causal/EpistemicCausal.ttl'], prev=['../DUL.owl'],
     title='EpistemicCausal 0.3 (epistemic sensing, causation, causality), over DUL 4.7.1',
-    src='http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl',
+    src='http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl',
     sig_parent='DUL.Signature E L', th_parent='DUL.Theory E L', imports=['DUL.Axioms'], data=True,
     keys_parent='DUL.TheoryWithKeys E L', prior=['axiom_index.json', 'axiom_index_d0.json'])
 

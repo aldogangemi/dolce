@@ -7,7 +7,7 @@ import tempfile
 from rdflib import Graph, OWL, RDF, URIRef
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-P = '''@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> . @prefix sosa: <http://www.w3.org/ns/sosa/> .
+P = '''@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> . @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix ex: <http://example.org/> . @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 '''
 base = Graph()

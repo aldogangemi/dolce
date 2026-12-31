@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <http://www.ontologydesignpatterns.org/ont/epistemiccausal/epicaus2sosa.ttl> a owl:Ontology ;
-    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> , <http://www.w3.org/ns/sosa/> ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl> , <http://www.w3.org/ns/sosa/> ;
     rdfs:label "Alignment of SOSA with EpistemicCausal"@en ;
     rdfs:comment """A SOSA observation is an act: here, the sensing event whose data an agent interprets in an epistemic sensing. The sensing then takes its sensor, sensed entity and method from the observation.
 The chains make dul:includesObject and dul:isSettingFor non-simple, so they cannot be used in cardinality restrictions together with this alignment.

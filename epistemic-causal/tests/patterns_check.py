@@ -10,7 +10,7 @@ from rdflib import Graph, OWL, RDF, URIRef
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 java = lambda *a: subprocess.run(['java', '-cp', sys.argv[1], *a], stdout=subprocess.PIPE, text=True)
-P = '''@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> . @prefix ex: <http://example.org/epistemic-causal/> .
+P = '''@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> . @prefix ex: <http://example.org/epistemic-causal/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 '''
 g = Graph()
