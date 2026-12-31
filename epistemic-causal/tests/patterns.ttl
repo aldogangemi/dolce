@@ -1,4 +1,4 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> .
 @prefix ex: <http://example.org/epistemic-causal/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix fcau: <http://events.semantic-multimedia.org/ontology/2010/12/05/Causality.owl#> .

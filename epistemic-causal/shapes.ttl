@@ -1,5 +1,5 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
-@prefix shx: <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes#> .
+@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> .
+@prefix shx: <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -7,8 +7,8 @@
 
 # Constraints on data that OWL cannot state, or would turn into silent inferences.
 
-<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> a owl:Ontology ;
-    sh:declare [ sh:prefix "ec" ; sh:namespace "http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#"^^xsd:anyURI ] .
+<http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> a owl:Ontology ;
+    sh:declare [ sh:prefix "ec" ; sh:namespace "http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#"^^xsd:anyURI ] .
 
 # The keys assume one value per projection; with two values, a reasoner would merge distinct situations.
 shx:OneCauseShape a sh:NodeShape ; sh:targetClass :Causation , :Prevention , :MediatedCausation ;
@@ -29,7 +29,7 @@ shx:OneContentShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :Epistemi
 # Pearl's hierarchy: a claim needs evidence of its own level, or a stated assumption.
 shx:HierarchyShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :EpistemicSensing , :Belief , :Assumption , :EvidencedStance ;
     sh:sparql [ sh:message "The content belongs to the second or third level of the hierarchy, and is held on associational evidence alone, with no assumption stated."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this WHERE {
             $this ec:includesContent ?c . ?c a ?level .
             FILTER (?level IN (ec:InterventionalClaim, ec:CounterfactualClaim, ec:Causality, ec:Intervention, ec:Causation, ec:CounterfactualSituation))
@@ -41,26 +41,26 @@ shx:HierarchyShape a sh:NodeShape ; sh:targetClass :EpistemicStance , :Epistemic
 # would also make dul:isSettingFor and dul:includesObject non-simple for every ontology that uses this module.)
 shx:SensingShape a sh:NodeShape ; sh:targetClass :EpistemicSensing ;
     sh:sparql [ sh:message "The sensor of an epistemic sensing must be the one involved in its sensing event."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:includesSensor ?value ; ec:includesSensingEvent ?e . ?e ec:involvesSensor ?x .
             FILTER NOT EXISTS { $this ec:includesSensingEvent/ec:involvesSensor ?value } }""" ] ,
       [ sh:message "The data of an epistemic sensing must be those yielded by its sensing event."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:includesSensorData ?value ; ec:includesSensingEvent ?e . ?e ec:yieldsData ?x .
             FILTER NOT EXISTS { $this ec:includesSensingEvent/ec:yieldsData ?value } }""" ] .
 
 # do(X = x): X loses the mechanism that determined it, and nothing else changes.
 shx:SurgeryShape a sh:NodeShape ; sh:targetClass :InterventionalModel ;
     sh:sparql [ sh:message "In an interventional model the variable that is set must not depend on other variables."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:setsVariable ?x ; ec:hasMechanism ?value .
             ?value ec:hasOutputVariable ?x ; ec:hasInputVariable ?y }""" ] ,
       [ sh:message "An interventional model keeps every mechanism of the original model except those of the variables that are set."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:isInterventionalVariantOf ?m . ?m ec:hasMechanism ?value . ?value ec:hasOutputVariable ?y .
             FILTER NOT EXISTS { $this ec:setsVariable ?y } FILTER NOT EXISTS { $this ec:hasMechanism ?value } }""" ] ,
       [ sh:message "An interventional model adds no mechanism except for the variables that are set."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:isInterventionalVariantOf ?m ; ec:hasMechanism ?value . ?value ec:hasOutputVariable ?y .
             FILTER NOT EXISTS { $this ec:setsVariable ?y } FILTER NOT EXISTS { ?m ec:hasMechanism ?value } }""" ] .
 
@@ -68,10 +68,10 @@ shx:SurgeryShape a sh:NodeShape ; sh:targetClass :InterventionalModel ;
 shx:CounterfactualShape a sh:NodeShape ; sh:targetClass :CounterfactualSituation ;
     sh:property [ sh:path :includesConsideredCausation ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:sparql [ sh:message "A missed effect is not the effect of the considered causation."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this ?value WHERE { $this ec:includesMissedEffect ?value ; ec:includesConsideredCausation/ec:includesEffect ?value }""" ] ,
       [ sh:message "A counterfactual situation satisfies an interventional variant of the causal model of the considered causation."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this WHERE { $this ec:includesConsideredCausation ?c .
             FILTER NOT EXISTS { $this ec:satisfiesCausalModel/ec:isInterventionalVariantOf ?m . ?c ec:satisfiesCausalModel ?m } }""" ] .
 
@@ -83,7 +83,7 @@ shx:WeightShape a sh:NodeShape ; sh:targetClass :EffectWeight ;
 # chains of three or more mechanisms the middle ones may belong to another model.
 shx:BackedCausalityShape a sh:NodeShape ; sh:targetClass :Causality ;
     sh:sparql [ sh:message "No chain of mechanisms leads from the cause type to the effect type in the causal model."@en ;
-        sh:prefixes <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-shapes> ;
+        sh:prefixes <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal-shapes> ;
         sh:select """SELECT $this WHERE { $this ec:includesCauseType ?x ; ec:includesEffectType ?y ; ec:satisfiesCausalModel ?m .
             FILTER NOT EXISTS { ?m ec:hasMechanism ?f , ?g . ?f ec:hasInputVariable ?x . ?g ec:hasOutputVariable ?y .
                 ?x (^ec:hasInputVariable/ec:hasOutputVariable)+ ?y } }""" ] .

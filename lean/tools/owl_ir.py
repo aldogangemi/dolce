@@ -57,7 +57,7 @@ NS.update(NS_FRAMESTER)
 # The Core Legal Ontology and its two extensions (github.com/aldogangemi/corelegalontology).
 CLO = ODPONT + "clo/"
 NS.update({CLO + "corelegal.owl#": "clo_", CLO + "normativepositions.owl#": "np_", CLO + "legalili.owl#": "lili_"})
-NS[ODPONT + "dul/EpistemicCausal.owl#"] = "ec_"
+NS[ODPONT + "epistemiccausal/EpistemicCausal.owl#"] = "ec_"
 # RDF/OWL built-ins that Framester uses as ordinary classes and properties (outside OWL DL).
 BUILTIN = {str(RDF.type): "rdf_type", str(OWL.Class): "owl_Class", str(RDF.List): "rdf_List"}
 TOP = str(OWL.topObjectProperty)

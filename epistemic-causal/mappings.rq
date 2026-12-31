@@ -1,5 +1,5 @@
 # Translations from and to the two earlier patterns. Each query starts with '#? name'; tests/run_tests.py checks them.
-PREFIX : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#>
+PREFIX : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#>
 PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX fcau: <http://events.semantic-multimedia.org/ontology/2010/12/05/Causality.owl#>
 PREFIX fcor: <http://events.semantic-multimedia.org/ontology/2010/12/05/Correlation.owl#>
