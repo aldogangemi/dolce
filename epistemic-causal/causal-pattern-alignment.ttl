@@ -1,0 +1,25 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix cp: <http://purl.org/net/causal/> .
+@prefix cpc: <http://purl.org/net/causal/#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# In the published file, the properties are in <http://purl.org/net/causal/> and the classes in <http://purl.org/net/causal/#>.
+<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-causal-pattern.ttl> a owl:Ontology ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> , <http://purl.org/net/causal/> ;
+    rdfs:label "Alignment of the causal pattern of Jaimini et al. with EpistemicCausal"@en ;
+    rdfs:comment """The pattern (https://github.com/utkarshani/CausalPattern) has one class, Causes, for causal relations between concrete events and between abstract ones. In DUL these are different: a concrete event is an event, an abstract event is a type of events. So a Causes between concrete events is a causation, and one between abstract events is a causality.
+For the same reason its roles have no single counterpart: hasTreatment is includesCause or includesCauseType. The translation is in mappings.rq."""@en .
+
+cpc:AbstractEvent a owl:Class ; rdfs:subClassOf dul:EventType .
+cpc:ConcreteEvent a owl:Class ; rdfs:subClassOf dul:Event .
+cpc:Causes a owl:Class ; rdfs:subClassOf dul:Situation .
+[ a owl:Class ; owl:intersectionOf ( cpc:Causes [ a owl:Restriction ; owl:onProperty cp:hasTreatment ; owl:someValuesFrom cpc:ConcreteEvent ] ) ] rdfs:subClassOf :Causation .
+[ a owl:Class ; owl:intersectionOf ( cpc:Causes [ a owl:Restriction ; owl:onProperty cp:hasTreatment ; owl:someValuesFrom cpc:AbstractEvent ] ) ] rdfs:subClassOf :Causality .
+cpc:EffectWeight a owl:Class ; rdfs:subClassOf :EffectWeight .
+cp:ofType a owl:ObjectProperty ; rdfs:subPropertyOf dul:isClassifiedBy .
+cp:hasTreatment a owl:ObjectProperty ; rdfs:subPropertyOf dul:isSettingFor .
+cp:hasOutcome a owl:ObjectProperty ; rdfs:subPropertyOf dul:isSettingFor .
+cp:hasMediator a owl:ObjectProperty ; rdfs:subPropertyOf dul:isSettingFor .
+cp:hasEffectWeight a owl:ObjectProperty ; rdfs:subPropertyOf dul:hasRegion .

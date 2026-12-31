@@ -1,0 +1,40 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Consistent data that breaks shapes.ttl. Each ex:bad... is reported by the shape named in rdfs:comment.
+ex:noon a dul:TimeInterval . ex:believing a :EpistemicMode . ex:ada a dul:Person .
+ex:x a :CausalVariable . ex:y a :CausalVariable . ex:z a :CausalVariable .
+ex:m a :CausalModel ; :hasMechanism ex:fy , ex:fz .
+ex:fy a :CausalMechanism ; :hasInputVariable ex:x ; :hasOutputVariable ex:y .
+ex:fz a :CausalMechanism ; :hasInputVariable ex:y ; :hasOutputVariable ex:z .
+ex:xy a :Association ; :includesAssociatedVariable ex:x , ex:y .
+ex:claim a :InterventionalClaim .
+ex:badLeap a :EpistemicStance ; rdfs:comment "HierarchyShape" ; :includesStanceHolder ex:ada ; :includesContent ex:claim ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesEvidence ex:xy .
+ex:lawHolds a :Causality ; :includesCauseType ex:x ; :includesEffectType ex:y ; :satisfiesCausalModel ex:m .
+ex:badLeapToSituation a :EpistemicStance ; rdfs:comment "HierarchyShape" ; :includesStanceHolder ex:ada ; :includesContent ex:lawHolds ;
+    :includesEpistemicMode ex:believing ; dul:includesTime ex:noon ; :includesEvidence ex:xy .
+ex:t1 a :Sensor . ex:t2 a :Sensor . ex:d a dul:InformationRealization . ex:cup a dul:PhysicalObject . ex:hot a dul:PhysicalAttribute .
+ex:hotCup a dul:Situation . ex:reading a :SensingEvent ; :involvesSensor ex:t1 ; :yieldsData ex:d .
+ex:badSensor a :EpistemicSensing ; rdfs:comment "SensingShape" ; :includesStanceHolder ex:ada ; :includesContent ex:hotCup ; :includesEpistemicMode ex:believing ;
+    dul:includesTime ex:noon ; :includesSensingEvent ex:reading ; :includesSensor ex:t2 ; :includesSensorData ex:d ; :includesSensedEntity ex:cup ;
+    :includesSensedRegion ex:hot .
+ex:badSurgeryKeepsParent a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:fy , ex:fz .
+ex:badSurgeryLosesOther a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:sy .
+ex:sy a :CausalMechanism ; :hasOutputVariable ex:y .
+ex:badSurgeryAdds a :InterventionalModel ; rdfs:comment "SurgeryShape" ; :isInterventionalVariantOf ex:m ; :setsVariable ex:y ; :hasMechanism ex:sy , ex:fz , ex:gz .
+ex:gz a :CausalMechanism ; :hasInputVariable ex:x ; :hasOutputVariable ex:z .
+ex:badReversed a :Causality ; rdfs:comment "BackedCausalityShape" ; :includesCauseType ex:z ; :includesEffectType ex:x ; :satisfiesCausalModel ex:m .
+ex:a a dul:Event . ex:b a dul:Event . ex:e a dul:Event .
+ex:doX a :InterventionalModel ; :isInterventionalVariantOf ex:m ; :setsVariable ex:x ; :hasMechanism ex:sx , ex:fy , ex:fz .
+ex:sx a :CausalMechanism ; :hasOutputVariable ex:x .
+ex:aCausesE a :Causation ; :includesCause ex:a ; :includesEffect ex:e ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:m .
+ex:badNothingMissed a :CounterfactualSituation ; rdfs:comment "CounterfactualShape" ; :includesConsideredCausation ex:aCausesE ; :includesMissedEffect ex:e ;
+    :satisfiesCausalModel ex:doX .
+ex:otherModel a :CausalModel ; :hasMechanism ex:fz . ex:doOther a :InterventionalModel ; :isInterventionalVariantOf ex:otherModel ; :setsVariable ex:x ;
+    :hasMechanism ex:sx , ex:fz .
+ex:badOtherModel a :CounterfactualSituation ; rdfs:comment "CounterfactualShape" ; :includesConsideredCausation ex:aCausesE ; :satisfiesCausalModel ex:doOther .
+ex:badTwoCauses a :Causation ; rdfs:comment "OneCauseShape" ; :includesCause ex:a , ex:b ; :includesEffect ex:e ; dul:includesTime ex:noon ; :satisfiesCausalModel ex:m .
+ex:badWeight a :EffectWeight ; rdfs:comment "WeightShape" ; dul:hasRegionDataValue 0.95 .

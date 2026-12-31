@@ -12,7 +12,7 @@ All modules (including LOA's DOLCE ones) have been translated to Lean and machin
 
 ## Releases
 
-The current versions are DUL 4.7 and d0 1.8. [RELEASE_NOTES.md](RELEASE_NOTES.md) lists the changes and the non-simple properties,
+The current versions are DUL 4.7.1 and d0 1.8. [RELEASE_NOTES.md](RELEASE_NOTES.md) lists the changes and the non-simple properties,
 which matter to ontologies that extend DUL and need to stay in OWL 2 DL. Run `python3 tools/release_check.py` before a release.
 
 ## Lean 4 translation and verification
@@ -22,6 +22,9 @@ satisfiability, derived theorems and Lean-only mereology axioms. See [lean/READM
 
 `framester/` holds the Framester schema (1.9.5) with its imports. It is
 aligned directly to DUL and d0. Its Lean translation is in lean/Framester/.
+
+`epistemic-causal/` holds a draft extension module of DUL for epistemic stances and sensing, causation, and causality with Pearl's
+causal models. See [epistemic-causal/README.md](epistemic-causal/README.md). Its Lean translation is in lean/EpistemicCausal/.
 
 `clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.
 Their Lean translation is in lean/CLO/.

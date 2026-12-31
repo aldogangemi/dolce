@@ -1,0 +1,30 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Assertions that must follow from EpistemicCausal + DUL + examples.ttl
+ex:reading1 a dul:Event .
+ex:lab :hasStanceTowards ex:cupIsAt60 , ex:cupIsAt40 ; dul:conceptualizes ex:cupIsAt60 .
+ex:sensing1 a :Belief , :EvidencedStance .
+ex:technician :assumes ex:calibration ; :hasStanceTowards ex:calibration .
+ex:adaOnAssociation a :Assumption , :EvidencedStance .
+ex:bobOnPlot a :Belief , :EvidencedStance .
+ex:checkerOnPlot a :Denial , :MetaBelief , :Belief ; :includesContent ex:bobOnPlot .
+ex:checker :hasStanceTowards ex:bobOnPlot .
+ex:adaOnBob a :MetaBelief , :Belief .
+ex:withoutBrick dul:isSettingFor ex:brickBreaksWindow .
+ex:carolOnTheory a :Assumption ; dul:hasInScope ex:plot .
+ex:eve :assumes ex:plotTheory .
+ex:dana dul:hasConstituent ex:danasEyes .
+ex:danasEyes dul:isParticipantIn ex:seeing .
+ex:contactEvent :causes ex:illness .
+ex:brickFlies :causes ex:windowBreaks ; :isCausallyUpstreamOf ex:glassFalls ; dul:precedes ex:windowBreaks ; dul:isClassifiedBy ex:impact .
+ex:windowBreaks :isCausedBy ex:brickFlies ; :isCausallyUpstreamOf ex:glassFalls ; dul:isClassifiedBy ex:breaking .
+ex:brickMakesGlassFall a :MediatedCausation .
+ex:brickBreaksWindow a dul:TimeIndexedRelation .
+ex:fallsBeforeStorms a :CausalClaim .
+ex:vaccinePrevents a :Causation .
+ex:needleAndStorm dul:isSettingFor ex:needleFalls ; dul:includesObject ex:weather .
+ex:sprinklerSlippery dul:hasRegion ex:totalWeight .

@@ -52,7 +52,7 @@ for f, g in (('DUL.owl', dul), ('d0.owl', d0)):
     onto = g.value(None, RDF.type, OWL.Ontology)
     iri = str(g.value(onto, OWL.versionIRI) or 'missing//')
     info = ' '.join(map(str, g.objects(onto, OWL.versionInfo)))
-    if iri.split('/')[-2] != max(re.findall(r'(?m)^(?:In )?(\d+\.\d+)', info), key=lambda s: [int(i) for i in s.split('.')]):
+    if iri.split('/')[-2] != max(re.findall(r'(?m)^(?:In )?(\d+(?:\.\d+)+)', info), key=lambda s: [int(i) for i in s.split('.')]):
         errors.append(f'{f}: version IRI {iri} does not match owl:versionInfo')
 
 both = dul + d0

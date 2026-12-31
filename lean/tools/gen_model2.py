@@ -254,6 +254,8 @@ class Gen:
                 return f"{K}.asymmE (n := N) (R := rl_{a[1]}) (ER := el_rl_{a[1]}) {CHK}"
             lm = {'refl': 'reflL', 'irrefl': 'irreflL'}[t]
             return f"{K}.{lm} (n := N) (R := rl_{a[1]}) {CHK}"
+        if t == 'pdisj':
+            return f"EpistemicCausal.Kit.pdisjL (n := N) (R := rl_{a[1]}) (S := rl_{a[2]}) {CHK}"
         if t == 'func':
             return f"{K}.funcL (n := N) (R := rl_{a[1]}) {CHK}"
         if t == 'ifunc':
@@ -265,9 +267,11 @@ class Gen:
             if len(a[1]) == 3:
                 (P1, P2, P3), T = a[1], a[2]
                 X = next(x for x, c in self.aux.items() if x.startswith(f"aux_{T}") and c == [P1, P2])
+                lm = 'chainInv1E' if isinstance(P1, tuple) else 'chainE'
+                P1 = P1[1] if isinstance(P1, tuple) else P1
                 self.els.update([f"rl_{P1}", f"rl_{X}"])
                 return (f"fun x y z w h1 h2 h3 => {K}.chainE (n := N) (R := rl_{X}) (S := rl_{P3}) (T := rl_{T}) (ER := el_rl_{X}) {CHK} x z w "
-                        f"({K}.chainE (n := N) (R := rl_{P1}) (S := rl_{P2}) (T := rl_{X}) (ER := el_rl_{P1}) {CHK} x y z h1 h2) h3")
+                        f"({K}.{lm} (n := N) (R := rl_{P1}) (S := rl_{P2}) (T := rl_{X}) (ER := el_rl_{P1}) {CHK} x y z h1 h2) h3")
             (P1, P2), T = a[1], a[2]
             i1, i2 = isinstance(P1, tuple), isinstance(P2, tuple)
             assert not (i1 and i2), a
@@ -283,9 +287,9 @@ class Gen:
             return f"{K}.chainE (n := N) (R := rl_{P1}) (S := rl_{P2}) (T := rl_{T}) (ER := el_rl_{P1}) {CHK}"
         if t == 'key':
             ks = a[2]
-            lm = {2: 'key2L', 3: 'key3L'}[len(ks)]
-            args = ' '.join(f"({v} := rl_{k})" for v, k in zip('PQR', ks))
-            return f"{K}.{lm} (n := N) (C := m_{a[1]}) {args} {CHK}"
+            lm = {2: f'{K}.key2L', 3: f'{K}.key3L', 4: 'EpistemicCausal.Kit.key4L'}[len(ks)]
+            args = ' '.join(f"({v} := rl_{k})" for v, k in zip('PQRS', ks))
+            return f"{lm} (n := N) (C := m_{a[1]}) {args} {CHK}"
         if t in ('ddom', 'drng') and a[1] in DUL_DP:
             return "fun _ _ h => h.elim"
         if self.fs and t == 'ddom' and self.unary(a[2]):
@@ -325,10 +329,13 @@ def main():
     mods = {'axiom_index_basic.json': 'DOLCE.Basic.Axioms', 'axiom_index_naryrel.json': 'DOLCE.NaryRel.Axioms',
             'axiom_index_epistemic.json': 'DOLCE.Epistemic.Axioms', 'axiom_index_bridge.json': 'Bridge.Axioms',
             'axiom_index.json': 'DUL.Axioms', 'axiom_index_d0.json': 'DUL.D0.Axioms',
+            'axiom_index_epicausal.json': 'EpistemicCausal.Axioms',
             **{f'axiom_index_fs{m.lower()}.json': f'Framester.{m}.Axioms'
                for m in ('Patterns', 'Skos', 'WordNet', 'FrameNet', 'Lexica', 'Core', 'Aligned')},
             **{f'axiom_index_clo{m.lower()}.json': 'CLO.Joint' for m in ('Core', 'Positions', 'Ili')}}
     imports = sorted({'DOLCE.Kit'} | {mods[os.path.basename(f)] for f in idxs})
+
+    if 'EpistemicCausal.Axioms' in imports: imports.append('EpistemicCausal.Kit')
 
     def mask(xs):
         v = 0
@@ -445,7 +452,8 @@ def main():
     for f in [os.path.join(here, '..', 'DUL', 'Signature.lean'), os.path.join(here, '..', 'DUL', 'D0', 'Signature.lean')] + \
             sorted(glob.glob(os.path.join(here, '..', 'DOLCE', '*', 'Signature.lean')) + \
                    glob.glob(os.path.join(here, '..', 'Framester', '*', 'Signature.lean')) + \
-                   glob.glob(os.path.join(here, '..', 'CLO', '*', 'Signature.lean'))):
+                   glob.glob(os.path.join(here, '..', 'CLO', '*', 'Signature.lean'))) + \
+            [os.path.join(here, '..', 'EpistemicCausal', 'Signature.lean')]:
         ns = cls = None
         for line in open(f):
             m = re.match(r'namespace (\S+)', line)
@@ -453,7 +461,7 @@ def main():
             m = re.match(r'class (\S+)', line)
             if m: cls = m.group(1)
             m = re.match(r'  (\w+) : ', line)
-            if m and cls and m.group(1) not in sigs: sigs[m.group(1)] = (f"{ns}.{cls}", ns.startswith(('DUL', 'CLO')))
+            if m and cls and m.group(1) not in sigs: sigs[m.group(1)] = (f"{ns}.{cls}", ns.startswith(('DUL', 'CLO', 'EpistemicCausal')))
     TNS = INST.rsplit('.', 1)[0]
     ET = "(E : Type) (L : Type)" if with_dul_l else "(E : Type)"
     TA = "E L" if with_dul_l else "E"

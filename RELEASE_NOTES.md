@@ -2,6 +2,25 @@
 
 These notes start with DUL 4.7. For earlier versions, see `owl:versionInfo` in the ontology files.
 
+## DUL 4.7.1 (December 2026)
+
+**Change to axioms**
+
+- The range of `conceptualizes` and the domain of `isConceptualizedBy` become `SocialObject ⊔ Situation`. `Situation` left
+  `SocialObject` in 4.0, but the comment kept situations among what an agent can conceptualize. Until 4.7, a conceptualized
+  situation was inferred to be a `SocialObject`, which is inconsistent if it is also, e.g., an `Event`.
+
+The change only weakens axioms: whatever was consistent with 4.7 still is. An application that relied on inferring `SocialObject`
+from `conceptualizes` now gets the union. d0 stays at 1.8, and the non-simple properties are the same.
+
+**Changes to annotations**
+
+- The comments of the two properties say so, and that a conceptualized situation need not be the case. They no longer refer to
+  `Conceptualization.owl`, which is not supported anymore.
+- `isClassifiedBy`, `classifies` and `hasPart` can be inferred from a situation (`Classification`, `Parthood`). Their comments now warn about
+  what such a short form loses: the time, and whether anybody takes the situation as the case.
+- The version number in `owl:versionInfo` is a string (it was an `xsd:decimal`), because 4.7.1 is not a decimal.
+
 ## DUL 4.7 and d0 1.8 (December 2026)
 
 Revisions that follow a report by the developers of the [SOMA](https://github.com/ease-crc/soma) ontology, who reviewed DUL 4.2.
@@ -42,7 +61,7 @@ inverse functional, asymmetric, irreflexive or disjoint properties. A property i
 implied by a property chain, and so are its inverse and all its super-properties. A new chain can therefore take
 an ontology that extends DUL out of OWL 2 DL, even if the chain is about another property.
 
-These are the non-simple properties of DUL 4.7 with d0 1.8. All other object properties are simple.
+These are the non-simple properties of DUL 4.7.1 with d0 1.8. All other object properties are simple.
 
 <!-- non-simple -->
 | Property | Why | Since |
@@ -85,10 +104,10 @@ minimum cardinality, so `isLocationOf` is free.
 
 ## Versions and downloads
 
-The version IRIs are `http://www.ontologydesignpatterns.org/ont/dul/4.7/DUL.owl` and
+The version IRIs are `http://www.ontologydesignpatterns.org/ont/dul/4.7.1/DUL.owl` and
 `http://www.ontologydesignpatterns.org/ont/d0/1.8/d0.owl`. To release a version:
 
 1. Give a new number to any change in the files, annotations included, and add it to these notes.
 2. Run `python3 tools/release_check.py`. It checks labels, comments, version numbers and the table above.
 3. Publish the file both at the ontology IRI and at the version IRI, and never change the latter afterwards.
-4. Tag the commit (`dul-4.7`), so that GitHub serves the same files permanently.
+4. Tag the commit (`dul-4.7.1`), so that GitHub serves the same files permanently.

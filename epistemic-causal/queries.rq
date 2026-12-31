@@ -1,0 +1,68 @@
+# Competency questions. Each query starts with '#? name'; tests/run_tests.py checks the answers on tests/examples.ttl.
+PREFIX : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#>
+PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
+
+#? common_cause : which variable is a direct common cause of two others, in which model?
+SELECT ?model ?common ?x ?y WHERE {
+  ?model :hasMechanism ?f , ?g . ?f :hasInputVariable ?common ; :hasOutputVariable ?x . ?g :hasInputVariable ?common ; :hasOutputVariable ?y .
+  FILTER (STR(?x) < STR(?y)) }
+
+#? unexplained_association : which associations between two variables does a common cause account for, with no mechanism from one to the other?
+SELECT ?association ?common WHERE {
+  ?association :includesAssociatedVariable ?x , ?y . FILTER (STR(?x) < STR(?y))
+  ?model :hasMechanism ?f , ?g . ?f :hasInputVariable ?common ; :hasOutputVariable ?x . ?g :hasInputVariable ?common ; :hasOutputVariable ?y .
+  FILTER NOT EXISTS { ?model :hasMechanism ?h . ?h :hasInputVariable ?x ; :hasOutputVariable ?y }
+  FILTER NOT EXISTS { ?model :hasMechanism ?h . ?h :hasInputVariable ?y ; :hasOutputVariable ?x }
+  FILTER NOT EXISTS { ?model a :InterventionalModel } }
+
+#? sensor_disagreement : which sensors led the same agent to different regions for the same quality at the same time?
+SELECT ?s1 ?r1 ?s2 ?r2 ?quality WHERE {
+  ?e1 :includesStanceHolder ?a ; :includesSensor ?s1 ; :includesSensedRegion ?r1 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  ?e2 :includesStanceHolder ?a ; :includesSensor ?s2 ; :includesSensedRegion ?r2 ; :includesSensedQuality ?quality ; dul:includesTime ?t .
+  FILTER (?r1 != ?r2 && STR(?s1) < STR(?s2)) }
+
+#? interpretation_disagreement : which agents interpret the same data in different ways?
+SELECT ?data ?a1 ?r1 ?a2 ?r2 WHERE {
+  ?e1 :includesStanceHolder ?a1 ; :includesSensorData ?data ; :includesSensedRegion ?r1 .
+  ?e2 :includesStanceHolder ?a2 ; :includesSensorData ?data ; :includesSensedRegion ?r2 .
+  FILTER (?r1 != ?r2 && STR(?a1) < STR(?a2)) }
+
+#? first_hand : which agents have sensed something with a sensor of their own?
+SELECT ?agent ?sensor WHERE {
+  ?e :includesStanceHolder ?agent ; :includesSensor ?sensor . FILTER (?sensor = ?agent || EXISTS { ?agent :embedsSensor ?sensor }) }
+
+#? disputed : who denies whose belief, and in which situation?
+SELECT ?denier ?believer ?situation WHERE {
+  ?d :includesStanceHolder ?denier ; :includesDeniedBelief ?b . ?b :includesStanceHolder ?believer ; :includesContent ?situation }
+
+#? insincere : who took part in the evidence for a belief that they themselves deny? (A sign of deceit, not a proof: they may have changed their mind.)
+SELECT ?agent ?believer ?situation WHERE {
+  ?d :includesStanceHolder ?agent ; :includesDeniedBelief ?b . ?b :includesStanceHolder ?believer ; :includesContent ?situation ; :includesEvidence ?e .
+  ?e dul:involvesAgent ?agent }
+
+#? no_evidence : which stances state no evidence?
+SELECT ?stance ?content WHERE { ?stance :includesContent|:includesDeniedBelief ?content .
+  FILTER NOT EXISTS { ?stance :includesEvidence|:includesSensingEvent|:includesSensorData ?e } }
+
+#? but_for : what would have taken place instead of the effect of a causation, and which variable is set to find out?
+SELECT ?causation ?missed ?variable WHERE {
+  ?s :includesConsideredCausation ?causation ; :includesMissedEffect ?missed ; :satisfiesCausalModel/:setsVariable ?variable }
+
+#? backup_cause : which causations have a backup, i.e. another cause that would have had the same effect?
+SELECT ?causation ?backup WHERE {
+  ?s :includesConsideredCausation ?causation ; :includesAlternativeCausation ?alternative .
+  ?causation :includesEffect ?effect . ?alternative :includesEffect ?effect ; :includesCause ?backup }
+
+#? why : what caused the effect, by which law-like relation and model?
+SELECT ?effect ?cause ?causality ?model WHERE {
+  ?c :includesEffect ?effect ; :includesCause ?cause ; :instantiatesCausality ?causality ; :satisfiesCausalModel ?model }
+
+#? explained_correlation : which correlations have a common cause of their correlates?
+SELECT DISTINCT ?correlation ?cause WHERE {
+  ?correlation :includesCorrelate ?x , ?y . FILTER (STR(?x) < STR(?y))
+  ?c1 :includesCause ?cause ; :includesEffect ?x . ?c2 :includesCause ?cause ; :includesEffect ?y }
+
+#? mediators : through which variables does a cause type affect an effect type, according to the mechanisms of the model?
+SELECT ?causality ?mediator WHERE {
+  ?causality :includesCauseType ?x ; :includesEffectType ?y ; :satisfiesCausalModel ?m .
+  ?m :hasMechanism ?f , ?g . ?f :hasInputVariable ?x ; :hasOutputVariable ?mediator . ?g :hasInputVariable ?mediator ; :hasOutputVariable ?y }

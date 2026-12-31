@@ -40,9 +40,9 @@ theorem ax_isConceptIncludedIn_domain : ∀ x y, isConceptIncludedIn x y → Con
 /-- `ObjectPropertyDomain(isConceptUsedIn Concept)` -/
 theorem ax_isConceptUsedIn_domain : ∀ x y, isConceptUsedIn x y → Concept x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptUsedIn) (D := m_Concept) (by decide +kernel) x y h
-/-- `ObjectPropertyDomain(isConceptualizedBy SocialObject)` -/
-theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → SocialObject x :=
-  fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConceptualizedBy) (D := m_SocialObject) (by decide +kernel) x y h
+/-- `ObjectPropertyDomain(isConceptualizedBy (SocialObject ⊔ Situation))` -/
+theorem ax_isConceptualizedBy_domain : ∀ x y, isConceptualizedBy x y → (SocialObject x ∨ Situation x) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.domainL (n := N) (R := rl_isConceptualizedBy) (D := (m_SocialObject ||| m_Situation)) (by decide +kernel) x y h))
 /-- `ObjectPropertyDomain(isConcretelyExpressedBy SocialObject)` -/
 theorem ax_isConcretelyExpressedBy_domain : ∀ x y, isConcretelyExpressedBy x y → SocialObject x :=
   fun x y h => DOLCE.Kit.domainL (n := N) (R := rl_isConcretelyExpressedBy) (D := m_SocialObject) (by decide +kernel) x y h
@@ -232,9 +232,9 @@ theorem ax_classifies_range : ∀ x y, classifies x y → Entity y :=
 /-- `ObjectPropertyRange(closeTo Entity)` -/
 theorem ax_closeTo_range : ∀ x y, closeTo x y → Entity y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_closeTo) (D := m_Entity) (by decide +kernel) x y h
-/-- `ObjectPropertyRange(conceptualizes SocialObject)` -/
-theorem ax_conceptualizes_range : ∀ x y, conceptualizes x y → SocialObject y :=
-  fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_conceptualizes) (D := m_SocialObject) (by decide +kernel) x y h
+/-- `ObjectPropertyRange(conceptualizes (SocialObject ⊔ Situation))` -/
+theorem ax_conceptualizes_range : ∀ x y, conceptualizes x y → (SocialObject y ∨ Situation y) :=
+  fun x y h => (DOLCE.Kit.or2.1 (DOLCE.Kit.rangeL (n := N) (R := rl_conceptualizes) (D := (m_SocialObject ||| m_Situation)) (by decide +kernel) x y h))
 /-- `ObjectPropertyRange(concretelyExpresses SocialObject)` -/
 theorem ax_concretelyExpresses_range : ∀ x y, concretelyExpresses x y → SocialObject y :=
   fun x y h => DOLCE.Kit.rangeL (n := N) (R := rl_concretelyExpresses) (D := m_SocialObject) (by decide +kernel) x y h

@@ -7,7 +7,7 @@
 @prefix dn:   <https://w3id.org/DOLCE/OWL/DOLCEnaryRel#> .
 @prefix de:   <https://w3id.org/DOLCE/OWL/DOLCEepistemic#> .
 
-# Draft alignment between DUL 4.7 + DOLCE-Zero 1.8 and the DOLCE branches of appliedontolab
+# Draft alignment between DUL 4.7.1 + DOLCE-Zero 1.8 and the DOLCE branches of appliedontolab
 # (DOLCE-basic 3.5, DOLCE n-ary relations 4.5, DOLCE epistemic). It adds no vocabulary: every
 # axiom relates existing terms. It is translated to Lean (lean/Bridge/) and its consistency
 # together with all five ontologies is kernel-checked on a finite model (lean/Bridge/Model.lean).

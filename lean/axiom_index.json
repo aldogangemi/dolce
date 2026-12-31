@@ -3658,14 +3658,23 @@
   },
   {
    "name": "isConceptualizedBy_domain",
-   "owl": "ObjectPropertyDomain(isConceptualizedBy SocialObject)",
-   "stmt": "\u2200 x y, isConceptualizedBy x y \u2192 SocialObject x",
+   "owl": "ObjectPropertyDomain(isConceptualizedBy (SocialObject \u2294 Situation))",
+   "stmt": "\u2200 x y, isConceptualizedBy x y \u2192 (SocialObject x \u2228 Situation x)",
    "ax": [
     "dom",
     "isConceptualizedBy",
     [
-     "name",
-     "SocialObject"
+     "or",
+     [
+      [
+       "name",
+       "SocialObject"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
     ]
    ]
   },
@@ -4508,14 +4517,23 @@
   },
   {
    "name": "conceptualizes_range",
-   "owl": "ObjectPropertyRange(conceptualizes SocialObject)",
-   "stmt": "\u2200 x y, conceptualizes x y \u2192 SocialObject y",
+   "owl": "ObjectPropertyRange(conceptualizes (SocialObject \u2294 Situation))",
+   "stmt": "\u2200 x y, conceptualizes x y \u2192 (SocialObject y \u2228 Situation y)",
    "ax": [
     "rng",
     "conceptualizes",
     [
-     "name",
-     "SocialObject"
+     "or",
+     [
+      [
+       "name",
+       "SocialObject"
+      ],
+      [
+       "name",
+       "Situation"
+      ]
+     ]
     ]
    ]
   },

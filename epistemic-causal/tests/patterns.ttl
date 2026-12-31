@@ -1,0 +1,28 @@
+@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix ex: <http://example.org/epistemic-causal/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix fcau: <http://events.semantic-multimedia.org/ontology/2010/12/05/Causality.owl#> .
+@prefix fcor: <http://events.semantic-multimedia.org/ontology/2010/12/05/Correlation.owl#> .
+@prefix cp: <http://purl.org/net/causal/> .
+@prefix cpc: <http://purl.org/net/causal/#> .
+
+# Data in the two earlier patterns, for mappings.rq and the alignments.
+
+# Event-Model-F: a snapped power pole causes a power outage, justified by the laws of physics (example of the paper).
+ex:causSit a fcau:EventCausalitySituation ; dul:satisfies ex:causDesc ; dul:includesEvent ex:snappedPole , ex:outage ; dul:includesObject ex:physics .
+ex:causDesc a fcau:EventCausalityPattern ; dul:defines ex:cause1 , ex:effect1 , ex:just1 .
+ex:cause1 a fcau:Cause . ex:effect1 a fcau:Effect . ex:just1 a fcau:Justification .
+ex:snappedPole a dul:Event ; dul:isClassifiedBy ex:cause1 . ex:outage a dul:Event ; dul:isClassifiedBy ex:effect1 .
+ex:physics a dul:Description ; dul:isClassifiedBy ex:just1 .
+# Two outages in different houses are correlated.
+ex:corrSit a fcor:EventCorrelationSituation ; dul:satisfies ex:corrDesc ; dul:includesEvent ex:outageA , ex:outageB ; dul:includesObject ex:samePole .
+ex:corrDesc a fcor:EventCorrelationPattern ; dul:defines ex:corrA , ex:corrB , ex:just2 .
+ex:corrA a fcor:Correlate . ex:corrB a fcor:Correlate . ex:just2 a fcor:Justification .
+ex:outageA a dul:Event ; dul:isClassifiedBy ex:corrA . ex:outageB a dul:Event ; dul:isClassifiedBy ex:corrB .
+ex:samePole a dul:Description ; dul:isClassifiedBy ex:just2 .
+
+# Jaimini et al.: the sprinkler makes the pavement slippery through its being wet, as types of events and as particular events.
+ex:sprinklerLaw a cpc:Causes ; cp:hasTreatment ex:sprinklerOn ; cp:hasMediator ex:pavementWet ; cp:hasOutcome ex:pavementSlippery ; cp:hasEffectWeight ex:strong .
+ex:sprinklerOn a cpc:AbstractEvent . ex:pavementWet a cpc:AbstractEvent . ex:pavementSlippery a cpc:AbstractEvent . ex:strong a cpc:EffectWeight .
+ex:todaysSlip a cpc:Causes ; cp:hasTreatment ex:sprinklerToday ; cp:hasMediator ex:wetToday ; cp:hasOutcome ex:slipperyToday .
+ex:sprinklerToday a cpc:ConcreteEvent ; cp:ofType ex:sprinklerOn . ex:wetToday a cpc:ConcreteEvent . ex:slipperyToday a cpc:ConcreteEvent .
