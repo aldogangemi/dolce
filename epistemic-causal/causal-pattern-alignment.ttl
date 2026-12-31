@@ -1,4 +1,4 @@
-@prefix : <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl#> .
+@prefix : <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix cp: <http://purl.org/net/causal/> .
 @prefix cpc: <http://purl.org/net/causal/#> .
@@ -6,8 +6,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # In the published file, the properties are in <http://purl.org/net/causal/> and the classes in <http://purl.org/net/causal/#>.
-<http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal-causal-pattern.ttl> a owl:Ontology ;
-    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/EpistemicCausal.owl> , <http://purl.org/net/causal/> ;
+<http://www.ontologydesignpatterns.org/ont/epistemiccausal/causal-pattern.ttl> a owl:Ontology ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/epistemiccausal/EpistemicCausal.owl> , <http://purl.org/net/causal/> ;
     rdfs:label "Alignment of the causal pattern of Jaimini et al. with EpistemicCausal"@en ;
     rdfs:comment """The pattern (https://github.com/utkarshani/CausalPattern) has one class, Causes, for causal relations between concrete events and between abstract ones. In DUL these are different: a concrete event is an event, an abstract event is a type of events. So a Causes between concrete events is a causation, and one between abstract events is a causality.
 For the same reason its roles have no single counterpart: hasTreatment is includesCause or includesCauseType. The translation is in mappings.rq."""@en .
