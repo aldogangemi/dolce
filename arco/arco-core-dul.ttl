@@ -1,0 +1,110 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix d0:   <http://www.ontologydesignpatterns.org/ont/d0.owl#> .
+@prefix core: <https://w3id.org/arco/ontology/core/> .
+@prefix l0:   <https://w3id.org/italia/onto/l0/> .
+@prefix ro:   <https://w3id.org/italia/onto/RO/> .
+@prefix ti:   <https://w3id.org/italia/onto/TI/> .
+@prefix cov:  <https://w3id.org/italia/onto/COV/> .
+@prefix ad:   <https://github.com/aldogangemi/dolce/arco/arco-core-dul.ttl#> .
+
+# Draft alignment of ArCo Core 2.0, and of the OntoPiA terms it builds on, to DUL 4.7.1 and DOLCE-Zero 1.8.
+# It replaces the DUL part of core-aligns.owl (the Darwin Core and ABCD mappings there are not touched).
+# Every axiom goes from ArCo/OntoPiA to DUL/d0. The only equivalence is l0:Entity = dul:Entity.
+# It is translated to Lean in lean/ArCo/. Reasons and rejected alternatives: README.md.
+
+<https://github.com/aldogangemi/dolce/arco/arco-core-dul.ttl> a owl:Ontology ;
+    rdfs:label "ArCo Core to DUL and DOLCE-Zero alignment (draft)"@en ;
+    owl:versionInfo "0.1" ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> , <http://www.ontologydesignpatterns.org/ont/d0.owl> ,
+        <https://w3id.org/arco/ontology/core> , <https://w3id.org/italia/onto/l0> , <https://w3id.org/italia/onto/RO> ,
+        <https://w3id.org/italia/onto/TI> , <https://w3id.org/italia/onto/COV> .
+
+## 1. l0, the top level of OntoPiA (which says it was influenced by d0)
+
+l0:Entity            owl:equivalentClass dul:Entity .
+l0:Object            rdfs:subClassOf dul:Object .
+l0:Agent             rdfs:subClassOf dul:Agent .
+l0:Concept           rdfs:subClassOf dul:Concept .
+l0:Description       rdfs:subClassOf dul:Description .
+l0:EventOrSituation  rdfs:subClassOf [ a owl:Class ; owl:unionOf ( dul:Event dul:Situation ) ] .   # so also d0:Eventuality
+l0:Activity          rdfs:subClassOf d0:Activity .
+l0:Characteristic    rdfs:subClassOf d0:Characteristic .
+l0:Collection        rdfs:subClassOf d0:CollectiveEntity .
+l0:Location          rdfs:subClassOf d0:Location .
+l0:System            rdfs:subClassOf d0:System .
+l0:Topic             rdfs:subClassOf d0:Subject .
+
+l0:hasDescription    rdfs:subPropertyOf dul:isDescribedBy .
+l0:precedes          rdfs:subPropertyOf dul:precedes .
+l0:directlyPrecedes  rdfs:subPropertyOf dul:directlyPrecedes .
+
+## 2. Time (TI), roles (RO) and organizations (COV)
+
+ti:TemporalEntity    rdfs:subClassOf dul:TimeInterval .           # DUL: any region that aims at representing time
+ti:hasTemporalEntity rdfs:subPropertyOf dul:isObservableAt .
+ti:TimeIndexedEvent  rdfs:subClassOf d0:Eventuality .
+
+ro:Role              rdfs:subClassOf dul:Role .
+ro:TimeIndexedRole   rdfs:subClassOf dul:TimeIndexedRelation .    # not dul:Classification: see README, key
+ro:isRoleInTimeOf    rdfs:subPropertyOf dul:includesAgent .
+ro:withRole          rdfs:subPropertyOf dul:isSettingFor .
+ro:forEntity         rdfs:subPropertyOf dul:isSettingFor .
+ro:holdsRole         rdfs:subPropertyOf dul:hasRole ;
+                     owl:propertyChainAxiom ( ro:holdsRoleInTime ro:withRole ) .
+
+cov:Organization     rdfs:subClassOf dul:Organization .
+
+## 3. ArCo Core: classes
+
+core:Agent                    rdfs:subClassOf dul:Agent .
+core:Method                   rdfs:subClassOf dul:Method .
+core:Depiction                rdfs:subClassOf dul:InformationEntity .
+core:ClassificationSystem     rdfs:subClassOf dul:Description .
+core:Situation                rdfs:subClassOf dul:Situation .
+core:Classification           rdfs:subClassOf dul:Situation .
+core:EventOrSituationInTime   rdfs:subClassOf dul:TimeIndexedRelation , [ a owl:Restriction ;
+                                  owl:onProperty ad:isSituationInTimeSelf ; owl:hasSelf true ] .
+
+## 4. ArCo Core: situations and what they relate
+
+core:hasEventOrSituationInTime rdfs:subPropertyOf dul:hasSetting .
+core:involves                  rdfs:subPropertyOf dul:isSettingFor .
+core:involvesAgent             rdfs:subPropertyOf dul:includesAgent .
+core:hasAgentRole              rdfs:subPropertyOf dul:hasSetting .
+core:hasClassificationSystem   rdfs:subPropertyOf dul:satisfies .
+
+ad:isSituationInTimeSelf a owl:ObjectProperty ;
+    rdfs:label "is situation in time (self)"@en ;
+    rdfs:comment "Helper property: relates each core:EventOrSituationInTime to itself, so that the chain below puts the time of a situation, and only of a situation, in its setting."@en ;
+    rdfs:domain core:EventOrSituationInTime ; rdfs:range core:EventOrSituationInTime .
+dul:includesTime owl:propertyChainAxiom ( ad:isSituationInTimeSelf ti:hasTemporalEntity ) .
+
+## 5. ArCo Core: classification. core:hasConcept is used both on the thing classified and on the classification,
+##    so it is only a dul:associatedWith; its precise cases are mapped one by one.
+
+core:hasConcept       rdfs:subPropertyOf dul:associatedWith .
+core:hasType          rdfs:subPropertyOf dul:isClassifiedBy .
+core:hasCategory      rdfs:subPropertyOf dul:isClassifiedBy .
+core:isClassifiedBy   rdfs:subPropertyOf dul:isClassifiedBy .
+dul:isClassifiedBy    owl:propertyChainAxiom ( core:hasClassificationInTime core:hasConcept ) .
+core:definesConcept   rdfs:subPropertyOf dul:defines .
+core:hasHigherRank    rdfs:subPropertyOf dul:specializes .
+
+## 6. ArCo Core: parts, places, descriptions, and generic links
+
+core:hasPart          rdfs:subPropertyOf dul:hasPart .
+core:hasComponent     rdfs:subPropertyOf dul:hasComponent .
+core:hasConstituent   rdfs:subPropertyOf dul:hasConstituent .
+core:hasLocation      rdfs:subPropertyOf dul:hasLocation .
+core:hasDescription   rdfs:subPropertyOf dul:isDescribedBy .
+core:hasCharacteristic rdfs:subPropertyOf dul:associatedWith .
+core:hasIdentifier    rdfs:subPropertyOf dul:associatedWith .
+core:hasDepiction     rdfs:subPropertyOf dul:associatedWith .
+core:hasTopic         rdfs:subPropertyOf dul:associatedWith .
+core:hasConsequence   rdfs:subPropertyOf dul:associatedWith .
+core:describes        rdfs:subPropertyOf dul:associatedWith .
+core:issuedBy         rdfs:subPropertyOf dul:associatedWith .

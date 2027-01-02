@@ -58,6 +58,13 @@ NS.update(NS_FRAMESTER)
 CLO = ODPONT + "clo/"
 NS.update({CLO + "corelegal.owl#": "clo_", CLO + "normativepositions.owl#": "np_", CLO + "legalili.owl#": "lili_"})
 NS[ODPONT + "epistemiccausal/EpistemicCausal.owl#"] = "ec_"
+# ArCo Core (github.com/ICCD-MiBACT/ArCo), the OntoPiA ontologies it builds on, and the alignment in ../arco.
+ARCO, ONTOPIA = "https://w3id.org/arco/ontology/", "https://w3id.org/italia/onto/"
+NS.update({ARCO + "core/": "core_", ARCO + "natural-specimen-description/": "nsd_", ARCO + "denotative-description/": "dd_",
+           ONTOPIA + "l0/": "l0_", ONTOPIA + "RO/": "ro_", ONTOPIA + "TI/": "ti_", ONTOPIA + "COV/": "cov_",
+           "https://github.com/aldogangemi/dolce/arco/arco-core-dul.ttl#": "ad_",
+           "http://dati.beniculturali.it/cis/": "cis_", "http://dati.gov.it/onto/dcatapit#": "dcatapit_",
+           "http://xmlns.com/foaf/0.1/": "foaf_", "http://www.w3.org/2006/vcard/ns#": "vcard_"})
 # RDF/OWL built-ins that Framester uses as ordinary classes and properties (outside OWL DL).
 BUILTIN = {str(RDF.type): "rdf_type", str(OWL.Class): "owl_Class", str(RDF.List): "rdf_List"}
 TOP = str(OWL.topObjectProperty)
@@ -178,10 +185,10 @@ class OWLIR:
         p = self.pe(p)
         if p in self.dprops:
             for pred, tag in [(OWL.someValuesFrom, 'dsome'), (OWL.cardinality, 'dexact'),
-                              (OWL.qualifiedCardinality, 'dexact')]:
+                              (OWL.qualifiedCardinality, 'dexact'), (OWL.allValuesFrom, 'dall')]:
                 v = g.value(x, pred)
                 if v is not None:
-                    if tag == 'dsome':
+                    if tag in ('dsome', 'dall'):
                         return (tag, p, self.dr(v))
                     assert int(v) == 1
                     dr = g.value(x, OWL.onDataRange)
@@ -300,6 +307,7 @@ def owl(ce):
     if k == 'all': return f"∀{pn(ce[1])}.{owl(ce[2])}"
     if k == 'self': return f"∃{pn(ce[1])}.Self"
     if k == 'dsome': return f"∃{disp(ce[1])}.{drn(ce[2])}"
+    if k == 'dall': return f"∀{disp(ce[1])}.{drn(ce[2])}"
     if k == 'dexact': return f"(= 1 {disp(ce[1])}.{drn(ce[2])})"
     sym = {'min': '≥', 'max': '≤', 'exact': '='}[k]
     f = '' if ce[3] == THING else '.' + owl(ce[3])

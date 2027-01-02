@@ -46,3 +46,15 @@ python3 $T/gen_lean.py epicausal
 python3 $T/chase2.py ../DUL.owl,../epistemic-causal/EpistemicCausal.ttl models/model_epicausal.json --universal Entity --spread --scenario models/scenario_epicausal.json
 python3 $T/gen_model2.py models/model_epicausal.json EpistemicCausal/Model.lean EpistemicCausal.Model EpistemicCausal.TheoryWithKeysEc axiom_index.json,axiom_index_epicausal.json
 python3 $T/gen_scenario.py models/model_epicausal.json EpistemicCausal.Model EpistemicCausal/Scenario.lean
+# ArCo Core 2.0 (../arco), as published and with the proposed fixes, with OntoPiA, DUL 4.7.1 and d0
+# (../arco/sources/ontopia-extract.ttl comes from the OntoPiA files with tools/arco_imports.py)
+python3 $T/gen_lean.py arcoonto arcocore arcopub arcofix arcodul
+A=../arco
+for v in published:Published:$A/sources/core.owl:pub proposed:Proposed:$A/core-fixed.owl:fix; do
+  IFS=: read -r m D f x <<EOF
+$v
+EOF
+  python3 $T/chase2.py ../DUL.owl,../d0.owl,$A/sources/ontopia-extract.ttl,$f,$A/arco-core-dul.ttl models/model_arco_$m.json --universal Entity,l0_Entity --spread --deep --scenario models/scenario_arco_$m.json
+  python3 $T/gen_model2.py models/model_arco_$m.json ArCo/$D/Model.lean ArCo.$D.Model ArCo.$D.AlignedWithKeys axiom_index.json,axiom_index_d0.json,axiom_index_arcoonto.json,axiom_index_arcocore.json,axiom_index_arco$x.json,axiom_index_arcodul.json
+  python3 $T/gen_scenario.py models/model_arco_$m.json ArCo.$D.Model ArCo/$D/Scenario.lean
+done

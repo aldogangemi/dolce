@@ -1,0 +1,1865 @@
+{
+ "module": "arcoonto",
+ "ns": "ArCo.OntoPiA",
+ "sfx": "Op",
+ "classes": [
+  "cov_Organization",
+  "l0_Activity",
+  "l0_Agent",
+  "l0_Characteristic",
+  "l0_Collection",
+  "l0_Concept",
+  "l0_Description",
+  "l0_Entity",
+  "l0_EventOrSituation",
+  "l0_Location",
+  "l0_Object",
+  "l0_Sequence",
+  "l0_System",
+  "l0_Topic",
+  "ro_Role",
+  "ro_TimeIndexedRole",
+  "ti_TemporalEntity",
+  "ti_TimeIndexedEvent",
+  "ti_TimeInstant",
+  "ti_TimeInterval"
+ ],
+ "oprops": [
+  "l0_directlyFollows",
+  "l0_directlyPrecedes",
+  "l0_follows",
+  "l0_hasDescription",
+  "l0_hasFirstMember",
+  "l0_hasLastMember",
+  "l0_hasMember",
+  "l0_hasTopic",
+  "l0_isDescriptionOf",
+  "l0_isFirstMemberOf",
+  "l0_isLastMemberOf",
+  "l0_isMemberOf",
+  "l0_isTopicOf",
+  "l0_precedes",
+  "ro_forEntity",
+  "ro_hasRiT",
+  "ro_holdsRole",
+  "ro_holdsRoleInTime",
+  "ro_isRoleIn",
+  "ro_isRoleInTimeOf",
+  "ro_isRoleOf",
+  "ro_withRole",
+  "ti_atTime",
+  "ti_fallsInside",
+  "ti_hasTemporalCoverage",
+  "ti_hasTemporalEntity",
+  "ti_hasTimeInstantInside",
+  "ti_hasTimeParameter",
+  "ti_isTemporalEntityOf"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "cov_Organization_sub_l0_Agent",
+    "owl": "cov:Organization \u2291 l0:Agent",
+    "stmt": "\u2200 x, cov_Organization x \u2192 l0_Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "cov_Organization"
+     ],
+     [
+      "name",
+      "l0_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Activity_sub_l0_Entity",
+    "owl": "l0:Activity \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Activity x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Activity"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Agent_sub_only_ro_holdsRoleInTime_ro_TimeIndexedRole",
+    "owl": "l0:Agent \u2291 \u2200ro:holdsRoleInTime.ro:TimeIndexedRole",
+    "stmt": "\u2200 x, l0_Agent x \u2192 (\u2200 y1, ro_holdsRoleInTime x y1 \u2192 ro_TimeIndexedRole y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Agent"
+     ],
+     [
+      "all",
+      "ro_holdsRoleInTime",
+      [
+       "name",
+       "ro_TimeIndexedRole"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "l0_Agent_sub_l0_Object",
+    "owl": "l0:Agent \u2291 l0:Object",
+    "stmt": "\u2200 x, l0_Agent x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Agent"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Characteristic_sub_l0_Entity",
+    "owl": "l0:Characteristic \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Characteristic x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Characteristic"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Collection_sub_l0_Entity",
+    "owl": "l0:Collection \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Collection x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Collection"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Collection_sub_some_l0_hasMember_l0_Entity",
+    "owl": "l0:Collection \u2291 \u2203l0:hasMember.l0:Entity",
+    "stmt": "\u2200 x, l0_Collection x \u2192 (\u2203 y1, l0_hasMember x y1 \u2227 l0_Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Collection"
+     ],
+     [
+      "some",
+      "l0_hasMember",
+      [
+       "name",
+       "l0_Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "l0_Concept_sub_l0_Object",
+    "owl": "l0:Concept \u2291 l0:Object",
+    "stmt": "\u2200 x, l0_Concept x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Concept"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Description_sub_some_l0_description_Literal",
+    "owl": "l0:Description \u2291 \u2203l0:description.rdfs:Literal",
+    "stmt": "\u2200 x, l0_Description x \u2192 (\u2203 y1, l0_description x y1 \u2227 rdfs_Literal y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Description"
+     ],
+     [
+      "dsome",
+      "l0_description",
+      [
+       "dt",
+       "Literal"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "l0_Description_sub_l0_Object",
+    "owl": "l0:Description \u2291 l0:Object",
+    "stmt": "\u2200 x, l0_Description x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Description"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   },
+   {
+    "name": "l0_EventOrSituation_sub_l0_Entity",
+    "owl": "l0:EventOrSituation \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_EventOrSituation x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_EventOrSituation"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Location_sub_l0_Entity",
+    "owl": "l0:Location \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Location x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Location"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Object_sub_l0_Entity",
+    "owl": "l0:Object \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Object x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Object"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Sequence_sub_exactly1_l0_hasFirstMember_l0_Entity",
+    "owl": "l0:Sequence \u2291 (= 1 l0:hasFirstMember.l0:Entity)",
+    "stmt": "\u2200 x, l0_Sequence x \u2192 ((\u2203 y1, (l0_hasFirstMember x y1 \u2227 l0_Entity y1)) \u2227 (\u2200 y2 y3, (l0_hasFirstMember x y2 \u2227 l0_Entity y2) \u2192 (l0_hasFirstMember x y3 \u2227 l0_Entity y3) \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Sequence"
+     ],
+     [
+      "exact",
+      1,
+      "l0_hasFirstMember",
+      [
+       "name",
+       "l0_Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "l0_Sequence_sub_exactly1_l0_hasLastMember_l0_Entity",
+    "owl": "l0:Sequence \u2291 (= 1 l0:hasLastMember.l0:Entity)",
+    "stmt": "\u2200 x, l0_Sequence x \u2192 ((\u2203 y1, (l0_hasLastMember x y1 \u2227 l0_Entity y1)) \u2227 (\u2200 y2 y3, (l0_hasLastMember x y2 \u2227 l0_Entity y2) \u2192 (l0_hasLastMember x y3 \u2227 l0_Entity y3) \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Sequence"
+     ],
+     [
+      "exact",
+      1,
+      "l0_hasLastMember",
+      [
+       "name",
+       "l0_Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "l0_Sequence_sub_l0_Collection",
+    "owl": "l0:Sequence \u2291 l0:Collection",
+    "stmt": "\u2200 x, l0_Sequence x \u2192 l0_Collection x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Sequence"
+     ],
+     [
+      "name",
+      "l0_Collection"
+     ]
+    ]
+   },
+   {
+    "name": "l0_System_sub_l0_Entity",
+    "owl": "l0:System \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_System x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_System"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Topic_sub_l0_Entity",
+    "owl": "l0:Topic \u2291 l0:Entity",
+    "stmt": "\u2200 x, l0_Topic x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "l0_Topic"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_Role_sub_only_ro_isRoleIn_ro_TimeIndexedRole",
+    "owl": "ro:Role \u2291 \u2200ro:isRoleIn.ro:TimeIndexedRole",
+    "stmt": "\u2200 x, ro_Role x \u2192 (\u2200 y1, ro_isRoleIn x y1 \u2192 ro_TimeIndexedRole y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_Role"
+     ],
+     [
+      "all",
+      "ro_isRoleIn",
+      [
+       "name",
+       "ro_TimeIndexedRole"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_Role_sub_only_ro_isRoleOf_l0_Entity",
+    "owl": "ro:Role \u2291 \u2200ro:isRoleOf.l0:Entity",
+    "stmt": "\u2200 x, ro_Role x \u2192 (\u2200 y1, ro_isRoleOf x y1 \u2192 l0_Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_Role"
+     ],
+     [
+      "all",
+      "ro_isRoleOf",
+      [
+       "name",
+       "l0_Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_Role_sub_some_l0_name_Literal",
+    "owl": "ro:Role \u2291 \u2203l0:name.rdfs:Literal",
+    "stmt": "\u2200 x, ro_Role x \u2192 (\u2203 y1, l0_name x y1 \u2227 rdfs_Literal y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_Role"
+     ],
+     [
+      "dsome",
+      "l0_name",
+      [
+       "dt",
+       "Literal"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_Role_sub_l0_Object",
+    "owl": "ro:Role \u2291 l0:Object",
+    "stmt": "\u2200 x, ro_Role x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_Role"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   },
+   {
+    "name": "ro_TimeIndexedRole_sub_l0_EventOrSituation",
+    "owl": "ro:TimeIndexedRole \u2291 l0:EventOrSituation",
+    "stmt": "\u2200 x, ro_TimeIndexedRole x \u2192 l0_EventOrSituation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ],
+     [
+      "name",
+      "l0_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "ro_TimeIndexedRole_sub_some_ro_forEntity_l0_Entity",
+    "owl": "ro:TimeIndexedRole \u2291 \u2203ro:forEntity.l0:Entity",
+    "stmt": "\u2200 x, ro_TimeIndexedRole x \u2192 (\u2203 y1, ro_forEntity x y1 \u2227 l0_Entity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ],
+     [
+      "some",
+      "ro_forEntity",
+      [
+       "name",
+       "l0_Entity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_TimeIndexedRole_sub_some_ro_isRoleInTimeOf_l0_Agent",
+    "owl": "ro:TimeIndexedRole \u2291 \u2203ro:isRoleInTimeOf.l0:Agent",
+    "stmt": "\u2200 x, ro_TimeIndexedRole x \u2192 (\u2203 y1, ro_isRoleInTimeOf x y1 \u2227 l0_Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ],
+     [
+      "some",
+      "ro_isRoleInTimeOf",
+      [
+       "name",
+       "l0_Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_TimeIndexedRole_sub_some_ro_withRole_ro_Role",
+    "owl": "ro:TimeIndexedRole \u2291 \u2203ro:withRole.ro:Role",
+    "stmt": "\u2200 x, ro_TimeIndexedRole x \u2192 (\u2203 y1, ro_withRole x y1 \u2227 ro_Role y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ],
+     [
+      "some",
+      "ro_withRole",
+      [
+       "name",
+       "ro_Role"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ro_TimeIndexedRole_sub_some_ti_hasTemporalEntity_ti_TemporalEntity",
+    "owl": "ro:TimeIndexedRole \u2291 \u2203ti:hasTemporalEntity.ti:TemporalEntity",
+    "stmt": "\u2200 x, ro_TimeIndexedRole x \u2192 (\u2203 y1, ti_hasTemporalEntity x y1 \u2227 ti_TemporalEntity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ],
+     [
+      "some",
+      "ti_hasTemporalEntity",
+      [
+       "name",
+       "ti_TemporalEntity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ti_TemporalEntity_sub_only_ti_hasTimeParameter_l0_Characteristic",
+    "owl": "ti:TemporalEntity \u2291 \u2200ti:hasTimeParameter.l0:Characteristic",
+    "stmt": "\u2200 x, ti_TemporalEntity x \u2192 (\u2200 y1, ti_hasTimeParameter x y1 \u2192 l0_Characteristic y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ],
+     [
+      "all",
+      "ti_hasTimeParameter",
+      [
+       "name",
+       "l0_Characteristic"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ti_TemporalEntity_sub_l0_Entity",
+    "owl": "ti:TemporalEntity \u2291 l0:Entity",
+    "stmt": "\u2200 x, ti_TemporalEntity x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeIndexedEvent_sub_l0_EventOrSituation",
+    "owl": "ti:TimeIndexedEvent \u2291 l0:EventOrSituation",
+    "stmt": "\u2200 x, ti_TimeIndexedEvent x \u2192 l0_EventOrSituation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeIndexedEvent"
+     ],
+     [
+      "name",
+      "l0_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeIndexedEvent_sub_some_ti_atTime_ti_TimeInterval",
+    "owl": "ti:TimeIndexedEvent \u2291 \u2203ti:atTime.ti:TimeInterval",
+    "stmt": "\u2200 x, ti_TimeIndexedEvent x \u2192 (\u2203 y1, ti_atTime x y1 \u2227 ti_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeIndexedEvent"
+     ],
+     [
+      "some",
+      "ti_atTime",
+      [
+       "name",
+       "ti_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeInstant_sub_only_ti_fallsInside_ti_TimeInterval",
+    "owl": "ti:TimeInstant \u2291 \u2200ti:fallsInside.ti:TimeInterval",
+    "stmt": "\u2200 x, ti_TimeInstant x \u2192 (\u2200 y1, ti_fallsInside x y1 \u2192 ti_TimeInterval y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeInstant"
+     ],
+     [
+      "all",
+      "ti_fallsInside",
+      [
+       "name",
+       "ti_TimeInterval"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeInstant_sub_ti_TemporalEntity",
+    "owl": "ti:TimeInstant \u2291 ti:TemporalEntity",
+    "stmt": "\u2200 x, ti_TimeInstant x \u2192 ti_TemporalEntity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeInstant"
+     ],
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeInterval_sub_only_ti_hasTimeInstantInside_ti_TimeInstant",
+    "owl": "ti:TimeInterval \u2291 \u2200ti:hasTimeInstantInside.ti:TimeInstant",
+    "stmt": "\u2200 x, ti_TimeInterval x \u2192 (\u2200 y1, ti_hasTimeInstantInside x y1 \u2192 ti_TimeInstant y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeInterval"
+     ],
+     [
+      "all",
+      "ti_hasTimeInstantInside",
+      [
+       "name",
+       "ti_TimeInstant"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeInterval_sub_l0_Characteristic",
+    "owl": "ti:TimeInterval \u2291 l0:Characteristic",
+    "stmt": "\u2200 x, ti_TimeInterval x \u2192 l0_Characteristic x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeInterval"
+     ],
+     [
+      "name",
+      "l0_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "ti_TimeInterval_sub_ti_TemporalEntity",
+    "owl": "ti:TimeInterval \u2291 ti:TemporalEntity",
+    "stmt": "\u2200 x, ti_TimeInterval x \u2192 ti_TemporalEntity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "ti_TimeInterval"
+     ],
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "l0_Agent_disj_l0_Concept",
+    "owl": "Disjoint(l0:Agent, l0:Concept)",
+    "stmt": "\u2200 x, l0_Agent x \u2192 l0_Concept x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Agent",
+      "l0_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Agent_disj_l0_Description",
+    "owl": "Disjoint(l0:Agent, l0:Description)",
+    "stmt": "\u2200 x, l0_Agent x \u2192 l0_Description x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Agent",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Agent_disj_l0_EventOrSituation",
+    "owl": "Disjoint(l0:Agent, l0:EventOrSituation)",
+    "stmt": "\u2200 x, l0_Agent x \u2192 l0_EventOrSituation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Agent",
+      "l0_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Concept_disj_l0_Description",
+    "owl": "Disjoint(l0:Concept, l0:Description)",
+    "stmt": "\u2200 x, l0_Concept x \u2192 l0_Description x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Concept",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Concept_disj_l0_EventOrSituation",
+    "owl": "Disjoint(l0:Concept, l0:EventOrSituation)",
+    "stmt": "\u2200 x, l0_Concept x \u2192 l0_EventOrSituation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Concept",
+      "l0_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "l0_Description_disj_l0_EventOrSituation",
+    "owl": "Disjoint(l0:Description, l0:EventOrSituation)",
+    "stmt": "\u2200 x, l0_Description x \u2192 l0_EventOrSituation x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "l0_Description",
+      "l0_EventOrSituation"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "l0_directlyFollows_domain",
+    "owl": "domain(l0:directlyFollows) = l0:Entity",
+    "stmt": "\u2200 x y, l0_directlyFollows x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_directlyFollows",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_directlyPrecedes_domain",
+    "owl": "domain(l0:directlyPrecedes) = l0:Entity",
+    "stmt": "\u2200 x y, l0_directlyPrecedes x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_directlyPrecedes",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_follows_domain",
+    "owl": "domain(l0:follows) = l0:Entity",
+    "stmt": "\u2200 x y, l0_follows x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_follows",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasDescription_domain",
+    "owl": "domain(l0:hasDescription) = l0:Entity",
+    "stmt": "\u2200 x y, l0_hasDescription x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_hasDescription",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasFirstMember_domain",
+    "owl": "domain(l0:hasFirstMember) = l0:Sequence",
+    "stmt": "\u2200 x y, l0_hasFirstMember x y \u2192 l0_Sequence x",
+    "ax": [
+     "dom",
+     "l0_hasFirstMember",
+     [
+      "name",
+      "l0_Sequence"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasLastMember_domain",
+    "owl": "domain(l0:hasLastMember) = l0:Entity",
+    "stmt": "\u2200 x y, l0_hasLastMember x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_hasLastMember",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasMember_domain",
+    "owl": "domain(l0:hasMember) = l0:Collection",
+    "stmt": "\u2200 x y, l0_hasMember x y \u2192 l0_Collection x",
+    "ax": [
+     "dom",
+     "l0_hasMember",
+     [
+      "name",
+      "l0_Collection"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasTopic_domain",
+    "owl": "domain(l0:hasTopic) = l0:Entity",
+    "stmt": "\u2200 x y, l0_hasTopic x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_hasTopic",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isDescriptionOf_domain",
+    "owl": "domain(l0:isDescriptionOf) = l0:Description",
+    "stmt": "\u2200 x y, l0_isDescriptionOf x y \u2192 l0_Description x",
+    "ax": [
+     "dom",
+     "l0_isDescriptionOf",
+     [
+      "name",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isFirstMemberOf_domain",
+    "owl": "domain(l0:isFirstMemberOf) = l0:Entity",
+    "stmt": "\u2200 x y, l0_isFirstMemberOf x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_isFirstMemberOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isLastMemberOf_domain",
+    "owl": "domain(l0:isLastMemberOf) = l0:Entity",
+    "stmt": "\u2200 x y, l0_isLastMemberOf x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_isLastMemberOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isMemberOf_domain",
+    "owl": "domain(l0:isMemberOf) = l0:Entity",
+    "stmt": "\u2200 x y, l0_isMemberOf x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_isMemberOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isTopicOf_domain",
+    "owl": "domain(l0:isTopicOf) = l0:Topic",
+    "stmt": "\u2200 x y, l0_isTopicOf x y \u2192 l0_Topic x",
+    "ax": [
+     "dom",
+     "l0_isTopicOf",
+     [
+      "name",
+      "l0_Topic"
+     ]
+    ]
+   },
+   {
+    "name": "l0_precedes_domain",
+    "owl": "domain(l0:precedes) = l0:Entity",
+    "stmt": "\u2200 x y, l0_precedes x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "l0_precedes",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_forEntity_domain",
+    "owl": "domain(ro:forEntity) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_forEntity x y \u2192 ro_TimeIndexedRole x",
+    "ax": [
+     "dom",
+     "ro_forEntity",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ro_hasRiT_domain",
+    "owl": "domain(ro:hasRiT) = l0:Entity",
+    "stmt": "\u2200 x y, ro_hasRiT x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "ro_hasRiT",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_holdsRole_domain",
+    "owl": "domain(ro:holdsRole) = l0:Entity",
+    "stmt": "\u2200 x y, ro_holdsRole x y \u2192 l0_Entity x",
+    "ax": [
+     "dom",
+     "ro_holdsRole",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_holdsRoleInTime_domain",
+    "owl": "domain(ro:holdsRoleInTime) = l0:Agent",
+    "stmt": "\u2200 x y, ro_holdsRoleInTime x y \u2192 l0_Agent x",
+    "ax": [
+     "dom",
+     "ro_holdsRoleInTime",
+     [
+      "name",
+      "l0_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleIn_domain",
+    "owl": "domain(ro:isRoleIn) = ro:Role",
+    "stmt": "\u2200 x y, ro_isRoleIn x y \u2192 ro_Role x",
+    "ax": [
+     "dom",
+     "ro_isRoleIn",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleInTimeOf_domain",
+    "owl": "domain(ro:isRoleInTimeOf) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_isRoleInTimeOf x y \u2192 ro_TimeIndexedRole x",
+    "ax": [
+     "dom",
+     "ro_isRoleInTimeOf",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleOf_domain",
+    "owl": "domain(ro:isRoleOf) = ro:Role",
+    "stmt": "\u2200 x y, ro_isRoleOf x y \u2192 ro_Role x",
+    "ax": [
+     "dom",
+     "ro_isRoleOf",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "ro_withRole_domain",
+    "owl": "domain(ro:withRole) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_withRole x y \u2192 ro_TimeIndexedRole x",
+    "ax": [
+     "dom",
+     "ro_withRole",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ti_atTime_domain",
+    "owl": "domain(ti:atTime) = Thing",
+    "stmt": "\u2200 x y, ti_atTime x y \u2192 True",
+    "ax": [
+     "dom",
+     "ti_atTime",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "ti_fallsInside_domain",
+    "owl": "domain(ti:fallsInside) = ti:TimeInstant",
+    "stmt": "\u2200 x y, ti_fallsInside x y \u2192 ti_TimeInstant x",
+    "ax": [
+     "dom",
+     "ti_fallsInside",
+     [
+      "name",
+      "ti_TimeInstant"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTemporalCoverage_domain",
+    "owl": "domain(ti:hasTemporalCoverage) = Thing",
+    "stmt": "\u2200 x y, ti_hasTemporalCoverage x y \u2192 True",
+    "ax": [
+     "dom",
+     "ti_hasTemporalCoverage",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTemporalEntity_domain",
+    "owl": "domain(ti:hasTemporalEntity) = Thing",
+    "stmt": "\u2200 x y, ti_hasTemporalEntity x y \u2192 True",
+    "ax": [
+     "dom",
+     "ti_hasTemporalEntity",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTimeInstantInside_domain",
+    "owl": "domain(ti:hasTimeInstantInside) = ti:TimeInterval",
+    "stmt": "\u2200 x y, ti_hasTimeInstantInside x y \u2192 ti_TimeInterval x",
+    "ax": [
+     "dom",
+     "ti_hasTimeInstantInside",
+     [
+      "name",
+      "ti_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTimeParameter_domain",
+    "owl": "domain(ti:hasTimeParameter) = ti:TemporalEntity",
+    "stmt": "\u2200 x y, ti_hasTimeParameter x y \u2192 ti_TemporalEntity x",
+    "ax": [
+     "dom",
+     "ti_hasTimeParameter",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "ti_isTemporalEntityOf_domain",
+    "owl": "domain(ti:isTemporalEntityOf) = ti:TemporalEntity",
+    "stmt": "\u2200 x y, ti_isTemporalEntityOf x y \u2192 ti_TemporalEntity x",
+    "ax": [
+     "dom",
+     "ti_isTemporalEntityOf",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_directlyFollows_range",
+    "owl": "range(l0:directlyFollows) = l0:Entity",
+    "stmt": "\u2200 x y, l0_directlyFollows x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_directlyFollows",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_directlyPrecedes_range",
+    "owl": "range(l0:directlyPrecedes) = l0:Entity",
+    "stmt": "\u2200 x y, l0_directlyPrecedes x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_directlyPrecedes",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_follows_range",
+    "owl": "range(l0:follows) = l0:Entity",
+    "stmt": "\u2200 x y, l0_follows x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_follows",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasDescription_range",
+    "owl": "range(l0:hasDescription) = l0:Description",
+    "stmt": "\u2200 x y, l0_hasDescription x y \u2192 l0_Description y",
+    "ax": [
+     "rng",
+     "l0_hasDescription",
+     [
+      "name",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasFirstMember_range",
+    "owl": "range(l0:hasFirstMember) = l0:Entity",
+    "stmt": "\u2200 x y, l0_hasFirstMember x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_hasFirstMember",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasLastMember_range",
+    "owl": "range(l0:hasLastMember) = l0:Sequence",
+    "stmt": "\u2200 x y, l0_hasLastMember x y \u2192 l0_Sequence y",
+    "ax": [
+     "rng",
+     "l0_hasLastMember",
+     [
+      "name",
+      "l0_Sequence"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasMember_range",
+    "owl": "range(l0:hasMember) = l0:Entity",
+    "stmt": "\u2200 x y, l0_hasMember x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_hasMember",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_hasTopic_range",
+    "owl": "range(l0:hasTopic) = l0:Topic",
+    "stmt": "\u2200 x y, l0_hasTopic x y \u2192 l0_Topic y",
+    "ax": [
+     "rng",
+     "l0_hasTopic",
+     [
+      "name",
+      "l0_Topic"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isDescriptionOf_range",
+    "owl": "range(l0:isDescriptionOf) = l0:Entity",
+    "stmt": "\u2200 x y, l0_isDescriptionOf x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_isDescriptionOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isFirstMemberOf_range",
+    "owl": "range(l0:isFirstMemberOf) = l0:Sequence",
+    "stmt": "\u2200 x y, l0_isFirstMemberOf x y \u2192 l0_Sequence y",
+    "ax": [
+     "rng",
+     "l0_isFirstMemberOf",
+     [
+      "name",
+      "l0_Sequence"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isLastMemberOf_range",
+    "owl": "range(l0:isLastMemberOf) = l0:Sequence",
+    "stmt": "\u2200 x y, l0_isLastMemberOf x y \u2192 l0_Sequence y",
+    "ax": [
+     "rng",
+     "l0_isLastMemberOf",
+     [
+      "name",
+      "l0_Sequence"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isMemberOf_range",
+    "owl": "range(l0:isMemberOf) = l0:Collection",
+    "stmt": "\u2200 x y, l0_isMemberOf x y \u2192 l0_Collection y",
+    "ax": [
+     "rng",
+     "l0_isMemberOf",
+     [
+      "name",
+      "l0_Collection"
+     ]
+    ]
+   },
+   {
+    "name": "l0_isTopicOf_range",
+    "owl": "range(l0:isTopicOf) = l0:Entity",
+    "stmt": "\u2200 x y, l0_isTopicOf x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_isTopicOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "l0_precedes_range",
+    "owl": "range(l0:precedes) = l0:Entity",
+    "stmt": "\u2200 x y, l0_precedes x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "l0_precedes",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_forEntity_range",
+    "owl": "range(ro:forEntity) = l0:Entity",
+    "stmt": "\u2200 x y, ro_forEntity x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "ro_forEntity",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_hasRiT_range",
+    "owl": "range(ro:hasRiT) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_hasRiT x y \u2192 ro_TimeIndexedRole y",
+    "ax": [
+     "rng",
+     "ro_hasRiT",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ro_holdsRole_range",
+    "owl": "range(ro:holdsRole) = ro:Role",
+    "stmt": "\u2200 x y, ro_holdsRole x y \u2192 ro_Role y",
+    "ax": [
+     "rng",
+     "ro_holdsRole",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "ro_holdsRoleInTime_range",
+    "owl": "range(ro:holdsRoleInTime) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_holdsRoleInTime x y \u2192 ro_TimeIndexedRole y",
+    "ax": [
+     "rng",
+     "ro_holdsRoleInTime",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleIn_range",
+    "owl": "range(ro:isRoleIn) = ro:TimeIndexedRole",
+    "stmt": "\u2200 x y, ro_isRoleIn x y \u2192 ro_TimeIndexedRole y",
+    "ax": [
+     "rng",
+     "ro_isRoleIn",
+     [
+      "name",
+      "ro_TimeIndexedRole"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleInTimeOf_range",
+    "owl": "range(ro:isRoleInTimeOf) = l0:Agent",
+    "stmt": "\u2200 x y, ro_isRoleInTimeOf x y \u2192 l0_Agent y",
+    "ax": [
+     "rng",
+     "ro_isRoleInTimeOf",
+     [
+      "name",
+      "l0_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "ro_isRoleOf_range",
+    "owl": "range(ro:isRoleOf) = l0:Entity",
+    "stmt": "\u2200 x y, ro_isRoleOf x y \u2192 l0_Entity y",
+    "ax": [
+     "rng",
+     "ro_isRoleOf",
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "ro_withRole_range",
+    "owl": "range(ro:withRole) = ro:Role",
+    "stmt": "\u2200 x y, ro_withRole x y \u2192 ro_Role y",
+    "ax": [
+     "rng",
+     "ro_withRole",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "ti_atTime_range",
+    "owl": "range(ti:atTime) = ti:TimeInterval",
+    "stmt": "\u2200 x y, ti_atTime x y \u2192 ti_TimeInterval y",
+    "ax": [
+     "rng",
+     "ti_atTime",
+     [
+      "name",
+      "ti_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "ti_fallsInside_range",
+    "owl": "range(ti:fallsInside) = ti:TimeInterval",
+    "stmt": "\u2200 x y, ti_fallsInside x y \u2192 ti_TimeInterval y",
+    "ax": [
+     "rng",
+     "ti_fallsInside",
+     [
+      "name",
+      "ti_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTemporalCoverage_range",
+    "owl": "range(ti:hasTemporalCoverage) = ti:TemporalEntity",
+    "stmt": "\u2200 x y, ti_hasTemporalCoverage x y \u2192 ti_TemporalEntity y",
+    "ax": [
+     "rng",
+     "ti_hasTemporalCoverage",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTemporalEntity_range",
+    "owl": "range(ti:hasTemporalEntity) = ti:TemporalEntity",
+    "stmt": "\u2200 x y, ti_hasTemporalEntity x y \u2192 ti_TemporalEntity y",
+    "ax": [
+     "rng",
+     "ti_hasTemporalEntity",
+     [
+      "name",
+      "ti_TemporalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTimeInstantInside_range",
+    "owl": "range(ti:hasTimeInstantInside) = ti:TimeInstant",
+    "stmt": "\u2200 x y, ti_hasTimeInstantInside x y \u2192 ti_TimeInstant y",
+    "ax": [
+     "rng",
+     "ti_hasTimeInstantInside",
+     [
+      "name",
+      "ti_TimeInstant"
+     ]
+    ]
+   },
+   {
+    "name": "ti_hasTimeParameter_range",
+    "owl": "range(ti:hasTimeParameter) = l0:Characteristic",
+    "stmt": "\u2200 x y, ti_hasTimeParameter x y \u2192 l0_Characteristic y",
+    "ax": [
+     "rng",
+     "ti_hasTimeParameter",
+     [
+      "name",
+      "l0_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "ti_isTemporalEntityOf_range",
+    "owl": "range(ti:isTemporalEntityOf) = Thing",
+    "stmt": "\u2200 x y, ti_isTemporalEntityOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "ti_isTemporalEntityOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "l0_directlyFollows_sub_l0_follows",
+    "owl": "l0:directlyFollows \u2291 l0:follows",
+    "stmt": "\u2200 x y, l0_directlyFollows x y \u2192 l0_follows x y",
+    "ax": [
+     "subprop",
+     "l0_directlyFollows",
+     "l0_follows"
+    ]
+   },
+   {
+    "name": "l0_directlyPrecedes_sub_l0_precedes",
+    "owl": "l0:directlyPrecedes \u2291 l0:precedes",
+    "stmt": "\u2200 x y, l0_directlyPrecedes x y \u2192 l0_precedes x y",
+    "ax": [
+     "subprop",
+     "l0_directlyPrecedes",
+     "l0_precedes"
+    ]
+   },
+   {
+    "name": "l0_hasFirstMember_sub_l0_hasMember",
+    "owl": "l0:hasFirstMember \u2291 l0:hasMember",
+    "stmt": "\u2200 x y, l0_hasFirstMember x y \u2192 l0_hasMember x y",
+    "ax": [
+     "subprop",
+     "l0_hasFirstMember",
+     "l0_hasMember"
+    ]
+   },
+   {
+    "name": "l0_hasLastMember_sub_l0_hasMember",
+    "owl": "l0:hasLastMember \u2291 l0:hasMember",
+    "stmt": "\u2200 x y, l0_hasLastMember x y \u2192 l0_hasMember x y",
+    "ax": [
+     "subprop",
+     "l0_hasLastMember",
+     "l0_hasMember"
+    ]
+   },
+   {
+    "name": "l0_isFirstMemberOf_sub_l0_isMemberOf",
+    "owl": "l0:isFirstMemberOf \u2291 l0:isMemberOf",
+    "stmt": "\u2200 x y, l0_isFirstMemberOf x y \u2192 l0_isMemberOf x y",
+    "ax": [
+     "subprop",
+     "l0_isFirstMemberOf",
+     "l0_isMemberOf"
+    ]
+   },
+   {
+    "name": "l0_isLastMemberOf_sub_l0_isMemberOf",
+    "owl": "l0:isLastMemberOf \u2291 l0:isMemberOf",
+    "stmt": "\u2200 x y, l0_isLastMemberOf x y \u2192 l0_isMemberOf x y",
+    "ax": [
+     "subprop",
+     "l0_isLastMemberOf",
+     "l0_isMemberOf"
+    ]
+   },
+   {
+    "name": "ro_holdsRoleInTime_sub_ro_hasRiT",
+    "owl": "ro:holdsRoleInTime \u2291 ro:hasRiT",
+    "stmt": "\u2200 x y, ro_holdsRoleInTime x y \u2192 ro_hasRiT x y",
+    "ax": [
+     "subprop",
+     "ro_holdsRoleInTime",
+     "ro_hasRiT"
+    ]
+   },
+   {
+    "name": "ti_atTime_sub_ti_hasTemporalEntity",
+    "owl": "ti:atTime \u2291 ti:hasTemporalEntity",
+    "stmt": "\u2200 x y, ti_atTime x y \u2192 ti_hasTemporalEntity x y",
+    "ax": [
+     "subprop",
+     "ti_atTime",
+     "ti_hasTemporalEntity"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "l0_directlyFollows_inv_l0_directlyPrecedes",
+    "owl": "l0:directlyFollows \u2261 l0:directlyPrecedes\u207b",
+    "stmt": "\u2200 x y, l0_directlyFollows x y \u2194 l0_directlyPrecedes y x",
+    "ax": [
+     "inv",
+     "l0_directlyFollows",
+     "l0_directlyPrecedes"
+    ]
+   },
+   {
+    "name": "l0_follows_inv_l0_precedes",
+    "owl": "l0:follows \u2261 l0:precedes\u207b",
+    "stmt": "\u2200 x y, l0_follows x y \u2194 l0_precedes y x",
+    "ax": [
+     "inv",
+     "l0_follows",
+     "l0_precedes"
+    ]
+   },
+   {
+    "name": "l0_hasDescription_inv_l0_isDescriptionOf",
+    "owl": "l0:hasDescription \u2261 l0:isDescriptionOf\u207b",
+    "stmt": "\u2200 x y, l0_hasDescription x y \u2194 l0_isDescriptionOf y x",
+    "ax": [
+     "inv",
+     "l0_hasDescription",
+     "l0_isDescriptionOf"
+    ]
+   },
+   {
+    "name": "l0_hasFirstMember_inv_l0_isFirstMemberOf",
+    "owl": "l0:hasFirstMember \u2261 l0:isFirstMemberOf\u207b",
+    "stmt": "\u2200 x y, l0_hasFirstMember x y \u2194 l0_isFirstMemberOf y x",
+    "ax": [
+     "inv",
+     "l0_hasFirstMember",
+     "l0_isFirstMemberOf"
+    ]
+   },
+   {
+    "name": "l0_hasLastMember_inv_l0_isLastMemberOf",
+    "owl": "l0:hasLastMember \u2261 l0:isLastMemberOf\u207b",
+    "stmt": "\u2200 x y, l0_hasLastMember x y \u2194 l0_isLastMemberOf y x",
+    "ax": [
+     "inv",
+     "l0_hasLastMember",
+     "l0_isLastMemberOf"
+    ]
+   },
+   {
+    "name": "l0_hasMember_inv_l0_isMemberOf",
+    "owl": "l0:hasMember \u2261 l0:isMemberOf\u207b",
+    "stmt": "\u2200 x y, l0_hasMember x y \u2194 l0_isMemberOf y x",
+    "ax": [
+     "inv",
+     "l0_hasMember",
+     "l0_isMemberOf"
+    ]
+   },
+   {
+    "name": "l0_hasTopic_inv_l0_isTopicOf",
+    "owl": "l0:hasTopic \u2261 l0:isTopicOf\u207b",
+    "stmt": "\u2200 x y, l0_hasTopic x y \u2194 l0_isTopicOf y x",
+    "ax": [
+     "inv",
+     "l0_hasTopic",
+     "l0_isTopicOf"
+    ]
+   },
+   {
+    "name": "ro_forEntity_inv_ro_hasRiT",
+    "owl": "ro:forEntity \u2261 ro:hasRiT\u207b",
+    "stmt": "\u2200 x y, ro_forEntity x y \u2194 ro_hasRiT y x",
+    "ax": [
+     "inv",
+     "ro_forEntity",
+     "ro_hasRiT"
+    ]
+   },
+   {
+    "name": "ro_holdsRole_inv_ro_isRoleOf",
+    "owl": "ro:holdsRole \u2261 ro:isRoleOf\u207b",
+    "stmt": "\u2200 x y, ro_holdsRole x y \u2194 ro_isRoleOf y x",
+    "ax": [
+     "inv",
+     "ro_holdsRole",
+     "ro_isRoleOf"
+    ]
+   },
+   {
+    "name": "ro_holdsRoleInTime_inv_ro_isRoleInTimeOf",
+    "owl": "ro:holdsRoleInTime \u2261 ro:isRoleInTimeOf\u207b",
+    "stmt": "\u2200 x y, ro_holdsRoleInTime x y \u2194 ro_isRoleInTimeOf y x",
+    "ax": [
+     "inv",
+     "ro_holdsRoleInTime",
+     "ro_isRoleInTimeOf"
+    ]
+   },
+   {
+    "name": "ro_isRoleIn_inv_ro_withRole",
+    "owl": "ro:isRoleIn \u2261 ro:withRole\u207b",
+    "stmt": "\u2200 x y, ro_isRoleIn x y \u2194 ro_withRole y x",
+    "ax": [
+     "inv",
+     "ro_isRoleIn",
+     "ro_withRole"
+    ]
+   },
+   {
+    "name": "ti_fallsInside_inv_ti_hasTimeInstantInside",
+    "owl": "ti:fallsInside \u2261 ti:hasTimeInstantInside\u207b",
+    "stmt": "\u2200 x y, ti_fallsInside x y \u2194 ti_hasTimeInstantInside y x",
+    "ax": [
+     "inv",
+     "ti_fallsInside",
+     "ti_hasTimeInstantInside"
+    ]
+   },
+   {
+    "name": "ti_hasTemporalEntity_inv_ti_isTemporalEntityOf",
+    "owl": "ti:hasTemporalEntity \u2261 ti:isTemporalEntityOf\u207b",
+    "stmt": "\u2200 x y, ti_hasTemporalEntity x y \u2194 ti_isTemporalEntityOf y x",
+    "ax": [
+     "inv",
+     "ti_hasTemporalEntity",
+     "ti_isTemporalEntityOf"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "ro_isRoleInTimeOf_func",
+    "owl": "Functional(ro:isRoleInTimeOf)",
+    "stmt": "\u2200 x y z, ro_isRoleInTimeOf x y \u2192 ro_isRoleInTimeOf x z \u2192 y = z",
+    "ax": [
+     "func",
+     "ro_isRoleInTimeOf"
+    ]
+   },
+   {
+    "name": "ro_withRole_func",
+    "owl": "Functional(ro:withRole)",
+    "stmt": "\u2200 x y z, ro_withRole x y \u2192 ro_withRole x z \u2192 y = z",
+    "ax": [
+     "func",
+     "ro_withRole"
+    ]
+   },
+   {
+    "name": "l0_follows_trans",
+    "owl": "Transitive(l0:follows)",
+    "stmt": "\u2200 x y z, l0_follows x y \u2192 l0_follows y z \u2192 l0_follows x z",
+    "ax": [
+     "trans",
+     "l0_follows"
+    ]
+   },
+   {
+    "name": "l0_precedes_trans",
+    "owl": "Transitive(l0:precedes)",
+    "stmt": "\u2200 x y z, l0_precedes x y \u2192 l0_precedes y z \u2192 l0_precedes x z",
+    "ax": [
+     "trans",
+     "l0_precedes"
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "l0_description_domain",
+    "owl": "domain(l0:description) = Thing",
+    "stmt": "\u2200 x v, l0_description x v \u2192 True",
+    "ax": [
+     "ddom",
+     "l0_description",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "l0_name_domain",
+    "owl": "domain(l0:name) = Thing",
+    "stmt": "\u2200 x v, l0_name x v \u2192 True",
+    "ax": [
+     "ddom",
+     "l0_name",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "l0_positionInSequence_domain",
+    "owl": "domain(l0:positionInSequence) = Thing",
+    "stmt": "\u2200 x v, l0_positionInSequence x v \u2192 True",
+    "ax": [
+     "ddom",
+     "l0_positionInSequence",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "l0_description_range",
+    "owl": "range(l0:description) = rdfs:Literal",
+    "stmt": "\u2200 x v, l0_description x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "l0_description",
+     "Literal"
+    ]
+   },
+   {
+    "name": "l0_name_range",
+    "owl": "range(l0:name) = rdfs:Literal",
+    "stmt": "\u2200 x v, l0_name x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "l0_name",
+     "Literal"
+    ]
+   },
+   {
+    "name": "l0_positionInSequence_range",
+    "owl": "range(l0:positionInSequence) = xsd:int",
+    "stmt": "\u2200 x v, l0_positionInSequence x v \u2192 xsd_int v",
+    "ax": [
+     "drng",
+     "l0_positionInSequence",
+     "int"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "l0_description",
+  "l0_identifier",
+  "l0_name",
+  "l0_positionInSequence"
+ ],
+ "untyped": [],
+ "trivial_top": 0
+}

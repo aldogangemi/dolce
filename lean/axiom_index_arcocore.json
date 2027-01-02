@@ -1,0 +1,3787 @@
+{
+ "module": "arcocore",
+ "ns": "ArCo.Core",
+ "sfx": "Ac",
+ "classes": [
+  "cis_CulturalEntity",
+  "cis_CulturalEvent",
+  "cis_Site",
+  "core_Agent",
+  "core_AgentRole",
+  "core_Category",
+  "core_Characteristic",
+  "core_Classification",
+  "core_ClassificationInTime",
+  "core_ClassificationSystem",
+  "core_Concept",
+  "core_CulturalEntityCharacteristic",
+  "core_CulturalEntityClassification",
+  "core_Depiction",
+  "core_Description",
+  "core_Entity",
+  "core_EventOrSituation",
+  "core_EventOrSituationInTime",
+  "core_Identifier",
+  "core_IdentifierType",
+  "core_Location",
+  "core_Method",
+  "core_Situation",
+  "core_System",
+  "core_Taxon",
+  "core_Type",
+  "dcatapit_Agent",
+  "dcatapit_Organization",
+  "dd_Sample",
+  "foaf_Agent",
+  "nsd_IdentificationInTime",
+  "nsd_Specimen",
+  "vcard_Organization"
+ ],
+ "oprops": [
+  "cis_isInvolvedInCulturalEvent",
+  "core_classifies",
+  "core_definesConcept",
+  "core_describes",
+  "core_hasAgent",
+  "core_hasAgentRole",
+  "core_hasCategory",
+  "core_hasCharacteristic",
+  "core_hasClassification",
+  "core_hasClassificationInTime",
+  "core_hasClassificationSystem",
+  "core_hasComponent",
+  "core_hasConcept",
+  "core_hasConsequence",
+  "core_hasConstituent",
+  "core_hasCulturalEntityCharacteristic",
+  "core_hasDepiction",
+  "core_hasDescription",
+  "core_hasDirectHigherRank",
+  "core_hasDirectLowerRank",
+  "core_hasEventOrSituationInTime",
+  "core_hasHigherRank",
+  "core_hasIdentifier",
+  "core_hasLocation",
+  "core_hasLowerRank",
+  "core_hasMethod",
+  "core_hasPart",
+  "core_hasRole",
+  "core_hasSituation",
+  "core_hasTaxon",
+  "core_hasTopic",
+  "core_hasType",
+  "core_involves",
+  "core_involvesAgent",
+  "core_isAgentInvolvedIn",
+  "core_isAgentOf",
+  "core_isAgentRoleOf",
+  "core_isCategoryOf",
+  "core_isCharacteristicOf",
+  "core_isClassificationInTimeOf",
+  "core_isClassificationOf",
+  "core_isClassificationSystemOf",
+  "core_isClassifiedBy",
+  "core_isComponentOf",
+  "core_isConceptOf",
+  "core_isConsequenceOf",
+  "core_isConstituentOf",
+  "core_isCulturalEntityCharacteristicOf",
+  "core_isDefinedByClassificationSystem",
+  "core_isDepictionOf",
+  "core_isDescribedBy",
+  "core_isDescriptionOf",
+  "core_isEventOrSituationInTimeOf",
+  "core_isIdentifierOf",
+  "core_isInvolvedIn",
+  "core_isLocationOf",
+  "core_isMethodOf",
+  "core_isPartOf",
+  "core_isRoleOf",
+  "core_isSituationOf",
+  "core_isTaxonOf",
+  "core_isTimeIntervalValidFor",
+  "core_isTopicOf",
+  "core_isTypeOf",
+  "core_isValidAt",
+  "core_issuedBy",
+  "core_issues",
+  "nsd_identifies",
+  "nsd_isIdentificationInTimeOf",
+  "nsd_isIdentifiedBy"
+ ],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "cis_CulturalEntity_sub_only_cis_isInvolvedInCulturalEvent_cis_CulturalEvent",
+    "owl": "cis:CulturalEntity \u2291 \u2200cis:isInvolvedInCulturalEvent.cis:CulturalEvent",
+    "stmt": "\u2200 x, cis_CulturalEntity x \u2192 (\u2200 y1, cis_isInvolvedInCulturalEvent x y1 \u2192 cis_CulturalEvent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "cis_CulturalEntity"
+     ],
+     [
+      "all",
+      "cis_isInvolvedInCulturalEvent",
+      [
+       "name",
+       "cis_CulturalEvent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "cis_CulturalEntity_sub_l0_Entity",
+    "owl": "cis:CulturalEntity \u2291 l0:Entity",
+    "stmt": "\u2200 x, cis_CulturalEntity x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "cis_CulturalEntity"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "core_AgentRole_sub_core_EventOrSituationInTime",
+    "owl": "core:AgentRole \u2291 core:EventOrSituationInTime",
+    "stmt": "\u2200 x, core_AgentRole x \u2192 core_EventOrSituationInTime x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_AgentRole"
+     ],
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_AgentRole_sub_some_core_hasAgent_core_Agent",
+    "owl": "core:AgentRole \u2291 \u2203core:hasAgent.core:Agent",
+    "stmt": "\u2200 x, core_AgentRole x \u2192 (\u2203 y1, core_hasAgent x y1 \u2227 core_Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_AgentRole"
+     ],
+     [
+      "some",
+      "core_hasAgent",
+      [
+       "name",
+       "core_Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_AgentRole_sub_some_core_hasRole_ro_Role",
+    "owl": "core:AgentRole \u2291 \u2203core:hasRole.ro:Role",
+    "stmt": "\u2200 x, core_AgentRole x \u2192 (\u2203 y1, core_hasRole x y1 \u2227 ro_Role y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_AgentRole"
+     ],
+     [
+      "some",
+      "core_hasRole",
+      [
+       "name",
+       "ro_Role"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Category_sub_core_Concept",
+    "owl": "core:Category \u2291 core:Concept",
+    "stmt": "\u2200 x, core_Category x \u2192 core_Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Category"
+     ],
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_Characteristic_sub_l0_Characteristic",
+    "owl": "core:Characteristic \u2291 l0:Characteristic",
+    "stmt": "\u2200 x, core_Characteristic x \u2192 l0_Characteristic x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Characteristic"
+     ],
+     [
+      "name",
+      "l0_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_Classification_sub_only_core_hasClassificationSystem_core_ClassificationSystem",
+    "owl": "core:Classification \u2291 \u2200core:hasClassificationSystem.core:ClassificationSystem",
+    "stmt": "\u2200 x, core_Classification x \u2192 (\u2200 y1, core_hasClassificationSystem x y1 \u2192 core_ClassificationSystem y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Classification"
+     ],
+     [
+      "all",
+      "core_hasClassificationSystem",
+      [
+       "name",
+       "core_ClassificationSystem"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_only_core_hasConcept_core_Concept",
+    "owl": "core:ClassificationInTime \u2291 \u2200core:hasConcept.core:Concept",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 (\u2200 y1, core_hasConcept x y1 \u2192 core_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "all",
+      "core_hasConcept",
+      [
+       "name",
+       "core_Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_exactly1_core_isClassificationInTimeOf",
+    "owl": "core:ClassificationInTime \u2291 (= 1 core:isClassificationInTimeOf)",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 ((\u2203 y1, core_isClassificationInTimeOf x y1) \u2227 (\u2200 y2 y3, core_isClassificationInTimeOf x y2 \u2192 core_isClassificationInTimeOf x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "exact",
+      1,
+      "core_isClassificationInTimeOf",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_core_Classification",
+    "owl": "core:ClassificationInTime \u2291 core:Classification",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 core_Classification x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_core_EventOrSituationInTime",
+    "owl": "core:ClassificationInTime \u2291 core:EventOrSituationInTime",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 core_EventOrSituationInTime x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_some_core_hasConcept_core_Concept",
+    "owl": "core:ClassificationInTime \u2291 \u2203core:hasConcept.core:Concept",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 (\u2203 y1, core_hasConcept x y1 \u2227 core_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "some",
+      "core_hasConcept",
+      [
+       "name",
+       "core_Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationInTime_sub_some_core_involvesAgent_core_Agent",
+    "owl": "core:ClassificationInTime \u2291 \u2203core:involvesAgent.core:Agent",
+    "stmt": "\u2200 x, core_ClassificationInTime x \u2192 (\u2203 y1, core_involvesAgent x y1 \u2227 core_Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ],
+     [
+      "some",
+      "core_involvesAgent",
+      [
+       "name",
+       "core_Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationSystem_sub_only_core_definesConcept_core_Concept",
+    "owl": "core:ClassificationSystem \u2291 \u2200core:definesConcept.core:Concept",
+    "stmt": "\u2200 x, core_ClassificationSystem x \u2192 (\u2200 y1, core_definesConcept x y1 \u2192 core_Concept y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ],
+     [
+      "all",
+      "core_definesConcept",
+      [
+       "name",
+       "core_Concept"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationSystem_sub_only_core_isClassificationSystemOf_core_ClassificationInTime",
+    "owl": "core:ClassificationSystem \u2291 \u2200core:isClassificationSystemOf.core:ClassificationInTime",
+    "stmt": "\u2200 x, core_ClassificationSystem x \u2192 (\u2200 y1, core_isClassificationSystemOf x y1 \u2192 core_ClassificationInTime y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ],
+     [
+      "all",
+      "core_isClassificationSystemOf",
+      [
+       "name",
+       "core_ClassificationInTime"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_ClassificationSystem_sub_core_System",
+    "owl": "core:ClassificationSystem \u2291 core:System",
+    "stmt": "\u2200 x, core_ClassificationSystem x \u2192 core_System x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ],
+     [
+      "name",
+      "core_System"
+     ]
+    ]
+   },
+   {
+    "name": "core_Concept_sub_l0_Concept",
+    "owl": "core:Concept \u2291 l0:Concept",
+    "stmt": "\u2200 x, core_Concept x \u2192 l0_Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Concept"
+     ],
+     [
+      "name",
+      "l0_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_CulturalEntityCharacteristic_sub_core_Characteristic",
+    "owl": "core:CulturalEntityCharacteristic \u2291 core:Characteristic",
+    "stmt": "\u2200 x, core_CulturalEntityCharacteristic x \u2192 core_Characteristic x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_CulturalEntityCharacteristic"
+     ],
+     [
+      "name",
+      "core_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_CulturalEntityClassification_sub_core_Classification",
+    "owl": "core:CulturalEntityClassification \u2291 core:Classification",
+    "stmt": "\u2200 x, core_CulturalEntityClassification x \u2192 core_Classification x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_CulturalEntityClassification"
+     ],
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_Depiction_sub_l0_Object",
+    "owl": "core:Depiction \u2291 l0:Object",
+    "stmt": "\u2200 x, core_Depiction x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Depiction"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   },
+   {
+    "name": "core_Description_sub_l0_Description",
+    "owl": "core:Description \u2291 l0:Description",
+    "stmt": "\u2200 x, core_Description x \u2192 l0_Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Description"
+     ],
+     [
+      "name",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "core_Entity_sub_l0_Entity",
+    "owl": "core:Entity \u2291 l0:Entity",
+    "stmt": "\u2200 x, core_Entity x \u2192 l0_Entity x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Entity"
+     ],
+     [
+      "name",
+      "l0_Entity"
+     ]
+    ]
+   },
+   {
+    "name": "core_EventOrSituation_sub_l0_EventOrSituation",
+    "owl": "core:EventOrSituation \u2291 l0:EventOrSituation",
+    "stmt": "\u2200 x, core_EventOrSituation x \u2192 l0_EventOrSituation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_EventOrSituation"
+     ],
+     [
+      "name",
+      "l0_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "core_EventOrSituationInTime_sub_only_ti_hasTemporalEntity_ti_TemporalEntity",
+    "owl": "core:EventOrSituationInTime \u2291 \u2200ti:hasTemporalEntity.ti:TemporalEntity",
+    "stmt": "\u2200 x, core_EventOrSituationInTime x \u2192 (\u2200 y1, ti_hasTemporalEntity x y1 \u2192 ti_TemporalEntity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ],
+     [
+      "all",
+      "ti_hasTemporalEntity",
+      [
+       "name",
+       "ti_TemporalEntity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_EventOrSituationInTime_sub_core_EventOrSituation",
+    "owl": "core:EventOrSituationInTime \u2291 core:EventOrSituation",
+    "stmt": "\u2200 x, core_EventOrSituationInTime x \u2192 core_EventOrSituation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ],
+     [
+      "name",
+      "core_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "core_EventOrSituationInTime_sub_some_core_involves_Thing",
+    "owl": "core:EventOrSituationInTime \u2291 \u2203core:involves.Thing",
+    "stmt": "\u2200 x, core_EventOrSituationInTime x \u2192 (\u2203 y1, core_involves x y1 \u2227 True)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ],
+     [
+      "some",
+      "core_involves",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_EventOrSituationInTime_sub_some_ti_hasTemporalEntity_ti_TemporalEntity",
+    "owl": "core:EventOrSituationInTime \u2291 \u2203ti:hasTemporalEntity.ti:TemporalEntity",
+    "stmt": "\u2200 x, core_EventOrSituationInTime x \u2192 (\u2203 y1, ti_hasTemporalEntity x y1 \u2227 ti_TemporalEntity y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ],
+     [
+      "some",
+      "ti_hasTemporalEntity",
+      [
+       "name",
+       "ti_TemporalEntity"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_only_core_hasType_core_IdentifierType",
+    "owl": "core:Identifier \u2291 \u2200core:hasType.core:IdentifierType",
+    "stmt": "\u2200 x, core_Identifier x \u2192 (\u2200 y1, core_hasType x y1 \u2192 core_IdentifierType y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "all",
+      "core_hasType",
+      [
+       "name",
+       "core_IdentifierType"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_exactly1_core_current_boolean",
+    "owl": "core:Identifier \u2291 (= 1 core:current.xsd:boolean)",
+    "stmt": "\u2200 x, core_Identifier x \u2192 ((\u2203 y1, core_current x y1 \u2227 xsd_boolean y1) \u2227 (\u2200 y2 y3, (core_current x y2 \u2227 xsd_boolean y2) \u2192 (core_current x y3 \u2227 xsd_boolean y3) \u2192 y2 = y3))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "dexact",
+      "core_current",
+      [
+       "dt",
+       "boolean"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_some_core_identifier_Literal",
+    "owl": "core:Identifier \u2291 \u2203core:identifier.rdfs:Literal",
+    "stmt": "\u2200 x, core_Identifier x \u2192 (\u2203 y1, core_identifier x y1 \u2227 rdfs_Literal y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "dsome",
+      "core_identifier",
+      [
+       "dt",
+       "Literal"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_exactly1_core_isIdentifierOf",
+    "owl": "core:Identifier \u2291 (= 1 core:isIdentifierOf)",
+    "stmt": "\u2200 x, core_Identifier x \u2192 ((\u2203 y1, core_isIdentifierOf x y1) \u2227 (\u2200 y2 y3, core_isIdentifierOf x y2 \u2192 core_isIdentifierOf x y3 \u2192 (y2 = y3)))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "exact",
+      1,
+      "core_isIdentifierOf",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_core_Characteristic",
+    "owl": "core:Identifier \u2291 core:Characteristic",
+    "stmt": "\u2200 x, core_Identifier x \u2192 core_Characteristic x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "name",
+      "core_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_Identifier_sub_some_core_issuedBy_cov_Organization",
+    "owl": "core:Identifier \u2291 \u2203core:issuedBy.cov:Organization",
+    "stmt": "\u2200 x, core_Identifier x \u2192 (\u2203 y1, core_issuedBy x y1 \u2227 cov_Organization y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Identifier"
+     ],
+     [
+      "some",
+      "core_issuedBy",
+      [
+       "name",
+       "cov_Organization"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_IdentifierType_sub_core_Type",
+    "owl": "core:IdentifierType \u2291 core:Type",
+    "stmt": "\u2200 x, core_IdentifierType x \u2192 core_Type x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_IdentifierType"
+     ],
+     [
+      "name",
+      "core_Type"
+     ]
+    ]
+   },
+   {
+    "name": "core_Location_sub_l0_Location",
+    "owl": "core:Location \u2291 l0:Location",
+    "stmt": "\u2200 x, core_Location x \u2192 l0_Location x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Location"
+     ],
+     [
+      "name",
+      "l0_Location"
+     ]
+    ]
+   },
+   {
+    "name": "core_Method_sub_l0_Description",
+    "owl": "core:Method \u2291 l0:Description",
+    "stmt": "\u2200 x, core_Method x \u2192 l0_Description x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Method"
+     ],
+     [
+      "name",
+      "l0_Description"
+     ]
+    ]
+   },
+   {
+    "name": "core_Situation_sub_core_EventOrSituation",
+    "owl": "core:Situation \u2291 core:EventOrSituation",
+    "stmt": "\u2200 x, core_Situation x \u2192 core_EventOrSituation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Situation"
+     ],
+     [
+      "name",
+      "core_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "core_System_sub_l0_System",
+    "owl": "core:System \u2291 l0:System",
+    "stmt": "\u2200 x, core_System x \u2192 l0_System x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_System"
+     ],
+     [
+      "name",
+      "l0_System"
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_core_classifies_Thing",
+    "owl": "core:Taxon \u2291 \u2200core:classifies.Thing",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, core_classifies x y1 \u2192 True)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "all",
+      "core_classifies",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_core_hasIdentifier_core_Identifier",
+    "owl": "core:Taxon \u2291 \u2200core:hasIdentifier.core:Identifier",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, core_hasIdentifier x y1 \u2192 core_Identifier y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "all",
+      "core_hasIdentifier",
+      [
+       "name",
+       "core_Identifier"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_core_isDefinedByClassificationSystem_core_ClassificationSystem",
+    "owl": "core:Taxon \u2291 \u2200core:isDefinedByClassificationSystem.core:ClassificationSystem",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, core_isDefinedByClassificationSystem x y1 \u2192 core_ClassificationSystem y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "all",
+      "core_isDefinedByClassificationSystem",
+      [
+       "name",
+       "core_ClassificationSystem"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_core_isTaxonOf_core_ClassificationInTime_or_nsd_IdentificationInTime",
+    "owl": "core:Taxon \u2291 \u2200core:isTaxonOf.(core:ClassificationInTime \u2294 nsd:IdentificationInTime)",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, core_isTaxonOf x y1 \u2192 (core_ClassificationInTime y1 \u2228 nsd_IdentificationInTime y1))",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "all",
+      "core_isTaxonOf",
+      [
+       "or",
+       [
+        [
+         "name",
+         "core_ClassificationInTime"
+        ],
+        [
+         "name",
+         "nsd_IdentificationInTime"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_nsd_identifies_Thing",
+    "owl": "core:Taxon \u2291 \u2200nsd:identifies.Thing",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, nsd_identifies x y1 \u2192 True)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "all",
+      "nsd_identifies",
+      [
+       "name",
+       "Thing"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_only_core_synonym_Literal",
+    "owl": "core:Taxon \u2291 \u2200core:synonym.rdfs:Literal",
+    "stmt": "\u2200 x, core_Taxon x \u2192 (\u2200 y1, core_synonym x y1 \u2192 rdfs_Literal y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "dall",
+      "core_synonym",
+      [
+       "dt",
+       "Literal"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "core_Taxon_sub_core_Concept",
+    "owl": "core:Taxon \u2291 core:Concept",
+    "stmt": "\u2200 x, core_Taxon x \u2192 core_Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Taxon"
+     ],
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_Type_sub_core_Concept",
+    "owl": "core:Type \u2291 core:Concept",
+    "stmt": "\u2200 x, core_Type x \u2192 core_Concept x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Type"
+     ],
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "dcatapit_Organization_sub_core_Agent",
+    "owl": "dcatapit:Organization \u2291 core:Agent",
+    "stmt": "\u2200 x, dcatapit_Organization x \u2192 core_Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "dcatapit_Organization"
+     ],
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_only_core_hasTaxon_core_Taxon",
+    "owl": "nsd:IdentificationInTime \u2291 \u2200core:hasTaxon.core:Taxon",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 (\u2200 y1, core_hasTaxon x y1 \u2192 core_Taxon y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "all",
+      "core_hasTaxon",
+      [
+       "name",
+       "core_Taxon"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_only_core_current_boolean",
+    "owl": "nsd:IdentificationInTime \u2291 \u2200core:current.xsd:boolean",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 (\u2200 y1, core_current x y1 \u2192 xsd_boolean y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "dall",
+      "core_current",
+      [
+       "dt",
+       "boolean"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_core_EventOrSituationInTime",
+    "owl": "nsd:IdentificationInTime \u2291 core:EventOrSituationInTime",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 core_EventOrSituationInTime x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_some_core_hasTaxon_core_Taxon",
+    "owl": "nsd:IdentificationInTime \u2291 \u2203core:hasTaxon.core:Taxon",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 (\u2203 y1, core_hasTaxon x y1 \u2227 core_Taxon y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "some",
+      "core_hasTaxon",
+      [
+       "name",
+       "core_Taxon"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_some_core_involvesAgent_l0_Agent",
+    "owl": "nsd:IdentificationInTime \u2291 \u2203core:involvesAgent.l0:Agent",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 (\u2203 y1, core_involvesAgent x y1 \u2227 l0_Agent y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "some",
+      "core_involvesAgent",
+      [
+       "name",
+       "l0_Agent"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "nsd_IdentificationInTime_sub_some_nsd_isIdentificationInTimeOf_nsd_Specimen",
+    "owl": "nsd:IdentificationInTime \u2291 \u2203nsd:isIdentificationInTimeOf.nsd:Specimen",
+    "stmt": "\u2200 x, nsd_IdentificationInTime x \u2192 (\u2203 y1, nsd_isIdentificationInTimeOf x y1 \u2227 nsd_Specimen y1)",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "nsd_IdentificationInTime"
+     ],
+     [
+      "some",
+      "nsd_isIdentificationInTimeOf",
+      [
+       "name",
+       "nsd_Specimen"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "vcard_Organization_sub_core_Agent",
+    "owl": "vcard:Organization \u2291 core:Agent",
+    "stmt": "\u2200 x, vcard_Organization x \u2192 core_Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "vcard_Organization"
+     ],
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   }
+  ],
+  "Definitions": [
+   {
+    "name": "dcatapit_Agent_def",
+    "owl": "dcatapit:Agent \u2261 core:Agent",
+    "stmt": "\u2200 x, dcatapit_Agent x \u2194 core_Agent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "dcatapit_Agent"
+     ],
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "dcatapit_Organization_def",
+    "owl": "dcatapit:Organization \u2261 vcard:Organization",
+    "stmt": "\u2200 x, dcatapit_Organization x \u2194 vcard_Organization x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "dcatapit_Organization"
+     ],
+     [
+      "name",
+      "vcard_Organization"
+     ]
+    ]
+   },
+   {
+    "name": "foaf_Agent_def",
+    "owl": "foaf:Agent \u2261 core:Agent",
+    "stmt": "\u2200 x, foaf_Agent x \u2194 core_Agent x",
+    "ax": [
+     "equiv",
+     [
+      "name",
+      "foaf_Agent"
+     ],
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   }
+  ],
+  "Disjointness": [
+   {
+    "name": "core_AgentRole_disj_core_Classification",
+    "owl": "Disjoint(core:AgentRole, core:Classification)",
+    "stmt": "\u2200 x, core_AgentRole x \u2192 core_Classification x \u2192 False",
+    "ax": [
+     "disj",
+     [
+      "core_AgentRole",
+      "core_Classification"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "core_classifies_domain",
+    "owl": "domain(core:classifies) = core:Concept",
+    "stmt": "\u2200 x y, core_classifies x y \u2192 core_Concept x",
+    "ax": [
+     "dom",
+     "core_classifies",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_definesConcept_domain",
+    "owl": "domain(core:definesConcept) = core:ClassificationSystem",
+    "stmt": "\u2200 x y, core_definesConcept x y \u2192 core_ClassificationSystem x",
+    "ax": [
+     "dom",
+     "core_definesConcept",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ]
+    ]
+   },
+   {
+    "name": "core_describes_domain",
+    "owl": "domain(core:describes) = Thing",
+    "stmt": "\u2200 x y, core_describes x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_describes",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasAgent_domain",
+    "owl": "domain(core:hasAgent) = core:AgentRole",
+    "stmt": "\u2200 x y, core_hasAgent x y \u2192 core_AgentRole x",
+    "ax": [
+     "dom",
+     "core_hasAgent",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasAgentRole_domain",
+    "owl": "domain(core:hasAgentRole) = Thing",
+    "stmt": "\u2200 x y, core_hasAgentRole x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasAgentRole",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCategory_domain",
+    "owl": "domain(core:hasCategory) = Thing",
+    "stmt": "\u2200 x y, core_hasCategory x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasCategory",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCharacteristic_domain",
+    "owl": "domain(core:hasCharacteristic) = Thing",
+    "stmt": "\u2200 x y, core_hasCharacteristic x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasCharacteristic",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassification_domain",
+    "owl": "domain(core:hasClassification) = Thing",
+    "stmt": "\u2200 x y, core_hasClassification x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasClassification",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassificationInTime_domain",
+    "owl": "domain(core:hasClassificationInTime) = Thing",
+    "stmt": "\u2200 x y, core_hasClassificationInTime x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasClassificationInTime",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassificationSystem_domain",
+    "owl": "domain(core:hasClassificationSystem) = core:Classification",
+    "stmt": "\u2200 x y, core_hasClassificationSystem x y \u2192 core_Classification x",
+    "ax": [
+     "dom",
+     "core_hasClassificationSystem",
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasComponent_domain",
+    "owl": "domain(core:hasComponent) = Thing",
+    "stmt": "\u2200 x y, core_hasComponent x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasComponent",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConcept_domain",
+    "owl": "domain(core:hasConcept) = Thing",
+    "stmt": "\u2200 x y, core_hasConcept x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasConcept",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConsequence_domain",
+    "owl": "domain(core:hasConsequence) = Thing",
+    "stmt": "\u2200 x y, core_hasConsequence x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasConsequence",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConstituent_domain",
+    "owl": "domain(core:hasConstituent) = Thing",
+    "stmt": "\u2200 x y, core_hasConstituent x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasConstituent",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCulturalEntityCharacteristic_domain",
+    "owl": "domain(core:hasCulturalEntityCharacteristic) = cis:CulturalEntity",
+    "stmt": "\u2200 x y, core_hasCulturalEntityCharacteristic x y \u2192 cis_CulturalEntity x",
+    "ax": [
+     "dom",
+     "core_hasCulturalEntityCharacteristic",
+     [
+      "name",
+      "cis_CulturalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDepiction_domain",
+    "owl": "domain(core:hasDepiction) = Thing",
+    "stmt": "\u2200 x y, core_hasDepiction x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasDepiction",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDescription_domain",
+    "owl": "domain(core:hasDescription) = Thing",
+    "stmt": "\u2200 x y, core_hasDescription x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasDescription",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDirectHigherRank_domain",
+    "owl": "domain(core:hasDirectHigherRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasDirectHigherRank x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "core_hasDirectHigherRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDirectLowerRank_domain",
+    "owl": "domain(core:hasDirectLowerRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasDirectLowerRank x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "core_hasDirectLowerRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasEventOrSituationInTime_domain",
+    "owl": "domain(core:hasEventOrSituationInTime) = Thing",
+    "stmt": "\u2200 x y, core_hasEventOrSituationInTime x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasEventOrSituationInTime",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasHigherRank_domain",
+    "owl": "domain(core:hasHigherRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasHigherRank x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "core_hasHigherRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasIdentifier_domain",
+    "owl": "domain(core:hasIdentifier) = Thing",
+    "stmt": "\u2200 x y, core_hasIdentifier x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasIdentifier",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasLocation_domain",
+    "owl": "domain(core:hasLocation) = Thing",
+    "stmt": "\u2200 x y, core_hasLocation x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasLocation",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasLowerRank_domain",
+    "owl": "domain(core:hasLowerRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasLowerRank x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "core_hasLowerRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasMethod_domain",
+    "owl": "domain(core:hasMethod) = Thing",
+    "stmt": "\u2200 x y, core_hasMethod x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasMethod",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasPart_domain",
+    "owl": "domain(core:hasPart) = Thing",
+    "stmt": "\u2200 x y, core_hasPart x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasPart",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasRole_domain",
+    "owl": "domain(core:hasRole) = core:AgentRole",
+    "stmt": "\u2200 x y, core_hasRole x y \u2192 core_AgentRole x",
+    "ax": [
+     "dom",
+     "core_hasRole",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasSituation_domain",
+    "owl": "domain(core:hasSituation) = Thing",
+    "stmt": "\u2200 x y, core_hasSituation x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasSituation",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasTaxon_domain",
+    "owl": "domain(core:hasTaxon) = Thing",
+    "stmt": "\u2200 x y, core_hasTaxon x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasTaxon",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasTopic_domain",
+    "owl": "domain(core:hasTopic) = Thing",
+    "stmt": "\u2200 x y, core_hasTopic x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasTopic",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasType_domain",
+    "owl": "domain(core:hasType) = Thing",
+    "stmt": "\u2200 x y, core_hasType x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_hasType",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_involves_domain",
+    "owl": "domain(core:involves) = core:EventOrSituationInTime",
+    "stmt": "\u2200 x y, core_involves x y \u2192 core_EventOrSituationInTime x",
+    "ax": [
+     "dom",
+     "core_involves",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_involvesAgent_domain",
+    "owl": "domain(core:involvesAgent) = core:EventOrSituation",
+    "stmt": "\u2200 x y, core_involvesAgent x y \u2192 core_EventOrSituation x",
+    "ax": [
+     "dom",
+     "core_involvesAgent",
+     [
+      "name",
+      "core_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentInvolvedIn_domain",
+    "owl": "domain(core:isAgentInvolvedIn) = core:Agent",
+    "stmt": "\u2200 x y, core_isAgentInvolvedIn x y \u2192 core_Agent x",
+    "ax": [
+     "dom",
+     "core_isAgentInvolvedIn",
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentOf_domain",
+    "owl": "domain(core:isAgentOf) = core:Agent",
+    "stmt": "\u2200 x y, core_isAgentOf x y \u2192 core_Agent x",
+    "ax": [
+     "dom",
+     "core_isAgentOf",
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentRoleOf_domain",
+    "owl": "domain(core:isAgentRoleOf) = core:AgentRole",
+    "stmt": "\u2200 x y, core_isAgentRoleOf x y \u2192 core_AgentRole x",
+    "ax": [
+     "dom",
+     "core_isAgentRoleOf",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCharacteristicOf_domain",
+    "owl": "domain(core:isCharacteristicOf) = core:Characteristic",
+    "stmt": "\u2200 x y, core_isCharacteristicOf x y \u2192 core_Characteristic x",
+    "ax": [
+     "dom",
+     "core_isCharacteristicOf",
+     [
+      "name",
+      "core_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationInTimeOf_domain",
+    "owl": "domain(core:isClassificationInTimeOf) = core:ClassificationInTime",
+    "stmt": "\u2200 x y, core_isClassificationInTimeOf x y \u2192 core_ClassificationInTime x",
+    "ax": [
+     "dom",
+     "core_isClassificationInTimeOf",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationOf_domain",
+    "owl": "domain(core:isClassificationOf) = core:Classification",
+    "stmt": "\u2200 x y, core_isClassificationOf x y \u2192 core_Classification x",
+    "ax": [
+     "dom",
+     "core_isClassificationOf",
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationSystemOf_domain",
+    "owl": "domain(core:isClassificationSystemOf) = core:ClassificationSystem",
+    "stmt": "\u2200 x y, core_isClassificationSystemOf x y \u2192 core_ClassificationSystem x",
+    "ax": [
+     "dom",
+     "core_isClassificationSystemOf",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassifiedBy_domain",
+    "owl": "domain(core:isClassifiedBy) = Thing",
+    "stmt": "\u2200 x y, core_isClassifiedBy x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isClassifiedBy",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isComponentOf_domain",
+    "owl": "domain(core:isComponentOf) = Thing",
+    "stmt": "\u2200 x y, core_isComponentOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isComponentOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConceptOf_domain",
+    "owl": "domain(core:isConceptOf) = core:Concept",
+    "stmt": "\u2200 x y, core_isConceptOf x y \u2192 core_Concept x",
+    "ax": [
+     "dom",
+     "core_isConceptOf",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConsequenceOf_domain",
+    "owl": "domain(core:isConsequenceOf) = Thing",
+    "stmt": "\u2200 x y, core_isConsequenceOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isConsequenceOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConstituentOf_domain",
+    "owl": "domain(core:isConstituentOf) = Thing",
+    "stmt": "\u2200 x y, core_isConstituentOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isConstituentOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCulturalEntityCharacteristicOf_domain",
+    "owl": "domain(core:isCulturalEntityCharacteristicOf) = core:CulturalEntityCharacteristic",
+    "stmt": "\u2200 x y, core_isCulturalEntityCharacteristicOf x y \u2192 core_CulturalEntityCharacteristic x",
+    "ax": [
+     "dom",
+     "core_isCulturalEntityCharacteristicOf",
+     [
+      "name",
+      "core_CulturalEntityCharacteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDefinedByClassificationSystem_domain",
+    "owl": "domain(core:isDefinedByClassificationSystem) = core:Concept",
+    "stmt": "\u2200 x y, core_isDefinedByClassificationSystem x y \u2192 core_Concept x",
+    "ax": [
+     "dom",
+     "core_isDefinedByClassificationSystem",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDepictionOf_domain",
+    "owl": "domain(core:isDepictionOf) = core:Depiction",
+    "stmt": "\u2200 x y, core_isDepictionOf x y \u2192 core_Depiction x",
+    "ax": [
+     "dom",
+     "core_isDepictionOf",
+     [
+      "name",
+      "core_Depiction"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDescribedBy_domain",
+    "owl": "domain(core:isDescribedBy) = Thing",
+    "stmt": "\u2200 x y, core_isDescribedBy x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isDescribedBy",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDescriptionOf_domain",
+    "owl": "domain(core:isDescriptionOf) = core:Description",
+    "stmt": "\u2200 x y, core_isDescriptionOf x y \u2192 core_Description x",
+    "ax": [
+     "dom",
+     "core_isDescriptionOf",
+     [
+      "name",
+      "core_Description"
+     ]
+    ]
+   },
+   {
+    "name": "core_isEventOrSituationInTimeOf_domain",
+    "owl": "domain(core:isEventOrSituationInTimeOf) = core:EventOrSituationInTime",
+    "stmt": "\u2200 x y, core_isEventOrSituationInTimeOf x y \u2192 core_EventOrSituationInTime x",
+    "ax": [
+     "dom",
+     "core_isEventOrSituationInTimeOf",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_isIdentifierOf_domain",
+    "owl": "domain(core:isIdentifierOf) = core:Identifier",
+    "stmt": "\u2200 x y, core_isIdentifierOf x y \u2192 core_Identifier x",
+    "ax": [
+     "dom",
+     "core_isIdentifierOf",
+     [
+      "name",
+      "core_Identifier"
+     ]
+    ]
+   },
+   {
+    "name": "core_isInvolvedIn_domain",
+    "owl": "domain(core:isInvolvedIn) = Thing",
+    "stmt": "\u2200 x y, core_isInvolvedIn x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isInvolvedIn",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isLocationOf_domain",
+    "owl": "domain(core:isLocationOf) = core:Location",
+    "stmt": "\u2200 x y, core_isLocationOf x y \u2192 core_Location x",
+    "ax": [
+     "dom",
+     "core_isLocationOf",
+     [
+      "name",
+      "core_Location"
+     ]
+    ]
+   },
+   {
+    "name": "core_isMethodOf_domain",
+    "owl": "domain(core:isMethodOf) = core:Method",
+    "stmt": "\u2200 x y, core_isMethodOf x y \u2192 core_Method x",
+    "ax": [
+     "dom",
+     "core_isMethodOf",
+     [
+      "name",
+      "core_Method"
+     ]
+    ]
+   },
+   {
+    "name": "core_isPartOf_domain",
+    "owl": "domain(core:isPartOf) = Thing",
+    "stmt": "\u2200 x y, core_isPartOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isPartOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isRoleOf_domain",
+    "owl": "domain(core:isRoleOf) = ro:Role",
+    "stmt": "\u2200 x y, core_isRoleOf x y \u2192 ro_Role x",
+    "ax": [
+     "dom",
+     "core_isRoleOf",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "core_isSituationOf_domain",
+    "owl": "domain(core:isSituationOf) = core:Situation",
+    "stmt": "\u2200 x y, core_isSituationOf x y \u2192 core_Situation x",
+    "ax": [
+     "dom",
+     "core_isSituationOf",
+     [
+      "name",
+      "core_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTaxonOf_domain",
+    "owl": "domain(core:isTaxonOf) = core:Taxon",
+    "stmt": "\u2200 x y, core_isTaxonOf x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "core_isTaxonOf",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTimeIntervalValidFor_domain",
+    "owl": "domain(core:isTimeIntervalValidFor) = ti:TimeInterval",
+    "stmt": "\u2200 x y, core_isTimeIntervalValidFor x y \u2192 ti_TimeInterval x",
+    "ax": [
+     "dom",
+     "core_isTimeIntervalValidFor",
+     [
+      "name",
+      "ti_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTopicOf_domain",
+    "owl": "domain(core:isTopicOf) = Thing",
+    "stmt": "\u2200 x y, core_isTopicOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isTopicOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTypeOf_domain",
+    "owl": "domain(core:isTypeOf) = core:Type",
+    "stmt": "\u2200 x y, core_isTypeOf x y \u2192 core_Type x",
+    "ax": [
+     "dom",
+     "core_isTypeOf",
+     [
+      "name",
+      "core_Type"
+     ]
+    ]
+   },
+   {
+    "name": "core_isValidAt_domain",
+    "owl": "domain(core:isValidAt) = Thing",
+    "stmt": "\u2200 x y, core_isValidAt x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isValidAt",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_issuedBy_domain",
+    "owl": "domain(core:issuedBy) = core:Identifier",
+    "stmt": "\u2200 x y, core_issuedBy x y \u2192 core_Identifier x",
+    "ax": [
+     "dom",
+     "core_issuedBy",
+     [
+      "name",
+      "core_Identifier"
+     ]
+    ]
+   },
+   {
+    "name": "core_issues_domain",
+    "owl": "domain(core:issues) = cov:Organization",
+    "stmt": "\u2200 x y, core_issues x y \u2192 cov_Organization x",
+    "ax": [
+     "dom",
+     "core_issues",
+     [
+      "name",
+      "cov_Organization"
+     ]
+    ]
+   },
+   {
+    "name": "nsd_identifies_domain",
+    "owl": "domain(nsd:identifies) = core:Taxon",
+    "stmt": "\u2200 x y, nsd_identifies x y \u2192 core_Taxon x",
+    "ax": [
+     "dom",
+     "nsd_identifies",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_classifies_range",
+    "owl": "range(core:classifies) = Thing",
+    "stmt": "\u2200 x y, core_classifies x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_classifies",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_definesConcept_range",
+    "owl": "range(core:definesConcept) = core:Concept",
+    "stmt": "\u2200 x y, core_definesConcept x y \u2192 core_Concept y",
+    "ax": [
+     "rng",
+     "core_definesConcept",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_describes_range",
+    "owl": "range(core:describes) = Thing",
+    "stmt": "\u2200 x y, core_describes x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_describes",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasAgent_range",
+    "owl": "range(core:hasAgent) = core:Agent",
+    "stmt": "\u2200 x y, core_hasAgent x y \u2192 core_Agent y",
+    "ax": [
+     "rng",
+     "core_hasAgent",
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasAgentRole_range",
+    "owl": "range(core:hasAgentRole) = core:AgentRole",
+    "stmt": "\u2200 x y, core_hasAgentRole x y \u2192 core_AgentRole y",
+    "ax": [
+     "rng",
+     "core_hasAgentRole",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCategory_range",
+    "owl": "range(core:hasCategory) = core:Category",
+    "stmt": "\u2200 x y, core_hasCategory x y \u2192 core_Category y",
+    "ax": [
+     "rng",
+     "core_hasCategory",
+     [
+      "name",
+      "core_Category"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCharacteristic_range",
+    "owl": "range(core:hasCharacteristic) = core:Characteristic",
+    "stmt": "\u2200 x y, core_hasCharacteristic x y \u2192 core_Characteristic y",
+    "ax": [
+     "rng",
+     "core_hasCharacteristic",
+     [
+      "name",
+      "core_Characteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassification_range",
+    "owl": "range(core:hasClassification) = core:Classification",
+    "stmt": "\u2200 x y, core_hasClassification x y \u2192 core_Classification y",
+    "ax": [
+     "rng",
+     "core_hasClassification",
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassificationInTime_range",
+    "owl": "range(core:hasClassificationInTime) = core:ClassificationInTime",
+    "stmt": "\u2200 x y, core_hasClassificationInTime x y \u2192 core_ClassificationInTime y",
+    "ax": [
+     "rng",
+     "core_hasClassificationInTime",
+     [
+      "name",
+      "core_ClassificationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasClassificationSystem_range",
+    "owl": "range(core:hasClassificationSystem) = core:ClassificationSystem",
+    "stmt": "\u2200 x y, core_hasClassificationSystem x y \u2192 core_ClassificationSystem y",
+    "ax": [
+     "rng",
+     "core_hasClassificationSystem",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasComponent_range",
+    "owl": "range(core:hasComponent) = Thing",
+    "stmt": "\u2200 x y, core_hasComponent x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_hasComponent",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConcept_range",
+    "owl": "range(core:hasConcept) = core:Concept",
+    "stmt": "\u2200 x y, core_hasConcept x y \u2192 core_Concept y",
+    "ax": [
+     "rng",
+     "core_hasConcept",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConsequence_range",
+    "owl": "range(core:hasConsequence) = Thing",
+    "stmt": "\u2200 x y, core_hasConsequence x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_hasConsequence",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasConstituent_range",
+    "owl": "range(core:hasConstituent) = Thing",
+    "stmt": "\u2200 x y, core_hasConstituent x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_hasConstituent",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasCulturalEntityCharacteristic_range",
+    "owl": "range(core:hasCulturalEntityCharacteristic) = core:CulturalEntityCharacteristic",
+    "stmt": "\u2200 x y, core_hasCulturalEntityCharacteristic x y \u2192 core_CulturalEntityCharacteristic y",
+    "ax": [
+     "rng",
+     "core_hasCulturalEntityCharacteristic",
+     [
+      "name",
+      "core_CulturalEntityCharacteristic"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDepiction_range",
+    "owl": "range(core:hasDepiction) = core:Depiction",
+    "stmt": "\u2200 x y, core_hasDepiction x y \u2192 core_Depiction y",
+    "ax": [
+     "rng",
+     "core_hasDepiction",
+     [
+      "name",
+      "core_Depiction"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDescription_range",
+    "owl": "range(core:hasDescription) = core:Description",
+    "stmt": "\u2200 x y, core_hasDescription x y \u2192 core_Description y",
+    "ax": [
+     "rng",
+     "core_hasDescription",
+     [
+      "name",
+      "core_Description"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDirectHigherRank_range",
+    "owl": "range(core:hasDirectHigherRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasDirectHigherRank x y \u2192 core_Taxon y",
+    "ax": [
+     "rng",
+     "core_hasDirectHigherRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasDirectLowerRank_range",
+    "owl": "range(core:hasDirectLowerRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasDirectLowerRank x y \u2192 core_Taxon y",
+    "ax": [
+     "rng",
+     "core_hasDirectLowerRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasEventOrSituationInTime_range",
+    "owl": "range(core:hasEventOrSituationInTime) = core:EventOrSituationInTime",
+    "stmt": "\u2200 x y, core_hasEventOrSituationInTime x y \u2192 core_EventOrSituationInTime y",
+    "ax": [
+     "rng",
+     "core_hasEventOrSituationInTime",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasHigherRank_range",
+    "owl": "range(core:hasHigherRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasHigherRank x y \u2192 core_Taxon y",
+    "ax": [
+     "rng",
+     "core_hasHigherRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasIdentifier_range",
+    "owl": "range(core:hasIdentifier) = core:Identifier",
+    "stmt": "\u2200 x y, core_hasIdentifier x y \u2192 core_Identifier y",
+    "ax": [
+     "rng",
+     "core_hasIdentifier",
+     [
+      "name",
+      "core_Identifier"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasLocation_range",
+    "owl": "range(core:hasLocation) = core:Location",
+    "stmt": "\u2200 x y, core_hasLocation x y \u2192 core_Location y",
+    "ax": [
+     "rng",
+     "core_hasLocation",
+     [
+      "name",
+      "core_Location"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasLowerRank_range",
+    "owl": "range(core:hasLowerRank) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasLowerRank x y \u2192 core_Taxon y",
+    "ax": [
+     "rng",
+     "core_hasLowerRank",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasMethod_range",
+    "owl": "range(core:hasMethod) = core:Method",
+    "stmt": "\u2200 x y, core_hasMethod x y \u2192 core_Method y",
+    "ax": [
+     "rng",
+     "core_hasMethod",
+     [
+      "name",
+      "core_Method"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasPart_range",
+    "owl": "range(core:hasPart) = Thing",
+    "stmt": "\u2200 x y, core_hasPart x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_hasPart",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasRole_range",
+    "owl": "range(core:hasRole) = ro:Role",
+    "stmt": "\u2200 x y, core_hasRole x y \u2192 ro_Role y",
+    "ax": [
+     "rng",
+     "core_hasRole",
+     [
+      "name",
+      "ro_Role"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasSituation_range",
+    "owl": "range(core:hasSituation) = core:Situation",
+    "stmt": "\u2200 x y, core_hasSituation x y \u2192 core_Situation y",
+    "ax": [
+     "rng",
+     "core_hasSituation",
+     [
+      "name",
+      "core_Situation"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasTaxon_range",
+    "owl": "range(core:hasTaxon) = core:Taxon",
+    "stmt": "\u2200 x y, core_hasTaxon x y \u2192 core_Taxon y",
+    "ax": [
+     "rng",
+     "core_hasTaxon",
+     [
+      "name",
+      "core_Taxon"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasTopic_range",
+    "owl": "range(core:hasTopic) = Thing",
+    "stmt": "\u2200 x y, core_hasTopic x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_hasTopic",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_hasType_range",
+    "owl": "range(core:hasType) = core:Type",
+    "stmt": "\u2200 x y, core_hasType x y \u2192 core_Type y",
+    "ax": [
+     "rng",
+     "core_hasType",
+     [
+      "name",
+      "core_Type"
+     ]
+    ]
+   },
+   {
+    "name": "core_involves_range",
+    "owl": "range(core:involves) = Thing",
+    "stmt": "\u2200 x y, core_involves x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_involves",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_involvesAgent_range",
+    "owl": "range(core:involvesAgent) = core:Agent",
+    "stmt": "\u2200 x y, core_involvesAgent x y \u2192 core_Agent y",
+    "ax": [
+     "rng",
+     "core_involvesAgent",
+     [
+      "name",
+      "core_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentInvolvedIn_range",
+    "owl": "range(core:isAgentInvolvedIn) = core:EventOrSituation",
+    "stmt": "\u2200 x y, core_isAgentInvolvedIn x y \u2192 core_EventOrSituation y",
+    "ax": [
+     "rng",
+     "core_isAgentInvolvedIn",
+     [
+      "name",
+      "core_EventOrSituation"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentOf_range",
+    "owl": "range(core:isAgentOf) = core:AgentRole",
+    "stmt": "\u2200 x y, core_isAgentOf x y \u2192 core_AgentRole y",
+    "ax": [
+     "rng",
+     "core_isAgentOf",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_isAgentRoleOf_range",
+    "owl": "range(core:isAgentRoleOf) = Thing",
+    "stmt": "\u2200 x y, core_isAgentRoleOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isAgentRoleOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCharacteristicOf_range",
+    "owl": "range(core:isCharacteristicOf) = Thing",
+    "stmt": "\u2200 x y, core_isCharacteristicOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isCharacteristicOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationInTimeOf_range",
+    "owl": "range(core:isClassificationInTimeOf) = Thing",
+    "stmt": "\u2200 x y, core_isClassificationInTimeOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isClassificationInTimeOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationOf_range",
+    "owl": "range(core:isClassificationOf) = Thing",
+    "stmt": "\u2200 x y, core_isClassificationOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isClassificationOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassificationSystemOf_range",
+    "owl": "range(core:isClassificationSystemOf) = core:Classification",
+    "stmt": "\u2200 x y, core_isClassificationSystemOf x y \u2192 core_Classification y",
+    "ax": [
+     "rng",
+     "core_isClassificationSystemOf",
+     [
+      "name",
+      "core_Classification"
+     ]
+    ]
+   },
+   {
+    "name": "core_isClassifiedBy_range",
+    "owl": "range(core:isClassifiedBy) = core:Concept",
+    "stmt": "\u2200 x y, core_isClassifiedBy x y \u2192 core_Concept y",
+    "ax": [
+     "rng",
+     "core_isClassifiedBy",
+     [
+      "name",
+      "core_Concept"
+     ]
+    ]
+   },
+   {
+    "name": "core_isComponentOf_range",
+    "owl": "range(core:isComponentOf) = Thing",
+    "stmt": "\u2200 x y, core_isComponentOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isComponentOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConceptOf_range",
+    "owl": "range(core:isConceptOf) = Thing",
+    "stmt": "\u2200 x y, core_isConceptOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isConceptOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConsequenceOf_range",
+    "owl": "range(core:isConsequenceOf) = Thing",
+    "stmt": "\u2200 x y, core_isConsequenceOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isConsequenceOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isConstituentOf_range",
+    "owl": "range(core:isConstituentOf) = Thing",
+    "stmt": "\u2200 x y, core_isConstituentOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isConstituentOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCulturalEntityCharacteristicOf_range",
+    "owl": "range(core:isCulturalEntityCharacteristicOf) = cis:CulturalEntity",
+    "stmt": "\u2200 x y, core_isCulturalEntityCharacteristicOf x y \u2192 cis_CulturalEntity y",
+    "ax": [
+     "rng",
+     "core_isCulturalEntityCharacteristicOf",
+     [
+      "name",
+      "cis_CulturalEntity"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDefinedByClassificationSystem_range",
+    "owl": "range(core:isDefinedByClassificationSystem) = core:ClassificationSystem",
+    "stmt": "\u2200 x y, core_isDefinedByClassificationSystem x y \u2192 core_ClassificationSystem y",
+    "ax": [
+     "rng",
+     "core_isDefinedByClassificationSystem",
+     [
+      "name",
+      "core_ClassificationSystem"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDepictionOf_range",
+    "owl": "range(core:isDepictionOf) = Thing",
+    "stmt": "\u2200 x y, core_isDepictionOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isDepictionOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDescribedBy_range",
+    "owl": "range(core:isDescribedBy) = Thing",
+    "stmt": "\u2200 x y, core_isDescribedBy x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isDescribedBy",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isDescriptionOf_range",
+    "owl": "range(core:isDescriptionOf) = Thing",
+    "stmt": "\u2200 x y, core_isDescriptionOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isDescriptionOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isEventOrSituationInTimeOf_range",
+    "owl": "range(core:isEventOrSituationInTimeOf) = Thing",
+    "stmt": "\u2200 x y, core_isEventOrSituationInTimeOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isEventOrSituationInTimeOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isIdentifierOf_range",
+    "owl": "range(core:isIdentifierOf) = Thing",
+    "stmt": "\u2200 x y, core_isIdentifierOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isIdentifierOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isInvolvedIn_range",
+    "owl": "range(core:isInvolvedIn) = core:EventOrSituationInTime",
+    "stmt": "\u2200 x y, core_isInvolvedIn x y \u2192 core_EventOrSituationInTime y",
+    "ax": [
+     "rng",
+     "core_isInvolvedIn",
+     [
+      "name",
+      "core_EventOrSituationInTime"
+     ]
+    ]
+   },
+   {
+    "name": "core_isLocationOf_range",
+    "owl": "range(core:isLocationOf) = Thing",
+    "stmt": "\u2200 x y, core_isLocationOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isLocationOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isMethodOf_range",
+    "owl": "range(core:isMethodOf) = Thing",
+    "stmt": "\u2200 x y, core_isMethodOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isMethodOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isPartOf_range",
+    "owl": "range(core:isPartOf) = Thing",
+    "stmt": "\u2200 x y, core_isPartOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isPartOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isRoleOf_range",
+    "owl": "range(core:isRoleOf) = core:AgentRole",
+    "stmt": "\u2200 x y, core_isRoleOf x y \u2192 core_AgentRole y",
+    "ax": [
+     "rng",
+     "core_isRoleOf",
+     [
+      "name",
+      "core_AgentRole"
+     ]
+    ]
+   },
+   {
+    "name": "core_isSituationOf_range",
+    "owl": "range(core:isSituationOf) = Thing",
+    "stmt": "\u2200 x y, core_isSituationOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isSituationOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTaxonOf_range",
+    "owl": "range(core:isTaxonOf) = Thing",
+    "stmt": "\u2200 x y, core_isTaxonOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isTaxonOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTimeIntervalValidFor_range",
+    "owl": "range(core:isTimeIntervalValidFor) = Thing",
+    "stmt": "\u2200 x y, core_isTimeIntervalValidFor x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isTimeIntervalValidFor",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTopicOf_range",
+    "owl": "range(core:isTopicOf) = Thing",
+    "stmt": "\u2200 x y, core_isTopicOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isTopicOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isTypeOf_range",
+    "owl": "range(core:isTypeOf) = Thing",
+    "stmt": "\u2200 x y, core_isTypeOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isTypeOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isValidAt_range",
+    "owl": "range(core:isValidAt) = ti:TimeInterval",
+    "stmt": "\u2200 x y, core_isValidAt x y \u2192 ti_TimeInterval y",
+    "ax": [
+     "rng",
+     "core_isValidAt",
+     [
+      "name",
+      "ti_TimeInterval"
+     ]
+    ]
+   },
+   {
+    "name": "core_issuedBy_range",
+    "owl": "range(core:issuedBy) = cov:Organization",
+    "stmt": "\u2200 x y, core_issuedBy x y \u2192 cov_Organization y",
+    "ax": [
+     "rng",
+     "core_issuedBy",
+     [
+      "name",
+      "cov_Organization"
+     ]
+    ]
+   },
+   {
+    "name": "core_issues_range",
+    "owl": "range(core:issues) = core:Identifier",
+    "stmt": "\u2200 x y, core_issues x y \u2192 core_Identifier y",
+    "ax": [
+     "rng",
+     "core_issues",
+     [
+      "name",
+      "core_Identifier"
+     ]
+    ]
+   },
+   {
+    "name": "nsd_identifies_range",
+    "owl": "range(nsd:identifies) = dd:Sample",
+    "stmt": "\u2200 x y, nsd_identifies x y \u2192 dd_Sample y",
+    "ax": [
+     "rng",
+     "nsd_identifies",
+     [
+      "name",
+      "dd_Sample"
+     ]
+    ]
+   }
+  ],
+  "PropertyHierarchy": [
+   {
+    "name": "core_hasAgent_sub_ro_isRoleInTimeOf",
+    "owl": "core:hasAgent \u2291 ro:isRoleInTimeOf",
+    "stmt": "\u2200 x y, core_hasAgent x y \u2192 ro_isRoleInTimeOf x y",
+    "ax": [
+     "subprop",
+     "core_hasAgent",
+     "ro_isRoleInTimeOf"
+    ]
+   },
+   {
+    "name": "core_hasCategory_sub_core_hasConcept",
+    "owl": "core:hasCategory \u2291 core:hasConcept",
+    "stmt": "\u2200 x y, core_hasCategory x y \u2192 core_hasConcept x y",
+    "ax": [
+     "subprop",
+     "core_hasCategory",
+     "core_hasConcept"
+    ]
+   },
+   {
+    "name": "core_hasClassification_sub_core_hasSituation",
+    "owl": "core:hasClassification \u2291 core:hasSituation",
+    "stmt": "\u2200 x y, core_hasClassification x y \u2192 core_hasSituation x y",
+    "ax": [
+     "subprop",
+     "core_hasClassification",
+     "core_hasSituation"
+    ]
+   },
+   {
+    "name": "core_hasClassificationInTime_sub_core_hasEventOrSituationInTime",
+    "owl": "core:hasClassificationInTime \u2291 core:hasEventOrSituationInTime",
+    "stmt": "\u2200 x y, core_hasClassificationInTime x y \u2192 core_hasEventOrSituationInTime x y",
+    "ax": [
+     "subprop",
+     "core_hasClassificationInTime",
+     "core_hasEventOrSituationInTime"
+    ]
+   },
+   {
+    "name": "core_hasComponent_sub_core_hasPart",
+    "owl": "core:hasComponent \u2291 core:hasPart",
+    "stmt": "\u2200 x y, core_hasComponent x y \u2192 core_hasPart x y",
+    "ax": [
+     "subprop",
+     "core_hasComponent",
+     "core_hasPart"
+    ]
+   },
+   {
+    "name": "core_hasConstituent_sub_core_hasPart",
+    "owl": "core:hasConstituent \u2291 core:hasPart",
+    "stmt": "\u2200 x y, core_hasConstituent x y \u2192 core_hasPart x y",
+    "ax": [
+     "subprop",
+     "core_hasConstituent",
+     "core_hasPart"
+    ]
+   },
+   {
+    "name": "core_hasCulturalEntityCharacteristic_sub_core_hasCharacteristic",
+    "owl": "core:hasCulturalEntityCharacteristic \u2291 core:hasCharacteristic",
+    "stmt": "\u2200 x y, core_hasCulturalEntityCharacteristic x y \u2192 core_hasCharacteristic x y",
+    "ax": [
+     "subprop",
+     "core_hasCulturalEntityCharacteristic",
+     "core_hasCharacteristic"
+    ]
+   },
+   {
+    "name": "core_hasDirectHigherRank_sub_core_hasHigherRank",
+    "owl": "core:hasDirectHigherRank \u2291 core:hasHigherRank",
+    "stmt": "\u2200 x y, core_hasDirectHigherRank x y \u2192 core_hasHigherRank x y",
+    "ax": [
+     "subprop",
+     "core_hasDirectHigherRank",
+     "core_hasHigherRank"
+    ]
+   },
+   {
+    "name": "core_hasDirectLowerRank_sub_core_hasLowerRank",
+    "owl": "core:hasDirectLowerRank \u2291 core:hasLowerRank",
+    "stmt": "\u2200 x y, core_hasDirectLowerRank x y \u2192 core_hasLowerRank x y",
+    "ax": [
+     "subprop",
+     "core_hasDirectLowerRank",
+     "core_hasLowerRank"
+    ]
+   },
+   {
+    "name": "core_hasMethod_sub_core_hasDescription",
+    "owl": "core:hasMethod \u2291 core:hasDescription",
+    "stmt": "\u2200 x y, core_hasMethod x y \u2192 core_hasDescription x y",
+    "ax": [
+     "subprop",
+     "core_hasMethod",
+     "core_hasDescription"
+    ]
+   },
+   {
+    "name": "core_hasRole_sub_ro_withRole",
+    "owl": "core:hasRole \u2291 ro:withRole",
+    "stmt": "\u2200 x y, core_hasRole x y \u2192 ro_withRole x y",
+    "ax": [
+     "subprop",
+     "core_hasRole",
+     "ro_withRole"
+    ]
+   },
+   {
+    "name": "core_hasSituation_sub_core_hasEventOrSituationInTime",
+    "owl": "core:hasSituation \u2291 core:hasEventOrSituationInTime",
+    "stmt": "\u2200 x y, core_hasSituation x y \u2192 core_hasEventOrSituationInTime x y",
+    "ax": [
+     "subprop",
+     "core_hasSituation",
+     "core_hasEventOrSituationInTime"
+    ]
+   },
+   {
+    "name": "core_hasTaxon_sub_core_hasConcept",
+    "owl": "core:hasTaxon \u2291 core:hasConcept",
+    "stmt": "\u2200 x y, core_hasTaxon x y \u2192 core_hasConcept x y",
+    "ax": [
+     "subprop",
+     "core_hasTaxon",
+     "core_hasConcept"
+    ]
+   },
+   {
+    "name": "core_hasType_sub_core_hasConcept",
+    "owl": "core:hasType \u2291 core:hasConcept",
+    "stmt": "\u2200 x y, core_hasType x y \u2192 core_hasConcept x y",
+    "ax": [
+     "subprop",
+     "core_hasType",
+     "core_hasConcept"
+    ]
+   },
+   {
+    "name": "core_involvesAgent_sub_core_involves",
+    "owl": "core:involvesAgent \u2291 core:involves",
+    "stmt": "\u2200 x y, core_involvesAgent x y \u2192 core_involves x y",
+    "ax": [
+     "subprop",
+     "core_involvesAgent",
+     "core_involves"
+    ]
+   },
+   {
+    "name": "core_isAgentInvolvedIn_sub_core_isInvolvedIn",
+    "owl": "core:isAgentInvolvedIn \u2291 core:isInvolvedIn",
+    "stmt": "\u2200 x y, core_isAgentInvolvedIn x y \u2192 core_isInvolvedIn x y",
+    "ax": [
+     "subprop",
+     "core_isAgentInvolvedIn",
+     "core_isInvolvedIn"
+    ]
+   },
+   {
+    "name": "core_isCategoryOf_sub_core_isConceptOf",
+    "owl": "core:isCategoryOf \u2291 core:isConceptOf",
+    "stmt": "\u2200 x y, core_isCategoryOf x y \u2192 core_isConceptOf x y",
+    "ax": [
+     "subprop",
+     "core_isCategoryOf",
+     "core_isConceptOf"
+    ]
+   },
+   {
+    "name": "core_isClassificationInTimeOf_sub_core_isEventOrSituationInTimeOf",
+    "owl": "core:isClassificationInTimeOf \u2291 core:isEventOrSituationInTimeOf",
+    "stmt": "\u2200 x y, core_isClassificationInTimeOf x y \u2192 core_isEventOrSituationInTimeOf x y",
+    "ax": [
+     "subprop",
+     "core_isClassificationInTimeOf",
+     "core_isEventOrSituationInTimeOf"
+    ]
+   },
+   {
+    "name": "core_isClassificationOf_sub_core_isSituationOf",
+    "owl": "core:isClassificationOf \u2291 core:isSituationOf",
+    "stmt": "\u2200 x y, core_isClassificationOf x y \u2192 core_isSituationOf x y",
+    "ax": [
+     "subprop",
+     "core_isClassificationOf",
+     "core_isSituationOf"
+    ]
+   },
+   {
+    "name": "core_isComponentOf_sub_core_isPartOf",
+    "owl": "core:isComponentOf \u2291 core:isPartOf",
+    "stmt": "\u2200 x y, core_isComponentOf x y \u2192 core_isPartOf x y",
+    "ax": [
+     "subprop",
+     "core_isComponentOf",
+     "core_isPartOf"
+    ]
+   },
+   {
+    "name": "core_isConstituentOf_sub_core_isPartOf",
+    "owl": "core:isConstituentOf \u2291 core:isPartOf",
+    "stmt": "\u2200 x y, core_isConstituentOf x y \u2192 core_isPartOf x y",
+    "ax": [
+     "subprop",
+     "core_isConstituentOf",
+     "core_isPartOf"
+    ]
+   },
+   {
+    "name": "core_isCulturalEntityCharacteristicOf_sub_core_isCharacteristicOf",
+    "owl": "core:isCulturalEntityCharacteristicOf \u2291 core:isCharacteristicOf",
+    "stmt": "\u2200 x y, core_isCulturalEntityCharacteristicOf x y \u2192 core_isCharacteristicOf x y",
+    "ax": [
+     "subprop",
+     "core_isCulturalEntityCharacteristicOf",
+     "core_isCharacteristicOf"
+    ]
+   },
+   {
+    "name": "core_isMethodOf_sub_core_isDescriptionOf",
+    "owl": "core:isMethodOf \u2291 core:isDescriptionOf",
+    "stmt": "\u2200 x y, core_isMethodOf x y \u2192 core_isDescriptionOf x y",
+    "ax": [
+     "subprop",
+     "core_isMethodOf",
+     "core_isDescriptionOf"
+    ]
+   },
+   {
+    "name": "core_isSituationOf_sub_core_isEventOrSituationInTimeOf",
+    "owl": "core:isSituationOf \u2291 core:isEventOrSituationInTimeOf",
+    "stmt": "\u2200 x y, core_isSituationOf x y \u2192 core_isEventOrSituationInTimeOf x y",
+    "ax": [
+     "subprop",
+     "core_isSituationOf",
+     "core_isEventOrSituationInTimeOf"
+    ]
+   },
+   {
+    "name": "core_isTaxonOf_sub_core_isConceptOf",
+    "owl": "core:isTaxonOf \u2291 core:isConceptOf",
+    "stmt": "\u2200 x y, core_isTaxonOf x y \u2192 core_isConceptOf x y",
+    "ax": [
+     "subprop",
+     "core_isTaxonOf",
+     "core_isConceptOf"
+    ]
+   },
+   {
+    "name": "core_isTypeOf_sub_core_isConceptOf",
+    "owl": "core:isTypeOf \u2291 core:isConceptOf",
+    "stmt": "\u2200 x y, core_isTypeOf x y \u2192 core_isConceptOf x y",
+    "ax": [
+     "subprop",
+     "core_isTypeOf",
+     "core_isConceptOf"
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "core_classifies_inv_core_isClassifiedBy",
+    "owl": "core:classifies \u2261 core:isClassifiedBy\u207b",
+    "stmt": "\u2200 x y, core_classifies x y \u2194 core_isClassifiedBy y x",
+    "ax": [
+     "inv",
+     "core_classifies",
+     "core_isClassifiedBy"
+    ]
+   },
+   {
+    "name": "core_definesConcept_inv_core_isDefinedByClassificationSystem",
+    "owl": "core:definesConcept \u2261 core:isDefinedByClassificationSystem\u207b",
+    "stmt": "\u2200 x y, core_definesConcept x y \u2194 core_isDefinedByClassificationSystem y x",
+    "ax": [
+     "inv",
+     "core_definesConcept",
+     "core_isDefinedByClassificationSystem"
+    ]
+   },
+   {
+    "name": "core_describes_inv_core_isDescribedBy",
+    "owl": "core:describes \u2261 core:isDescribedBy\u207b",
+    "stmt": "\u2200 x y, core_describes x y \u2194 core_isDescribedBy y x",
+    "ax": [
+     "inv",
+     "core_describes",
+     "core_isDescribedBy"
+    ]
+   },
+   {
+    "name": "core_hasAgent_inv_core_isAgentOf",
+    "owl": "core:hasAgent \u2261 core:isAgentOf\u207b",
+    "stmt": "\u2200 x y, core_hasAgent x y \u2194 core_isAgentOf y x",
+    "ax": [
+     "inv",
+     "core_hasAgent",
+     "core_isAgentOf"
+    ]
+   },
+   {
+    "name": "core_hasAgentRole_inv_core_isAgentRoleOf",
+    "owl": "core:hasAgentRole \u2261 core:isAgentRoleOf\u207b",
+    "stmt": "\u2200 x y, core_hasAgentRole x y \u2194 core_isAgentRoleOf y x",
+    "ax": [
+     "inv",
+     "core_hasAgentRole",
+     "core_isAgentRoleOf"
+    ]
+   },
+   {
+    "name": "core_hasCategory_inv_core_isCategoryOf",
+    "owl": "core:hasCategory \u2261 core:isCategoryOf\u207b",
+    "stmt": "\u2200 x y, core_hasCategory x y \u2194 core_isCategoryOf y x",
+    "ax": [
+     "inv",
+     "core_hasCategory",
+     "core_isCategoryOf"
+    ]
+   },
+   {
+    "name": "core_hasCharacteristic_inv_core_isCharacteristicOf",
+    "owl": "core:hasCharacteristic \u2261 core:isCharacteristicOf\u207b",
+    "stmt": "\u2200 x y, core_hasCharacteristic x y \u2194 core_isCharacteristicOf y x",
+    "ax": [
+     "inv",
+     "core_hasCharacteristic",
+     "core_isCharacteristicOf"
+    ]
+   },
+   {
+    "name": "core_hasClassification_inv_core_isClassificationOf",
+    "owl": "core:hasClassification \u2261 core:isClassificationOf\u207b",
+    "stmt": "\u2200 x y, core_hasClassification x y \u2194 core_isClassificationOf y x",
+    "ax": [
+     "inv",
+     "core_hasClassification",
+     "core_isClassificationOf"
+    ]
+   },
+   {
+    "name": "core_hasClassificationInTime_inv_core_isClassificationInTimeOf",
+    "owl": "core:hasClassificationInTime \u2261 core:isClassificationInTimeOf\u207b",
+    "stmt": "\u2200 x y, core_hasClassificationInTime x y \u2194 core_isClassificationInTimeOf y x",
+    "ax": [
+     "inv",
+     "core_hasClassificationInTime",
+     "core_isClassificationInTimeOf"
+    ]
+   },
+   {
+    "name": "core_hasClassificationSystem_inv_core_isClassificationSystemOf",
+    "owl": "core:hasClassificationSystem \u2261 core:isClassificationSystemOf\u207b",
+    "stmt": "\u2200 x y, core_hasClassificationSystem x y \u2194 core_isClassificationSystemOf y x",
+    "ax": [
+     "inv",
+     "core_hasClassificationSystem",
+     "core_isClassificationSystemOf"
+    ]
+   },
+   {
+    "name": "core_hasComponent_inv_core_isComponentOf",
+    "owl": "core:hasComponent \u2261 core:isComponentOf\u207b",
+    "stmt": "\u2200 x y, core_hasComponent x y \u2194 core_isComponentOf y x",
+    "ax": [
+     "inv",
+     "core_hasComponent",
+     "core_isComponentOf"
+    ]
+   },
+   {
+    "name": "core_hasConcept_inv_core_isConceptOf",
+    "owl": "core:hasConcept \u2261 core:isConceptOf\u207b",
+    "stmt": "\u2200 x y, core_hasConcept x y \u2194 core_isConceptOf y x",
+    "ax": [
+     "inv",
+     "core_hasConcept",
+     "core_isConceptOf"
+    ]
+   },
+   {
+    "name": "core_hasConsequence_inv_core_isConsequenceOf",
+    "owl": "core:hasConsequence \u2261 core:isConsequenceOf\u207b",
+    "stmt": "\u2200 x y, core_hasConsequence x y \u2194 core_isConsequenceOf y x",
+    "ax": [
+     "inv",
+     "core_hasConsequence",
+     "core_isConsequenceOf"
+    ]
+   },
+   {
+    "name": "core_hasConstituent_inv_core_isConstituentOf",
+    "owl": "core:hasConstituent \u2261 core:isConstituentOf\u207b",
+    "stmt": "\u2200 x y, core_hasConstituent x y \u2194 core_isConstituentOf y x",
+    "ax": [
+     "inv",
+     "core_hasConstituent",
+     "core_isConstituentOf"
+    ]
+   },
+   {
+    "name": "core_hasCulturalEntityCharacteristic_inv_core_isCulturalEntityCharacteristicOf",
+    "owl": "core:hasCulturalEntityCharacteristic \u2261 core:isCulturalEntityCharacteristicOf\u207b",
+    "stmt": "\u2200 x y, core_hasCulturalEntityCharacteristic x y \u2194 core_isCulturalEntityCharacteristicOf y x",
+    "ax": [
+     "inv",
+     "core_hasCulturalEntityCharacteristic",
+     "core_isCulturalEntityCharacteristicOf"
+    ]
+   },
+   {
+    "name": "core_hasDepiction_inv_core_isDepictionOf",
+    "owl": "core:hasDepiction \u2261 core:isDepictionOf\u207b",
+    "stmt": "\u2200 x y, core_hasDepiction x y \u2194 core_isDepictionOf y x",
+    "ax": [
+     "inv",
+     "core_hasDepiction",
+     "core_isDepictionOf"
+    ]
+   },
+   {
+    "name": "core_hasDescription_inv_core_isDescriptionOf",
+    "owl": "core:hasDescription \u2261 core:isDescriptionOf\u207b",
+    "stmt": "\u2200 x y, core_hasDescription x y \u2194 core_isDescriptionOf y x",
+    "ax": [
+     "inv",
+     "core_hasDescription",
+     "core_isDescriptionOf"
+    ]
+   },
+   {
+    "name": "core_hasEventOrSituationInTime_inv_core_isEventOrSituationInTimeOf",
+    "owl": "core:hasEventOrSituationInTime \u2261 core:isEventOrSituationInTimeOf\u207b",
+    "stmt": "\u2200 x y, core_hasEventOrSituationInTime x y \u2194 core_isEventOrSituationInTimeOf y x",
+    "ax": [
+     "inv",
+     "core_hasEventOrSituationInTime",
+     "core_isEventOrSituationInTimeOf"
+    ]
+   },
+   {
+    "name": "core_hasHigherRank_inv_core_hasLowerRank",
+    "owl": "core:hasHigherRank \u2261 core:hasLowerRank\u207b",
+    "stmt": "\u2200 x y, core_hasHigherRank x y \u2194 core_hasLowerRank y x",
+    "ax": [
+     "inv",
+     "core_hasHigherRank",
+     "core_hasLowerRank"
+    ]
+   },
+   {
+    "name": "core_hasIdentifier_inv_core_isIdentifierOf",
+    "owl": "core:hasIdentifier \u2261 core:isIdentifierOf\u207b",
+    "stmt": "\u2200 x y, core_hasIdentifier x y \u2194 core_isIdentifierOf y x",
+    "ax": [
+     "inv",
+     "core_hasIdentifier",
+     "core_isIdentifierOf"
+    ]
+   },
+   {
+    "name": "core_hasLocation_inv_core_isLocationOf",
+    "owl": "core:hasLocation \u2261 core:isLocationOf\u207b",
+    "stmt": "\u2200 x y, core_hasLocation x y \u2194 core_isLocationOf y x",
+    "ax": [
+     "inv",
+     "core_hasLocation",
+     "core_isLocationOf"
+    ]
+   },
+   {
+    "name": "core_hasMethod_inv_core_isMethodOf",
+    "owl": "core:hasMethod \u2261 core:isMethodOf\u207b",
+    "stmt": "\u2200 x y, core_hasMethod x y \u2194 core_isMethodOf y x",
+    "ax": [
+     "inv",
+     "core_hasMethod",
+     "core_isMethodOf"
+    ]
+   },
+   {
+    "name": "core_hasPart_inv_core_isPartOf",
+    "owl": "core:hasPart \u2261 core:isPartOf\u207b",
+    "stmt": "\u2200 x y, core_hasPart x y \u2194 core_isPartOf y x",
+    "ax": [
+     "inv",
+     "core_hasPart",
+     "core_isPartOf"
+    ]
+   },
+   {
+    "name": "core_hasRole_inv_core_isRoleOf",
+    "owl": "core:hasRole \u2261 core:isRoleOf\u207b",
+    "stmt": "\u2200 x y, core_hasRole x y \u2194 core_isRoleOf y x",
+    "ax": [
+     "inv",
+     "core_hasRole",
+     "core_isRoleOf"
+    ]
+   },
+   {
+    "name": "core_hasSituation_inv_core_isSituationOf",
+    "owl": "core:hasSituation \u2261 core:isSituationOf\u207b",
+    "stmt": "\u2200 x y, core_hasSituation x y \u2194 core_isSituationOf y x",
+    "ax": [
+     "inv",
+     "core_hasSituation",
+     "core_isSituationOf"
+    ]
+   },
+   {
+    "name": "core_hasTaxon_inv_core_isTaxonOf",
+    "owl": "core:hasTaxon \u2261 core:isTaxonOf\u207b",
+    "stmt": "\u2200 x y, core_hasTaxon x y \u2194 core_isTaxonOf y x",
+    "ax": [
+     "inv",
+     "core_hasTaxon",
+     "core_isTaxonOf"
+    ]
+   },
+   {
+    "name": "core_hasTopic_inv_core_isTopicOf",
+    "owl": "core:hasTopic \u2261 core:isTopicOf\u207b",
+    "stmt": "\u2200 x y, core_hasTopic x y \u2194 core_isTopicOf y x",
+    "ax": [
+     "inv",
+     "core_hasTopic",
+     "core_isTopicOf"
+    ]
+   },
+   {
+    "name": "core_hasType_inv_core_isTypeOf",
+    "owl": "core:hasType \u2261 core:isTypeOf\u207b",
+    "stmt": "\u2200 x y, core_hasType x y \u2194 core_isTypeOf y x",
+    "ax": [
+     "inv",
+     "core_hasType",
+     "core_isTypeOf"
+    ]
+   },
+   {
+    "name": "core_involves_inv_core_isInvolvedIn",
+    "owl": "core:involves \u2261 core:isInvolvedIn\u207b",
+    "stmt": "\u2200 x y, core_involves x y \u2194 core_isInvolvedIn y x",
+    "ax": [
+     "inv",
+     "core_involves",
+     "core_isInvolvedIn"
+    ]
+   },
+   {
+    "name": "core_involvesAgent_inv_core_isAgentInvolvedIn",
+    "owl": "core:involvesAgent \u2261 core:isAgentInvolvedIn\u207b",
+    "stmt": "\u2200 x y, core_involvesAgent x y \u2194 core_isAgentInvolvedIn y x",
+    "ax": [
+     "inv",
+     "core_involvesAgent",
+     "core_isAgentInvolvedIn"
+    ]
+   },
+   {
+    "name": "core_isTimeIntervalValidFor_inv_core_isValidAt",
+    "owl": "core:isTimeIntervalValidFor \u2261 core:isValidAt\u207b",
+    "stmt": "\u2200 x y, core_isTimeIntervalValidFor x y \u2194 core_isValidAt y x",
+    "ax": [
+     "inv",
+     "core_isTimeIntervalValidFor",
+     "core_isValidAt"
+    ]
+   },
+   {
+    "name": "core_issuedBy_inv_core_issues",
+    "owl": "core:issuedBy \u2261 core:issues\u207b",
+    "stmt": "\u2200 x y, core_issuedBy x y \u2194 core_issues y x",
+    "ax": [
+     "inv",
+     "core_issuedBy",
+     "core_issues"
+    ]
+   },
+   {
+    "name": "nsd_identifies_inv_nsd_isIdentifiedBy",
+    "owl": "nsd:identifies \u2261 nsd:isIdentifiedBy\u207b",
+    "stmt": "\u2200 x y, nsd_identifies x y \u2194 nsd_isIdentifiedBy y x",
+    "ax": [
+     "inv",
+     "nsd_identifies",
+     "nsd_isIdentifiedBy"
+    ]
+   }
+  ],
+  "PropertyCharacteristics": [
+   {
+    "name": "core_hasPart_trans",
+    "owl": "Transitive(core:hasPart)",
+    "stmt": "\u2200 x y z, core_hasPart x y \u2192 core_hasPart y z \u2192 core_hasPart x z",
+    "ax": [
+     "trans",
+     "core_hasPart"
+    ]
+   },
+   {
+    "name": "core_isPartOf_trans",
+    "owl": "Transitive(core:isPartOf)",
+    "stmt": "\u2200 x y z, core_isPartOf x y \u2192 core_isPartOf y z \u2192 core_isPartOf x z",
+    "ax": [
+     "trans",
+     "core_isPartOf"
+    ]
+   }
+  ],
+  "DataProperties": [
+   {
+    "name": "core_abstract_domain",
+    "owl": "domain(core:abstract) = Thing",
+    "stmt": "\u2200 x v, core_abstract x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_abstract",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_current_domain",
+    "owl": "domain(core:current) = Thing",
+    "stmt": "\u2200 x v, core_current x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_current",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_description_domain",
+    "owl": "domain(core:description) = Thing",
+    "stmt": "\u2200 x v, core_description x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_description",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_identifier_domain",
+    "owl": "domain(core:identifier) = core:Identifier",
+    "stmt": "\u2200 x v, core_identifier x v \u2192 core_Identifier x",
+    "ax": [
+     "ddom",
+     "core_identifier",
+     [
+      "name",
+      "core_Identifier"
+     ]
+    ]
+   },
+   {
+    "name": "core_informationSource_domain",
+    "owl": "domain(core:informationSource) = Thing",
+    "stmt": "\u2200 x v, core_informationSource x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_informationSource",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_keyword_domain",
+    "owl": "domain(core:keyword) = Thing",
+    "stmt": "\u2200 x v, core_keyword x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_keyword",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_note_domain",
+    "owl": "domain(core:note) = Thing",
+    "stmt": "\u2200 x v, core_note x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_note",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_specifications_domain",
+    "owl": "domain(core:specifications) = Thing",
+    "stmt": "\u2200 x v, core_specifications x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_specifications",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_synonym_domain",
+    "owl": "domain(core:synonym) = Thing",
+    "stmt": "\u2200 x v, core_synonym x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_synonym",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_uncertainData_domain",
+    "owl": "domain(core:uncertainData) = Thing",
+    "stmt": "\u2200 x v, core_uncertainData x v \u2192 True",
+    "ax": [
+     "ddom",
+     "core_uncertainData",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_keyword_func",
+    "owl": "Functional(core:keyword)",
+    "stmt": "\u2200 x v w, core_keyword x v \u2192 core_keyword x w \u2192 v = w",
+    "ax": [
+     "dfunc",
+     "core_keyword"
+    ]
+   },
+   {
+    "name": "core_abstract_range",
+    "owl": "range(core:abstract) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_abstract x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_abstract",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_current_range",
+    "owl": "range(core:current) = xsd:boolean",
+    "stmt": "\u2200 x v, core_current x v \u2192 xsd_boolean v",
+    "ax": [
+     "drng",
+     "core_current",
+     "boolean"
+    ]
+   },
+   {
+    "name": "core_description_range",
+    "owl": "range(core:description) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_description x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_description",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_identifier_range",
+    "owl": "range(core:identifier) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_identifier x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_identifier",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_informationSource_range",
+    "owl": "range(core:informationSource) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_informationSource x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_informationSource",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_keyword_range",
+    "owl": "range(core:keyword) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_keyword x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_keyword",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_note_range",
+    "owl": "range(core:note) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_note x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_note",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_specifications_range",
+    "owl": "range(core:specifications) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_specifications x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_specifications",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_synonym_range",
+    "owl": "range(core:synonym) = rdfs:Literal",
+    "stmt": "\u2200 x v, core_synonym x v \u2192 rdfs_Literal v",
+    "ax": [
+     "drng",
+     "core_synonym",
+     "Literal"
+    ]
+   },
+   {
+    "name": "core_uncertainData_range",
+    "owl": "range(core:uncertainData) = xsd:boolean",
+    "stmt": "\u2200 x v, core_uncertainData x v \u2192 xsd_boolean v",
+    "ax": [
+     "drng",
+     "core_uncertainData",
+     "boolean"
+    ]
+   },
+   {
+    "name": "core_identifier_sub_l0_identifier",
+    "owl": "core:identifier \u2291 l0:identifier",
+    "stmt": "\u2200 x v, core_identifier x v \u2192 l0_identifier x v",
+    "ax": [
+     "dsubprop",
+     "core_identifier",
+     "l0_identifier"
+    ]
+   }
+  ]
+ },
+ "dprops": [
+  "core_abstract",
+  "core_current",
+  "core_description",
+  "core_identifier",
+  "core_informationSource",
+  "core_keyword",
+  "core_note",
+  "core_specifications",
+  "core_synonym",
+  "core_uncertainData"
+ ],
+ "untyped": [
+  "l0_Agent",
+  "l0_identifier"
+ ],
+ "trivial_top": 0
+}

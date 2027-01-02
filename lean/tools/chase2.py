@@ -15,6 +15,7 @@ from owl_ir import OWLIR, THING, owl_axiom
 
 
 SPREAD = False
+DEEP = False        # look-ahead through superclasses when choosing a disjunct or a witness
 
 
 class Clash(Exception):
@@ -53,6 +54,8 @@ def lower(axioms):
         if isinstance(c, (list, tuple)) and c:
             if c[0] in ('dsome', 'dexact'):
                 return ('name', dlabel(c[1]))
+            if c[0] == 'dall':
+                return THING                     # the default value is in the range; checked by the Lean kernel
             if c[0] in ('and', 'or'):
                 return (c[0], [ce(x) for x in c[1]])
             if c[0] == 'not':
@@ -77,6 +80,8 @@ def lower(axioms):
             out.append((t, a[1], ce(a[2])))
         elif t == 'ddom':
             out.append(('sub', ('name', dlabel(a[1])), ce(a[2])))
+        elif t == 'dsubprop':
+            out.append(('sub', ('name', dlabel(a[1])), ('name', dlabel(a[2]))))
         else:
             out.append(a)
     return out, aux
@@ -144,6 +149,18 @@ class Theory:
                 pass                         # data properties stay empty in the models
             else:
                 raise ValueError(a)
+
+    def supers(self, C):
+        """C with its named superclasses."""
+        if not hasattr(self, '_sup'): self._sup = {}
+        if C not in self._sup:
+            seen, todo = {C}, [C]
+            while todo:
+                for ce in self.sup[todo.pop()]:
+                    for c in (ce[1] if ce[0] == 'and' else [ce]):
+                        if c[0] == 'name' and c[1] not in seen: seen.add(c[1]); todo.append(c[1])
+            self._sup[C] = seen
+        return self._sup[C]
 
 
 class Model:
@@ -304,6 +321,8 @@ class Model:
 
     def possible(self, ce, x):
         """Cheap look-ahead: False only if ce can no longer hold at x (a disjoint label)."""
+        if ce[0] == 'name' and DEEP:
+            return not any(self.th.disj[D] & self.lab[x] for D in self.th.supers(ce[1]))
         if ce[0] == 'name':
             return ce[1] != 'Nothing' and not (self.th.disj[ce[1]] & self.lab[x])
         if ce[0] == 'and':
@@ -380,6 +399,8 @@ def fulfil(m, x, ce):
             cands.sort(key=lambda y: (len(m.succ(flip(P), y)), len(m.lab[y]), y))
         else:
             cands.sort(key=lambda y: (len(m.lab[y]), y))
+        if DEEP and not isinstance(P, tuple):      # candidates already in the range of P first
+            cands.sort(key=lambda y: not all(m.sat(r, y) for r in m.th.rng[P]))
         for y in cands[:10]:
             if attempt(m, lambda y=y: m.addedge(P, x, y)): return
     def fresh():
@@ -465,8 +486,9 @@ if __name__ == '__main__':
     ap.add_argument('--bridge', default=None)
     ap.add_argument('--scenario', default=None, help='JSON file of named elements and edges to seed first')
     ap.add_argument('--spread', action='store_true', help='prefer witnesses with few incoming edges')
+    ap.add_argument('--deep', action='store_true', help='look through superclasses before choosing a disjunct or a witness')
     a = ap.parse_args()
-    SPREAD = a.spread
+    SPREAD, DEEP = a.spread, a.deep
     import time
     t0 = time.time()
     ir, th = load(a.srcs.split(','), a.bridge, [u for u in a.universal.split(',') if u])
