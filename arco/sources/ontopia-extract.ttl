@@ -1,0 +1,492 @@
+@prefix cov: <https://w3id.org/italia/onto/COV/> .
+@prefix l0: <https://w3id.org/italia/onto/l0/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ro: <https://w3id.org/italia/onto/RO/> .
+@prefix ti: <https://w3id.org/italia/onto/TI/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cov:Organization a owl:Class ;
+    rdfs:label "Organization"@en,
+        "Organizzazione"@it ;
+    rdfs:comment "This class represents an organization, be it public or private, usually registrated in a national public registry (e.g. in Italy \"indice delle PA\" for the public administrations, \"Registro imprese\" for the private organizations. Examples: \"Agenzia per l'Italia Digitale\", \"Comune di Roma\", \"TELECOM ITALIA SPA o TIM S.P.A.\""@en,
+        "Questa è la classe che rappresenta un'organizzazione, sia essa pubblica che privata, tipicamente registrata all'interno di un registro pubblico (e.g., indice della PA per le pubbliche amministrazioni, registro imprese per le organizzazioni private). Esempio \"Agenzia per l'Ialia Digitale\", \"Comune di Bologna\", \"TELECOM ITALIA SPA O TIM S.P.A.\""@it ;
+    rdfs:subClassOf l0:Agent .
+
+ro:holdsRole a owl:ObjectProperty ;
+    rdfs:label "holds role"@en,
+        "ricopre ruolo"@it ;
+    rdfs:comment "The relation existing between an entity and a role."@en,
+        "La relazione tra un'entità e un ruolo."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range ro:Role ;
+    owl:inverseOf ro:isRoleOf .
+
+ti:TimeIndexedEvent a owl:Class ;
+    rdfs:label "Time indexed event"@en,
+        "Evento indicizzato nel tempo"@it ;
+    rdfs:comment "A time indexed event."@en,
+        "Un evento indicizzato nel tempo."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ti:atTime ;
+            owl:someValuesFrom ti:TimeInterval ],
+        l0:EventOrSituation .
+
+ti:hasTemporalCoverage a owl:ObjectProperty ;
+    rdfs:label "temporal coverage"@en,
+        "copertura temporale"@it ;
+    rdfs:domain owl:Thing ;
+    rdfs:range ti:TemporalEntity .
+
+<https://w3id.org/italia/onto/extract-for-arco-core> a owl:Ontology ;
+    rdfs:comment "Extract of OntoPiA (github.com/italia/dati-semantic-assets, CC-BY 4.0): l0 0.8, RO 0.3, and the terms of TI 0.8 and COV 0.12 that ArCo Core uses. Made by lean/tools/arco_imports.py."@en .
+
+l0:Activity a owl:Class ;
+    rdfs:label "Activity"@en,
+        "Attività"@it ;
+    rdfs:comment "The class of activities carried out by an agent."@en,
+        "La classe delle attività svolte da qualche agente."@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:Location a owl:Class ;
+    rdfs:label "Location"@en,
+        "Luogo"@it ;
+    rdfs:comment "The class including locations. Individuals of this class can be anything that is intended as a location for something else, e.g. geographical places, spatial objects, containers, etc."@en,
+        "Classe che rappresenta il concetto di luogo. Le istanze di questa classe possono essere entità di qualsiasi tipo intese come luogo di qualcos'altro: luoghi geografici, coordinate, contenitori, etc."@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:System a owl:Class ;
+    rdfs:label "System"@en,
+        "Sistema"@it ;
+    rdfs:comment "The class including systems. Example include political, economical, physical systems."@en,
+        "La classe dei sistemi. Esempi ne sono i sistema politici, fisici o economici."@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:directlyFollows a owl:ObjectProperty ;
+    rdfs:label "directly follows"@en,
+        "segue direttamente"@it ;
+    rdfs:comment "The direct relation of follower. This property is not transitive as the direct follower is not transitive."@en,
+        "La relazione diretta di successore tra due entità. Questa proprietà non è transitiva, poiche il successore diretto di una certa entità non è transitivo."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Entity ;
+    rdfs:subPropertyOf l0:follows ;
+    owl:inverseOf l0:directlyPrecedes .
+
+l0:hasDescription a owl:ObjectProperty ;
+    rdfs:label "has description"@en,
+        "ha descrizione"@it ;
+    rdfs:comment "Property that associates an entity with its description."@en,
+        "Proprietà che associa un'entità alla sua descrizione."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Description ;
+    owl:inverseOf l0:isDescriptionOf .
+
+l0:hasTopic a owl:ObjectProperty ;
+    rdfs:label "has topic"@en,
+        "ha tema"@it ;
+    rdfs:comment "This object property allows to associate an entity with a topic."@en,
+        "Questa object property permette di associare un entità ad un topic."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Topic ;
+    owl:inverseOf l0:isTopicOf .
+
+l0:identifier a owl:DatatypeProperty .
+
+l0:positionInSequence a owl:DatatypeProperty ;
+    rdfs:label "position in sequence"@en,
+        "posizione nella sequenza"@it ;
+    rdfs:comment "It represents the position of an item within a sequence"@en,
+        "Rappresenta la posizione di un elemento in una sequenza"@it ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:int .
+
+ro:forEntity a owl:ObjectProperty ;
+    rdfs:label "for entity"@en,
+        "per entità"@it ;
+    rdfs:comment "Property that links a time indexed role to an entity (for which onother plays a role)."@en,
+        "Proprietà che collega la situazione (per la gestione del ruolo) a un'entità per cui un'altra ha un ruolo."@it ;
+    rdfs:domain ro:TimeIndexedRole ;
+    rdfs:range l0:Entity ;
+    owl:inverseOf ro:hasRiT .
+
+ro:holdsRoleInTime a owl:ObjectProperty ;
+    rdfs:label "holds role in time"@en,
+        "riveste ruolo nel tempo"@it ;
+    rdfs:comment "The relation between an entity and a role in time."@en,
+        "Relazione tra un'entità generica ed un ruolo nel tempo."@it ;
+    rdfs:domain l0:Agent ;
+    rdfs:range ro:TimeIndexedRole ;
+    rdfs:subPropertyOf ro:hasRiT ;
+    owl:inverseOf ro:isRoleInTimeOf .
+
+ro:isRoleIn a owl:ObjectProperty ;
+    rdfs:label "is role in"@en,
+        "è ruolo in"@it ;
+    rdfs:comment "Inverse property of \"with role\""@en,
+        "Proprietà inversa di \"con ruolo\""@it ;
+    rdfs:domain ro:Role ;
+    rdfs:range ro:TimeIndexedRole ;
+    owl:inverseOf ro:withRole .
+
+ti:atTime a owl:ObjectProperty ;
+    rdfs:label "at time"@en,
+        "al tempo"@it ;
+    rdfs:comment "Relation between any thing and time interval"@en,
+        "Relazione tra qualsiasi cosa e intervallo di tempo."@it ;
+    rdfs:domain owl:Thing ;
+    rdfs:range ti:TimeInterval ;
+    rdfs:subPropertyOf ti:hasTemporalEntity .
+
+ti:fallsInside a owl:ObjectProperty ;
+    rdfs:label "falls inside"@en,
+        "ricade in"@it ;
+    rdfs:comment "Property that links the time instant to the time interval in which the instant falls in"@en,
+        "Proprietà che collega l'istante temporale all'intervallo temporale in cui l'stante ricade."@it ;
+    rdfs:domain ti:TimeInstant ;
+    rdfs:range ti:TimeInterval ;
+    owl:inverseOf ti:hasTimeInstantInside .
+
+ti:hasTimeParameter a owl:ObjectProperty ;
+    rdfs:label "has time parameter"@en,
+        "ha parametro temporale"@it ;
+    rdfs:comment "This property allows one to represent a specific parameter or quality for the temporal entity. This property can be used when, in certain domains, it is necessary to model for example dates that are actual or estimated or anticipated or projected etc. The Characteristic class of the range of the property can then be instantiating with the property l0:name whose value can be for instance \"actual\", \"estimated\", etc."@en,
+        "Questa proprietà permette di rappresentare un parametro o una qualità specifica per l'entità temporale. Questa proprietà può essere utilizzata quando, in determinati domini, è necessario modellare ad esempio date effettive o stimate, ecc. La classe caratteristica del codominio della proprietà può quindi essere istanziata con la proprietà l0:name il cui valore può essere ad esempio \"effettiva\", \"stimata\", ecc."@it ;
+    rdfs:domain ti:TemporalEntity ;
+    rdfs:range l0:Characteristic .
+
+ti:isTemporalEntityOf a owl:ObjectProperty ;
+    rdfs:label "is temporal entity of"@en,
+        "è entità temporale di"@it ;
+    rdfs:comment "Property that links a temporal entity to a time indexed event."@en,
+        "Proprietà che collega un entità temporale ad un evento nel tempo."@it ;
+    rdfs:domain ti:TemporalEntity ;
+    rdfs:range owl:Thing .
+
+l0:Concept a owl:Class ;
+    rdfs:label "Concept"@en,
+        "Concetto"@it ;
+    rdfs:comment "It is an object that is defined in some description. Once defined it can be used in other descriptions"@en,
+        "Un oggetto definito nel contesto di determinate descrizioni. Una volta definito esso può essere utilizzato in altre descrizioni."@it ;
+    rdfs:subClassOf l0:Object ;
+    owl:disjointWith l0:Description,
+        l0:EventOrSituation .
+
+l0:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en,
+        "descrizione"@it ;
+    rdfs:comment "Datatype property that associates a literal value with a thing"@en,
+        "Datatype property che associa un valore letterale a una cosa."@it ;
+    rdfs:domain owl:Thing ;
+    rdfs:range rdfs:Literal .
+
+l0:directlyPrecedes a owl:ObjectProperty ;
+    rdfs:label "directly precedes"@en,
+        "precede direttamente"@it ;
+    rdfs:comment "The direct relation of predecessor. The relation is not transitive."@en,
+        "La relazione diretta di predecessore. La relazione non è transitiva."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Entity ;
+    rdfs:subPropertyOf l0:precedes .
+
+l0:follows a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "follows"@en,
+        "segue"@it ;
+    rdfs:comment "Relation between entities for expressing sequences."@en,
+        "Relazione tra entità per esprimere sequenze."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Entity ;
+    owl:inverseOf l0:precedes .
+
+l0:hasFirstMember a owl:ObjectProperty ;
+    rdfs:label "has first member"@en,
+        "primo membro"@it ;
+    rdfs:comment "The object property that enables to represent the first member of a sequence."@en,
+        "La object property che permette di rappresentare il primo membro di una sequenza."@it ;
+    rdfs:domain l0:Sequence ;
+    rdfs:range l0:Entity ;
+    rdfs:subPropertyOf l0:hasMember ;
+    owl:inverseOf l0:isFirstMemberOf .
+
+l0:hasLastMember a owl:ObjectProperty ;
+    rdfs:label "has last member"@en,
+        "ha ultimo membro"@it ;
+    rdfs:comment "Object property for representing an entity as the last member of a sequence."@en,
+        "Object property che permette di rappresentare una specifica entità come l'ultimo membro di una sequenza."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Sequence ;
+    rdfs:subPropertyOf l0:hasMember ;
+    owl:inverseOf l0:isLastMemberOf .
+
+l0:isDescriptionOf a owl:ObjectProperty ;
+    rdfs:label "is description of"@en,
+        "è descrizione di"@it ;
+    rdfs:comment "Inverse property of 'has description'."@en,
+        "Proprietà inversa di 'ha descrizione'."@it ;
+    rdfs:domain l0:Description ;
+    rdfs:range l0:Entity .
+
+l0:isFirstMemberOf a owl:ObjectProperty ;
+    rdfs:label "is first member of"@en,
+        "primo membro di"@it ;
+    rdfs:comment "Inverse object property of has first member."@en,
+        "Proprietà inversa di has first member."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Sequence ;
+    rdfs:subPropertyOf l0:isMemberOf .
+
+l0:isLastMemberOf a owl:ObjectProperty ;
+    rdfs:label "is last member of"@en,
+        "ultimo membro di"@it ;
+    rdfs:comment "Inverse object property of has last member"@en,
+        "Object property inversa di has last member."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Sequence ;
+    rdfs:subPropertyOf l0:isMemberOf .
+
+l0:isTopicOf a owl:ObjectProperty ;
+    rdfs:label "is topic of"@en,
+        "è tema di"@it ;
+    rdfs:comment "The object property that associates a topic with an entity. This is the inverse property of hasTopic."@en,
+        "La object property che permette di associare un tema ad un'entità. E' l'inversa di hasTopic."@it ;
+    rdfs:domain l0:Topic ;
+    rdfs:range l0:Entity .
+
+l0:name a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range rdfs:Literal .
+
+ro:hasRiT a owl:ObjectProperty ;
+    rdfs:label "has role in time"@en,
+        "ha ruolo nel tempo"@it ;
+    rdfs:comment "Inverse property of \"for entity\""@en,
+        "Proprietà inverse di \"per entità\""@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range ro:TimeIndexedRole .
+
+ro:isRoleInTimeOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is role in time of"@en,
+        "è ruolo nel tempo di"@it ;
+    rdfs:comment "Inverse property of holds role in time"@en,
+        "Proprietà inversa di ha ruolo nel tempo"@it ;
+    rdfs:domain ro:TimeIndexedRole ;
+    rdfs:range l0:Agent .
+
+ro:isRoleOf a owl:ObjectProperty ;
+    rdfs:label "is role of"@en,
+        "è ruolo di"@it ;
+    rdfs:comment "The relation existing between a role and an entity. This is the inverse property of holdsRole."@en,
+        "La relazione tra un ruolo ed un'entità. E' la proprietà inversa di holdsRole."@it ;
+    rdfs:domain ro:Role ;
+    rdfs:range l0:Entity .
+
+ro:withRole a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "with role"@en,
+        "con ruolo"@it ;
+    rdfs:comment "Association between a TimeIndexedRole and a Role."@en,
+        "Associazione tra un TimeIndexedRole ed un Role."@it ;
+    rdfs:domain ro:TimeIndexedRole ;
+    rdfs:range ro:Role .
+
+ti:hasTemporalEntity a owl:ObjectProperty ;
+    rdfs:label "has temporal entity"@en,
+        "ha entità temporale"@it ;
+    rdfs:comment "Property that links a time indexed event to a temporal entity."@en,
+        "Proprietà che collega un evento nel tempo ad un entità temporale."@it ;
+    rdfs:domain owl:Thing ;
+    rdfs:range ti:TemporalEntity ;
+    owl:inverseOf ti:isTemporalEntityOf .
+
+ti:hasTimeInstantInside a owl:ObjectProperty ;
+    rdfs:label "has time instant inside"@en,
+        "ha istante temporale all'interno"@it ;
+    rdfs:comment "Inverse property of 'fallsInside' that links the time interval with the instant of time that falls inside it."@en,
+        "Proprietà inversa di 'ricade in' che collega l'intervallo temporale all'istante temporale che ricade in esso."@it ;
+    rdfs:domain ti:TimeInterval ;
+    rdfs:range ti:TimeInstant .
+
+l0:Topic a owl:Class ;
+    rdfs:label "Topic"@en,
+        "Tema"@it ;
+    rdfs:comment "The class of topics, subjects, arguments, categories, domains, etc., intended as topics of a discourse or a categorization."@en,
+        "La classe che include temi, argomenti, categorie, discipline, etc. Per esempio: la matematica, lo svago, le arti marziali, etc., intesi come temi di un discorso o di una categorizzazione."@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:precedes a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "precedes"@en,
+        "precede"@it ;
+    rdfs:comment "The relation for represending the precedecessor of an entity in a sequence."@en,
+        "La relazione per rappresentare il predecessore di un entità in una sequenza."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Entity .
+
+ti:TimeInstant a owl:Class ;
+    rdfs:label "Time Instant"@en,
+        "Istante Temporale"@it ;
+    rdfs:comment "A temporal entity with zero extent or duration"@en,
+        "Un'entità temporale con estensione o durata pari a zero"@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ti:TimeInterval ;
+            owl:onProperty ti:fallsInside ],
+        ti:TemporalEntity .
+
+l0:Characteristic a owl:Class ;
+    rdfs:label "Characteristic"@en,
+        "Caratteristica"@it ;
+    rdfs:comment "The class of characteristics, intended as any aspect, attribuite, or quality of an entity. E.g. a certain size, aesthetic quality, color, etc."@en,
+        "La classe delle caratteristiche, intese come aspetti, attributi o qualità di un'entità. Ex. una quantità, qualità estetica, colore, etc."@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:Collection a owl:Class ;
+    rdfs:label "Collection"@en,
+        "Collezione"@it ;
+    rdfs:comment "The class includes all collections of any entities: e.g. groups, repositories, communities, etc,"@en,
+        "La classe che include collezioni di qualsiasi cosa, ex. gruppi, raccolte, comunità, etc."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty l0:hasMember ;
+            owl:someValuesFrom l0:Entity ],
+        l0:Entity .
+
+l0:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en,
+        "ha membro"@it ;
+    rdfs:comment "The object property that models the membership relation."@en,
+        "La proprietà che modella la relazione di membership."@it ;
+    rdfs:domain l0:Collection ;
+    rdfs:range l0:Entity ;
+    owl:inverseOf l0:isMemberOf .
+
+l0:isMemberOf a owl:ObjectProperty ;
+    rdfs:label "is member of"@en,
+        "membro di"@it ;
+    rdfs:comment "Inverse object property of has member."@en,
+        "Relazione inversa di has member."@it ;
+    rdfs:domain l0:Entity ;
+    rdfs:range l0:Collection .
+
+l0:Agent a owl:Class ;
+    rdfs:label "Agent"@en,
+        "Agente"@it ;
+    rdfs:comment "Any agentive Object , either physical (e.g. a person, a robot, an oak), or social (e.g. a corporation, an institution, a community)."@en,
+        "Un agente, sia fisico (ex. una persona, un robot, una quercia), o sociale (ex. una società, un'istituzione, una comunità)."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ro:TimeIndexedRole ;
+            owl:onProperty ro:holdsRoleInTime ],
+        l0:Object ;
+    owl:disjointWith l0:Concept,
+        l0:Description,
+        l0:EventOrSituation .
+
+l0:Description a owl:Class ;
+    rdfs:label "Description"@en,
+        "Descrizione"@it ;
+    rdfs:comment """The class of socially-created objects (texts, values, categories, relations, contexts) used to describe something else in a structured way.
+Examples include plans (as structured descriptions of actions to be executed), diagnoses (as structured descriptions of observed situations, explanations (as structured texts clarifying e.g. a concept), objective observations (as structured sets of values that identify a relevant situation)."""@en,
+        """La classe degli oggetti costruiti socialmente (testi, valori, categorie, relazioni, contesti) usati per descrivere qualcos'altro in modo structuratto.
+Gli esempi includono i piani (come descrizioni strutturate di azioni da eseguire ex. in un processo industriale), le diagnosi (come descrizioni strutturate di situazioni osservate ex. clinicamente), le spiegazioni (come testi strutturati per chiarire ex. un concetto in un sistema normativo), osservazioni oggettive (come insiemi di valori strutturati che identificano una situazione rilevante ex. da un sistema di sensori)."""@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty l0:description ;
+            owl:someValuesFrom rdfs:Literal ],
+        l0:Object ;
+    owl:disjointWith l0:EventOrSituation .
+
+l0:Object a owl:Class ;
+    rdfs:label "Object"@en,
+        "Oggetto"@it ;
+    rdfs:comment """Any entity that tends to be stable in time, either in the physical or social world. Examples include homes, cities, organizations, works of art, natural objects, artifacts, words, ideas, etc.
+Objects are opposable to events, since events typically flow in time, aggregating multiple objects during their flow, as with working, travelling or leisure activities, industrial or athmospheric processes, etc."""@en,
+        """Ogni entità che tende a essere stabile in un tempo più o meno lungo, sia nel mondo fisico sia sociale. Gli esempi includono case, città, organizzazioni, opere d'arte, oggetti del mondo naturale, artefatti, parole, idee, etc.
+GLi oggetti si possono contrapporre agli eventi, che invece scorrono nel tempo, aggregando oggetti diversi nel loro scorrere, come accade per esempio nei processi industriali o atmosferici, nelle attività di lavoro, viaggio o divertimento, etc."""@it ;
+    rdfs:subClassOf l0:Entity .
+
+l0:Sequence a owl:Class ;
+    rdfs:label "Sequence"@en,
+        "Sequenza"@it ;
+    rdfs:comment "The class that represents the sequence pattern"@en,
+        "La classe che rappresenta il pattern di sequenza"@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass l0:Entity ;
+            owl:onProperty l0:hasLastMember ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass l0:Entity ;
+            owl:onProperty l0:hasFirstMember ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        l0:Collection .
+
+ro:Role a owl:Class ;
+    rdfs:label "Role"@en,
+        "Ruolo"@it ;
+    rdfs:comment "A role."@en,
+        "Un ruolo."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty l0:name ;
+            owl:someValuesFrom rdfs:Literal ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom ro:TimeIndexedRole ;
+            owl:onProperty ro:isRoleIn ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom l0:Entity ;
+            owl:onProperty ro:isRoleOf ],
+        l0:Object .
+
+ti:TimeInterval a owl:Class ;
+    rdfs:label "Time interval"@en,
+        "Intervallo di tempo"@it ;
+    rdfs:comment "A time interval"@en,
+        "Rappresentazione di intervallo di tempo."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ti:TimeInstant ;
+            owl:onProperty ti:hasTimeInstantInside ],
+        ti:TemporalEntity,
+        l0:Characteristic .
+
+l0:EventOrSituation a owl:Class ;
+    rdfs:label "Event or Situation"@en,
+        "Evento e Situazione"@it ;
+    rdfs:comment """Any entity that typically flows in time, either in the physical or social world  Examples include athmospheric phenomena, concerts, travels, institutional processes, etc.
+It also represents a relational context created by an observer on the basis of a frame'
+Events are opposable to objects, since events typically flow in time, aggregating multiple objects during their flow, while objects tend to be stable in a certain time interval."""@en,
+        """Ogni entità che tipicamente scorre nel tempo, sia nel mondo fisico sia sociale. Gli esempi includono fenomeni atmosferici, concerti, viaggi, processi istituzionali, etc.
+La classe rappresenta anche un "contesto relazionale" creato da un osservatore sulla base di un "frame" (cioè una Descrizione).
+Gli eventi si oppongono agli oggetti, poiché, mentre gli eventi scorrono nel tempo e aggregano uno o più oggetti nel loro scorrerre, gli oggetti tendono a essere stabili in un intervallo di tempo."""@it ;
+    rdfs:subClassOf l0:Entity .
+
+ti:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en,
+        "Entità temporale"@it ;
+    rdfs:comment "This class represents a temporal entity."@en,
+        "Questa classe rappresenta un'entità di natura temporale."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom l0:Characteristic ;
+            owl:onProperty ti:hasTimeParameter ],
+        l0:Entity .
+
+ro:TimeIndexedRole a owl:Class ;
+    rdfs:label "Time indexed role"@en,
+        "Ruolo nel tempo"@it ;
+    rdfs:comment "Representation of Role with a clearly defined time extension."@en,
+        "Rappresentazione di un ruolo associato ad un intervallo temporale determinato."@it ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ro:isRoleInTimeOf ;
+            owl:someValuesFrom l0:Agent ],
+        [ a owl:Restriction ;
+            owl:onProperty ro:forEntity ;
+            owl:someValuesFrom l0:Entity ],
+        [ a owl:Restriction ;
+            owl:onProperty ti:hasTemporalEntity ;
+            owl:someValuesFrom ti:TemporalEntity ],
+        [ a owl:Restriction ;
+            owl:onProperty ro:withRole ;
+            owl:someValuesFrom ro:Role ],
+        l0:EventOrSituation .
+
+l0:Entity a owl:Class ;
+    rdfs:label "Entity"@en,
+        "Entità"@it ;
+    rdfs:comment "Anything: real, possible, or imaginary, which some modeller wants to talk about for some purpose."@en,
+        "Qualsiasi cosa reale, possibile o immaginaria."@it .
+

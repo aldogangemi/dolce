@@ -1,0 +1,89 @@
+{
+ "module": "arcofix",
+ "ns": "ArCo.Proposed",
+ "sfx": "Fx",
+ "classes": [],
+ "oprops": [],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "core_Agent_sub_l0_Agent",
+    "owl": "core:Agent \u2291 l0:Agent",
+    "stmt": "\u2200 x, core_Agent x \u2192 l0_Agent x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Agent"
+     ],
+     [
+      "name",
+      "l0_Agent"
+     ]
+    ]
+   },
+   {
+    "name": "core_Classification_sub_core_Situation",
+    "owl": "core:Classification \u2291 core:Situation",
+    "stmt": "\u2200 x, core_Classification x \u2192 core_Situation x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Classification"
+     ],
+     [
+      "name",
+      "core_Situation"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "core_isCategoryOf_domain",
+    "owl": "domain(core:isCategoryOf) = core:Category",
+    "stmt": "\u2200 x y, core_isCategoryOf x y \u2192 core_Category x",
+    "ax": [
+     "dom",
+     "core_isCategoryOf",
+     [
+      "name",
+      "core_Category"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCategoryOf_range",
+    "owl": "range(core:isCategoryOf) = Thing",
+    "stmt": "\u2200 x y, core_isCategoryOf x y \u2192 True",
+    "ax": [
+     "rng",
+     "core_isCategoryOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "core_hasDirectHigherRank_inv_core_hasDirectLowerRank",
+    "owl": "core:hasDirectHigherRank \u2261 core:hasDirectLowerRank\u207b",
+    "stmt": "\u2200 x y, core_hasDirectHigherRank x y \u2194 core_hasDirectLowerRank y x",
+    "ax": [
+     "inv",
+     "core_hasDirectHigherRank",
+     "core_hasDirectLowerRank"
+    ]
+   }
+  ]
+ },
+ "dprops": [],
+ "untyped": [
+  "l0_Agent",
+  "l0_identifier"
+ ],
+ "trivial_top": 0
+}

@@ -1,0 +1,88 @@
+{
+ "module": "arcopub",
+ "ns": "ArCo.Published",
+ "sfx": "Pb",
+ "classes": [],
+ "oprops": [],
+ "groups": {
+  "Taxonomy": [
+   {
+    "name": "core_Classification_sub_l0_Object",
+    "owl": "core:Classification \u2291 l0:Object",
+    "stmt": "\u2200 x, core_Classification x \u2192 l0_Object x",
+    "ax": [
+     "sub",
+     [
+      "name",
+      "core_Classification"
+     ],
+     [
+      "name",
+      "l0_Object"
+     ]
+    ]
+   }
+  ],
+  "DomainRange": [
+   {
+    "name": "core_isCategoryOf_domain",
+    "owl": "domain(core:isCategoryOf) = Thing",
+    "stmt": "\u2200 x y, core_isCategoryOf x y \u2192 True",
+    "ax": [
+     "dom",
+     "core_isCategoryOf",
+     [
+      "name",
+      "Thing"
+     ]
+    ]
+   },
+   {
+    "name": "core_isCategoryOf_range",
+    "owl": "range(core:isCategoryOf) = core:Category",
+    "stmt": "\u2200 x y, core_isCategoryOf x y \u2192 core_Category y",
+    "ax": [
+     "rng",
+     "core_isCategoryOf",
+     [
+      "name",
+      "core_Category"
+     ]
+    ]
+   }
+  ],
+  "Inverses": [
+   {
+    "name": "core_hasDirectHigherRank_inv_core_hasDirectHigherRank",
+    "owl": "core:hasDirectHigherRank \u2261 core:hasDirectHigherRank\u207b",
+    "stmt": "\u2200 x y, core_hasDirectHigherRank x y \u2194 core_hasDirectHigherRank y x",
+    "ax": [
+     "inv",
+     "core_hasDirectHigherRank",
+     "core_hasDirectHigherRank"
+    ]
+   }
+  ],
+  "Chains": [
+   {
+    "name": "core_hasClassificationSystem_chain1",
+    "owl": "core:hasConcept \u2218 core:isDefinedByClassificationSystem \u2291 core:hasClassificationSystem",
+    "stmt": "\u2200 x y z, core_hasConcept x y \u2192 core_isDefinedByClassificationSystem y z \u2192 core_hasClassificationSystem x z",
+    "ax": [
+     "chain",
+     [
+      "core_hasConcept",
+      "core_isDefinedByClassificationSystem"
+     ],
+     "core_hasClassificationSystem"
+    ]
+   }
+  ]
+ },
+ "dprops": [],
+ "untyped": [
+  "l0_Agent",
+  "l0_identifier"
+ ],
+ "trivial_top": 0
+}

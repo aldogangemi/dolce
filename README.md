@@ -28,3 +28,6 @@ causal models. See [epistemic-causal/README.md](epistemic-causal/README.md). Its
 
 `clo/` holds copies of the Core Legal Ontology (8.7) and its two extensions, normative positions and legal ILI.
 Their Lean translation is in lean/CLO/.
+
+`arco/` holds a draft alignment of ArCo Core 2.0 (the ontology network of the Italian cultural heritage catalogue) to DUL and d0, with
+proposed corrections of Core and checks on its data. See [arco/README.md](arco/README.md). Its Lean translation is in lean/ArCo/.

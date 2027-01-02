@@ -1,0 +1,7 @@
+{"elements": {
+  "statue": ["cis_CulturalEntity", "PhysicalObject"],
+  "sculptor": ["NaturalPerson", "core_Agent"],
+  "statue_authorship": ["core_AgentRole"],
+  "unlinked_agent": ["core_Agent", "NaturalPerson"]},
+ "reserved": ["statue", "sculptor", "statue_authorship", "unlinked_agent"],
+ "edges": [["core_isAgentRoleOf", "statue_authorship", "statue"], ["core_hasAgent", "statue_authorship", "sculptor"]]}

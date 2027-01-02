@@ -32,6 +32,7 @@ class M:
         if k == 'all': return all(self.sat(ce[2], y) for y in self.succ(ce[1], x))
         if k == 'self': return x in self.succ(ce[1], x)
         if k in ('dsome', 'dexact'): return x in self.D.get(ce[1], set())   # one default value each
+        if k == 'dall': return True                                       # the default value has the right datatype
         cnt = sum(1 for y in self.succ(ce[2], x) if self.sat(ce[3], y))
         return {'min': cnt >= ce[1], 'max': cnt <= ce[1], 'exact': cnt == ce[1]}[k]
 

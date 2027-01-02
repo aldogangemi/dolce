@@ -1,0 +1,60 @@
+--- a/ArCo-release/ontologie/core/core.owl
++++ b/ArCo-release/ontologie/core/core.owl
+@@ -24,6 +24,9 @@
+         <owl:versionIRI rdf:resource="https://w3id.org/arco/ontology/core/2.0"/>
+         <owl:imports rdf:resource="https://w3id.org/italia/onto/CLV"/>
+         <owl:imports rdf:resource="https://w3id.org/italia/onto/l0"/>
++        <owl:imports rdf:resource="https://w3id.org/italia/onto/COV"/>
++        <owl:imports rdf:resource="https://w3id.org/italia/onto/RO"/>
++        <owl:imports rdf:resource="https://w3id.org/italia/onto/TI"/>
+         <opla:reusesPatternAsTemplate rdf:resource="http://ontologydesignpatterns.org/cp/owl/timeindexedsituation.owl"/>
+         <opla:reusesPatternAsTemplate rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/componency.owl"/>
+         <opla:reusesPatternAsTemplate rdf:resource="http://www.ontologydesignpatterns.org/cp/owl/countingas.owl"/>
+@@ -359,10 +362,6 @@
+         <owl:inverseOf rdf:resource="https://w3id.org/arco/ontology/core/isClassificationSystemOf"/>
+         <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/core/Classification"/>
+         <rdfs:range rdf:resource="https://w3id.org/arco/ontology/core/ClassificationSystem"/>
+-        <owl:propertyChainAxiom rdf:parseType="Collection">
+-            <rdf:Description rdf:about="https://w3id.org/arco/ontology/core/hasConcept"/>
+-            <rdf:Description rdf:about="https://w3id.org/arco/ontology/core/isDefinedByClassificationSystem"/>
+-        </owl:propertyChainAxiom>
+         <rdfs:comment xml:lang="it">Questa proprietà collega una classificazione ad un sistema di classificazione</rdfs:comment>
+         <rdfs:comment xml:lang="en">This property relates a classification to a classification system</rdfs:comment>
+         <rdfs:isDefinedBy rdf:resource="https://w3id.org/arco/ontology/core"/>
+@@ -507,7 +506,7 @@
+ 
+     <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/core/hasDirectHigherRank">
+         <rdfs:subPropertyOf rdf:resource="https://w3id.org/arco/ontology/core/hasHigherRank"/>
+-        <owl:inverseOf rdf:resource="https://w3id.org/arco/ontology/core/hasDirectHigherRank"/>
++        <owl:inverseOf rdf:resource="https://w3id.org/arco/ontology/core/hasDirectLowerRank"/>
+         <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/core/Taxon"/>
+         <rdfs:range rdf:resource="https://w3id.org/arco/ontology/core/Taxon"/>
+         <rdfs:comment xml:lang="it">Questa proprietà collega due taxa, dove la prima è più specifica della seconda e non ci sono altri taxa che siano più generali del primo e più specifici del secondo.</rdfs:comment>
+@@ -852,8 +851,8 @@
+ 
+     <owl:ObjectProperty rdf:about="https://w3id.org/arco/ontology/core/isCategoryOf">
+         <rdfs:subPropertyOf rdf:resource="https://w3id.org/arco/ontology/core/isConceptOf"/>
+-        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+-        <rdfs:range rdf:resource="https://w3id.org/arco/ontology/core/Category"/>
++        <rdfs:domain rdf:resource="https://w3id.org/arco/ontology/core/Category"/>
++        <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+         <rdfs:comment xml:lang="it">La object property che associa una categoria a un qualunque oggetto.</rdfs:comment>
+         <rdfs:comment xml:lang="en">The object property that associates a category to any object.</rdfs:comment>
+         <rdfs:isDefinedBy rdf:resource="https://w3id.org/arco/ontology/core"/>
+@@ -1686,6 +1685,7 @@
+     <!-- https://w3id.org/arco/ontology/core/Agent -->
+ 
+     <owl:Class rdf:about="https://w3id.org/arco/ontology/core/Agent">
++        <rdfs:subClassOf rdf:resource="https://w3id.org/italia/onto/l0/Agent"/>
+         <rdfs:comment xml:lang="it">Questa classe rappresenta un agente, fisico (e.g. una persona) o sociale (e.g. un&apos;organizzazione).</rdfs:comment>
+         <rdfs:comment xml:lang="en">This class represents an agent, either physical (e.g. a person) or social (e.g. an orgamization).</rdfs:comment>
+         <rdfs:isDefinedBy rdf:resource="https://w3id.org/arco/ontology/core"/>
+@@ -1760,7 +1760,7 @@
+     <!-- https://w3id.org/arco/ontology/core/Classification -->
+ 
+     <owl:Class rdf:about="https://w3id.org/arco/ontology/core/Classification">
+-        <rdfs:subClassOf rdf:resource="https://w3id.org/italia/onto/l0/Object"/>
++        <rdfs:subClassOf rdf:resource="https://w3id.org/arco/ontology/core/Situation"/>
+         <rdfs:subClassOf>
+             <owl:Restriction>
+                 <owl:onProperty rdf:resource="https://w3id.org/arco/ontology/core/hasClassificationSystem"/>

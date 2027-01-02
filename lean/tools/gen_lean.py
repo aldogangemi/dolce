@@ -100,6 +100,35 @@ MODULES['epicausal'] = dict(
     sig_parent='DUL.Signature E L', th_parent='DUL.Theory E L', imports=['DUL.Axioms'], data=True,
     keys_parent='DUL.TheoryWithKeys E L', prior=['axiom_index.json', 'axiom_index_d0.json'])
 
+# ArCo Core 2.0 (../arco), with the part of OntoPiA it builds on and the alignment to DUL 4.7.1 and d0 1.8.
+# Core is split: `arcocore` has the axioms that the published file and the proposed fixes share, `arcopub` those only
+# in the published file, `arcofix` those only in the fixed one. Data values live in `Framester.Literal`.
+AR = '../arco'
+_ext, _pub, _fix = f'{AR}/sources/ontopia-extract.ttl', f'{AR}/sources/core.owl', f'{AR}/core-fixed.owl'
+_aidx = ['axiom_index.json', 'axiom_index_d0.json']
+MODULES['arcoonto'] = dict(
+    sfx='Op', ns='ArCo.OntoPiA', dir='ArCo/OntoPiA', srcs=[_ext], prev=[], framester=True, data=False, prior=_aidx,
+    title='The part of OntoPiA that ArCo Core builds on: l0 0.8, RO 0.3, and terms of TI 0.8 and COV 0.12',
+    src='https://w3id.org/italia/onto/', sig_parent=None, th_parent=None, imports=[])
+MODULES['arcocore'] = dict(
+    sfx='Ac', ns='ArCo.Core', dir='ArCo/Core', srcs=[_pub], prev=[_ext], common=[_ext, _fix], framester=True, data=False,
+    title='ArCo Core 2.0, without the axioms that the proposed fixes change', src='https://w3id.org/arco/ontology/core',
+    sig_parent='ArCo.OntoPiA.SignatureOp E', th_parent='ArCo.OntoPiA.TheoryOp E', imports=['ArCo.OntoPiA.Axioms'],
+    prior=_aidx + ['axiom_index_arcoonto.json'])
+for _m, _sfx, _d, _s, _p, _t in (
+        ('arcopub', 'Pb', 'Published', _pub, _fix, 'ArCo Core 2.0 as published: the axioms that the proposed fixes change'),
+        ('arcofix', 'Fx', 'Proposed', _fix, _pub, 'ArCo Core 2.0 with the proposed fixes (../arco/core-fixes.patch): the changed axioms')):
+    MODULES[_m] = dict(
+        sfx=_sfx, ns=f'ArCo.{_d}', dir=f'ArCo/{_d}', srcs=[_s], prev=[_ext, _p], framester=True, data=False, title=_t, src=_s,
+        sig_parent='ArCo.Core.SignatureAc E', th_parent='ArCo.Core.TheoryAc E', imports=['ArCo.Core.Axioms'],
+        prior=_aidx + ['axiom_index_arcoonto.json', 'axiom_index_arcocore.json'])
+MODULES['arcodul'] = dict(
+    sfx='Al', ns='ArCo.Align', dir='ArCo/Align', srcs=[f'{AR}/arco-core-dul.ttl'], prev=['../DUL.owl', '../d0.owl', _ext, _pub],
+    framester=True, data=False, title='Alignment of ArCo Core to DUL 4.7.1 and d0 1.8', src='../arco/arco-core-dul.ttl',
+    sig_parent='DUL.D0.SignatureD0 E Framester.Literal, ArCo.Core.SignatureAc E',
+    th_parent='DUL.D0.TheoryD0 E Framester.Literal, ArCo.Core.TheoryAc E', imports=['DUL.D0.Axioms', 'ArCo.Core.Axioms'],
+    prior=_aidx + [f'axiom_index_arco{_x}.json' for _x in ('onto', 'core', 'pub', 'fix')])
+
 
 class Fresh:
     def __init__(self): self.i = 0
@@ -129,6 +158,9 @@ def tr(ce, x, fr):
     if k == 'dsome':
         y = fr()
         return f"(∃ {y}, {ce[1]} {x} {y} ∧ {drange(ce[2], y)})"
+    if k == 'dall':
+        y = fr()
+        return f"(∀ {y}, {ce[1]} {x} {y} → {drange(ce[2], y)})"
     if k == 'dexact':
         y, a, b = fr(), fr(), fr()
         m = lambda v: f"({ce[1]} {x} {v} ∧ {drange(ce[2], v)})"
@@ -187,8 +219,8 @@ def cename(ce):
         P = ce[1]
         p = f"inv_{P[1]}" if isinstance(P, tuple) else P
         return {'some': 'some', 'all': 'only', 'self': 'self'}[k] + f"_{p}" + ('' if k == 'self' else '_' + cename(ce[2]))
-    if k in ('dsome', 'dexact'):
-        return f"{'some' if k == 'dsome' else 'exactly1'}_{ce[1]}_{ce[2][1] if ce[2][0] == 'dt' else 'enum'}"
+    if k in ('dsome', 'dexact', 'dall'):
+        return f"{dict(dsome='some', dexact='exactly1', dall='only')[k]}_{ce[1]}_{ce[2][1] if ce[2][0] == 'dt' else 'enum'}"
     P = ce[2]
     p = f"inv_{P[1]}" if isinstance(P, tuple) else P
     tag = {'min': 'atLeast', 'max': 'atMost', 'exact': 'exactly'}[k]
@@ -213,7 +245,7 @@ GDOC = {
 }
 
 
-def axioms_of(srcs, prev):
+def axioms_of(srcs, prev, common=None):
     """Axioms of srcs not already in prev, expanded into named Lean fields."""
     ir = OWLIR(srcs)
     seen = set()
@@ -224,10 +256,11 @@ def axioms_of(srcs, prev):
                       for p in [(x, y) for i, x in enumerate(a[1]) for y in a[1][i + 1:]]}
     else:
         pir, seen_pairs = None, set()
+    keep = {repr(a) for a in OWLIR(common).ax} if common else None
     out = []
     pairs = set(seen_pairs)
     for a in ir.ax:
-        if repr(a) in seen:
+        if repr(a) in seen or (keep is not None and repr(a) not in keep):
             continue
         if a[0] == 'disj':
             for i, x in enumerate(a[1]):
@@ -242,7 +275,7 @@ def axioms_of(srcs, prev):
 
 def build(mod):
     M = MODULES[mod]
-    ir, pir, axs = axioms_of(M['srcs'], M['prev'])
+    ir, pir, axs = axioms_of(M['srcs'], M['prev'], M.get('common'))
     known = set(pir.classes + pir.oprops + pir.dprops) if pir else set()
     classes = [c for c in ir.classes if c not in known and c != 'Thing']
     oprops = [p for p in ir.oprops if p not in known]
@@ -336,6 +369,8 @@ def build(mod):
             add('DataProperties', f"{a[1]}_domain", a, f"∀ x v, {a[1]} x v → {tr(a[2], 'x', fr)}")
         elif t == 'drng':
             add('DataProperties', f"{a[1]}_range", a, f"∀ x v, {a[1]} x v → {drange(('dt', a[2]), 'v')}")
+        elif t == 'dsubprop':
+            add('DataProperties', f"{a[1]}_sub_{a[2]}", a, f"∀ x v, {a[1]} x v → {a[2]} x v")
         elif t == 'dfunc':
             add('DataProperties', f"{a[1]}_func", a, f"∀ x v w, {a[1]} x v → {a[1]} x w → v = w")
         else:
@@ -356,6 +391,7 @@ def emit(mod):
     if M.get('framester') and not M['imports']:
         M = dict(M, imports=['Framester.Literal'])
     NS, D, X = M['ns'], M['dir'], M['sfx']
+    opn = "open Framester (Literal rdfs_Literal xsd_int xsd_boolean)\n" if M.get('framester') and not NS.startswith('Framester') else ''
     data = M['data']
     params = "(E : Type u) (L : outParam (Type v))" if data else "(E : Type u)"
     args = "E L" if data else "E"
@@ -393,7 +429,7 @@ def emit(mod):
     else:
         sigref = M['sig_parent']
         ax_imports = imports
-    axs = [hdr, ax_imports, f"namespace {NS}\n", "universe u v\n"]
+    axs = [hdr, ax_imports, f"namespace {NS}\n{opn}", "universe u v\n"]
     for g, items in groups.items():
         axs.append(f"/-- {GDOC[g]} ({len(items)} axioms) -/")
         axs.append(f"class {g}{X} {params} extends {sigref} where")

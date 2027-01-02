@@ -1,5 +1,5 @@
 name = "dul"
-defaultTargets = ["DUL", "DOLCE", "Bridge", "Framester", "CLO", "EpistemicCausal"]
+defaultTargets = ["DUL", "DOLCE", "Bridge", "Framester", "CLO", "EpistemicCausal", "ArCo"]
 
 [[lean_lib]]
 name = "DUL"
@@ -18,3 +18,6 @@ name = "CLO"
 
 [[lean_lib]]
 name = "EpistemicCausal"
+
+[[lean_lib]]
+name = "ArCo"
