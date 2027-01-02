@@ -310,7 +310,7 @@ class Gen:
         if t in ('ddom', 'drng'):
             return "fun _ _ h => h.elim"
         if t == 'dsubprop' and self.fs and a[1] in DUL_DP:
-            return "fun _ _ h => h.elim"
+            return "fun _ _ h => h"
         if t == 'dsubprop' and self.fs:
             return f"fun x _ h => ⟨DUL.Kit.sub_named (n := N) (A := md_{a[1]}) (B := md_{a[2]}) {CHK} x h.1, h.2⟩"
         if t == 'dsubprop':

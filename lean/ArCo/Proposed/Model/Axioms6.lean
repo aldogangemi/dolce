@@ -199,16 +199,16 @@ theorem ax_hasIntervalDate_range : ∀ x v, hasIntervalDate x v → dateTime v :
   fun _ _ h => h.elim
 /-- `SubDataPropertyOf(hasEventDate hasDataValue)` -/
 theorem ax_hasEventDate_sub_hasDataValue : ∀ x v, hasEventDate x v → hasDataValue x v :=
-  fun _ _ h => h.elim
+  fun _ _ h => h
 /-- `SubDataPropertyOf(hasIntervalDate hasRegionDataValue)` -/
 theorem ax_hasIntervalDate_sub_hasRegionDataValue : ∀ x v, hasIntervalDate x v → hasRegionDataValue x v :=
-  fun _ _ h => h.elim
+  fun _ _ h => h
 /-- `SubDataPropertyOf(hasParameterDataValue hasDataValue)` -/
 theorem ax_hasParameterDataValue_sub_hasDataValue : ∀ x v, hasParameterDataValue x v → hasDataValue x v :=
-  fun _ _ h => h.elim
+  fun _ _ h => h
 /-- `SubDataPropertyOf(hasRegionDataValue hasDataValue)` -/
 theorem ax_hasRegionDataValue_sub_hasDataValue : ∀ x v, hasRegionDataValue x v → hasDataValue x v :=
-  fun _ _ h => h.elim
+  fun _ _ h => h
 /-- `HasKey(Attribution () (includesEntity includesAttribute includesTime))` -/
 theorem ax_Attribution_key : ∀ a b v0 v1 v2, Attribution a → Attribution b → includesEntity a v0 → includesEntity b v0 → includesAttribute a v1 → includesAttribute b v1 → includesTime a v2 → includesTime b v2 → a = b :=
   DOLCE.Kit.key3L (n := N) (C := m_Attribution) (P := rl_includesEntity) (Q := rl_includesAttribute) (R := rl_includesTime) (by decide +kernel)
